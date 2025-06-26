@@ -4,3 +4,4 @@ export { default as TabsLabel } from "./tabsLabel";
 export { default as Modal } from "./modal";
 export { default as Drawer } from "./drawer";
 export { default as Container } from "./container";
+export { default as BaseTabs } from "./tabs";

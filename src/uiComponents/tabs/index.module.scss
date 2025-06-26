@@ -1,0 +1,21 @@
+.baseTabs {
+  :global {
+    .ant-tabs-tab > .ant-tabs-tab-btn {
+      font-size: 16px;
+    }
+
+    .ant-tabs-content-holder {
+      background: #ffffff;
+      padding: 12px;
+    }
+
+    .ant-tabs-nav {
+      box-shadow: none;
+      z-index: 10;
+    }
+
+    .ant-tabs-nav {
+      background-color: #fff;
+    }
+  }
+}

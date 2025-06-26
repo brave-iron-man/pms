@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ProjectEntryTabs from "@/components/projectEntryTabs";
-import { message, Tabs, TabsProps } from "antd";
+import { message, TabsProps, Tabs } from "antd";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import style from "./index.module.scss";
 
@@ -29,11 +30,11 @@ const TAB_DATAMAP: ObjType = {
     color: "#00BEF8",
     task_name: "billApplication",
   },
-  appraiseReport: {
+  billReview: {
     icon: "icon-report_audit",
     label: "对账单审核",
     color: "#FF9500",
-    task_name: "appraiseReport",
+    task_name: "billReview",
   },
 };
 
@@ -87,7 +88,7 @@ const Index = () => {
           num: 10,
         },
         {
-          task_name: "appraiseReport",
+          task_name: "billReview",
           num: 10,
         },
       ];
@@ -106,15 +107,13 @@ const Index = () => {
   }, [activeKey]);
 
   return (
-    <div>
-      <div className={style.tabs}>
-        <Tabs
-          destroyInactiveTabPane={true}
-          activeKey={activeKey}
-          items={items}
-          onChange={tabChange}
-        />
-      </div>
+    <div className={"enterTabs"}>
+      <Tabs
+        destroyInactiveTabPane={true}
+        activeKey={activeKey}
+        items={items}
+        onChange={tabChange}
+      />
     </div>
   );
 };

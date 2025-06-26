@@ -86,7 +86,7 @@ const Home = () => {
 
   return (
     <BaseLayout>
-      <div className={style.container}>
+      <div className={style.home}>
         <Tabs
           hideAdd
           style={tabStyle}

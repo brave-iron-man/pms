@@ -19,3 +19,16 @@ body,
   border-radius: 0px;
   background: #dfdfdf;
 }
+
+.global-container {
+  height: calc(100vh - 118px);
+  margin: 12px;
+  padding: 0 12px;
+  background: #ffffff;
+}
+
+.enterTabs {
+  .ant-tabs-nav {
+    background-color: #ffffff;
+  }
+}
