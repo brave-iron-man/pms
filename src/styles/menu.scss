@@ -1,0 +1,64 @@
+.ant-menu {
+  &-item,
+  &-submenu,
+  &-title {
+    border-radius: 0;
+    font-size: 14px;
+    font-family: SourceHanSansCN, SourceHanSansCN;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  &-item {
+    font-size: 14px;
+    font-family: SourceHanSansCN, SourceHanSansCN;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  &-submenu-selected > &-submenu-title {
+    color: #4099ff !important;
+
+    i {
+      color: #4099ff !important;
+    }
+  }
+
+  .ant-menu-light.ant-menu-inline .ant-menu-sub.ant-menu-inline,
+  .ant-menu-light > .ant-menu.ant-menu-inline .ant-menu-sub.ant-menu-inline {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  .ant-menu-item,
+  .ant-menu-item-selected {
+    padding-inline-end: 16px;
+    margin: 0;
+    width: 100%;
+    border-radius: 0;
+  }
+
+  .ant-menu-submenu-title {
+    margin: 0;
+    border-radius: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.ant-menu-light {
+  > .ant-menu {
+    .ant-menu-item,
+    .ant-menu-submenu-title {
+      color: rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  .ant-menu-submenu-title {
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  > .ant-menu .ant-menu-item-selected {
+    font-family: SourceHanSansCN, SourceHanSansCN;
+    font-size: 14px;
+    color: #4099ff;
+  }
+}

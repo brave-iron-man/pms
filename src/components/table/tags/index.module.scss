@@ -1,0 +1,23 @@
+.tagBox {
+  max-width: 260px;
+  height: 32px;
+  padding: 9px 12px;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 15px;
+  cursor: pointer;
+
+  .tagName {
+    font-family: SourceHanSansCN, SourceHanSansCN;
+    font-weight: 500;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.4);
+    margin-right: 10px;
+  }
+
+  .closeIcon {
+    color: rgba(0, 0, 0, 0.4);
+  }
+}

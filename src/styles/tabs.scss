@@ -1,0 +1,41 @@
+.ant-tabs {
+  .ant-tabs-tab {
+    padding: 12px 24px;
+    margin: 0;
+    color: rgba(0, 0, 0, 0.6);
+  }
+}
+
+.ant-tabs-top > .ant-tabs-nav {
+  margin: 0;
+}
+
+.ant-tabs-top > .ant-tabs-nav::before {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  content: "";
+}
+
+.ant-tabs-card > .ant-tabs-nav .ant-tabs-tab {
+  border: none;
+}
+
+.ant-tabs-card.ant-tabs-top > .ant-tabs-nav .ant-tabs-tab {
+  border-radius: 0;
+}
+
+.ant-tabs-card.ant-tabs-top > .ant-tabs-nav .ant-tabs-tab-active {
+  box-sizing: border-box;
+  height: 37px;
+}
+
+.ant-tabs-card.ant-tabs-top > .ant-tabs-nav .ant-tabs-tab + .ant-tabs-tab {
+  margin-left: 0;
+}
+
+.ant-tabs-tab-btn {
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 14px;
+}

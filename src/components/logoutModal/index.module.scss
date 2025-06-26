@@ -1,0 +1,39 @@
+.wraper {
+  margin-top: 30px;
+
+  .tips {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.8);
+    font-weight: 400;
+    font-family: PingFangSC, PingFang SC;
+    margin-bottom: 10px;
+  }
+
+  .warnImg {
+    display: flex;
+    justify-content: center;
+
+    .iconImg {
+      width: 120px;
+      height: 80px;
+    }
+  }
+}
+
+.modalStyle {
+  display: flex;
+  align-items: center;
+
+  .modalIcon {
+    width: 20px;
+    height: 18px;
+    margin-right: 5px;
+  }
+
+  .modalTitle {
+    color: rgba(0, 0, 0, 0.8);
+    font-size: 18px;
+    font-style: normal;
+    font-family: PingFangSC, PingFang SC;
+  }
+}

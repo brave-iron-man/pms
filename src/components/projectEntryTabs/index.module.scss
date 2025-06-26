@@ -1,0 +1,67 @@
+.entryTab {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 20px;
+
+  .wraper {
+    width: 250px;
+    height: 72px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 2px;
+    border: 1px solid #e1e1e1;
+    box-sizing: border-box;
+    cursor: pointer;
+    margin: 0 18px 18px 0;
+
+    &:hover {
+      border-color: #4099ff;
+    }
+
+    .content {
+      display: flex;
+      align-items: center;
+
+      .left {
+        margin-right: 8px;
+
+        .icon {
+          width: 36px;
+          height: 36px;
+        }
+      }
+
+      .right {
+        .name {
+          font-size: 14px;
+          font-family: SourceHanSansCN, SourceHanSansCN;
+          font-weight: 400;
+          color: rgba(0, 0, 0, 0.6);
+          line-height: 14px;
+        }
+
+        .nums {
+          font-size: "Roboto";
+
+          .numerator {
+            color: #00bdff;
+            font-size: 20px;
+            line-height: 20px;
+            font-weight: bold;
+          }
+
+          .tag {
+            margin-left: 6px;
+            margin-bottom: 2px;
+            font-size: 12px;
+            font-family: "SourceHanSansCN";
+            color: rgba(0, 0, 0, 0.4);
+          }
+        }
+      }
+    }
+  }
+}

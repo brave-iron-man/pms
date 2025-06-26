@@ -1,0 +1,42 @@
+.baseTable {
+  .header {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+
+    .content {
+      margin-right: auto;
+    }
+
+    .iconGroups {
+      margin-left: auto;
+      display: flex;
+
+      .commonIcon {
+        width: 32px;
+        height: 32px;
+        margin: 0 8px;
+        cursor: pointer;
+      }
+
+      .refreshIcon {
+        @extend .commonIcon;
+        animation: move 1s linear infinite;
+      }
+
+      @keyframes move {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    }
+  }
+}
+
+.wraper {
+  margin-top: 20px;
+}

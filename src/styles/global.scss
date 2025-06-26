@@ -1,0 +1,21 @@
+html,
+body,
+#root {
+  height: 100vh;
+  overflow-y: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #d7d7dc;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 0px;
+  background: #dfdfdf;
+}

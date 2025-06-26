@@ -1,0 +1,53 @@
+.ant-table {
+  th.ant-table-cell.react-resizable {
+    color: rgba(0, 0, 0, 0.8);
+    font-size: 14px;
+    font-family: SourceHanSansCN, SourceHanSansCN;
+  }
+
+  .ant-table-thead > tr > th {
+    white-space: nowrap;
+  }
+
+  .ant-table-tbody .ant-table-cell {
+    padding: 10px;
+  }
+
+  .ant-table-tbody > tr > td {
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .ant-table-tbody > tr {
+    &:nth-child(odd) {
+      background-color: #fafafa;
+
+      td {
+        background-color: #fafafa;
+      }
+    }
+
+    &:nth-child(even) {
+      background-color: #ffffff;
+
+      td {
+        background-color: #ffffff;
+      }
+    }
+  }
+}
+
+.react-resizable {
+  position: relative;
+  background-clip: padding-box;
+}
+
+.react-resizable-handle {
+  position: absolute;
+  right: -5px;
+  bottom: 0;
+  z-index: 1;
+  width: 10px;
+  height: 100%;
+  cursor: col-resize;
+}

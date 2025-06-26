@@ -1,0 +1,100 @@
+import { Layout, Menu, MenuProps } from "antd";
+import { useRouter } from "@/hooks";
+import { routers } from "@/routers";
+import { LoadingComponent } from "@/components";
+import { useEffect, useState } from "react";
+
+const { Sider, Content } = Layout;
+
+const siderStyle: React.CSSProperties = {
+  width: 200,
+  height: "calc(100vh - 60px)",
+  backgroundColor: "#fff",
+  overflow: "auto",
+};
+
+const menuStyle: React.CSSProperties = {
+  width: 200,
+  height: "calc(100vh - 60px)",
+};
+
+type MenuItem = Required<MenuProps>["items"][number];
+
+const getItem = (
+  label: React.ReactNode,
+  key: React.Key,
+  icon?: React.ReactNode,
+  children?: MenuItem[],
+  type?: "group"
+): MenuItem => {
+  return {
+    key,
+    icon,
+    children,
+    label,
+    type,
+  } as MenuItem;
+};
+
+const renderItems = (routers: IRouterModule[]): MenuItem[] | undefined => {
+  const result: MenuItem[] = [];
+
+  routers.forEach((item: IRouterModule) => {
+    if (!item.key || item.hidden) return;
+    const menuItem = getItem(
+      item.label,
+      item.key as React.Key,
+      item.icon,
+      item.children ? renderItems(item.children) : void 0
+    );
+    result.push(menuItem);
+  });
+
+  return result.length > 0 ? result : void 0;
+};
+
+const Index = () => {
+  const [selectedKeys, setSelectKeys] = useState<string[]>([""]);
+  const [openKeys, setOpenKeys] = useState<string[]>([""]);
+  const { Outlet, navigate, location } = useRouter();
+
+  const onClick: MenuProps["onClick"] = (e) => {
+    navigate(e.key);
+  };
+
+  const onOpenChange: MenuProps["onOpenChange"] = (keys: string[]) => {
+    setOpenKeys(keys);
+  };
+
+  useEffect(() => {
+    const key = location.pathname.split("/");
+    setSelectKeys([key[2]]);
+  }, [location]);
+
+  return (
+    <Layout hasSider>
+      <Sider
+        style={siderStyle}
+        width={200}
+      >
+        <Menu
+          style={menuStyle}
+          selectedKeys={selectedKeys}
+          openKeys={openKeys}
+          onOpenChange={onOpenChange}
+          mode={"vertical"}
+          triggerSubMenuAction={"hover"}
+          onClick={onClick}
+          items={renderItems(routers[0].children as IRouterModule[])}
+        />
+      </Sider>
+      <Content style={{ padding: "12px 10px" }}>
+        <LoadingComponent>
+          <Outlet />
+        </LoadingComponent>
+      </Content>
+    </Layout>
+  );
+};
+
+export default Index;

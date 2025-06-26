@@ -1,0 +1,18 @@
+.drawerTitle {
+    display: flex;
+    justify-content: space-between;
+
+    .closeIcon {
+        cursor: pointer;
+    }
+}
+
+.footer {
+    padding: 5px 0;
+    display: flex;
+    justify-content: flex-end;
+
+    .footerBtn {
+        margin-right: 20px;
+    }
+}

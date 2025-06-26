@@ -1,0 +1,35 @@
+.ant-pagination {
+    &-item {
+        border-radius: 2px;
+    }
+
+    li.ant-pagination-item.ant-pagination-item {
+        border-radius: 2px;
+        background-color: #f0f2f5;
+    }
+
+    li.ant-pagination-item.ant-pagination-item.ant-pagination-item-active {
+        border: none;
+        background-color: #4099ff;
+
+        a {
+            color: #fff;
+        }
+    }
+
+    li.ant-pagination-total-text {
+        color: #606266;
+    }
+
+    .ant-select-single .ant-select-selector .ant-select-selection-item {
+        color: #606266;
+    }
+
+    .ant-select-item-option-content {
+        color: #606266;
+    }
+
+    .ant-pagination-options-quick-jumper {
+        color: #606266;
+    }
+}

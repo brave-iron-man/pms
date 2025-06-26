@@ -1,0 +1,90 @@
+.ant-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  border: none;
+}
+
+.ant-btn-warning {
+  display: inline-flex;
+  align-items: center;
+  color: #fb8235;
+  background-color: #ffffff;
+  border-color: #fb8235;
+  vertical-align: middle;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+
+  &:hover {
+    background-color: #fff0e3;
+    border-color: #fb8235;
+  }
+}
+
+.ant-btn-warning:not(:disabled):not(.ant-btn-disabled):hover {
+  color: #fb8235;
+  border-color: #fb8235;
+}
+
+.ant-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  color: #4099ff;
+  background-color: #ffffff;
+  border-color: #4099ff;
+  vertical-align: middle;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+
+  &:hover {
+    background-color: #e2f3fe;
+    border-color: #4099ff;
+  }
+}
+
+.ant-btn-cancel:not(:disabled):not(.ant-btn-disabled):hover {
+  color: #4099ff;
+  border-color: #4099ff;
+}
+
+.ant-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  color: #ff3939;
+  background-color: #ffffff;
+  border-color: #ff3939;
+  vertical-align: middle;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+
+  &:hover {
+    background-color: #ffe6ea;
+    border-color: #ff3939;
+  }
+}
+
+.ant-btn-danger:not(:disabled):not(.ant-btn-disabled):hover {
+  color: #ff3939;
+  border-color: #ff3939;
+}
+
+.ant-btn-success {
+  display: inline-flex;
+  align-items: center;
+  color: #2bba25;
+  background-color: #ffffff;
+  border-color: #2bba25;
+  vertical-align: middle;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+
+  &:hover {
+    background-color: #eaffea;
+    border-color: #2bba25;
+  }
+}
+
+.ant-btn-success:not(:disabled):not(.ant-btn-disabled):hover {
+  color: #2bba25;
+  border-color: #2bba25;
+}
+
+.ant-btn-icon {
+  line-height: 0 !important;
+}

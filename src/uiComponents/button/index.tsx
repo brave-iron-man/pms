@@ -1,0 +1,70 @@
+import React from "react";
+import { Button, ButtonProps } from "antd";
+import cn from "classnames";
+import BaseIcon from "../icon";
+
+export type ButtonType =
+  | "default"
+  | "primary"
+  | "dashed"
+  | "link"
+  | "text"
+  | "warning"
+  | "danger"
+  | "cancel"
+  | "success";
+
+export type BaseButtonProps = Omit<ButtonProps, "type"> &
+  (
+    | {
+        type?: ButtonType;
+        iconType?: "antd";
+        icon?: string | React.ReactNode;
+        iconClass?: never;
+      }
+    | {
+        type?: ButtonType;
+        iconType?: "font" | "symbol";
+        icon?: string;
+        iconClass?: string;
+      }
+  );
+
+const BaseButton: React.FC<BaseButtonProps> = (props) => {
+  const {
+    className,
+    type,
+    iconType = "antd",
+    icon,
+    iconClass,
+    ...rest
+  } = props;
+
+  const defaultFontStyle = { fontSize: "16px" };
+
+  const defaultSymbolStyle = {
+    width: "16px",
+    height: "16px",
+  };
+
+  return (
+    <Button
+      className={cn(className, type ? `ant-btn-${type}` : "")}
+      icon={
+        iconType !== "antd" ? (
+          <BaseIcon
+            type={iconType}
+            icon={icon as string}
+            iconClass={iconClass}
+            style={iconType === "font" ? defaultFontStyle : defaultSymbolStyle}
+          />
+        ) : (
+          icon
+        )
+      }
+      {...rest}
+    ></Button>
+  );
+};
+
+export default BaseButton;

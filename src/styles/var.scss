@@ -1,0 +1,28 @@
+// 颜色定义 ***** 便于颜色切换
+:root {
+    --color-white: #fcc;
+    --title-color: #666;
+}
+
+// 字号定义=======
+$title-size: 12px;
+
+// 间距===========
+$title-padding: 20px;
+$title-margin: 20px;
+
+// 省略号
+@mixin ellipsis($rowCount: 1) {
+    @if $rowCount <=1 {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    } @else {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: $rowCount;
+        -webkit-box-orient: vertical;
+    }
+}
