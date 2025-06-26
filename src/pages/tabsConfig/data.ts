@@ -1,5 +1,6 @@
 export const componentTabs: ObjType = {
   mainConsole: "主控制台",
+  billApplication: "对账单申请",
   pageTwo: "pageTwo",
   pageThree: "pageThree",
 };

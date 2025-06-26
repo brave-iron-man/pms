@@ -5,6 +5,7 @@ import { Navigate, useRoutes } from "react-router-dom";
 const Home = lazy(() => import("@/pages/home"));
 const BussinessLedger = lazy(() => import("@/pages/bussinessLedger"));
 const ContractManagement = lazy(() => import("@/pages/contractManagement"));
+const NotFind = lazy(() => import("@/pages/notFind"));
 
 export const routers: IRouterModule[] = [
   {
@@ -12,7 +13,7 @@ export const routers: IRouterModule[] = [
     element: <Home />,
     children: [
       {
-        key: "bussinessCenter",
+        key: "home",
         label: "商务中心",
         icon: <MailOutlined />,
         children: [
@@ -46,6 +47,10 @@ export const routers: IRouterModule[] = [
   {
     path: "/",
     element: <Navigate to="/pms/contractManagement" />,
+  },
+  {
+    path: "/lims/*",
+    element: <NotFind />,
   },
 ];
 

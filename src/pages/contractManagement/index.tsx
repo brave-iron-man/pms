@@ -1,210 +1,122 @@
-import { useCallback, useEffect, useState } from "react";
-import { useLoading } from "@/hooks";
-import { observer } from "mobx-react-lite";
-import request from "@/server";
-import Table from "@/components/table";
-import { BaseButton, Container } from "@/uiComponents";
+import { useEffect, useState } from "react";
+import ProjectEntryTabs from "@/components/projectEntryTabs";
+import { message, Tabs, TabsProps } from "antd";
+import request, { apiMap } from "@/server";
+import style from "./index.module.scss";
+
+const TAB_DATAMAP: ObjType = {
+  orderTransfer: {
+    icon: "icon-jianding_enter",
+    label: "合同数据",
+    color: "#2BBA25",
+    task_name: "orderTransfer",
+  },
+  ampTaskDispatch: {
+    icon: "icon-job_list",
+    label: "合同返还",
+    color: "#FF762E",
+    task_name: "ampTaskDispatch",
+  },
+  appraiseTask: {
+    icon: "icon-result_list",
+    label: "催返记录表",
+    color: "#C578F6",
+    task_name: "appraiseTask",
+  },
+  billApplication: {
+    icon: "icon-result",
+    label: "对账单申请",
+    color: "#00BEF8",
+    task_name: "billApplication",
+  },
+  appraiseReport: {
+    icon: "icon-report_audit",
+    label: "对账单审核",
+    color: "#FF9500",
+    task_name: "appraiseReport",
+  },
+};
 
 const Index = () => {
-  const [loading, withLoading] = useLoading();
-  const [dataSource, setDataSource] = useState<any>([]);
-  const [listData, setListData] = useState<TableListType>();
-  const [pagesObj, setPagesObj] = useState<any>({
-    page: 1,
-    size: 100,
-  });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+  const [activeKey, setActiveKey] = useState<string>("a");
+  const [list, setList] = useState<any>([]);
 
-  const column: any = [
+  const items: TabsProps["items"] = [
     {
-      title: "序号",
-      fixed: "left",
-      width: 50,
-      render: (_: number, record: any, index: number) =>
-        pagesObj.size! * (pagesObj.page! - 1) + index + 1,
-    },
-    {
-      title: "引物编号",
-      dataIndex: "primers_code",
-      sorter: true,
-      width: 120,
-      props: {
-        tableName: "b_bindex",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "库存状态",
-      dataIndex: "inventory_status",
-      sorter: true,
-      width: 120,
-      props: {
-        tableName: "b_bindex",
-        singleSearch: true,
-      },
-      render: (data: ObjType) => data?.label || "-",
-    },
-    {
-      title: "基因名称",
-      dataIndex: "gene_name",
-      sorter: true,
-      props: {
-        tableName: "l_genetask",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "前/后/其他",
-      dataIndex: "primers_type",
-      sorter: true,
-      width: 120,
-      render: (data: ObjType) => data?.label || "-",
-    },
-    {
-      title: "引物名称",
-      dataIndex: "primers_name",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "引物序列",
-      dataIndex: "primers_sequence",
-      sorter: true,
-      width: 160,
-    },
-    {
-      title: "片段长度",
-      dataIndex: "fragment_length",
-      sorter: true,
-      width: 160,
-    },
-    {
-      title: "入库单号",
-      dataIndex: "storage_code",
-      sorter: true,
-      width: 120,
-      props: {
-        tableName: "l_sampleorder",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "客户名称",
-      dataIndex: "customer_name",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "碱基数",
-      dataIndex: "base_num",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "纯化方法",
-      dataIndex: "purification_method",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "OD/管",
-      dataIndex: "od_tube",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "分装管数",
-      dataIndex: "split_tube_num",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "5'修饰",
-      dataIndex: "embellish_5",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "3'修饰",
-      dataIndex: "embellish_3",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "中间修饰",
-      dataIndex: "embellish_mid",
-      sorter: true,
-      width: 120,
-    },
-    {
-      title: "备注",
-      dataIndex: "remark",
-      sorter: true,
-      width: 120,
+      key: "a",
+      label: "合同管理",
+      children: <ProjectEntryTabs listData={list} />,
     },
   ];
 
-  const tableChange = (params: any, pagesObj?: PageSizeType) => {
-    if (pagesObj) {
-      setPagesObj(pagesObj);
-    }
-    setRequestParams(params);
+  const tabChange = (key: string) => {
+    setActiveKey(key);
   };
 
-  const getPrimerList = useCallback(async () => {
-    try {
-      const res = await request.post(`/lib/primers/library/page`, {
-        page: pagesObj.page,
-        page_size: pagesObj.size,
-        data_params: requestParams,
-      });
-      const { status, data } = res;
-      if (status.value === 200) {
-        setListData(data);
-        const dataArr: ObjType[] = data.result.map((item: ObjType) => {
-          return {
-            ...item.b_bindex,
-            id: item.b_bindex.id,
-            storage_code: item.l_sampleorder.storage_code,
-            customer_name: item.l_sampleorder.customer_name,
-          };
-        });
-        setDataSource(dataArr);
-      }
-    } catch (err) {
-      console.log(err);
+  const getDetectionCounts = async () => {
+    const res: any = await request.post("/lib/geneHome/getGeneCounts", {
+      page: 1,
+      page_size: 10,
+      data_params: {
+        vl_genecount: {
+          gene_platform: {
+            value: "鉴定",
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+      },
+    });
+    const { data, status, msg } = res;
+    if (status.value === 200) {
+      const dataset = [
+        {
+          task_name: "orderTransfer",
+          num: 10,
+        },
+        {
+          task_name: "ampTaskDispatch",
+          num: 10,
+        },
+        {
+          task_name: "appraiseTask",
+          num: 10,
+        },
+        {
+          task_name: "billApplication",
+          num: 10,
+        },
+        {
+          task_name: "appraiseReport",
+          num: 10,
+        },
+      ];
+      const entryTabs = dataset.map((item) => ({
+        ...item,
+        ...TAB_DATAMAP[item.task_name],
+      }));
+      setList(entryTabs);
+    } else {
+      message.error(msg);
     }
-  }, [pagesObj, requestParams]);
+  };
 
   useEffect(() => {
-    withLoading(getPrimerList());
-  }, [pagesObj, requestParams]);
+    getDetectionCounts();
+  }, [activeKey]);
 
   return (
-    <Container>
-      <Table
-        style={{ marginTop: "20px" }}
-        columns={column}
-        loading={loading}
-        listData={listData}
-        pageSize={pagesObj}
-        onRefresh={getPrimerList}
-        paginationPosition={"bottom"}
-        dataSource={dataSource}
-        onParamsChange={tableChange}
-        scroll={{ x: 1800 }}
-      >
-        <BaseButton
-          type="cancel"
-          iconType="symbol"
-          icon="icon-primer"
-        >
-          按钮一
-        </BaseButton>
-      </Table>
-    </Container>
+    <div>
+      <div className={style.tabs}>
+        <Tabs
+          destroyInactiveTabPane={true}
+          activeKey={activeKey}
+          items={items}
+          onChange={tabChange}
+        />
+      </div>
+    </div>
   );
 };
 
-export default observer(Index);
+export default Index;
