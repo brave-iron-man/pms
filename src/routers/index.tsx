@@ -24,8 +24,8 @@ export const routers: IRouterModule[] = [
           },
           {
             key: "bussinessLedger",
+            path: "bussinessLedger",
             label: "商务台账",
-            icon: <MailOutlined />,
             element: <BussinessLedger />,
           },
         ],
@@ -45,7 +45,7 @@ export const routers: IRouterModule[] = [
   },
   {
     path: "/",
-    element: <Navigate to="/pms/systemPage" />,
+    element: <Navigate to="/pms/contractManagement" />,
   },
 ];
 

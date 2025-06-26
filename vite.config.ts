@@ -42,5 +42,11 @@ export default defineConfig(({ mode, command }) => {
         },
       },
     },
+    server: {
+      host: true,
+      port: 8080,
+      open: true,
+      cors: true,
+    },
   };
 });
