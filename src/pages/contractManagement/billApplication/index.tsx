@@ -3,10 +3,11 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
+import { tabsStore } from "@/stores";
 
 const Index = () => {
+  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
-
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<any>([]);
   const [listData, setListData] = useState<TableListType>();
@@ -32,6 +33,18 @@ const Index = () => {
       props: {
         tableName: "b_bindex",
         singleSearch: true,
+      },
+      render: (text: string) => {
+        return (
+          <a
+            onClick={(e) => {
+              e.preventDefault();
+              addTabKeys("billApplicationDetail");
+            }}
+          >
+            {text}
+          </a>
+        );
       },
     },
     {
@@ -208,7 +221,7 @@ const Index = () => {
             iconType="symbol"
             icon="icon-primer"
           >
-            按钮一
+            生成对账单
           </BaseButton>
         </Table>
       ),
@@ -216,17 +229,56 @@ const Index = () => {
     {
       key: "2",
       label: "待提交",
-      children: <div>待提交</div>,
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={column}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getPrimerList}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          onParamsChange={tableChange}
+          scroll={{ x: 1800 }}
+        />
+      ),
     },
     {
       key: "3",
       label: "已提交",
-      children: <div>已提交</div>,
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={column}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getPrimerList}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          onParamsChange={tableChange}
+          scroll={{ x: 1800 }}
+        />
+      ),
     },
     {
       key: "4",
       label: "已发送",
-      children: <div>已发送</div>,
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={column}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getPrimerList}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          onParamsChange={tableChange}
+          scroll={{ x: 1800 }}
+        />
+      ),
     },
   ];
 

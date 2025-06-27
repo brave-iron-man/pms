@@ -25,6 +25,12 @@ body,
   margin: 12px;
   padding: 0 12px;
   background: #ffffff;
+  overflow: auto;
+}
+
+.detail-container {
+  @extend .global-container;
+  padding: 0;
 }
 
 .enterTabs {

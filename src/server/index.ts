@@ -40,8 +40,9 @@ class Client {
           const userStoreStr = window.sessionStorage.getItem("userStore");
 
           if (userStoreStr) {
-            const userStore = JSON.parse(userStoreStr);
-            config.headers.Authorization = userStore.token;
+            // const userStore = JSON.parse(userStoreStr);
+            config.headers.Authorization =
+              "eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiIzYzcxODNkYmExOWM0NDgxODM5M2ZjODBiOTc3ZWFmNSIsInN1YiI6Ijc0ZDM4MDhkZWMzMjdiOTgyMjg0NTVkMTQyMjNhZmQ2IiwiaXNzIjoic2puIiwiaWF0IjoxNzUwOTg2MzM3LCJleHAiOjE3NTEwMDA3Mzd9.joeTgd-_xiLK753nFGo1MBscOztZQvAlF-CGQSwqfMY";
           }
 
           return config;
