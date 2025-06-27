@@ -45,11 +45,11 @@ export const routers: IRouterModule[] = [
     ],
   },
   {
-    path: "/",
+    path: "/pms",
     element: <Navigate to="/pms/contractManagement" />,
   },
   {
-    path: "/lims/*",
+    path: "/pms/*",
     element: <NotFind />,
   },
 ];

@@ -68,6 +68,9 @@ const Index = () => {
 
   useEffect(() => {
     const key = location.pathname.split("/");
+    if (location.pathname === "/pms") {
+      navigate("/pms/contractManagement");
+    }
     setSelectKeys([key[2]]);
   }, [location]);
 
