@@ -34,7 +34,7 @@ const BaseButton: React.FC<BaseButtonProps> = (props) => {
   const {
     className,
     type,
-    iconType = "antd",
+    iconType = "symbol",
     icon,
     iconClass,
     ...rest
