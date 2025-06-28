@@ -19,13 +19,6 @@ const Index = () => {
 
   const column: any = [
     {
-      title: "序号",
-      fixed: "left",
-      width: 50,
-      render: (_: number, record: any, index: number) =>
-        pagesObj.size! * (pagesObj.page! - 1) + index + 1,
-    },
-    {
       title: "引物编号",
       dataIndex: "primers_code",
       sorter: true,

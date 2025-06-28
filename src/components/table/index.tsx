@@ -148,13 +148,20 @@ const Index: React.FC<BaseTableProps> = (props) => {
         ),
       };
     });
+    newColumn.unshift({
+      title: "序号",
+      fixed: "left",
+      width: 50,
+      render: (_: number, record: any, index: number) =>
+        pageSize?.size! * (pageSize?.page! - 1) + index + 1,
+    });
     setColumnData(newColumn || []);
     setShowColumn(newColumn || []);
   };
 
   useEffect(() => {
     initColumn();
-  }, [columns, handleFilter, requestParam]);
+  }, [columns, handleFilter, requestParam, pageSize]);
 
   useEffect(() => {
     if (columnModal) {
