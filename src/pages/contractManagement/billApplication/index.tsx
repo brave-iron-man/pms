@@ -21,7 +21,6 @@ const Index = () => {
     {
       title: "引物编号",
       dataIndex: "primers_code",
-      sorter: true,
       width: 120,
       props: {
         tableName: "b_bindex",
@@ -43,7 +42,6 @@ const Index = () => {
     {
       title: "库存状态",
       dataIndex: "inventory_status",
-      sorter: true,
       width: 120,
       props: {
         tableName: "b_bindex",
@@ -54,7 +52,6 @@ const Index = () => {
     {
       title: "基因名称",
       dataIndex: "gene_name",
-      sorter: true,
       props: {
         tableName: "l_genetask",
         singleSearch: true,
@@ -64,32 +61,27 @@ const Index = () => {
     {
       title: "前/后/其他",
       dataIndex: "primers_type",
-      sorter: true,
       width: 120,
       render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "引物名称",
       dataIndex: "primers_name",
-      sorter: true,
       width: 120,
     },
     {
       title: "引物序列",
       dataIndex: "primers_sequence",
-      sorter: true,
       width: 160,
     },
     {
       title: "片段长度",
       dataIndex: "fragment_length",
-      sorter: true,
       width: 160,
     },
     {
       title: "入库单号",
       dataIndex: "storage_code",
-      sorter: true,
       width: 120,
       props: {
         tableName: "l_sampleorder",
@@ -99,55 +91,46 @@ const Index = () => {
     {
       title: "客户名称",
       dataIndex: "customer_name",
-      sorter: true,
       width: 120,
     },
     {
       title: "碱基数",
       dataIndex: "base_num",
-      sorter: true,
       width: 120,
     },
     {
       title: "纯化方法",
       dataIndex: "purification_method",
-      sorter: true,
       width: 120,
     },
     {
       title: "OD/管",
       dataIndex: "od_tube",
-      sorter: true,
       width: 120,
     },
     {
       title: "分装管数",
       dataIndex: "split_tube_num",
-      sorter: true,
       width: 120,
     },
     {
       title: "5'修饰",
       dataIndex: "embellish_5",
-      sorter: true,
       width: 120,
     },
     {
       title: "3'修饰",
       dataIndex: "embellish_3",
-      sorter: true,
       width: 120,
     },
     {
       title: "中间修饰",
       dataIndex: "embellish_mid",
-      sorter: true,
       width: 120,
     },
     {
       title: "备注",
       dataIndex: "remark",
-      sorter: true,
       width: 120,
     },
   ];
@@ -211,7 +194,6 @@ const Index = () => {
         >
           <BaseButton
             type="cancel"
-            iconType="symbol"
             icon="icon-primer"
           >
             生成对账单

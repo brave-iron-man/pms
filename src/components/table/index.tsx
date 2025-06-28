@@ -130,6 +130,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
 
   const initColumn = () => {
     const newColumn = columns?.map((item: any) => {
+      item.sorter = true;
       if (!item.props) return item;
 
       const { dataIndex, title, props, ...rest } = item;

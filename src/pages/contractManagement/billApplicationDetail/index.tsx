@@ -2,6 +2,8 @@ import React from "react";
 import DetailHeader from "@/components/detailHeader";
 import { BaseButton } from "@/uiComponents";
 import SubTitle from "@/components/subTitle";
+import BasicForm from "./basicForm";
+import ContractList from "./contractList";
 
 const Index = () => {
   return (
@@ -24,6 +26,9 @@ const Index = () => {
         </BaseButton>
       </DetailHeader>
       <SubTitle title={"基本信息"} />
+      <BasicForm />
+      <SubTitle title={"合同列表"} />
+      <ContractList />
     </div>
   );
 };
