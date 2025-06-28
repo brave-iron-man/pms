@@ -28,6 +28,12 @@ body,
   overflow: auto;
 }
 
+// 在无tab和标题情况下使用
+.global-reset-container {
+  @extend .global-container;
+  padding-top: 12px;
+}
+
 .detail-container {
   @extend .global-container;
   padding: 0;
