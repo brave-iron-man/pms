@@ -19,7 +19,7 @@ const Index = () => {
     {
       title: "引物编号",
       dataIndex: "primers_code",
-      width: 120,
+      width: 140,
       props: {
         tableName: "b_bindex",
         singleSearch: true,

@@ -1,36 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Popconfirm, Table, TableProps } from "antd";
 import { BaseButton } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
+import { TableRowSelection } from "antd/es/table/interface";
 
 interface DataType {
-  key: React.Key;
-  name: string;
-  age: string;
-  address: string;
+  key: number;
+  contract_num: number;
+  contract_date: number;
+  contract_content: number;
+  customer_unit: number;
+  project_group: number;
+  project_group_leader: number;
+  customer_name: string;
+  customer_unit2: number;
 }
 
 type ColumnTypes = Exclude<TableProps<DataType>["columns"], undefined>;
 const Index = () => {
-  const [dataSource, setDataSource] = useState<DataType[]>([
-    {
-      key: "0",
-      name: "Edward King 0",
-      age: "32",
-      address: "London, Park Lane no. 0",
-    },
-    {
-      key: "1",
-      name: "Edward King 1",
-      age: "32",
-      address: "London, Park Lane no. 1",
-    },
-  ]);
-  const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [dataSource, setDataSource] = useState<DataType[]>([]);
+  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [count, setCount] = useState(2);
-  const handleDelete = (key: React.Key) => {
-    const newData = dataSource.filter((item) => item.key !== key);
+  const handleDelete = () => {
+    const newData = dataSource.filter(
+      (item) => !selectedRowKeys.includes(item.key)
+    );
     setDataSource(newData);
   };
 
@@ -39,31 +34,150 @@ const Index = () => {
     dataIndex: string;
   })[] = [
     {
-      title: "name",
-      dataIndex: "name",
-      width: "30%",
+      title: "序号",
+      dataIndex: "key",
+      width: 50,
+    },
+    {
+      title: "合同编号",
+      dataIndex: "contract_num",
+      width: 120,
       editable: true,
     },
     {
-      title: "age",
-      dataIndex: "age",
+      title: "合同生效日期",
+      dataIndex: "contract_date",
+      editable: true,
     },
     {
-      title: "address",
-      dataIndex: "address",
+      title: "合同服务内容",
+      dataIndex: "contract_content",
+      editable: true,
     },
     {
-      title: "operation",
-      dataIndex: "operation",
-      render: (_, record) =>
-        dataSource.length >= 1 ? (
-          <Popconfirm
-            title="Sure to delete?"
-            onConfirm={() => handleDelete(record.key)}
-          >
-            <a>Delete</a>
-          </Popconfirm>
-        ) : null,
+      title: "客户单位",
+      dataIndex: "customer_unit",
+      editable: true,
+    },
+    {
+      title: "课题组",
+      dataIndex: "project_group",
+      editable: true,
+    },
+    {
+      title: "课题组负责人",
+      dataIndex: "project_group_leader",
+      editable: true,
+    },
+    {
+      title: "客户姓名",
+      dataIndex: "customer_name",
+      editable: true,
+    },
+    {
+      title: "乙方单位名称",
+      dataIndex: "customer_unit2",
+      editable: true,
+    },
+    {
+      title: "合同签约人",
+      dataIndex: "contract_signer",
+      editable: true,
+    },
+    {
+      title: "乙方联系人",
+      dataIndex: "customer_contact_person",
+      editable: true,
+    },
+    {
+      title: "所属大区",
+      dataIndex: "belong_area",
+      editable: true,
+    },
+    {
+      title: "所属区域",
+      dataIndex: "belong_area",
+      editable: true,
+    },
+    {
+      title: "合同金额",
+      dataIndex: "contract_amount",
+      editable: true,
+    },
+    {
+      title: "已开票金额",
+      dataIndex: "invoice_amount",
+      editable: true,
+    },
+    {
+      title: "已首款金额",
+      dataIndex: "first_payment_amount",
+      editable: true,
+    },
+    {
+      title: "转出金额",
+      dataIndex: "transfer_amount",
+      editable: true,
+    },
+    {
+      title: "转入金额",
+      dataIndex: "enter_amount",
+      editable: true,
+    },
+    {
+      title: "总收款金额",
+      dataIndex: "total_receipt_amount",
+      editable: true,
+    },
+    {
+      title: "增值总金额",
+      dataIndex: "add_total_amount",
+      editable: true,
+    },
+    {
+      title: "已用增值金额",
+      dataIndex: "used_add_amount",
+      editable: true,
+    },
+    {
+      title: "可用增值金额",
+      dataIndex: "used_add_amount",
+      editable: true,
+    },
+    {
+      title: "已开题金额",
+      dataIndex: "used_add_amount",
+      editable: true,
+    },
+    {
+      title: "已结题金额",
+      dataIndex: "used_add_amount2",
+      editable: true,
+    },
+    {
+      title: "开票应收金额",
+      dataIndex: "invoice_should_amount",
+      editable: true,
+    },
+    {
+      title: "开题应收金额",
+      dataIndex: "invoice_should_amount",
+      editable: true,
+    },
+    {
+      title: "结题应收金额",
+      dataIndex: "invoice_should_amount",
+      editable: true,
+    },
+    {
+      title: "预收款金额",
+      dataIndex: "pre_receipt_amount",
+      editable: true,
+    },
+    {
+      title: "备注",
+      dataIndex: "remark",
+      editable: true,
     },
   ];
 
@@ -94,25 +208,40 @@ const Index = () => {
     };
   });
 
-  const handleAdd = () => {
-    const newData: DataType = {
-      key: count,
-      name: `Edward King ${count}`,
-      age: "32",
-      address: `London, Park Lane no. ${count}`,
-    };
-    setDataSource([...dataSource, newData]);
-    setCount(count + 1);
+  const tableSelect: TableRowSelection<DataType>["onChange"] = (
+    newSelectedRowKeys,
+    selectedRows
+  ) => {
+    setSelectedRowKeys(newSelectedRowKeys);
   };
 
+  useEffect(() => {
+    for (let i = 0; i < 50; i++) {
+      setDataSource((prev) => [
+        ...prev,
+        {
+          key: i,
+          contract_num: 100 + i,
+          contract_date: i,
+          contract_content: i,
+          customer_unit: i,
+          project_group: i,
+          project_group_leader: i,
+          customer_name: `name${i}`,
+          customer_unit2: 21291 + i,
+        },
+      ]);
+    }
+  }, []);
+
   return (
-    <div>
-      {/* <BaseButton type="danger">删除</BaseButton> */}
+    <div style={{ padding: "16px" }}>
       <BaseButton
-        type="primary"
-        onClick={handleAdd}
+        type="danger"
+        style={{ marginBottom: "16px" }}
+        onClick={handleDelete}
       >
-        新增
+        删除
       </BaseButton>
       <Table<DataType>
         components={{
@@ -124,6 +253,11 @@ const Index = () => {
         rowClassName={() => "editable-row"}
         bordered
         dataSource={dataSource}
+        scroll={{ x: 600 }}
+        rowSelection={{
+          selectedRowKeys: selectedRowKeys,
+          onChange: tableSelect,
+        }}
         columns={columns as ColumnTypes}
       />
     </div>

@@ -4,6 +4,7 @@ import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import { tabsStore } from "@/stores";
+import SubmitModalButton from "./submitModalButton";
 
 const Index = () => {
   const { addTabKeys } = tabsStore;
@@ -19,7 +20,7 @@ const Index = () => {
 
   const column: any = [
     {
-      title: "引物编号",
+      title: "合同编号",
       dataIndex: "primers_code",
       width: 120,
       props: {
@@ -40,9 +41,9 @@ const Index = () => {
       },
     },
     {
-      title: "库存状态",
+      title: "合同生效日期",
       dataIndex: "inventory_status",
-      width: 120,
+      width: 150,
       props: {
         tableName: "b_bindex",
         singleSearch: true,
@@ -50,83 +51,138 @@ const Index = () => {
       render: (data: ObjType) => data?.label || "-",
     },
     {
-      title: "基因名称",
+      title: "合同服务内容",
       dataIndex: "gene_name",
       props: {
         tableName: "l_genetask",
         singleSearch: true,
       },
-      width: 120,
+      width: 150,
     },
     {
-      title: "前/后/其他",
+      title: "客户单位",
       dataIndex: "primers_type",
       width: 120,
       render: (data: ObjType) => data?.label || "-",
     },
     {
-      title: "引物名称",
+      title: "课题组",
       dataIndex: "primers_name",
       width: 120,
     },
     {
-      title: "引物序列",
+      title: "课题组负责人",
       dataIndex: "primers_sequence",
-      width: 160,
+      width: 150,
     },
     {
-      title: "片段长度",
+      title: "客户姓名",
       dataIndex: "fragment_length",
-      width: 160,
+      width: 120,
     },
     {
-      title: "入库单号",
+      title: "乙方单位名称",
       dataIndex: "storage_code",
-      width: 120,
+      width: 150,
       props: {
         tableName: "l_sampleorder",
         singleSearch: true,
       },
     },
     {
-      title: "客户名称",
+      title: "合同签约人",
       dataIndex: "customer_name",
       width: 120,
     },
     {
-      title: "碱基数",
+      title: "乙方联系人",
       dataIndex: "base_num",
       width: 120,
     },
     {
-      title: "纯化方法",
+      title: "所属大区",
       dataIndex: "purification_method",
       width: 120,
     },
     {
-      title: "OD/管",
+      title: "所属区域",
       dataIndex: "od_tube",
       width: 120,
     },
     {
-      title: "分装管数",
+      title: "合同金额",
       dataIndex: "split_tube_num",
       width: 120,
     },
     {
-      title: "5'修饰",
+      title: "已开票金额",
       dataIndex: "embellish_5",
-      width: 120,
+      width: 140,
     },
     {
-      title: "3'修饰",
+      title: "已收款金额",
       dataIndex: "embellish_3",
-      width: 120,
+      width: 140,
     },
     {
-      title: "中间修饰",
+      title: "转出金额",
       dataIndex: "embellish_mid",
       width: 120,
+    },
+    {
+      title: "转入金额",
+      dataIndex: "embellish_mid",
+      width: 120,
+    },
+    {
+      title: "总收款金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "增值总金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "已用增值金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "可用增值金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "已开题金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "已结题金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "开票应收金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "开题应收金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "结题应收金额",
+      dataIndex: "embellish_mid",
+      width: 140,
+    },
+    {
+      title: "预收款金额",
+      dataIndex: "embellish_mid",
+      width: 140,
     },
     {
       title: "备注",
@@ -167,9 +223,9 @@ const Index = () => {
     }
   }, [pagesObj, requestParams]);
 
-  useEffect(() => {
-    withLoading(getPrimerList());
-  }, [pagesObj, requestParams]);
+  // useEffect(() => {
+  //   withLoading(getPrimerList());
+  // }, [pagesObj, requestParams]);
 
   const tabChange = (key: string) => {
     setActiveKey(key);
@@ -216,7 +272,15 @@ const Index = () => {
           dataSource={dataSource}
           onParamsChange={tableChange}
           scroll={{ x: 1800 }}
-        />
+        >
+          <SubmitModalButton selectedKeys={["primer"]} />
+          <BaseButton
+            type="cancel"
+            icon="icon-primer"
+          >
+            删除
+          </BaseButton>
+        </Table>
       ),
     },
     {
@@ -234,7 +298,35 @@ const Index = () => {
           dataSource={dataSource}
           onParamsChange={tableChange}
           scroll={{ x: 1800 }}
-        />
+        >
+          <BaseButton
+            type="cancel"
+            icon="icon-primer"
+            style={{ marginRight: "10px" }}
+          >
+            撤回
+          </BaseButton>
+          <BaseButton
+            type="cancel"
+            icon="icon-primer"
+            style={{ marginRight: "10px" }}
+          >
+            发送对账单
+          </BaseButton>
+          <BaseButton
+            type="cancel"
+            icon="icon-primer"
+            style={{ marginRight: "10px" }}
+          >
+            预览对账单
+          </BaseButton>
+          <BaseButton
+            type="cancel"
+            icon="icon-primer"
+          >
+            导出对账单
+          </BaseButton>
+        </Table>
       ),
     },
     {
@@ -252,7 +344,14 @@ const Index = () => {
           dataSource={dataSource}
           onParamsChange={tableChange}
           scroll={{ x: 1800 }}
-        />
+        >
+          <BaseButton
+            type="cancel"
+            icon="icon-primer"
+          >
+            导出对账单
+          </BaseButton>
+        </Table>
       ),
     },
   ];

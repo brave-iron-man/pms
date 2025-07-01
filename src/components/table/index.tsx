@@ -1,9 +1,10 @@
 import { Table, TableProps, Tooltip, Modal, Checkbox } from "antd";
-import { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import FilterTitle from "./filterTitle";
 import { BaseIcon } from "@/uiComponents";
 import Tags, { TagItem } from "./tags";
 import style from "./index.module.scss";
+import { isString } from "@/utils/tools";
 
 interface BaseTableProps<T = any> extends TableProps<T> {
   paginationPosition?: "default" | "bottom";
@@ -131,9 +132,23 @@ const Index: React.FC<BaseTableProps> = (props) => {
   const initColumn = () => {
     const newColumn = columns?.map((item: any) => {
       item.sorter = true;
-      if (!item.props) return item;
+
+      if (item?.dataIndex) {
+        const originalRender = item?.render;
+        item.render = (...args: any) => {
+          const content = originalRender?.(...args) || args[0];
+          return (
+            <Tooltip title={isString(content) ? content : args[0]}>
+              {content}
+            </Tooltip>
+          );
+        };
+      }
 
       const { dataIndex, title, props, ...rest } = item;
+
+      if (!item.props) return item;
+
       return {
         ...rest,
         dataIndex,

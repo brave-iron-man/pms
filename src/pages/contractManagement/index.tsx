@@ -71,18 +71,18 @@ const Index = () => {
     const { data, status, msg } = res;
     if (status.value === 200) {
       const dataset = [
-        // {
-        //   task_name: "orderTransfer",
-        //   num: 10,
-        // },
-        // {
-        //   task_name: "ampTaskDispatch",
-        //   num: 10,
-        // },
-        // {
-        //   task_name: "appraiseTask",
-        //   num: 10,
-        // },
+        {
+          task_name: "orderTransfer",
+          num: 10,
+        },
+        {
+          task_name: "ampTaskDispatch",
+          num: 10,
+        },
+        {
+          task_name: "appraiseTask",
+          num: 10,
+        },
         {
           task_name: "billApplication",
           num: 10,
