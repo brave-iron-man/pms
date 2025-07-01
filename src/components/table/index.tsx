@@ -4,9 +4,9 @@ import FilterTitle from "./filterTitle";
 import { BaseIcon } from "@/uiComponents";
 import Tags, { TagItem } from "./tags";
 import style from "./index.module.scss";
-import { isString } from "@/utils/tools";
 
 interface BaseTableProps<T = any> extends TableProps<T> {
+  columns: any[];
   paginationPosition?: "default" | "bottom";
   pageSize?: PageSizeType;
   listData?: TableListType;
@@ -16,6 +16,10 @@ interface BaseTableProps<T = any> extends TableProps<T> {
   onParamsChange?: (params: any, pageObj?: PageSizeType) => void;
 }
 
+interface ColumnsConfigType {
+  all: any[];
+  visible: any[];
+}
 const Index: React.FC<BaseTableProps> = (props) => {
   const {
     columns = [],
@@ -36,8 +40,10 @@ const Index: React.FC<BaseTableProps> = (props) => {
   const [columnModal, setColumnModal] = useState<boolean>(false);
   const [columnOption, setColumnOption] = useState<OptionsType[]>([]);
   const [columnValue, setColumnValue] = useState<string[]>([]);
-  const [columnData, setColumnData] = useState<any[]>([]);
-  const [showColumn, setShowColumn] = useState<any[]>([]);
+  const [columnsConfig, setColumnsConfig] = useState<ColumnsConfigType>({
+    all: [],
+    visible: [],
+  });
 
   const handleFilter = useCallback(
     (params: ObjType, currentData: TagItem) => {
@@ -71,7 +77,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
       onParamsChange?.(requestParam);
       setTagsDataSource([...newData]);
     },
-    [requestParam, tagsDataSource]
+    [requestParam, tagsDataSource, onParamsChange]
   );
 
   const tableChange: TableProps<any>["onChange"] = (
@@ -125,87 +131,71 @@ const Index: React.FC<BaseTableProps> = (props) => {
     });
   };
 
-  const checkboxChange = (checkedValues: string[]) => {
+  const checkboxChange = useCallback((checkedValues: string[]) => {
     setColumnValue(checkedValues);
-  };
+  }, []);
 
-  const initColumn = () => {
-    const newColumn = columns?.map((item: any) => {
-      item.sorter = true;
+  const initColumns = useCallback(() => {
+    const serialColumn = {
+      title: "序号",
+      fixed: "left",
+      width: 50,
+      render: (_: number, __: any, index: number) =>
+        pageSize?.size! * (pageSize?.page! - 1) + index + 1,
+    };
 
-      if (item?.dataIndex) {
-        const originalRender = item?.render;
-        item.render = (...args: any) => {
-          const content = originalRender?.(...args) || args[0];
-          return (
-            <Tooltip title={isString(content) ? content : args[0]}>
-              {content}
-            </Tooltip>
-          );
-        };
-      }
-
-      const { dataIndex, title, props, ...rest } = item;
-
-      if (!item.props) return item;
+    const processedColumns = columns.map((item) => {
+      if (!item.props) return { ...item, sorter: !!item.props };
 
       return {
-        ...rest,
-        dataIndex,
-        key: dataIndex,
+        ...item,
+        sorter: !!item.props,
+        key: item.dataIndex,
         title: (
           <FilterTitle
-            filterKey={dataIndex}
-            filterValue={requestParam[props?.tableName]?.[dataIndex]}
-            title={title}
+            filterKey={item.dataIndex}
+            filterValue={requestParam[item.props?.tableName]?.[item.dataIndex]}
+            title={item.title}
             onFilter={handleFilter}
-            {...props}
+            {...item.props}
           />
         ),
       };
     });
-    newColumn.unshift({
-      title: "序号",
-      fixed: "left",
-      width: 50,
-      render: (_: number, record: any, index: number) =>
-        pageSize?.size! * (pageSize?.page! - 1) + index + 1,
+
+    const allColumns = [serialColumn, ...processedColumns];
+    setColumnsConfig({
+      all: allColumns,
+      visible: allColumns,
     });
-    setColumnData(newColumn || []);
-    setShowColumn(newColumn || []);
-  };
+  }, [columns, pageSize, requestParam]);
 
   useEffect(() => {
-    initColumn();
+    initColumns();
   }, [columns, handleFilter, requestParam, pageSize]);
+
+  const updateVisibleColumns = useCallback(() => {
+    setColumnsConfig((prev) => ({
+      ...prev,
+      visible: prev.all.filter(
+        (item) => columnValue.includes(item.dataIndex) || item.fixed
+      ),
+    }));
+    setColumnModal(false);
+  }, [columnValue]);
 
   useEffect(() => {
     if (columnModal) {
-      try {
-        const options: OptionsType[] = [];
-        columns.forEach((item: any) => {
-          if (item.dataIndex) {
-            options.push({
-              label: item.title,
-              value: item.dataIndex,
-            });
-          }
-        });
-        setColumnOption(options);
-        setColumnValue(showColumn.map((item) => item.dataIndex));
-      } catch (error) {
-        console.log(error);
-      }
+      setColumnValue(
+        columnsConfig.visible.map((item) => item.dataIndex).filter(Boolean)
+      );
+      const options: OptionsType[] = columns.map((item) => ({
+        value: item.dataIndex,
+        label: item.title,
+      }));
+      setColumnOption(options);
     }
   }, [columnModal, columns]);
-
-  const updateColumn = () => {
-    const newColumn = columnData.filter((item) =>
-      columnValue?.includes(item.dataIndex)
-    );
-    setShowColumn(newColumn);
-    setColumnModal(false);
-  };
 
   return (
     <div className={style.baseTable}>
@@ -254,7 +244,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
       />
       <Table
         dataSource={dataSource}
-        columns={showColumn}
+        columns={columnsConfig.visible}
         onChange={tableChange}
         rowKey={rest.rowKey || "id"}
         pagination={{
@@ -279,7 +269,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
       <Modal
         title={"自定义显示列项"}
         open={columnModal}
-        onOk={updateColumn}
+        onOk={updateVisibleColumns}
         onCancel={() => setColumnModal(false)}
       >
         <div className={style.wraper}>

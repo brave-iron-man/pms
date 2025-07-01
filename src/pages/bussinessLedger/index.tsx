@@ -39,7 +39,7 @@ const Index = () => {
       title: "基因名称",
       dataIndex: "gene_name",
       props: {
-        tableName: "l_genetask",
+        tableName: "b_bindex",
         singleSearch: true,
       },
       width: 120,

@@ -33,7 +33,7 @@ const Index = () => {
       <SubTitle title={"发票核销列表"} />
       <InvoiceVerification />
       <SubTitle title={"合同开题列表"} />
-      <ContractList />
+      <InvoiceVerification />
     </div>
   );
 };
