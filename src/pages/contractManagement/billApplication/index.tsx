@@ -3,194 +3,22 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { tabsStore } from "@/stores";
 import SubmitModalButton from "./submitModalButton";
-
-const column: any = [
-  {
-    title: "合同编号",
-    dataIndex: "primers_code",
-    width: 120,
-    props: {
-      tableName: "b_bindex",
-      singleSearch: true,
-    },
-    render: (text: string) => {
-      return (
-        <a
-          onClick={(e) => {
-            e.preventDefault();
-            // addTabKeys("billApplicationDetail");
-          }}
-        >
-          {text}
-        </a>
-      );
-    },
-  },
-  {
-    title: "合同生效日期",
-    dataIndex: "inventory_status",
-    width: 150,
-    props: {
-      tableName: "b_bindex",
-      singleSearch: true,
-    },
-    render: (data: ObjType) => data?.label || "-",
-  },
-  {
-    title: "合同服务内容",
-    dataIndex: "gene_name",
-    props: {
-      tableName: "b_bindex",
-      singleSearch: true,
-    },
-    width: 150,
-  },
-  {
-    title: "客户单位",
-    dataIndex: "primers_type",
-    width: 120,
-    render: (data: ObjType) => data?.label || "-",
-  },
-  {
-    title: "课题组",
-    dataIndex: "primers_name",
-    width: 120,
-  },
-  {
-    title: "课题组负责人",
-    dataIndex: "primers_sequence",
-    width: 150,
-  },
-  {
-    title: "客户姓名",
-    dataIndex: "fragment_length",
-    width: 120,
-  },
-  {
-    title: "乙方单位名称",
-    dataIndex: "storage_code",
-    width: 150,
-    props: {
-      tableName: "l_sampleorder",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "合同签约人",
-    dataIndex: "customer_name",
-    width: 120,
-  },
-  {
-    title: "乙方联系人",
-    dataIndex: "base_num",
-    width: 120,
-  },
-  {
-    title: "所属大区",
-    dataIndex: "purification_method",
-    width: 120,
-  },
-  {
-    title: "所属区域",
-    dataIndex: "od_tube",
-    width: 120,
-  },
-  {
-    title: "合同金额",
-    dataIndex: "split_tube_num",
-    width: 120,
-  },
-  {
-    title: "已开票金额",
-    dataIndex: "embellish_5",
-    width: 140,
-  },
-  {
-    title: "已收款金额",
-    dataIndex: "embellish_3",
-    width: 140,
-  },
-  {
-    title: "转出金额",
-    dataIndex: "embellish_mid",
-    width: 120,
-  },
-  {
-    title: "转入金额",
-    dataIndex: "embellish_mid",
-    width: 120,
-  },
-  {
-    title: "总收款金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "增值总金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "已用增值金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "可用增值金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "已开题金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "已结题金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "开票应收金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "开题应收金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "结题应收金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "预收款金额",
-    dataIndex: "embellish_mid",
-    width: 140,
-  },
-  {
-    title: "备注",
-    dataIndex: "remark",
-    width: 120,
-  },
-];
+import { column } from "./data";
 
 const Index = () => {
-  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
-  const [dataSource, setDataSource] = useState<any>([]);
+  const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
-  const [pagesObj, setPagesObj] = useState<any>({
+  const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    m_contract: {},
+  });
 
   const tableChange = useCallback((params: any, pagesObj?: PageSizeType) => {
     if (pagesObj) {
@@ -201,7 +29,7 @@ const Index = () => {
 
   const getPrimerList = useCallback(async () => {
     try {
-      const res = await request.post(`/lib/primers/library/page`, {
+      const res = await request.post(apiMap.getContractInfoList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -211,10 +39,27 @@ const Index = () => {
         setListData(data);
         const dataArr: ObjType[] = data.result.map((item: ObjType) => {
           return {
-            ...item.b_bindex,
-            id: item.b_bindex.id,
-            storage_code: item.l_sampleorder.storage_code,
-            customer_name: item.l_sampleorder.customer_name,
+            id: item.m_contract.id,
+            name_cn: item.m_contact.name_cn,
+            group_director: item.m_group.group_director,
+            contract_code: item.m_contract.contract_code,
+            service_content: item.m_contract.service_content,
+            effective_date: item.m_contract.effective_date,
+            sale_man: item.m_contract.sale_man,
+            part_b_company: item.m_contract.part_b_company,
+            sign_username: item.m_contract.sign_username,
+            total_amount: item.m_contract.total_amount,
+            invoiced_amount: item.m_contract.invoiced_amount,
+            collected_amount: item.m_contract.collected_amount,
+            transfer_out_amount: item.m_contract.transfer_out_amount,
+            transfer_in_amount: item.m_contract.transfer_in_amount,
+            total_collected_amount: item.m_contract.total_collected_amount,
+            proposed_amount: item.m_contract.proposed_amount,
+            completed_amount: item.m_contract.completed_amount,
+            invoice_rec_amount: item.m_contract.invoice_rec_amount,
+            pre_rec_amount: item.m_contract.pre_rec_amount,
+            increment_amount: item.m_contract.increment_amount,
+            open_increment_amount: item.m_contract.open_increment_amount,
           };
         });
         setDataSource(dataArr);
@@ -249,12 +94,12 @@ const Index = () => {
             onRefresh={getPrimerList}
             paginationPosition={"bottom"}
             dataSource={dataSource}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
               onChange: onSelectChange,
             }}
             onParamsChange={tableChange}
-            scroll={{ x: 1800 }}
           >
             <BaseButton
               type="cancel"
@@ -283,7 +128,7 @@ const Index = () => {
               onChange: onSelectChange,
             }}
             onParamsChange={tableChange}
-            scroll={{ x: 1800 }}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
             <SubmitModalButton selectedKeys={["primer"]} />
             <BaseButton
@@ -308,8 +153,12 @@ const Index = () => {
             onRefresh={getPrimerList}
             paginationPosition={"bottom"}
             dataSource={dataSource}
+            rowSelection={{
+              selectedRowKeys: selectedRowKeys,
+              onChange: onSelectChange,
+            }}
             onParamsChange={tableChange}
-            scroll={{ x: 1800 }}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
             <BaseButton
               type="cancel"
@@ -354,8 +203,12 @@ const Index = () => {
             onRefresh={getPrimerList}
             paginationPosition={"bottom"}
             dataSource={dataSource}
+            rowSelection={{
+              selectedRowKeys: selectedRowKeys,
+              onChange: onSelectChange,
+            }}
             onParamsChange={tableChange}
-            scroll={{ x: 1800 }}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
             <BaseButton
               type="cancel"

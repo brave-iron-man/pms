@@ -246,6 +246,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
         dataSource={dataSource}
         columns={columnsConfig.visible}
         onChange={tableChange}
+        className={style.virtualTable}
         rowKey={rest.rowKey || "id"}
         pagination={{
           total: listData?.total_size,

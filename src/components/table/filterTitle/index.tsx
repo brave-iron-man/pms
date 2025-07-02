@@ -233,7 +233,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
           </div>
         }
         placement={"bottom"}
-        destroyTooltipOnHide={true}
+        destroyOnHidden={true}
         title={
           <>
             <FilterOutlined className={style.filterIcon} />
