@@ -13,7 +13,9 @@ interface BaseTableProps<T = any> extends TableProps<T> {
   children?: React.ReactNode;
   onDownload?: () => void;
   onRefresh?: () => void;
-  onParamsChange?: (params: any, pageObj?: PageSizeType) => void;
+  requestParams: ObjType;
+  setRequestParams: (data: ObjType) => void;
+  onParamsChange?: (pageObj?: PageSizeType) => void;
 }
 
 interface ColumnsConfigType {
@@ -30,16 +32,19 @@ const Index: React.FC<BaseTableProps> = (props) => {
     onChange,
     listData,
     pageSize,
+    requestParams,
+    setRequestParams,
     paginationPosition = "default",
     onParamsChange,
     ...rest
   } = props;
 
   const [tagsDataSource, setTagsDataSource] = useState<TagItem[]>([]);
-  const [requestParam, setRequestParam] = useState<ObjType>({});
   const [columnModal, setColumnModal] = useState<boolean>(false);
   const [columnOption, setColumnOption] = useState<OptionsType[]>([]);
   const [columnValue, setColumnValue] = useState<string[]>([]);
+  const [targetFilter, setTargetFilter] = useState<TagItem>();
+  const [sortField, setSortField] = useState<ObjType>();
   const [columnsConfig, setColumnsConfig] = useState<ColumnsConfigType>({
     all: [],
     visible: [],
@@ -47,24 +52,15 @@ const Index: React.FC<BaseTableProps> = (props) => {
 
   const handleFilter = useCallback(
     (params: ObjType, currentData: TagItem) => {
-      requestParam[currentData.tableName] = {
-        ...requestParam[currentData.tableName],
+      requestParams[currentData.tableName] = {
+        ...requestParams[currentData.tableName],
         [currentData.fieldName]:
           params[currentData.tableName][currentData.fieldName],
       };
-      setRequestParam({ ...requestParam });
-      const idx = tagsDataSource.findIndex(
-        (item: TagItem) => item.fieldName === currentData.fieldName
-      );
-      if (idx === -1) {
-        tagsDataSource.push(currentData);
-      } else {
-        tagsDataSource[idx] = currentData;
-      }
-      setTagsDataSource([...tagsDataSource]);
-      onParamsChange?.(requestParam);
+      setRequestParams({ ...requestParams });
+      setTargetFilter(currentData);
     },
-    [requestParam, tagsDataSource]
+    [requestParams, tagsDataSource]
   );
 
   const deleteTag = useCallback(
@@ -72,12 +68,12 @@ const Index: React.FC<BaseTableProps> = (props) => {
       const newData = tagsDataSource.filter(
         (item: TagItem) => item.fieldName !== tag.fieldName
       );
-      requestParam[tag.tableName][tag.fieldName] = undefined;
-      setRequestParam({ ...requestParam });
-      onParamsChange?.(requestParam);
+      requestParams[tag.tableName][tag.fieldName] = undefined;
+      setTargetFilter(undefined);
+      setRequestParams({ ...requestParams });
       setTagsDataSource([...newData]);
     },
-    [requestParam, tagsDataSource, onParamsChange]
+    [requestParams, tagsDataSource]
   );
 
   const tableChange: TableProps<any>["onChange"] = (
@@ -94,38 +90,35 @@ const Index: React.FC<BaseTableProps> = (props) => {
       },
     } as const;
 
-    const tableName = sorter?.column?.title?.props?.tableName;
-    let resultParams: ObjType = {};
+    let newRequestParams: ObjType = { ...requestParams };
 
     if (sorter?.field && sorter?.order && sortMap[sorter.order]) {
-      requestParam[tableName] = requestParam[tableName]
-        ? requestParam[tableName]
-        : {
-            [tableName]: {},
-          };
+      const tableName = sorter?.column?.title?.props?.tableName;
 
-      resultParams = {
-        ...requestParam,
+      setSortField({
+        tableName,
+        fieldName: sorter.field,
+      });
+
+      requestParams[tableName] = requestParams[tableName] || {
+        [tableName]: {},
+      };
+
+      newRequestParams = {
+        ...requestParams,
         [tableName]: {
           [sorter.field]: {
-            ...requestParam[tableName][sorter.field],
+            ...requestParams[tableName][sorter.field],
             ...sortMap[sorter.order],
           },
         },
       };
-      setRequestParam(resultParams);
-    } else {
-      for (const k in requestParam) {
-        for (const j in requestParam[k]) {
-          if (j === sorter.field) {
-            delete requestParam[k][sorter.field].order_type;
-          }
-        }
-      }
-      resultParams = { ...requestParam };
-      setRequestParam(resultParams);
+    } else if (sortField?.tableName && sortField?.fieldName) {
+      const { tableName, fieldName } = sortField;
+      delete requestParams[tableName][fieldName].order_type;
     }
-    onParamsChange?.(resultParams, {
+    setRequestParams(newRequestParams);
+    onParamsChange?.({
       page: pagination.current,
       size: pagination.pageSize,
     });
@@ -154,7 +147,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
         title: (
           <FilterTitle
             filterKey={item.dataIndex}
-            filterValue={requestParam[item.props?.tableName]?.[item.dataIndex]}
+            filterValue={requestParams[item.props?.tableName]?.[item.dataIndex]}
             title={item.title}
             onFilter={handleFilter}
             {...item.props}
@@ -168,11 +161,11 @@ const Index: React.FC<BaseTableProps> = (props) => {
       all: allColumns,
       visible: allColumns,
     });
-  }, [columns, pageSize, requestParam]);
+  }, [columns, pageSize, requestParams]);
 
   useEffect(() => {
     initColumns();
-  }, [columns, handleFilter, requestParam, pageSize]);
+  }, [columns, handleFilter, requestParams, pageSize]);
 
   const updateVisibleColumns = useCallback(() => {
     setColumnsConfig((prev) => ({
@@ -196,6 +189,23 @@ const Index: React.FC<BaseTableProps> = (props) => {
       setColumnOption(options);
     }
   }, [columnModal, columns]);
+
+  useEffect(() => {
+    if (targetFilter) {
+      setTagsDataSource((preTagsDataSource) => {
+        const result: TagItem[] = [];
+        const idx = preTagsDataSource.findIndex(
+          (item: TagItem) => item.fieldName === targetFilter.fieldName
+        );
+        if (idx === -1) {
+          result.push(targetFilter);
+        } else {
+          result[idx] = targetFilter;
+        }
+        return [...result];
+      });
+    }
+  }, [targetFilter, requestParams]);
 
   return (
     <div className={style.baseTable}>

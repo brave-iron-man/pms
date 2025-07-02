@@ -20,11 +20,12 @@ const Index = () => {
     m_contract: {},
   });
 
-  const tableChange = useCallback((params: any, pagesObj?: PageSizeType) => {
+  const tableChange = useCallback((pagesObj?: PageSizeType) => {
     if (pagesObj) {
       setPagesObj(pagesObj);
     }
-    setRequestParams(params);
+    // console.log(params);
+    // setRequestParams(params);
   }, []);
 
   const getPrimerList = useCallback(async () => {
@@ -92,6 +93,8 @@ const Index = () => {
             listData={listData}
             pageSize={pagesObj}
             onRefresh={getPrimerList}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
             dataSource={dataSource}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
@@ -121,6 +124,8 @@ const Index = () => {
             listData={listData}
             pageSize={pagesObj}
             onRefresh={getPrimerList}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
             dataSource={dataSource}
             rowSelection={{
@@ -150,6 +155,8 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
             onRefresh={getPrimerList}
             paginationPosition={"bottom"}
             dataSource={dataSource}
@@ -200,6 +207,8 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
             onRefresh={getPrimerList}
             paginationPosition={"bottom"}
             dataSource={dataSource}
