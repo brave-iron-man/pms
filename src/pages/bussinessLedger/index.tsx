@@ -121,13 +121,6 @@ const Index = () => {
     },
   ];
 
-  const tableChange = (params: any, pagesObj?: PageSizeType) => {
-    if (pagesObj) {
-      setPagesObj(pagesObj);
-    }
-    setRequestParams(params);
-  };
-
   const getPrimerList = useCallback(async () => {
     try {
       const res = await request.post(`/lib/primers/library/page`, {
@@ -170,7 +163,7 @@ const Index = () => {
         setRequestParams={setRequestParams}
         paginationPosition={"bottom"}
         dataSource={dataSource}
-        onParamsChange={tableChange}
+        setPagesObj={setPagesObj}
         scroll={{ x: 1800 }}
       >
         <BaseButton

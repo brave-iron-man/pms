@@ -5,7 +5,6 @@ import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import { contractManageStore, tabsStore } from "@/stores";
 import SubmitModalButton from "./submitModalButton";
-import { observer } from "mobx-react-lite";
 import { columns } from "./data";
 import { message } from "antd";
 
@@ -24,12 +23,6 @@ const Index = () => {
   const [requestParams, setRequestParams] = useState<ObjType>({
     m_contract: {},
   });
-
-  const tableChange = useCallback((pagesObj?: PageSizeType) => {
-    if (pagesObj) {
-      setPagesObj(pagesObj);
-    }
-  }, []);
 
   // 待申请列表
   const getWaitApplyList = useCallback(async () => {
@@ -205,7 +198,7 @@ const Index = () => {
               selectedRowKeys: selectedRowKeys,
               onChange: onSelectChange,
             }}
-            onParamsChange={tableChange}
+            setPagesObj={setPagesObj}
           >
             <BaseButton
               type="cancel"
@@ -236,7 +229,7 @@ const Index = () => {
               selectedRowKeys: selectedRowKeys,
               onChange: onSelectChange,
             }}
-            onParamsChange={tableChange}
+            setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
             <SubmitModalButton selectedKeys={["primer"]} />
@@ -268,7 +261,7 @@ const Index = () => {
               selectedRowKeys: selectedRowKeys,
               onChange: onSelectChange,
             }}
-            onParamsChange={tableChange}
+            setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
             <BaseButton
@@ -320,7 +313,7 @@ const Index = () => {
               selectedRowKeys: selectedRowKeys,
               onChange: onSelectChange,
             }}
-            onParamsChange={tableChange}
+            setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
             <BaseButton
@@ -337,7 +330,7 @@ const Index = () => {
     dataSource,
     columns,
     loading,
-    tableChange,
+    setPagesObj,
     getWaitApplyList,
     selectedRowKeys,
     pagesObj,
@@ -371,4 +364,4 @@ const Index = () => {
   );
 };
 
-export default observer(Index);
+export default Index;

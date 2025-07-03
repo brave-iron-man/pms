@@ -5,23 +5,21 @@ import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
 
-interface DataType {
-  key: number;
-  contract_num: number;
-  contract_date: number;
-  contract_content: number;
-  customer_unit: number;
-  project_group: number;
-  project_group_leader: number;
-  customer_name: string;
-  customer_unit2: number;
+interface ListDataType {
+  invoiceInfo: ObjType[];
+  contractInfo: ObjType[];
+  proposalTaskInfo: ObjType[];
+}
+interface IProps {
+  listData: ListDataType;
+  setListData: (data: ListDataType) => void;
 }
 
-type ColumnTypes = Exclude<TableProps<DataType>["columns"], undefined>;
-const Index = () => {
-  const [dataSource, setDataSource] = useState<DataType[]>([]);
+type ColumnTypes = Exclude<TableProps<ObjType>["columns"], undefined>;
+const Index: React.FC<IProps> = (props) => {
+  const { listData, setListData } = props;
+  const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-  const [count, setCount] = useState(2);
   const handleDelete = () => {
     const newData = dataSource.filter(
       (item) => !selectedRowKeys.includes(item.key)
@@ -33,14 +31,14 @@ const Index = () => {
     editable?: boolean;
     dataIndex: string;
   })[] = [
-    {
-      title: "序号",
-      dataIndex: "key",
-      width: 50,
-    },
+    // {
+    //   title: "序号",
+    //   dataIndex: "key",
+    //   width: 50,
+    // },
     {
       title: "合同编号",
-      dataIndex: "contract_num",
+      dataIndex: "contract_code",
       width: 120,
       editable: true,
     },
@@ -61,7 +59,7 @@ const Index = () => {
     },
     {
       title: "课题组",
-      dataIndex: "project_group",
+      dataIndex: "group_name",
       editable: true,
     },
     {
@@ -76,7 +74,7 @@ const Index = () => {
     },
     {
       title: "乙方单位名称",
-      dataIndex: "customer_unit2",
+      dataIndex: "part_b_company",
       editable: true,
     },
     {
@@ -181,7 +179,7 @@ const Index = () => {
     },
   ];
 
-  const handleSave = (row: DataType) => {
+  const handleSave = (row: ObjType) => {
     const newData = [...dataSource];
     const index = newData.findIndex((item) => row.key === item.key);
     const item = newData[index];
@@ -198,7 +196,7 @@ const Index = () => {
     }
     return {
       ...col,
-      onCell: (record: DataType) => ({
+      onCell: (record: ObjType) => ({
         record,
         editable: col.editable,
         dataIndex: col.dataIndex,
@@ -208,7 +206,7 @@ const Index = () => {
     };
   });
 
-  const tableSelect: TableRowSelection<DataType>["onChange"] = (
+  const tableSelect: TableRowSelection<ObjType>["onChange"] = (
     newSelectedRowKeys,
     selectedRows
   ) => {
@@ -216,24 +214,8 @@ const Index = () => {
   };
 
   useEffect(() => {
-    for (let i = 0; i < 50; i++) {
-      setDataSource((prev) => [
-        ...prev,
-        {
-          key: i,
-          contract_num: 100 + i,
-          contract_date: i,
-          contract_content: i,
-          customer_unit: i,
-          project_group: i,
-          project_group_leader: i,
-          customer_name: `name${i}`,
-          customer_unit2: 21291 + i,
-        },
-      ]);
-    }
-  }, []);
-
+    setDataSource(listData.contractInfo);
+  }, [listData]);
   return (
     <div style={{ padding: "16px" }}>
       <BaseButton
@@ -243,7 +225,7 @@ const Index = () => {
       >
         删除
       </BaseButton>
-      <Table<DataType>
+      <Table<ObjType>
         components={{
           body: {
             row: EditableRow,
@@ -254,6 +236,7 @@ const Index = () => {
         bordered
         dataSource={dataSource}
         scroll={{ x: 600 }}
+        rowKey={"id"}
         rowSelection={{
           selectedRowKeys: selectedRowKeys,
           onChange: tableSelect,
