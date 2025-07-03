@@ -29,9 +29,8 @@ const ReturnButton = ({ selectedRowKeys, list }: ReturnProps) => {
             <ButtonRemarkModal
                 type="cancel"
                 text="无需返还"
-                title="无需返还操作"
+                title="确定合同无需返还"
                 icon="icon-file"
-                content="确定合同无需返还吗？"
                 selectedRowKeys={selectedRowKeys}
                 list={list}
             />

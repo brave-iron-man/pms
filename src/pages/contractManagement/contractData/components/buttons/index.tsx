@@ -1,8 +1,10 @@
 import React, { Fragment } from 'react';
 import { Dropdown, MenuProps } from 'antd';
 import { BaseButton } from '@/uiComponents';
-import ButtonModal from '@/pages/contractManagement/components/buttonModal';
+import ButtonRemarkModal from '@/pages/contractManagement/components/buttonRemarkModal';
 import { buttonData } from '@/pages/contractManagement/contractData/data';
+import SendEmail from './../sendEmail';
+
 const marginRight = { marginRight: 16 };
 
 const items: MenuProps['items'] = [
@@ -19,11 +21,9 @@ const Index = () => {
     return (
         <Fragment>
             {buttonData.map((item: any, index: number) => (
-                <ButtonModal {...item} key={index} selectedRowKeys={[]} list={() => {}} />
+                <ButtonRemarkModal {...item} key={index} selectedRowKeys={[]} list={() => {}} />
             ))}
-            <BaseButton type="cancel" icon="icon-mailing" style={marginRight}>
-                发送邮件
-            </BaseButton>
+            <SendEmail selectedRowKeys={[]} list={() => {}} />
             <Dropdown menu={{ items }}>
                 <BaseButton type="cancel" icon="icon-contract">
                     下载合同

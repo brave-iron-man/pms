@@ -9,12 +9,21 @@ interface Props {
     text: string;
     title: string;
     icon: string;
-    content: string;
     required?: boolean;
+    layout?: 'horizontal' | 'vertical' | 'inline';
     selectedRowKeys: React.Key[];
     list: (value?: string) => void;
 }
-const Index = ({ type = 'primary', text, title, icon, required = false, selectedRowKeys, content, list }: Props) => {
+const Index = ({
+    type = 'primary',
+    layout = 'vertical',
+    text,
+    title,
+    icon,
+    required = false,
+    selectedRowKeys,
+    list,
+}: Props) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
     const onChnage = () => {
@@ -37,8 +46,7 @@ const Index = ({ type = 'primary', text, title, icon, required = false, selected
                 {text}
             </BaseButton>
             <BaseModal open={open} title={title} titleIcon={icon} onCancel={() => setOpen(false)} onOk={handleOk}>
-                <div>{content}</div>
-                <Form form={form}>
+                <Form form={form} layout={layout}>
                     <Form.Item
                         label="备注"
                         name="remark"

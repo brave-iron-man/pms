@@ -1,14 +1,28 @@
 import React, { Fragment, useState } from 'react';
-import { Form, Input, Select } from 'antd';
+import { Form, Input, message, Select } from 'antd';
 import { Drawer, BaseButton } from '@/uiComponents';
 import Editor from '@/components/editor';
 
-const Index = () => {
+interface Props {
+    selectedRowKeys: React.Key[];
+    list: () => void;
+}
+const Index = ({ selectedRowKeys, list }: Props) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
+
+    const onChange = () => {
+        // if (!selectedRowKeys.length) {
+        //     message.warning('请选择操作内容！');
+        //     return;
+        // }
+        setOpen(true);
+    };
     return (
         <Fragment>
-            <BaseButton type="primary">发送邮件</BaseButton>
+            <BaseButton type="cancel" icon="icon-mailing" style={{ marginRight: 16 }} onClick={onChange}>
+                发送邮件
+            </BaseButton>
             <Drawer
                 width={1200}
                 cancelText="取消"
@@ -16,7 +30,6 @@ const Index = () => {
                 open={open}
                 closeIcon={false}
                 destroyOnHidden={true}
-                // title={<Title />}
             >
                 <Form form={form} colon={false}>
                     <Form.Item

@@ -497,29 +497,25 @@ export const buttonData = [
     {
         icon: 'icon-enable',
         text: '启用',
-        title: '启用操作',
+        title: '确定要启用合同',
         type: 'success',
-        content: '确定要启用合同吗？',
     },
     {
         icon: 'icon-freeze',
         text: '冻结',
-        title: '冻结操作',
+        title: '确定要冻结合同',
         type: 'danger',
-        content: '确定要冻结合同吗？',
     },
     {
         icon: 'icon-abort',
         text: '关闭',
-        title: '关闭操作',
+        title: '确定要关闭合同',
         type: 'warning',
-        content: '确定要关闭合同吗？',
     },
     {
         icon: 'icon-file',
         text: '归档',
-        title: '关闭归档',
+        title: '确定要归档合同',
         type: 'cancel',
-        content: '确定要归档合同吗？',
     },
 ];
