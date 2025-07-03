@@ -1,0 +1,67 @@
+import React, { Fragment, useState } from 'react';
+import { message, Input, Form } from 'antd';
+import { BaseButton, BaseModal } from '@/uiComponents';
+import { ButtonType } from '@/uiComponents/button';
+
+const marginRight = { marginRight: 16 };
+interface Props {
+    type: ButtonType;
+    text: string;
+    title: string;
+    icon: string;
+    required?: boolean;
+    layout?: 'horizontal' | 'vertical' | 'inline';
+    selectedRowKeys: React.Key[];
+    list: (value?: string) => void;
+}
+const Index = ({
+    type = 'primary',
+    layout = 'vertical',
+    text,
+    title,
+    icon,
+    required = false,
+    selectedRowKeys,
+    list,
+}: Props) => {
+    const [form] = Form.useForm();
+    const [open, setOpen] = useState<boolean>(false);
+    const onChnage = () => {
+        // if (!selectedRowKeys.length) {
+        //     message.warning('请选择操作内容！');
+        //     return;
+        // }
+        setOpen(true);
+    };
+
+    const handleOk = () => {
+        form.validateFields().then(({ remark }: any) => {
+            setOpen(false);
+            list(remark);
+        });
+    };
+    return (
+        <Fragment>
+            <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
+                {text}
+            </BaseButton>
+            <BaseModal open={open} title={title} titleIcon={icon} onCancel={() => setOpen(false)} onOk={handleOk}>
+                <Form form={form} layout={layout}>
+                    <Form.Item
+                        label="备注"
+                        name="remark"
+                        rules={[
+                            {
+                                required,
+                                message: '请输入备注!',
+                            },
+                        ]}
+                    >
+                        <Input.TextArea style={{ width: '100%' }} placeholder="请输入备注" />
+                    </Form.Item>
+                </Form>
+            </BaseModal>
+        </Fragment>
+    );
+};
+export default Index;

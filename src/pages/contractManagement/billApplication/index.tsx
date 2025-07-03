@@ -3,13 +3,15 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { contractManageStore } from "@/stores";
+import { contractManageStore, tabsStore } from "@/stores";
 import SubmitModalButton from "./submitModalButton";
+import { observer } from "mobx-react-lite";
 import { columns } from "./data";
 import { message } from "antd";
 
 const Index = () => {
   const { setBillApplicationDetail } = contractManageStore;
+  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -176,7 +178,10 @@ const Index = () => {
     setBillApplicationDetail({
       ids: selectedRowKeys,
     });
-  }, []);
+    setTimeout(() => {
+      addTabKeys("billApplicationDetail");
+    });
+  }, [selectedRowKeys]);
 
   const tabItems = useMemo(() => {
     return [
@@ -366,4 +371,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default observer(Index);

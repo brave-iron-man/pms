@@ -3,26 +3,25 @@ import ProjectEntryTabs from "@/components/projectEntryTabs";
 import { message, TabsProps, Tabs } from "antd";
 import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
-import style from "./index.module.scss";
 
 const TAB_DATAMAP: ObjType = {
-  orderTransfer: {
+  contractData: {
     icon: "icon-jianding_enter",
     label: "合同数据",
     color: "#2BBA25",
-    task_name: "orderTransfer",
+    task_name: "contractData",
   },
-  ampTaskDispatch: {
+  contractReturn: {
     icon: "icon-job_list",
     label: "合同返还",
     color: "#FF762E",
-    task_name: "ampTaskDispatch",
+    task_name: "contractReturn",
   },
-  appraiseTask: {
+  reminderRecordList: {
     icon: "icon-result_list",
     label: "催返记录表",
     color: "#C578F6",
-    task_name: "appraiseTask",
+    task_name: "reminderRecordList",
   },
   billApplication: {
     icon: "icon-result",
@@ -72,15 +71,15 @@ const Index = () => {
     if (status.value === 200) {
       const dataset = [
         {
-          task_name: "orderTransfer",
+          task_name: "contractData",
           num: 10,
         },
         {
-          task_name: "ampTaskDispatch",
+          task_name: "contractReturn",
           num: 10,
         },
         {
-          task_name: "appraiseTask",
+          task_name: "reminderRecordList",
           num: 10,
         },
         {
@@ -96,6 +95,7 @@ const Index = () => {
         ...item,
         ...TAB_DATAMAP[item.task_name],
       }));
+      console.log(entryTabs);
       setList(entryTabs);
     } else {
       message.error(msg);
@@ -109,7 +109,7 @@ const Index = () => {
   return (
     <div className={"enterTabs"}>
       <Tabs
-        destroyInactiveTabPane={true}
+        destroyOnHidden={true}
         activeKey={activeKey}
         items={items}
         onChange={tabChange}

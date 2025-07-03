@@ -166,6 +166,8 @@ const Index = () => {
         listData={listData}
         pageSize={pagesObj}
         onRefresh={getPrimerList}
+        requestParams={requestParams}
+        setRequestParams={setRequestParams}
         paginationPosition={"bottom"}
         dataSource={dataSource}
         onParamsChange={tableChange}
