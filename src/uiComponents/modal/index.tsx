@@ -12,7 +12,7 @@ const BaseModal: React.FC<BaseModalProps> = (props) => {
 
   return (
     <Modal
-      destroyOnClose={true}
+      destroyOnHidden={true}
       title={
         <div className={style.modalTitle}>
           {titleIcon && (
