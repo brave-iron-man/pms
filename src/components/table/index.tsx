@@ -1,20 +1,27 @@
 import { Table, TableProps, Tooltip, Modal, Checkbox } from 'antd';
-import { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import FilterTitle from './filterTitle';
 import { BaseIcon } from '@/uiComponents';
 import Tags, { TagItem } from './tags';
 import style from './index.module.scss';
 
 interface BaseTableProps<T = any> extends TableProps<T> {
+    columns: any[];
     paginationPosition?: 'default' | 'bottom';
     pageSize?: PageSizeType;
     listData?: TableListType;
     children?: React.ReactNode;
     onDownload?: () => void;
     onRefresh?: () => void;
-    onParamsChange?: (params: any, pageObj?: PageSizeType) => void;
+    requestParams: ObjType;
+    setRequestParams: (data: ObjType) => void;
+    onParamsChange?: (pageObj?: PageSizeType) => void;
 }
 
+interface ColumnsConfigType {
+    all: any[];
+    visible: any[];
+}
 const Index: React.FC<BaseTableProps> = (props) => {
     const {
         columns = [],
@@ -25,47 +32,45 @@ const Index: React.FC<BaseTableProps> = (props) => {
         onChange,
         listData,
         pageSize,
+        requestParams,
+        setRequestParams,
         paginationPosition = 'default',
         onParamsChange,
         ...rest
     } = props;
 
     const [tagsDataSource, setTagsDataSource] = useState<TagItem[]>([]);
-    const [requestParam, setRequestParam] = useState<ObjType>({});
     const [columnModal, setColumnModal] = useState<boolean>(false);
     const [columnOption, setColumnOption] = useState<OptionsType[]>([]);
     const [columnValue, setColumnValue] = useState<string[]>([]);
-    const [columnData, setColumnData] = useState<any[]>([]);
-    const [showColumn, setShowColumn] = useState<any[]>([]);
+    const [targetFilter, setTargetFilter] = useState<TagItem>();
+    const [sortField, setSortField] = useState<ObjType>();
+    const [columnsConfig, setColumnsConfig] = useState<ColumnsConfigType>({
+        all: [],
+        visible: [],
+    });
 
     const handleFilter = useCallback(
         (params: ObjType, currentData: TagItem) => {
-            requestParam[currentData.tableName] = {
-                ...requestParam[currentData.tableName],
+            requestParams[currentData.tableName] = {
+                ...requestParams[currentData.tableName],
                 [currentData.fieldName]: params[currentData.tableName][currentData.fieldName],
             };
-            setRequestParam({ ...requestParam });
-            const idx = tagsDataSource.findIndex((item: TagItem) => item.fieldName === currentData.fieldName);
-            if (idx === -1) {
-                tagsDataSource.push(currentData);
-            } else {
-                tagsDataSource[idx] = currentData;
-            }
-            setTagsDataSource([...tagsDataSource]);
-            onParamsChange?.(requestParam);
+            setRequestParams({ ...requestParams });
+            setTargetFilter(currentData);
         },
-        [requestParam, tagsDataSource]
+        [requestParams, tagsDataSource]
     );
 
     const deleteTag = useCallback(
         (tag: TagItem) => {
             const newData = tagsDataSource.filter((item: TagItem) => item.fieldName !== tag.fieldName);
-            requestParam[tag.tableName][tag.fieldName] = undefined;
-            setRequestParam({ ...requestParam });
-            onParamsChange?.(requestParam);
+            requestParams[tag.tableName][tag.fieldName] = undefined;
+            setTargetFilter(undefined);
+            setRequestParams({ ...requestParams });
             setTagsDataSource([...newData]);
         },
-        [requestParam, tagsDataSource]
+        [requestParams, tagsDataSource]
     );
 
     const tableChange: TableProps<any>['onChange'] = (pagination, filters, sorter: any) => {
@@ -78,107 +83,115 @@ const Index: React.FC<BaseTableProps> = (props) => {
             },
         } as const;
 
-        const tableName = sorter?.column?.title?.props?.tableName;
-        let resultParams: ObjType = {};
+        let newRequestParams: ObjType = { ...requestParams };
 
         if (sorter?.field && sorter?.order && sortMap[sorter.order]) {
-            requestParam[tableName] = requestParam[tableName]
-                ? requestParam[tableName]
-                : {
-                      [tableName]: {},
-                  };
+            const tableName = sorter?.column?.title?.props?.tableName;
 
-            resultParams = {
-                ...requestParam,
+            setSortField({
+                tableName,
+                fieldName: sorter.field,
+            });
+
+            requestParams[tableName] = requestParams[tableName] || {
+                [tableName]: {},
+            };
+
+            newRequestParams = {
+                ...requestParams,
                 [tableName]: {
                     [sorter.field]: {
-                        ...requestParam[tableName][sorter.field],
+                        ...requestParams[tableName][sorter.field],
                         ...sortMap[sorter.order],
                     },
                 },
             };
-            setRequestParam(resultParams);
-        } else {
-            for (const k in requestParam) {
-                for (const j in requestParam[k]) {
-                    if (j === sorter.field) {
-                        delete requestParam[k][sorter.field].order_type;
-                    }
-                }
-            }
-            resultParams = { ...requestParam };
-            setRequestParam(resultParams);
+        } else if (sortField?.tableName && sortField?.fieldName) {
+            const { tableName, fieldName } = sortField;
+            delete requestParams[tableName][fieldName].order_type;
         }
-        onParamsChange?.(resultParams, {
+        setRequestParams(newRequestParams);
+        onParamsChange?.({
             page: pagination.current,
             size: pagination.pageSize,
         });
     };
 
-    const checkboxChange = (checkedValues: string[]) => {
+    const checkboxChange = useCallback((checkedValues: string[]) => {
         setColumnValue(checkedValues);
-    };
+    }, []);
 
-    const initColumn = () => {
-        const newColumn = columns?.map((item: any) => {
-            item.sorter = true;
-            if (!item.props) return item;
+    const initColumns = useCallback(() => {
+        const serialColumn = {
+            title: '序号',
+            fixed: 'left',
+            width: 50,
+            render: (_: number, __: any, index: number) => pageSize?.size! * (pageSize?.page! - 1) + index + 1,
+        };
 
-            const { dataIndex, title, props, ...rest } = item;
+        const processedColumns = columns.map((item) => {
+            if (!item.props) return { ...item, sorter: !!item.props };
+
             return {
-                ...rest,
-                dataIndex,
-                key: dataIndex,
+                ...item,
+                sorter: !!item.props,
+                key: item.dataIndex,
                 title: (
                     <FilterTitle
-                        filterKey={dataIndex}
-                        filterValue={requestParam[props?.tableName]?.[dataIndex]}
-                        title={title}
+                        filterKey={item.dataIndex}
+                        filterValue={requestParams[item.props?.tableName]?.[item.dataIndex]}
+                        title={item.title}
                         onFilter={handleFilter}
-                        {...props}
+                        {...item.props}
                     />
                 ),
             };
         });
-        newColumn.unshift({
-            title: '序号',
-            fixed: 'left',
-            width: 50,
-            render: (_: number, record: any, index: number) => pageSize?.size! * (pageSize?.page! - 1) + index + 1,
+
+        const allColumns = [serialColumn, ...processedColumns];
+        setColumnsConfig({
+            all: allColumns,
+            visible: allColumns,
         });
-        setColumnData(newColumn || []);
-        setShowColumn(newColumn || []);
-    };
+    }, [columns, pageSize, requestParams]);
 
     useEffect(() => {
-        initColumn();
-    }, [columns, handleFilter, requestParam, pageSize]);
+        initColumns();
+    }, [columns, handleFilter, requestParams, pageSize]);
+
+    const updateVisibleColumns = useCallback(() => {
+        setColumnsConfig((prev) => ({
+            ...prev,
+            visible: prev.all.filter((item) => columnValue.includes(item.dataIndex) || item.fixed),
+        }));
+        setColumnModal(false);
+    }, [columnValue]);
 
     useEffect(() => {
         if (columnModal) {
-            try {
-                const options: OptionsType[] = [];
-                columns.forEach((item: any) => {
-                    if (item.dataIndex) {
-                        options.push({
-                            label: item.title,
-                            value: item.dataIndex,
-                        });
-                    }
-                });
-                setColumnOption(options);
-                setColumnValue(showColumn.map((item) => item.dataIndex));
-            } catch (error) {
-                console.log(error);
-            }
+            setColumnValue(columnsConfig.visible.map((item) => item.dataIndex).filter(Boolean));
+            const options: OptionsType[] = columns.map((item) => ({
+                value: item.dataIndex,
+                label: item.title,
+            }));
+            setColumnOption(options);
         }
     }, [columnModal, columns]);
 
-    const updateColumn = () => {
-        const newColumn = columnData.filter((item) => columnValue?.includes(item.dataIndex));
-        setShowColumn(newColumn);
-        setColumnModal(false);
-    };
+    useEffect(() => {
+        if (targetFilter) {
+            setTagsDataSource((preTagsDataSource) => {
+                const result: TagItem[] = [];
+                const idx = preTagsDataSource.findIndex((item: TagItem) => item.fieldName === targetFilter.fieldName);
+                if (idx === -1) {
+                    result.push(targetFilter);
+                } else {
+                    result[idx] = targetFilter;
+                }
+                return [...result];
+            });
+        }
+    }, [targetFilter, requestParams]);
 
     return (
         <div className={style.baseTable}>
@@ -224,34 +237,33 @@ const Index: React.FC<BaseTableProps> = (props) => {
             <Tags tagData={tagsDataSource} deleteTag={deleteTag} />
             <Table
                 dataSource={dataSource}
-                columns={showColumn}
+                columns={columnsConfig.visible}
                 onChange={tableChange}
+                className={style.virtualTable}
                 rowKey={rest.rowKey || 'id'}
-                pagination={
-                    pageSize && {
-                        total: listData?.total_size,
-                        showTotal: (total) => `共 ${total} 条`,
-                        showQuickJumper: true,
-                        showSizeChanger: true,
-                        pageSizeOptions: ['100', '200', '500', '1000'],
-                        pageSize: pageSize?.size,
-                        current: pageSize?.page,
-                        style:
-                            paginationPosition === 'bottom'
-                                ? {
-                                      position: 'fixed',
-                                      right: '50px',
-                                      bottom: '0',
-                                  }
-                                : {},
-                    }
-                }
+                pagination={{
+                    total: listData?.total_size,
+                    showTotal: (total) => `共 ${total} 条`,
+                    showQuickJumper: true,
+                    showSizeChanger: true,
+                    pageSizeOptions: ['100', '200', '500', '1000'],
+                    pageSize: pageSize?.size,
+                    current: pageSize?.page,
+                    style:
+                        paginationPosition === 'bottom'
+                            ? {
+                                  position: 'fixed',
+                                  right: '50px',
+                                  bottom: '0',
+                              }
+                            : {},
+                }}
                 {...rest}
             />
             <Modal
                 title={'自定义显示列项'}
                 open={columnModal}
-                onOk={updateColumn}
+                onOk={updateVisibleColumns}
                 onCancel={() => setColumnModal(false)}
             >
                 <div className={style.wraper}>

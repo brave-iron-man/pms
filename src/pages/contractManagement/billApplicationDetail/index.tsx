@@ -4,6 +4,7 @@ import { BaseButton } from "@/uiComponents";
 import SubTitle from "@/components/subTitle";
 import BasicForm from "./basicForm";
 import ContractList from "./contractList";
+import InvoiceVerification from "./invoiceVerification";
 
 const Index = () => {
   return (
@@ -29,6 +30,10 @@ const Index = () => {
       <BasicForm />
       <SubTitle title={"合同列表"} />
       <ContractList />
+      <SubTitle title={"发票核销列表"} />
+      <InvoiceVerification />
+      <SubTitle title={"合同开题列表"} />
+      <InvoiceVerification />
     </div>
   );
 };

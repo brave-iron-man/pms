@@ -51,7 +51,7 @@ const BaseButton: React.FC<BaseButtonProps> = (props) => {
     <Button
       className={cn(className, type ? `ant-btn-${type}` : "")}
       icon={
-        iconType !== "antd" ? (
+        iconType !== "antd" && icon ? (
           <BaseIcon
             type={iconType}
             icon={icon as string}
