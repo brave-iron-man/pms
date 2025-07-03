@@ -107,7 +107,7 @@ const Index = () => {
 
     return (
         <div className={'enterTabs'}>
-            <Tabs destroyInactiveTabPane={true} activeKey={activeKey} items={items} onChange={tabChange} />
+            <Tabs destroyOnHidden={true} activeKey={activeKey} items={items} onChange={tabChange} />
         </div>
     );
 };

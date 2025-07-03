@@ -30,6 +30,8 @@ const Index = () => {
                 dataSource={dataSource}
                 //   onParamsChange={tableChange}
                 scroll={{ x: 1800 }}
+                requestParams={{}}
+                setRequestParams={() => {}}
             >
                 <Button />
             </Table>

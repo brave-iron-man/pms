@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { message } from 'antd';
-import { BaseButton, Modal } from '@/uiComponents';
+import { BaseButton, BaseModal } from '@/uiComponents';
 import { ButtonType } from '@/uiComponents/button';
 
 const marginRight = { marginRight: 16 };
@@ -27,7 +27,7 @@ const Index = ({ type = 'primary', text, title, icon, selectedRowKeys, content, 
             <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
                 {text}
             </BaseButton>
-            <Modal
+            <BaseModal
                 open={open}
                 title={title}
                 titleIcon={icon}
@@ -38,7 +38,7 @@ const Index = ({ type = 'primary', text, title, icon, selectedRowKeys, content, 
                 }}
             >
                 {content}
-            </Modal>
+            </BaseModal>
         </Fragment>
     );
 };

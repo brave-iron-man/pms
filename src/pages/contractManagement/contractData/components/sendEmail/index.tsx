@@ -15,7 +15,7 @@ const Index = () => {
                 okText="发送邮件"
                 open={open}
                 closeIcon={false}
-                destroyOnClose={true}
+                destroyOnHidden={true}
                 // title={<Title />}
             >
                 <Form form={form} colon={false}>

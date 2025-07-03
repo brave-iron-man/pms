@@ -1,7 +1,7 @@
-import React from "react";
-import { Drawer, DrawerProps, Button } from "antd";
-import { CloseOutlined } from "@ant-design/icons";
-import style from "./index.module.scss";
+import React from 'react';
+import { Drawer, DrawerProps, Button } from 'antd';
+import { CloseOutlined } from '@ant-design/icons';
+import style from './index.module.scss';
 
 interface BaseDrawerProps extends DrawerProps {
     cancelText?: string;
@@ -11,19 +11,19 @@ interface BaseDrawerProps extends DrawerProps {
 
 const BaseDrawer: React.FC<BaseDrawerProps> = (props) => {
     const {
-        destroyOnClose = true,
+        destroyOnHidden = true,
         title,
         footer,
         onClose,
         children,
-        cancelText = "取消",
-        okText = "确认",
+        cancelText = '取消',
+        okText = '确认',
         onOk,
         ...rest
     } = props;
     return (
         <Drawer
-            destroyOnClose={destroyOnClose}
+            destroyOnHidden={destroyOnHidden}
             title={
                 <div className={style.drawerTitle}>
                     <span>{title}</span>

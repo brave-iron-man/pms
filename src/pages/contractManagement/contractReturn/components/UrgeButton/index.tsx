@@ -1,10 +1,10 @@
 import React, { Fragment, useState } from 'react';
 import { message } from 'antd';
-import { Modal, BaseButton } from '@/uiComponents';
+import { BaseModal, BaseButton } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
-import { column } from '@/pages/contractManagement/contractReturn/data';
+import { columns } from '@/pages/contractManagement/contractReturn/data';
 
 interface IProps {
     selectedKeys: React.Key[];
@@ -27,7 +27,7 @@ const Index = ({ selectedKeys }: IProps) => {
             <BaseButton type="cancel" style={{ marginRight: 16 }} onClick={onChange}>
                 合同催返
             </BaseButton>
-            <Modal
+            <BaseModal
                 title="合同催返操作"
                 open={open}
                 width={1200}
@@ -37,7 +37,7 @@ const Index = ({ selectedKeys }: IProps) => {
             >
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={column}
+                    columns={columns}
                     loading={loading}
                     listData={listData}
                     pagination={false}
@@ -45,8 +45,10 @@ const Index = ({ selectedKeys }: IProps) => {
 
                     //   onParamsChange={tableChange}
                     scroll={{ x: 1800 }}
+                    requestParams={{}}
+                    setRequestParams={() => {}}
                 />
-            </Modal>
+            </BaseModal>
         </Fragment>
     );
 };

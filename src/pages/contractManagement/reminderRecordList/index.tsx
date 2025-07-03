@@ -32,6 +32,8 @@ const Index = () => {
                 dataSource={dataSource}
                 //   onParamsChange={tableChange}
                 scroll={{ x: 1800 }}
+                requestParams={{}}
+                setRequestParams={() => {}}
             >
                 <BaseButton type="cancel" iconType="symbol" icon="icon-primer">
                     生成对账单

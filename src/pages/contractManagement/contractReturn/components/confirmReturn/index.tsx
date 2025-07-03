@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { Form, DatePicker, Input, message } from 'antd';
 import dayjs from 'dayjs';
-import { Modal, BaseButton } from '@/uiComponents';
+import { BaseModal, BaseButton } from '@/uiComponents';
 import Testers from '@/components/testers';
 
 type List = {
@@ -41,7 +41,7 @@ const Index = ({ selectedRowKeys, list }: Props) => {
             <BaseButton type="cancel" onClick={showModal} style={{ marginRight: 16 }}>
                 确认返还
             </BaseButton>
-            <Modal
+            <BaseModal
                 title="确认返还操作"
                 titleIcon="icon-freeze"
                 width={500}
@@ -68,7 +68,7 @@ const Index = ({ selectedRowKeys, list }: Props) => {
                         <Input.TextArea placeholder="请输入备注" />
                     </Form.Item>
                 </Form>
-            </Modal>
+            </BaseModal>
         </Fragment>
     );
 };

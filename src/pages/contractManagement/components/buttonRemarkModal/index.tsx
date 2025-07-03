@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from 'react';
 import { message, Input, Form } from 'antd';
-import { BaseButton, Modal } from '@/uiComponents';
+import { BaseButton, BaseModal } from '@/uiComponents';
 import { ButtonType } from '@/uiComponents/button';
 
 const marginRight = { marginRight: 16 };
@@ -36,7 +36,7 @@ const Index = ({ type = 'primary', text, title, icon, required = false, selected
             <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
                 {text}
             </BaseButton>
-            <Modal open={open} title={title} titleIcon={icon} onCancel={() => setOpen(false)} onOk={handleOk}>
+            <BaseModal open={open} title={title} titleIcon={icon} onCancel={() => setOpen(false)} onOk={handleOk}>
                 <div>{content}</div>
                 <Form form={form}>
                     <Form.Item
@@ -52,7 +52,7 @@ const Index = ({ type = 'primary', text, title, icon, required = false, selected
                         <Input.TextArea style={{ width: '100%' }} placeholder="请输入备注" />
                     </Form.Item>
                 </Form>
-            </Modal>
+            </BaseModal>
         </Fragment>
     );
 };
