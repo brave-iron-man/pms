@@ -13,12 +13,16 @@ type ImageElement = SlateElement & {
 };
 
 interface IEditorProps {
+    form?: any;
+    formKey?: string;
     defaultHtml?: string;
     placeholder?: string;
     editorConfig?: Partial<IEditorConfig>;
 }
 
 const MyEditor = ({
+    form,
+    formKey = 'editor',
     defaultHtml = '',
     placeholder = '请输入内容',
     editorConfig = {
@@ -67,6 +71,15 @@ const MyEditor = ({
         checkLink: customCheckLinkFn,
     };
 
+    const onChange = (editor: IDomEditor) => {
+        const value = editor.isEmpty() ? '' : editor.getHtml();
+        setHtml(value);
+        form?.setFieldValue({
+            ...form.getFieldsValue(),
+            [formKey]: value,
+        });
+    };
+
     useEffect(() => {
         return () => {
             if (editor == null) return;
@@ -95,7 +108,7 @@ const MyEditor = ({
                     value={html}
                     onCreated={setEditor}
                     defaultConfig={editorConfig}
-                    onChange={(editor: IDomEditor) => setHtml(editor.isEmpty() ? '' : editor.getHtml())}
+                    onChange={onChange}
                     style={{ height: '500px', overflowY: 'hidden' }}
                 />
             </div>
