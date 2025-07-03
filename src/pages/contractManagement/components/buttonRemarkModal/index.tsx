@@ -1,0 +1,59 @@
+import React, { Fragment, useState } from 'react';
+import { message, Input, Form } from 'antd';
+import { BaseButton, Modal } from '@/uiComponents';
+import { ButtonType } from '@/uiComponents/button';
+
+const marginRight = { marginRight: 16 };
+interface Props {
+    type: ButtonType;
+    text: string;
+    title: string;
+    icon: string;
+    content: string;
+    required?: boolean;
+    selectedRowKeys: React.Key[];
+    list: (value?: string) => void;
+}
+const Index = ({ type = 'primary', text, title, icon, required = false, selectedRowKeys, content, list }: Props) => {
+    const [form] = Form.useForm();
+    const [open, setOpen] = useState<boolean>(false);
+    const onChnage = () => {
+        // if (!selectedRowKeys.length) {
+        //     message.warning('请选择操作内容！');
+        //     return;
+        // }
+        setOpen(true);
+    };
+
+    const handleOk = () => {
+        form.validateFields().then(({ remark }: any) => {
+            setOpen(false);
+            list(remark);
+        });
+    };
+    return (
+        <Fragment>
+            <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
+                {text}
+            </BaseButton>
+            <Modal open={open} title={title} titleIcon={icon} onCancel={() => setOpen(false)} onOk={handleOk}>
+                <div>{content}</div>
+                <Form form={form}>
+                    <Form.Item
+                        label="备注"
+                        name="remark"
+                        rules={[
+                            {
+                                required,
+                                message: '请输入备注!',
+                            },
+                        ]}
+                    >
+                        <Input.TextArea style={{ width: '100%' }} placeholder="请输入备注" />
+                    </Form.Item>
+                </Form>
+            </Modal>
+        </Fragment>
+    );
+};
+export default Index;

@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { BaseButton, BaseTabs } from '@/uiComponents';
-import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import Button from './components/buttons';
 import { useLoading } from '@/hooks';
 import { tabsStore } from '@/stores';
-import { column } from './data';
-
+import request, { apiMap } from '@/server';
+import { columns } from './data';
 const Index = () => {
     const { addTabKeys } = tabsStore;
     const [activeKey, setActiveKey] = useState<string>('1');
@@ -22,7 +21,7 @@ const Index = () => {
         <div className="global-reset-container">
             <Table
                 style={{ marginTop: '20px' }}
-                columns={column}
+                columns={columns}
                 loading={loading}
                 listData={listData}
                 pageSize={pagesObj}

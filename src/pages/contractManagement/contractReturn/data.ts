@@ -1,8 +1,7 @@
-export const column: any = [
+export const columns: any = [
     {
         title: '合同编号',
         dataIndex: 'primers_code',
-        sorter: true,
         width: 150,
         props: {
             tableName: 'b_bindex',
@@ -12,7 +11,6 @@ export const column: any = [
     {
         title: '合同生效日期',
         dataIndex: 'inventory_status',
-        sorter: true,
         width: 180,
         props: {
             tableName: 'b_bindex',
@@ -22,7 +20,6 @@ export const column: any = [
     {
         title: '合同状态',
         dataIndex: 'gene_name',
-        sorter: true,
         width: 120,
         render: (data: ObjType) => data?.label || '-',
         props: {
@@ -38,7 +35,6 @@ export const column: any = [
     {
         title: '返还状态',
         dataIndex: 'primers_type',
-        sorter: true,
         width: 120,
         render: (data: ObjType) => data?.label || '-',
         props: {
@@ -54,7 +50,6 @@ export const column: any = [
     {
         title: '合同签署方式',
         dataIndex: 'primers_name',
-        sorter: true,
         width: 180,
         props: {
             tableName: 'l_genetask',
@@ -64,7 +59,6 @@ export const column: any = [
     {
         title: '合同名称',
         dataIndex: 'primers_sequence',
-        sorter: true,
         width: 150,
         props: {
             tableName: 'l_genetask',
@@ -74,7 +68,6 @@ export const column: any = [
     {
         title: '客户单位',
         dataIndex: 'fragment_length',
-        sorter: true,
         width: 200,
         props: {
             tableName: 'l_genetask',
@@ -84,7 +77,6 @@ export const column: any = [
     {
         title: '课题组',
         dataIndex: 'storage_code',
-        sorter: true,
         width: 150,
         props: {
             tableName: 'l_sampleorder',
@@ -94,7 +86,6 @@ export const column: any = [
     {
         title: '客户姓名',
         dataIndex: 'customer_name',
-        sorter: true,
         width: 120,
         props: {
             tableName: 'l_sampleorder',
@@ -104,7 +95,6 @@ export const column: any = [
     {
         title: '合同创建人',
         dataIndex: 'base_num',
-        sorter: true,
         width: 120,
         props: {
             tableName: 'l_sampleorder',
@@ -114,7 +104,6 @@ export const column: any = [
     {
         title: '乙方联系人',
         dataIndex: 'purification_method',
-        sorter: true,
         width: 120,
         props: {
             tableName: 'l_sampleorder',
@@ -124,7 +113,6 @@ export const column: any = [
     {
         title: '是否邮寄',
         dataIndex: 'od_tube',
-        sorter: true,
         width: 120,
         props: {
             tableName: 'l_sampleorder',
@@ -143,7 +131,6 @@ export const column: any = [
     {
         title: '邮寄日期',
         dataIndex: 'split_tube_num',
-        sorter: true,
         width: 180,
         props: {
             tableName: 'l_sampleorder',
@@ -153,7 +140,6 @@ export const column: any = [
     {
         title: '摧返次数',
         dataIndex: 'embellish_5',
-        sorter: true,
         width: 120,
         props: {
             tableName: 'l_sampleorder',
@@ -164,7 +150,6 @@ export const column: any = [
     {
         title: '摧返时间',
         dataIndex: 'embellish_3',
-        sorter: true,
         width: 180,
         props: {
             tableName: 'l_sampleorder',
@@ -174,7 +159,6 @@ export const column: any = [
     {
         title: '操作人员',
         dataIndex: 'embellish_mid',
-        sorter: true,
         width: 120,
         props: {
             tableName: 'l_sampleorder',
@@ -184,7 +168,6 @@ export const column: any = [
     {
         title: '备注',
         dataIndex: 'remark',
-        sorter: true,
         width: 200,
         props: {
             tableName: 'l_sampleorder',
@@ -194,7 +177,6 @@ export const column: any = [
     {
         title: '操作时间',
         dataIndex: 'remark',
-        sorter: true,
         width: 200,
         props: {
             tableName: 'l_sampleorder',
