@@ -3,10 +3,15 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
+import { contractManageStore, tabsStore } from "@/stores";
 import SubmitModalButton from "./submitModalButton";
-import { column } from "./data";
+import { observer } from "mobx-react-lite";
+import { columns } from "./data";
+import { message } from "antd";
 
 const Index = () => {
+  const { setBillApplicationDetail } = contractManageStore;
+  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -24,11 +29,10 @@ const Index = () => {
     if (pagesObj) {
       setPagesObj(pagesObj);
     }
-    // console.log(params);
-    // setRequestParams(params);
   }, []);
 
-  const getPrimerList = useCallback(async () => {
+  // 待申请列表
+  const getWaitApplyList = useCallback(async () => {
     try {
       const res = await request.post(apiMap.getContractInfoList, {
         page: pagesObj.page,
@@ -70,15 +74,114 @@ const Index = () => {
     }
   }, [pagesObj, requestParams]);
 
+  // 待提交列表
+  const getWaitSubmitList = useCallback(async () => {
+    try {
+      const res = await request.post(apiMap.getStatementInfoList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      const { status, data } = res;
+      if (status.value === 200) {
+        setListData(data);
+        const dataArr: ObjType[] = data.result.map((item: any) => {
+          return {
+            ...item.p_statement,
+            operate_remark: item.pl_operaterecord.operate_remark,
+            operate_time: item.pl_operaterecord.operate_time,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+          };
+        });
+        setDataSource(dataArr);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }, [pagesObj, requestParams]);
+
+  // 已发送列表
+  const getSendList = useCallback(async () => {
+    try {
+      const res = await request.post(apiMap.getStatementSendInfoList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      const { status, data } = res;
+      if (status.value === 200) {
+        setListData(data);
+        const dataArr: ObjType[] = data.result.map((item: ObjType) => {
+          return item.p_statereportrecord;
+        });
+        setDataSource(dataArr);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }, [pagesObj, requestParams]);
+
   const tabChange = useCallback((key: string) => {
     setActiveKey(key);
     setRequestParams({});
     setSelectedRowKeys([]);
+    setPagesObj({
+      page: 1,
+      size: 100,
+    });
+
+    const submitStatus = {
+      p_statement: {
+        process_state: {
+          values: key === "2" ? [0] : [1],
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+      pl_operaterecord: {
+        tab_status: {
+          value: key === "2" ? -1 : 0,
+          is_null: -1,
+          is_precision: 1,
+        },
+        operate_type: {
+          value: 1010,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+    };
+
+    const PARAM_MAP: Record<string, ObjType> = {
+      "1": {
+        m_contract: {},
+      },
+      "2": submitStatus,
+      "3": submitStatus,
+      "4": {
+        p_statereportrecord: {},
+      },
+    };
+
+    if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
   }, []);
 
   const onSelectChange = useCallback((selectedRowKeys: any) => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
+
+  const createBillApply = useCallback(() => {
+    if (selectedRowKeys.length < 1) {
+      message.warning("请选择要生成对账单的申请单");
+      return;
+    }
+    setBillApplicationDetail({
+      ids: selectedRowKeys,
+    });
+    setTimeout(() => {
+      addTabKeys("billApplicationDetail");
+    });
+  }, [selectedRowKeys]);
 
   const tabItems = useMemo(() => {
     return [
@@ -88,11 +191,11 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={column}
+            columns={columns("1")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getPrimerList}
+            onRefresh={getWaitApplyList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -106,6 +209,7 @@ const Index = () => {
           >
             <BaseButton
               type="cancel"
+              onClick={createBillApply}
               icon="icon-primer"
             >
               生成对账单
@@ -119,11 +223,11 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={column}
+            columns={columns("2")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getPrimerList}
+            onRefresh={getWaitSubmitList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -151,13 +255,13 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={column}
+            columns={columns("3")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
-            onRefresh={getPrimerList}
+            onRefresh={getWaitSubmitList}
             paginationPosition={"bottom"}
             dataSource={dataSource}
             rowSelection={{
@@ -203,13 +307,13 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={column}
+            columns={columns("4")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
-            onRefresh={getPrimerList}
+            onRefresh={getSendList}
             paginationPosition={"bottom"}
             dataSource={dataSource}
             rowSelection={{
@@ -231,17 +335,29 @@ const Index = () => {
     ];
   }, [
     dataSource,
-    column,
+    columns,
     loading,
     tableChange,
-    getPrimerList,
+    getWaitApplyList,
     selectedRowKeys,
     pagesObj,
     listData,
   ]);
 
+  const getTableList = () => {
+    const DATA_MAP: Record<string, () => Promise<void>> = {
+      "1": getWaitApplyList,
+      "2": getWaitSubmitList,
+      "3": getWaitSubmitList,
+      "4": getSendList,
+    };
+    if (DATA_MAP[activeKey]) {
+      withLoading(DATA_MAP[activeKey]());
+    }
+  };
+
   useEffect(() => {
-    withLoading(getPrimerList());
+    getTableList();
   }, [pagesObj, requestParams]);
 
   return (
@@ -255,4 +371,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default observer(Index);

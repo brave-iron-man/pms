@@ -12,6 +12,7 @@ interface ReturnProps {
     selectedRowKeys: React.Key[];
     list: () => void;
 }
+// 待返还按钮
 const ReturnButton = ({ selectedRowKeys, list }: ReturnProps) => {
     const { addTabKeys } = tabsStore;
     const { setContractReturn } = contractReturnStore;
@@ -27,15 +28,16 @@ const ReturnButton = ({ selectedRowKeys, list }: ReturnProps) => {
         <Fragment>
             <ConfirmReturn selectedRowKeys={[]} list={() => {}} />
             <ButtonRemarkModal
-                type="cancel"
+                type="success"
                 text="无需返还"
                 title="确定合同无需返还"
-                icon="icon-file"
+                icon="icon-no_return"
+                titleIcon="icon-green_no_return"
                 selectedRowKeys={selectedRowKeys}
                 list={list}
             />
             <UrgeButton selectedKeys={selectedRowKeys} />
-            <BaseButton type="cancel" onClick={onChange}>
+            <BaseButton type="success" icon="icon-check_records" onClick={onChange}>
                 查看催返记录表
             </BaseButton>
         </Fragment>
@@ -55,7 +57,8 @@ const Index = ({ activeKey, selectedRowKeys, list }: Props) => {
             type="danger"
             text="退回"
             title="退回操作"
-            icon="icon-freeze"
+            icon="icon-statement_recall"
+            titleIcon="icon-red_statement_recall"
             content="确定退回吗？"
             selectedRowKeys={selectedRowKeys}
             list={list}

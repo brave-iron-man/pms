@@ -9,6 +9,7 @@ interface Props {
     text: string;
     title: string;
     icon: string;
+    titleIcon?: string;
     required?: boolean;
     layout?: 'horizontal' | 'vertical' | 'inline';
     selectedRowKeys: React.Key[];
@@ -20,6 +21,7 @@ const Index = ({
     text,
     title,
     icon,
+    titleIcon,
     required = false,
     selectedRowKeys,
     list,
@@ -45,7 +47,13 @@ const Index = ({
             <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
                 {text}
             </BaseButton>
-            <BaseModal open={open} title={title} titleIcon={icon} onCancel={() => setOpen(false)} onOk={handleOk}>
+            <BaseModal
+                open={open}
+                title={title}
+                titleIcon={titleIcon || icon}
+                onCancel={() => setOpen(false)}
+                onOk={handleOk}
+            >
                 <Form form={form} layout={layout}>
                     <Form.Item
                         label="备注"

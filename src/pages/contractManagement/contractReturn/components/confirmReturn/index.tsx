@@ -38,12 +38,12 @@ const Index = ({ selectedRowKeys, list }: Props) => {
     };
     return (
         <Fragment>
-            <BaseButton type="cancel" onClick={showModal} style={{ marginRight: 16 }}>
+            <BaseButton type="cancel" onClick={showModal} icon="icon-confirm_return" style={{ marginRight: 16 }}>
                 确认返还
             </BaseButton>
             <BaseModal
                 title="确认返还操作"
-                titleIcon="icon-freeze"
+                titleIcon="icon-back"
                 width={500}
                 open={open}
                 onOk={handleOk}

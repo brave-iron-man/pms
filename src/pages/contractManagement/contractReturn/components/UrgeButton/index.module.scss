@@ -1,0 +1,43 @@
+.title {
+    margin-bottom: 12px;
+    font-family: PingFangSC-Regular;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.textarea {
+    display: inline-flex;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    min-width: 320px;
+    min-height: 36px;
+    padding: 6px 6px 0 6px;
+    border: 1px solid #D9D9D9;
+    border-radius: 4px;
+}
+
+.tag {
+    display: flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 6px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    background: #F0F0F0;
+    border-radius: 2px;
+}
+
+.name {
+    margin-right: 8px;
+    font-size: 14px;
+    font-family: PingFangSC-Regular;
+    color: rgba(0, 0, 0, 0.8);
+}
+
+.icon {
+    color: #848484;
+    cursor: pointer;
+
+    &:hover {
+        color: #409EFF;
+    }
+}

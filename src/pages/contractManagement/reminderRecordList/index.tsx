@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { BaseButton, BaseTabs } from '@/uiComponents';
-import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import { tabsStore } from '@/stores';
 import { contractReturnStore } from '@/stores';
+import request, { apiMap } from '@/server';
 import { columns } from './data';
 
 const Index = () => {
@@ -34,11 +33,7 @@ const Index = () => {
                 scroll={{ x: 1800 }}
                 requestParams={{}}
                 setRequestParams={() => {}}
-            >
-                <BaseButton type="cancel" iconType="symbol" icon="icon-primer">
-                    生成对账单
-                </BaseButton>
-            </Table>
+            />
         </div>
     );
 };

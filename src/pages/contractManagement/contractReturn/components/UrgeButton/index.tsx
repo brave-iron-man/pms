@@ -1,10 +1,12 @@
 import React, { Fragment, useState } from 'react';
 import { message } from 'antd';
+import { CloseOutlined } from '@ant-design/icons';
 import { BaseModal, BaseButton } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import { columns } from '@/pages/contractManagement/contractReturn/data';
+import styles from './index.module.scss';
 
 interface IProps {
     selectedKeys: React.Key[];
@@ -24,17 +26,24 @@ const Index = ({ selectedKeys }: IProps) => {
     const handleOk = () => {};
     return (
         <Fragment>
-            <BaseButton type="cancel" style={{ marginRight: 16 }} onClick={onChange}>
+            <BaseButton type="danger" icon="icon-urge_return" style={{ marginRight: 16 }} onClick={onChange}>
                 合同催返
             </BaseButton>
             <BaseModal
                 title="合同催返操作"
                 open={open}
                 width={1200}
-                titleIcon="icon-file"
+                titleIcon="icon-red_urge_return"
                 onOk={handleOk}
                 onCancel={() => setOpen(false)}
             >
+                <div className={styles.title}>乙方联系人</div>
+                <div className={styles.textarea}>
+                    <div className={styles.tag}>
+                        <div className={styles.name}>ddd</div>
+                        <CloseOutlined className={styles.icon} />
+                    </div>
+                </div>
                 <Table
                     style={{ marginTop: '20px' }}
                     columns={columns}
