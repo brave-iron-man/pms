@@ -1,4 +1,4 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, observable } from "mobx";
 import { makePersistable } from "mobx-persist-store";
 
 interface DetailDataType {
@@ -19,9 +19,9 @@ class ContractManageStore {
     });
   }
 
-  setBillApplicationDetail(data: DetailDataType) {
+  setBillApplicationDetail = (data: DetailDataType) => {
     this.billApplicationDetail = data;
-  }
+  };
 }
 
 const contractManageStore = new ContractManageStore();
