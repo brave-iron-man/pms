@@ -12,30 +12,47 @@ interface ListDataType {
 }
 interface IProps {
   listData: ListDataType;
-  setListData: (data: ListDataType) => void;
+  setResultList: (data: ListDataType) => void;
 }
 
 type ColumnTypes = Exclude<TableProps<ObjType>["columns"], undefined>;
 const Index: React.FC<IProps> = (props) => {
-  const { listData, setListData } = props;
+  const { listData, setResultList } = props;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
+  const [pagesObj, setPagesObj] = useState<PageSizeType>({
+    page: 1,
+    size: 10,
+  });
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const handleDelete = () => {
-    const newData = dataSource.filter(
-      (item) => !selectedRowKeys.includes(item.key)
+    const newContractList = dataSource.filter(
+      (item) => !selectedRowKeys.includes(item.id)
     );
-    setDataSource(newData);
+    const contractCodes = newContractList.map((item) => item.contractCode);
+    const newInvoiceList = listData.invoiceInfo.filter((item) =>
+      contractCodes.includes(item.contractCode)
+    );
+    const newProposalList = listData.proposalTaskInfo.filter((item) =>
+      contractCodes.includes(item.contractCode)
+    );
+    setDataSource(newContractList);
+    setResultList({
+      contractInfo: newContractList,
+      invoiceInfo: newInvoiceList,
+      proposalTaskInfo: newProposalList,
+    });
   };
 
   const defaultColumns: (ColumnTypes[number] & {
     editable?: boolean;
-    dataIndex: string;
+    dataIndex?: string;
   })[] = [
-    // {
-    //   title: "序号",
-    //   dataIndex: "key",
-    //   width: 50,
-    // },
+    {
+      title: "序号",
+      width: 50,
+      render: (_: number, record: any, index: number) =>
+        pagesObj?.size! * (pagesObj?.page! - 1) + index + 1,
+    },
     {
       title: "合同编号",
       dataIndex: "contract_code",
@@ -44,17 +61,17 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "合同生效日期",
-      dataIndex: "contract_date",
+      dataIndex: "effective_date",
       editable: true,
     },
     {
       title: "合同服务内容",
-      dataIndex: "contract_content",
+      dataIndex: "service_content",
       editable: true,
     },
     {
       title: "客户单位",
-      dataIndex: "customer_unit",
+      dataIndex: "name_cn",
       editable: true,
     },
     {
@@ -64,12 +81,12 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "课题组负责人",
-      dataIndex: "project_group_leader",
+      dataIndex: "group_leader",
       editable: true,
     },
     {
       title: "客户姓名",
-      dataIndex: "customer_name",
+      dataIndex: "contact_name",
       editable: true,
     },
     {
@@ -79,12 +96,12 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "合同签约人",
-      dataIndex: "contract_signer",
+      dataIndex: "sign_username",
       editable: true,
     },
     {
       title: "乙方联系人",
-      dataIndex: "customer_contact_person",
+      dataIndex: "sale_man",
       editable: true,
     },
     {
@@ -99,93 +116,100 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "合同金额",
-      dataIndex: "contract_amount",
+      dataIndex: "total_amount",
       editable: true,
     },
     {
       title: "已开票金额",
-      dataIndex: "invoice_amount",
+      dataIndex: "invoiced_amount",
       editable: true,
     },
     {
-      title: "已首款金额",
-      dataIndex: "first_payment_amount",
+      title: "已收款金额",
+      dataIndex: "collected_amount",
       editable: true,
     },
     {
       title: "转出金额",
-      dataIndex: "transfer_amount",
+      dataIndex: "transfer_out_amount",
       editable: true,
     },
     {
       title: "转入金额",
-      dataIndex: "enter_amount",
+      dataIndex: "transfer_in_amount",
       editable: true,
     },
     {
       title: "总收款金额",
-      dataIndex: "total_receipt_amount",
+      dataIndex: "total_collected_amount",
       editable: true,
     },
     {
       title: "增值总金额",
-      dataIndex: "add_total_amount",
+      dataIndex: "increment_amount",
       editable: true,
     },
     {
       title: "已用增值金额",
-      dataIndex: "used_add_amount",
+      dataIndex: "incremented_amount",
       editable: true,
     },
     {
       title: "可用增值金额",
-      dataIndex: "used_add_amount",
+      dataIndex: "open_increment_amount",
       editable: true,
     },
     {
       title: "已开题金额",
-      dataIndex: "used_add_amount",
+      dataIndex: "proposed_amount",
       editable: true,
     },
     {
       title: "已结题金额",
-      dataIndex: "used_add_amount2",
+      dataIndex: "completed_amount",
       editable: true,
     },
     {
       title: "开票应收金额",
-      dataIndex: "invoice_should_amount",
+      dataIndex: "invoice_rec_amount",
       editable: true,
     },
     {
       title: "开题应收金额",
-      dataIndex: "invoice_should_amount",
+      dataIndex: "proposal_rec_amount",
       editable: true,
     },
     {
       title: "结题应收金额",
-      dataIndex: "invoice_should_amount",
+      dataIndex: "completed_rec_amount",
       editable: true,
     },
     {
       title: "预收款金额",
-      dataIndex: "pre_receipt_amount",
+      dataIndex: "pre_rec_amount",
       editable: true,
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "crm_remark",
       editable: true,
     },
   ];
 
+  const tableChange = (page: number, size: number) => {
+    setPagesObj({ page, size });
+  };
   const handleSave = (row: ObjType) => {
     const newData = [...dataSource];
-    const index = newData.findIndex((item) => row.key === item.key);
+    const index = newData.findIndex((item) => row.id === item.id);
     const item = newData[index];
     newData.splice(index, 1, {
       ...item,
       ...row,
+    });
+    setResultList({
+      ...listData,
+      contractInfo: newData,
     });
     setDataSource(newData);
   };
@@ -207,8 +231,7 @@ const Index: React.FC<IProps> = (props) => {
   });
 
   const tableSelect: TableRowSelection<ObjType>["onChange"] = (
-    newSelectedRowKeys,
-    selectedRows
+    newSelectedRowKeys
   ) => {
     setSelectedRowKeys(newSelectedRowKeys);
   };
@@ -216,6 +239,7 @@ const Index: React.FC<IProps> = (props) => {
   useEffect(() => {
     setDataSource(listData.contractInfo);
   }, [listData]);
+
   return (
     <div style={{ padding: "16px" }}>
       <BaseButton
@@ -242,6 +266,16 @@ const Index: React.FC<IProps> = (props) => {
           onChange: tableSelect,
         }}
         columns={columns as ColumnTypes}
+        pagination={{
+          total: dataSource.length,
+          showTotal: (total) => `共 ${total} 条`,
+          showSizeChanger: true,
+          showQuickJumper: true,
+          pageSizeOptions: ["10", "20", "50", "100"],
+          current: pagesObj.page,
+          pageSize: pagesObj.size,
+          onChange: tableChange,
+        }}
       />
     </div>
   );

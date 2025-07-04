@@ -1,8 +1,62 @@
-import React from "react";
-import { Form, Input, Button, Row, Col, Select, DatePicker } from "antd";
+import React, { useEffect } from "react";
+import { Form, Input, Row, Col, DatePicker, Select, FormInstance } from "antd";
+import request, { apiMap } from "@/server";
+import dayjs from "dayjs";
 
-const Index: React.FC = () => {
-  const [form] = Form.useForm();
+interface ListDataType {
+  invoiceInfo: ObjType[];
+  contractInfo: ObjType[];
+  proposalTaskInfo: ObjType[];
+}
+interface IProps {
+  form: FormInstance;
+  resultList: ListDataType;
+}
+
+const dimOptions = [
+  { value: "1", label: "合同生效日期" },
+  { value: "2", label: "开题日期" },
+  { value: "3", label: "结题日期" },
+  { value: "4", label: "送样日期" },
+];
+
+const Index: React.FC<IProps> = (props) => {
+  const { form, resultList } = props;
+  const getStatementCode = async () => {
+    try {
+      const { data, status } = await request.get(apiMap.getStatementCode);
+      if (status.value === 200) {
+        form.setFieldsValue({
+          statementCode: data.statementCode,
+          build_date: dayjs(new Date()),
+        });
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    getStatementCode();
+  }, []);
+
+  useEffect(() => {
+    const { totalContractMoney, totalInvoiceMoney } =
+      resultList.contractInfo.reduce(
+        (acc, item) => ({
+          totalContractMoney:
+            acc.totalContractMoney + (Number(item.total_amount) || 0),
+          totalInvoiceMoney:
+            acc.totalInvoiceMoney + (Number(item.invoice_rec_amount) || 0),
+        }),
+        { totalContractMoney: 0, totalInvoiceMoney: 0 }
+      );
+
+    form.setFieldsValue({
+      total_contract_money: totalContractMoney,
+      total_invoice_money: totalInvoiceMoney,
+    });
+  }, [resultList]);
 
   return (
     <Form
@@ -16,9 +70,12 @@ const Index: React.FC = () => {
         <Col span={5}>
           <Form.Item
             label="对账单编号"
-            name="bill_no"
+            name="statementCode"
           >
-            <Input placeholder="请输入对账单编号" />
+            <Input
+              placeholder="请输入对账单编号"
+              disabled
+            />
           </Form.Item>
         </Col>
 
@@ -28,10 +85,11 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="生成日期"
-            name="generate_date"
+            name="build_date"
           >
             <DatePicker
               placeholder="请选择生成日期"
+              format={"YYYY/MM/DD"}
               style={{ width: "100%" }}
             />
           </Form.Item>
@@ -44,8 +102,12 @@ const Index: React.FC = () => {
           <Form.Item
             label="对账维度"
             name="dimension"
+            rules={[{ required: true, message: "请选择对账维度" }]}
           >
-            <Input placeholder="请输入对账维度" />
+            <Select
+              options={dimOptions}
+              placeholder="请选择对账维度"
+            />
           </Form.Item>
         </Col>
 
@@ -55,7 +117,8 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="对账起始日期"
-            name="start_date"
+            name="reconcile_start"
+            rules={[{ required: true, message: "请选择对账起始日期" }]}
           >
             <DatePicker
               placeholder="请输入对账起始日期"
@@ -67,7 +130,8 @@ const Index: React.FC = () => {
         <Col span={5}>
           <Form.Item
             label="对账截止日期"
-            name="generate_date"
+            name="reconcile_end"
+            rules={[{ required: true, message: "请选择对账截止日期" }]}
           >
             <DatePicker
               placeholder="请选择对账截止日期"
@@ -82,7 +146,8 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="客户姓名"
-            name="customer_name"
+            name="contact_name"
+            rules={[{ required: true, message: "请输入客户姓名!" }]}
           >
             <Input placeholder="请输入客户姓名" />
           </Form.Item>
@@ -94,7 +159,8 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="客户电话"
-            name="customer_phone"
+            name="contact_mobile"
+            rules={[{ required: true, message: "请输入客户电话!" }]}
           >
             <Input placeholder="请输入客户电话" />
           </Form.Item>
@@ -106,7 +172,8 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="客户邮箱"
-            name="customer_email"
+            name="contact_email"
+            rules={[{ required: true, message: "请输入客户邮箱!" }]}
           >
             <Input placeholder="请输入客户邮箱" />
           </Form.Item>
@@ -116,6 +183,7 @@ const Index: React.FC = () => {
           <Form.Item
             label="销售姓名"
             name="sale_name"
+            rules={[{ required: true, message: "请输入销售姓名!" }]}
           >
             <Input placeholder="请输入销售姓名" />
           </Form.Item>
@@ -126,8 +194,8 @@ const Index: React.FC = () => {
           offset={1}
         >
           <Form.Item
-            label="销售总金额"
-            name="sale_total_price"
+            label="合同总金额"
+            name="total_contract_money"
           >
             <Input placeholder="请输入销售总金额" />
           </Form.Item>
@@ -138,7 +206,7 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="开票总金额"
-            name="invoice_total_price"
+            name="total_invoice_money"
           >
             <Input placeholder="请输入开票总金额" />
           </Form.Item>
@@ -149,7 +217,7 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="收款总金额"
-            name="collect_total_price"
+            name="total_receive_money"
           >
             <Input placeholder="请输入收款总金额" />
           </Form.Item>
@@ -158,7 +226,7 @@ const Index: React.FC = () => {
         <Col span={5}>
           <Form.Item
             label="开题总金额"
-            name="open_total_price"
+            name="total_opening_money"
           >
             <Input placeholder="请输入开题总金额" />
           </Form.Item>
@@ -170,7 +238,7 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="结题总金额"
-            name="close_total_price"
+            name="total_closed_money"
           >
             <Input placeholder="请输入结题总金额" />
           </Form.Item>
@@ -181,7 +249,7 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="开票应收总金额"
-            name="invoice_total_price2"
+            name="receive_total_invoice_money"
           >
             <Input placeholder="请输入开票应收总金额" />
           </Form.Item>
@@ -192,7 +260,7 @@ const Index: React.FC = () => {
         >
           <Form.Item
             label="开题应收总金额"
-            name="open_total_price2"
+            name="receive_total_opening_money"
           >
             <Input placeholder="请输入开题应收总金额" />
           </Form.Item>
@@ -200,7 +268,7 @@ const Index: React.FC = () => {
         <Col span={5}>
           <Form.Item
             label="结题应收总金额"
-            name="close_total_price2"
+            name="receive_total_closing_money"
           >
             <Input placeholder="请输入结题应收总金额" />
           </Form.Item>
