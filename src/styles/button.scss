@@ -1,8 +1,20 @@
 .ant-btn-primary {
   display: inline-flex;
   align-items: center;
+  color: #ffffff;
+  background-color: #4099ff;
   vertical-align: middle;
   border: none;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+
+  &:hover {
+    color: #ffffff !important;
+    background-color: #4099ff !important;
+  }
+}
+
+.ant-btn-default {
+  vertical-align: middle;
 }
 
 .ant-btn-warning {

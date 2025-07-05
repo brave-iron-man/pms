@@ -52,6 +52,7 @@ export const columns = (tab: string): any => {
       },
       width: 120,
     },
+    // todo 待替换
     {
       title: "课题组",
       dataIndex: "primers_name",
@@ -66,9 +67,10 @@ export const columns = (tab: string): any => {
       },
       width: 150,
     },
+    // todo
     {
       title: "客户姓名",
-      dataIndex: "fragment_length",
+      dataIndex: "customer_name",
       props: {
         tableName: "m_contract",
         singleSearch: true,
@@ -102,6 +104,7 @@ export const columns = (tab: string): any => {
       },
       width: 140,
     },
+    // todo
     {
       title: "所属大区",
       dataIndex: "purification_method",

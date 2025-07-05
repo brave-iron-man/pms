@@ -4,7 +4,9 @@ import { BaseButton } from "@/uiComponents";
 import SubTitle from "@/components/subTitle";
 import BasicForm from "./basicForm";
 import ContractList from "./contractList";
+import { Form } from "antd";
 import InvoiceVerification from "./invoiceVerification";
+import ProposList from "./proposList";
 import request, { apiMap } from "@/server";
 import { contractManageStore } from "@/stores";
 
@@ -15,12 +17,17 @@ export interface ListDataType {
 }
 
 const Index = () => {
+  const [form] = Form.useForm();
   const [listData, setListData] = useState<ListDataType>({
     invoiceInfo: [],
     contractInfo: [],
     proposalTaskInfo: [],
   });
-
+  const [resultList, setResultList] = useState<ListDataType>({
+    invoiceInfo: [],
+    contractInfo: [],
+    proposalTaskInfo: [],
+  });
   const { billApplicationDetail } = contractManageStore;
   const createBill = async () => {
     try {
@@ -29,6 +36,7 @@ const Index = () => {
       });
       if (status.value === 200) {
         setListData(data);
+        setResultList(data);
       }
     } catch (error) {
       console.log(error);
@@ -59,16 +67,25 @@ const Index = () => {
         </BaseButton>
       </DetailHeader>
       <SubTitle title={"基本信息"} />
-      <BasicForm />
+      <BasicForm
+        form={form}
+        resultList={resultList}
+      />
       <SubTitle title={"合同列表"} />
       <ContractList
         listData={listData}
-        setListData={setListData}
+        setResultList={setResultList}
       />
       <SubTitle title={"发票核销列表"} />
-      <InvoiceVerification />
+      <InvoiceVerification
+        resultList={resultList}
+        setResultList={setResultList}
+      />
       <SubTitle title={"合同开题列表"} />
-      <InvoiceVerification />
+      <ProposList
+        resultList={resultList}
+        setResultList={setResultList}
+      />
     </div>
   );
 };

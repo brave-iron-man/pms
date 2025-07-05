@@ -4,7 +4,7 @@ import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import { contractManageStore, tabsStore } from "@/stores";
-import SubmitModalButton from "./submitModalButton";
+import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
 import { message } from "antd";
 
@@ -232,13 +232,32 @@ const Index = () => {
             setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
-            <SubmitModalButton selectedKeys={["primer"]} />
-            <BaseButton
-              type="cancel"
-              icon="icon-primer"
-            >
-              删除
-            </BaseButton>
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"提交"}
+              buttonIcon={"icon-primer"}
+              modalTitleIcon={"icon-primer"}
+              modalTitle={"提交操作"}
+              modalText={"确定要把单据提交到下一个页面吗？"}
+              requestUrl={""}
+              is_remark={true}
+              selectedKeys={selectedRowKeys}
+              operateText={"提交"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"删除"}
+              buttonIcon={"icon-primer"}
+              modalTitleIcon={"icon-primer"}
+              modalTitle={"删除操作"}
+              modalText={"确定要删除此单据吗？"}
+              requestUrl={""}
+              is_remark={true}
+              selectedKeys={selectedRowKeys}
+              operateText={"删除"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
           </Table>
         ),
       },

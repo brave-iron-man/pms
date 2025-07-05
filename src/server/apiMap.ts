@@ -25,11 +25,12 @@ export const apiMap: ApisMap = {
   contractRecordPage: "/pms/contractReturn/recordPage", // 商务-合同管理-催返记录表-合同催返记录列表
   contractRecordPageExport: "/pms/contractReturn/recordExport", // 商务-合同管理-催返记录表-合同催返记录列表--导出
 
-
   preSave: "/pms/email/preSave", // 商务-合同管理-合同数据-组装具体数据信息预览or发送
   getEmailData: "/pms/email/getData/", // /pms/email/getData/{biz_src}/{id} 商务-合同管理-合同数据-获取具体数据信息
   sendEmail: "/pms/email/sendEmail", // 商务-合同管理-合同数据-发送邮件接口
   listmodel: "/system/emailmodel/listmodel", // 邮件模板-列表查询
   emailPreview: "/system/emailmodel/viewmodel/", // /system/emailmodel/viewmodel/{id} 邮件模板-预览
   listtester: "/lib/schedule/listtester/", //  微生物提取检测派单-预派单-实验员列表 {platform}
+
+  getStatementCode: "/pms/statement/getStatementCode", // 获取对账单编号
 };
