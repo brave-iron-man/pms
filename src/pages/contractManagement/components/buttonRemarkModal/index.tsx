@@ -5,6 +5,7 @@ import { ButtonType } from '@/uiComponents/button';
 
 const marginRight = { marginRight: 16 };
 interface Props {
+    exclusive?: boolean;
     type: ButtonType;
     text: string;
     title: string;
@@ -18,6 +19,7 @@ interface Props {
 const Index = ({
     type = 'primary',
     layout = 'vertical',
+    exclusive = false,
     text,
     title,
     icon,
@@ -29,10 +31,13 @@ const Index = ({
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
     const onChnage = () => {
-        // if (!selectedRowKeys.length) {
-        //     message.warning('请选择操作内容！');
-        //     return;
-        // }
+        if (!selectedRowKeys.length) {
+            message.warning('请选择操作内容！');
+            return;
+        } else if (exclusive && selectedRowKeys.length > 1) {
+            message.warning('请选择单条操作内容！');
+            return;
+        }
         setOpen(true);
     };
 

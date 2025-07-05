@@ -92,8 +92,6 @@ const MyEditor = ({
         setHtml(defaultHtml);
     }, [defaultHtml]);
 
-    console.log(html);
-
     return (
         <>
             <div style={{ border: '1px solid #ccc', zIndex: 100 }}>

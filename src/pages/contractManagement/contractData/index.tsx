@@ -1,15 +1,15 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { BaseButton, BaseTabs } from '@/uiComponents';
+import React, { useEffect, useState, useCallback } from 'react';
+import { message } from 'antd';
 import Table from '@/components/table';
 import Button from './components/buttons';
-import { tabsStore } from '@/stores';
 import request, { apiMap } from '@/server';
+import { downloadChange } from '@/utils/request';
 import { columns } from './data';
-import { message } from 'antd';
 const Index = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
+    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [pagesObj, setPagesObj] = useState<any>({
         page: 1,
         size: 100,
@@ -27,16 +27,15 @@ const Index = () => {
     }, [pagesObj, requestParams]);
 
     // 合同列表
-    const contractList = async () => {
+    const contractList = useCallback(async () => {
         setLoading(true);
         const { data, status, msg } = await request.post(apiMap.contractList, {
             page: pagesObj.page,
             page_size: pagesObj.size,
             data_params: requestParams,
         });
-        setLoading(false);
+        const arr: ObjType[] = [];
         if (status.value === 200) {
-            const arr: ObjType[] = [];
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
                 columns.forEach((subItem: ObjType) => {
@@ -44,11 +43,18 @@ const Index = () => {
                 });
                 arr.push(obj);
             });
-            setListData(data);
-            setDataSource(arr);
         } else {
             message.error(msg);
         }
+        setLoading(false);
+        setDataSource(arr);
+        setSelectedRowKeys([]);
+        setListData(data.result || null);
+    }, [pagesObj, requestParams]);
+
+    // 复选框事件
+    const onSelectChange = (selectedRowKeys: any) => {
+        setSelectedRowKeys(selectedRowKeys);
     };
 
     return (
@@ -62,12 +68,23 @@ const Index = () => {
                 dataSource={dataSource}
                 requestParams={requestParams}
                 setRequestParams={setRequestParams}
+                setPagesObj={setPagesObj}
                 paginationPosition={'bottom'}
                 scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
-                //   onParamsChange={tableChange}
+                rowSelection={{
+                    selectedRowKeys: selectedRowKeys,
+                    onChange: onSelectChange,
+                }}
                 onRefresh={contractList}
+                onDownload={downloadChange({
+                    api: apiMap.contractListExport,
+                    databaseTable: 'm_contract',
+                    ids: selectedRowKeys,
+                    pagination: pagesObj,
+                    requestParams,
+                })}
             >
-                <Button />
+                <Button selectedRowKeys={selectedRowKeys} list={contractList} />
             </Table>
         </div>
     );

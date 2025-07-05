@@ -1,34 +1,81 @@
 import React, { Fragment, useMemo } from 'react';
-import { Dropdown, MenuProps } from 'antd';
+import { Dropdown, MenuProps, message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/pages/contractManagement/components/buttonRemarkModal';
 import { buttonData } from '@/pages/contractManagement/contractData/data';
-import SendEmail from './../sendEmail';
+import SendEmail from '@/pages/contractManagement/components/sendEmail';
+import request, { apiMap } from '@/server';
 
-const Index = () => {
-    const downloadChnage = (value: string) => {
-        console.log(value);
+interface IProps {
+    list: () => void;
+    selectedRowKeys: React.Key[];
+}
+const Index = ({ selectedRowKeys, list }: IProps) => {
+    // 启用、冻结、关闭、归档
+    const contractOpen = (type: string) => {
+        const apis: Record<string, string> = {
+            open: apiMap.contractOpen,
+            freeze: apiMap.contractClose,
+            close: apiMap.contractFreeze,
+            file: apiMap.contractFile,
+        };
+
+        return async () => {
+            const { status, msg } = await request.post(apis[type], {
+                id: selectedRowKeys[0],
+            });
+            if (status.value === 200) {
+                list();
+            } else {
+                message.error(msg);
+            }
+        };
+    };
+
+    // 下载合同
+    const contractDown = async (down_type: string) => {
+        if (selectedRowKeys.length > 100) {
+            message.warning('防止下载超时，每次最多只能下载100条数据！');
+            return;
+        }
+        const { data, status, msg } = await request.post(apiMap.contractDown, {
+            down_type,
+            ids: selectedRowKeys,
+        });
+        if (status.value === 200) {
+            message.success('下载成功！');
+            location.href = data.url;
+        } else {
+            message.error(msg);
+        }
     };
 
     const items: MenuProps['items'] = useMemo(
         () => [
             {
                 key: '1',
-                label: <span onClick={() => downloadChnage('1')}>下载 word</span>,
+                label: <span onClick={() => contractDown('docx')}>下载 word</span>,
             },
             {
                 key: '2',
-                label: <span onClick={() => downloadChnage('2')}>下载 PDF</span>,
+                label: <span onClick={() => contractDown('pdf')}>下载 PDF</span>,
             },
         ],
-        []
+        [selectedRowKeys]
     );
+
     return (
         <Fragment>
             {buttonData.map((item: any, index: number) => (
-                <ButtonRemarkModal {...item} key={index} selectedRowKeys={[]} list={() => {}} />
+                <ButtonRemarkModal
+                    {...item}
+                    key={index}
+                    exclusive={true}
+                    selectedRowKeys={selectedRowKeys}
+                    list={contractOpen(item.buttonType)}
+                />
             ))}
-            <SendEmail selectedRowKeys={[]} list={() => {}} />
+            <SendEmail biz_src="contract" selectedRowKeys={selectedRowKeys} />
             <Dropdown menu={{ items }}>
                 <BaseButton type="cancel" icon="icon-contract">
                     下载合同

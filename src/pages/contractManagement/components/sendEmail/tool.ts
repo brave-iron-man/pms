@@ -2,11 +2,9 @@ import { rmbCapital } from 'rmb-capital'; // 整数位到千亿，小数位到�
 
 // 付款方式
 export const payMethod = (
-    {
-        type = 'month', // 月付-month、一次性付款-oneTime、分期付-installment
-    }: any
+    data: Record<string, any> = {}
 ) => {
-    if (type === 'installment') {
+    if (data.pay_method === '分期付款') {
         /**
          * 要变的内容：
          * 甲方把本合同金额的 100.0%即人民币贰佰肆拾元整（￥240.00）
@@ -16,14 +14,14 @@ export const payMethod = (
             <p>分期付款</p>
             <p>
                 分期付款 技术服务费由甲方分期支付给乙方，具体支付方式如下：合同签订后 5 个工作
-                日内，甲方把本合同金额的 100.0%即人民币贰佰肆拾元整（￥240.00）支付到乙方账户，
+                日内，甲方把本合同金额的 ${data.down_payment_ratio}%即人民币${data.down_payment_amount_upper}（￥${data.down_payment_amount}）支付到乙方账户，
                 乙方在收到甲方项目的首付款且项目样本检测合格后正式启动项目；自乙方完成全部测序和
                 数据分析且甲方收到乙方发送的电子版或纸质版的项目结题结果后 10 个工作日内，甲方向
-                乙方账户支付剩余 0.0%的合同款项，即人民币零元整（￥0.00），乙方在收到甲方全部项
+                乙方账户支付剩余 ${data.final_payment_ratio}%的合同款项，即人民币${data.final_payment_amount_upper}（￥${data.final_payment_amount}），乙方在收到甲方全部项
                 目款项后的 7 个工作日内将完整的测序数据和分析结果提交给甲方。
             </p>
         `;
-    } else if (type === 'month') {
+    } else if (data.pay_method === '月付') {
         return `
             <p>月付</p>
             <p>
@@ -34,7 +32,7 @@ export const payMethod = (
                 项目周期延长及其他相关损失，由甲方自行承担。
             </p>
         `;
-    } else {
+    } else if (data.pay_method === '一次性付款') {
         /**
          * 要变的内容：
          * 将本合同下全部款项人民币壹拾万元整（￥100000.00）
@@ -43,15 +41,17 @@ export const payMethod = (
             <p>一次性付款</p>
             <p>
                一次性付款 技术服务费由甲方一次性支付给乙方，具体支付方式如下：甲方应在本合同签
-                订之日起 5 个工作日内，将本合同下全部款项人民币壹拾万元整（￥100000.00）支付至乙
+                订之日起 5 个工作日内，将本合同下全部款项人民币${data.total_amount_upper}（￥${data.total_amount}）支付至乙
                 方账户，乙方在收到甲方全额项目款且项目样本检测合格后正式启动项目。
             </p>
             `;
     }
+    return '';
 };
 
 // 甲乙方信息
-export const getPartyInfo = (data: any = {}) => {
+export const getPartyInfo = (data: Record<string, any> = {}) => {
+    // part_b_company-后端单词写错因涉及的范围比较多放弃更改
     const address: Record<string, string> = {
         '南京派森诺基因科技有限公司': '江苏省南京市江北新区星晖路71号加速器六期3栋5层',
         '上海派森诺生物科技股份有限公司': '上海市徐汇区银都路 218 号聚科生物园 2 号楼',
@@ -77,8 +77,8 @@ export const getPartyInfo = (data: any = {}) => {
                 <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
              </tr>
              <tr>
-                <td colSpan="1" rowSpan="1" width="auto">${data.party_b_company}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${address[data.type]}</td>
+                <td colSpan="1" rowSpan="1" width="auto">${data.part_b_company}</td>
+                <td colSpan="1" rowSpan="1" width="auto">${address[data.part_b_company]}</td>
                 <td colSpan="1" rowSpan="1" width="auto"></td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.sale_man}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.sale_man}</td>
@@ -90,11 +90,7 @@ export const getPartyInfo = (data: any = {}) => {
 
 
 // 服务内容
-export const getServiceContent = ({
-    total_amount = 0,
-    total_amount_upper,
-    data = [],
-}: any) => {
+export const getServiceContent = (data: Record<string, any> = {}) => {
     /**
      * toLocaleString只能同时处理15位整数和3位小数（小数位最多只能是3位），如果只处理整数可以到18位；
      * 示例：
@@ -131,7 +127,7 @@ export const getServiceContent = ({
         },
         {
             title: '数据量',
-            dataIndex: 'extract_price',
+            dataIndex: 'require_data',
             thousandsDelimiter: true
         },
         {
@@ -140,7 +136,7 @@ export const getServiceContent = ({
         },
         {
             title: '总金额/元',
-            dataIndex: 'unit_data',
+            dataIndex: 'project_price',
             thousandsDelimiter: true
         },
     ];
@@ -151,17 +147,17 @@ export const getServiceContent = ({
     });
 
     // 表格内容
-    data.forEach((item: any) => {
+    data?.projectList?.forEach((item: any) => {
         body += '<tr>';
-        columns.forEach((col: any, j: number) => {
+        columns.forEach((col: any) => {
             // 千位分隔符处理
-            const value = item.thousandsDelimiter ? item[col.dataIndex].toLocaleString() : item[col.dataIndex];
+            const value = col.thousandsDelimiter ? item[col.dataIndex].toLocaleString() : item[col.dataIndex];
             body += `<td colSpan="1" rowSpan="1" width="auto">${value}</td>`;
         });
         body += '</tr>';
     });
 
-    return `<table style="width: auto; margin-bottom: 10px;">
+    return `<table style="width: auto;">
         <tbody>
             <tr>
               ${header}
@@ -169,7 +165,7 @@ export const getServiceContent = ({
              ${body}
              <tr>
                 <td colSpan="8" rowSpan="1" width="auto" style="text-align: center;">
-                    合计： ${total_amount_upper}（¥${total_amount.toLocaleString()}）
+                    合计： ${data.total_amount_upper}（¥${data.total_amount.toLocaleString()}）
                 </td>
              </tr>
         </tbody>

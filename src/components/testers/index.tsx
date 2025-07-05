@@ -3,10 +3,13 @@ import { Select, SelectProps, message } from 'antd';
 import request, { apiMap } from '@/server';
 
 interface IProps {
+    form?: any;
+    formKey?: string;
     width?: number | string;
     platform?: string;
     placeholder?: string;
     mode?: 'multiple' | 'tags';
+    defaultValue?: string | string[];
 }
 
 // "A", // 所有组
@@ -16,18 +19,27 @@ interface IProps {
 // "G", // 基因工程
 
 const Index = ({
+    form,
+    formKey = 'tester',
+    mode,
+    defaultValue = '',
     width = '100%',
     platform = 'A',
-    mode = 'tags', // tags, multiple
     placeholder = '请选择人员',
 }: IProps) => {
     const randomRef = useRef(Math.random()); // axios请求做了防抖机制，同一个接口请求参数相同且正在请求中时再次调用会被取消
     const [testerList, setTesterList] = useState<SelectProps['options']>([]);
+    const [testerValue, setTesterValue] = useState<SelectProps['value']>(defaultValue);
 
     useEffect(() => {
         getTesterList();
     }, []);
 
+    useEffect(() => {
+        setTesterValue(defaultValue);
+    }, [defaultValue]);
+
+    // 获取测试人员列表
     const getTesterList = async () => {
         const { status, data, msg }: any = await request.get(
             apiMap.listtester + platform + `?random=${randomRef.current}`
@@ -44,6 +56,24 @@ const Index = ({
             message.error(msg);
         }
     };
-    return <Select style={{ width }} options={testerList} mode={mode} placeholder={placeholder} />;
+
+    // 选择事件
+    const onChange = (value: string | string[]) => {
+        setTesterValue(value);
+        form?.setFieldsValue({
+            ...form.getFieldsValue(),
+            [formKey]: value,
+        });
+    };
+    return (
+        <Select
+            style={{ width }}
+            value={testerValue}
+            options={testerList}
+            mode={mode || undefined}
+            placeholder={placeholder}
+            onChange={onChange}
+        />
+    );
 };
 export default Index;

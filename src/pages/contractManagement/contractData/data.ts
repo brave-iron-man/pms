@@ -504,6 +504,7 @@ export const buttonData = [
         text: '启用',
         title: '确定要启用合同',
         type: 'success',
+        buttonType: 'open',
     },
     {
         icon: 'icon-freeze',
@@ -511,6 +512,7 @@ export const buttonData = [
         text: '冻结',
         title: '确定要冻结合同',
         type: 'danger',
+        buttonType: 'freeze'
     },
     {
         icon: 'icon-abort',
@@ -518,6 +520,7 @@ export const buttonData = [
         text: '关闭',
         title: '确定要关闭合同',
         type: 'warning',
+        butttonType: 'close'
     },
     {
         icon: 'icon-file',
@@ -525,5 +528,6 @@ export const buttonData = [
         text: '归档',
         title: '确定要归档合同',
         type: 'cancel',
+        butttonType: 'file',
     },
 ];
