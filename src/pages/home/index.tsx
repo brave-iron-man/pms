@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import BaseLayout from '@/components/baseLayout';
 import { tabsValue } from '@/pages/tabsConfig';
 import { Dropdown, MenuProps, Tabs } from 'antd';
-import { observer } from 'mobx-react-lite';
+import { observer, Observer } from 'mobx-react-lite';
 import { tabsStore } from '@/stores';
 import { DoubleLeftOutlined } from '@ant-design/icons';
 import style from './index.module.scss';
@@ -76,10 +76,6 @@ const Home = () => {
     };
 
     useEffect(() => {
-        setActiveKey(activeKey);
-    }, [activeKey]);
-
-    useEffect(() => {
         const newTabsValue = tabsValue.filter((item) => tabKeys.includes(item.key));
         setTabs(newTabsValue);
     }, [tabKeys]);
@@ -92,7 +88,12 @@ const Home = () => {
                     style={tabStyle}
                     type={'editable-card'}
                     activeKey={activeKey}
-                    items={tabs}
+                    items={tabs.map((tab) => ({
+                        ...tab,
+                        children: (
+                            <Observer>{() => <div key={tab.key + tabKeys.join('-')}>{tab.children}</div>}</Observer>
+                        ),
+                    }))}
                     onEdit={onEdit}
                     tabBarExtraContent={{
                         left: <span style={{ padding: '8px 16px', cursor: 'pointer' }}>总览</span>,

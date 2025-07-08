@@ -51,9 +51,9 @@ const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
         setContractReturn(selectedRows[0].contract_code);
         addTabKeys('reminderRecordList');
 
-        if (tabData?.tabKeys.includes('reminderRecordList')) {
-            window.dispatchEvent(new Event('contractReturn'));
-        }
+        // if (tabData?.tabKeys.includes('reminderRecordList')) {
+        //     window.dispatchEvent(new Event('contractReturn'));
+        // }
     };
 
     return (

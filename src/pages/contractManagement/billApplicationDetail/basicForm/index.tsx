@@ -14,10 +14,10 @@ interface IProps {
 }
 
 const dimOptions = [
-  { value: "1", label: "合同生效日期" },
-  { value: "2", label: "开题日期" },
-  { value: "3", label: "结题日期" },
-  { value: "4", label: "送样日期" },
+  { value: 0, label: "开题日期" },
+  { value: 1, label: "结题日期" },
+  { value: 2, label: "送样日期" },
+  { value: 3, label: "合同生效日期" },
 ];
 
 const Index: React.FC<IProps> = (props) => {
@@ -41,20 +41,57 @@ const Index: React.FC<IProps> = (props) => {
   }, []);
 
   useEffect(() => {
-    const { totalContractMoney, totalInvoiceMoney } =
-      resultList.contractInfo.reduce(
-        (acc, item) => ({
-          totalContractMoney:
-            acc.totalContractMoney + (Number(item.total_amount) || 0),
-          totalInvoiceMoney:
-            acc.totalInvoiceMoney + (Number(item.invoice_rec_amount) || 0),
-        }),
-        { totalContractMoney: 0, totalInvoiceMoney: 0 }
-      );
+    const {
+      totalContractMoney,
+      totalInvoiceMoney,
+      totalReceiveMoney,
+      totalOpeningMoney,
+      totalClosedMoney,
+      receiveTotalInvoiceMoney,
+      receiveTotalOpeningMoney,
+      receiveTotalClosingMoney,
+    } = resultList.contractInfo.reduce(
+      (acc, item) => ({
+        totalContractMoney:
+          acc.totalContractMoney + (Number(item.total_amount) || 0),
+        totalInvoiceMoney:
+          acc.totalInvoiceMoney + (Number(item.invoice_rec_amount) || 0),
+        totalReceiveMoney:
+          acc.totalReceiveMoney + (Number(item.total_collected_amount) || 0),
+        totalOpeningMoney:
+          acc.totalOpeningMoney + (Number(item.proposed_amount) || 0),
+        totalClosedMoney:
+          acc.totalClosedMoney + (Number(item.completed_amount) || 0),
+        receiveTotalInvoiceMoney:
+          acc.receiveTotalInvoiceMoney + (Number(item.invoice_rec_amount) || 0),
+        receiveTotalOpeningMoney:
+          acc.receiveTotalOpeningMoney +
+          (Number(item.proposal_rec_amount) || 0),
+        receiveTotalClosingMoney:
+          acc.receiveTotalClosingMoney +
+          (Number(item.completed_rec_amount) || 0),
+      }),
+      {
+        totalContractMoney: 0,
+        totalInvoiceMoney: 0,
+        totalReceiveMoney: 0,
+        totalOpeningMoney: 0,
+        totalClosedMoney: 0,
+        receiveTotalInvoiceMoney: 0,
+        receiveTotalOpeningMoney: 0,
+        receiveTotalClosingMoney: 0,
+      }
+    );
 
     form.setFieldsValue({
       total_contract_money: totalContractMoney,
       total_invoice_money: totalInvoiceMoney,
+      total_receive_money: totalReceiveMoney,
+      total_opening_money: totalOpeningMoney,
+      total_closed_money: totalClosedMoney,
+      receive_total_invoice_money: receiveTotalInvoiceMoney,
+      receive_total_opening_money: receiveTotalOpeningMoney,
+      receive_total_closing_money: receiveTotalClosingMoney,
     });
   }, [resultList]);
 
@@ -122,6 +159,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <DatePicker
               placeholder="请输入对账起始日期"
+              format={"YYYY/MM/DD"}
               style={{ width: "100%" }}
             />
           </Form.Item>
@@ -135,6 +173,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <DatePicker
               placeholder="请选择对账截止日期"
+              format={"YYYY/MM/DD"}
               style={{ width: "100%" }}
             />
           </Form.Item>

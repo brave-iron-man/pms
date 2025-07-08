@@ -283,13 +283,19 @@ const Index = () => {
             setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
-            <BaseButton
-              type="cancel"
-              icon="icon-primer"
-              style={{ marginRight: "10px" }}
-            >
-              撤回
-            </BaseButton>
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"撤回"}
+              buttonIcon={"icon-primer"}
+              modalTitleIcon={"icon-primer"}
+              modalTitle={"撤回操作"}
+              modalText={"确定要把已提交的单据撤回吗？"}
+              requestUrl={""}
+              is_remark={true}
+              selectedKeys={selectedRowKeys}
+              operateText={"撤回"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
             <BaseButton
               type="cancel"
               icon="icon-primer"

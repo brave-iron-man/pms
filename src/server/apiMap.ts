@@ -33,4 +33,5 @@ export const apiMap: ApisMap = {
   listtester: "/lib/schedule/listtester/", //  微生物提取检测派单-预派单-实验员列表 {platform}
 
   getStatementCode: "/pms/statement/getStatementCode", // 获取对账单编号
+  saveStatement: "/pms/statement/saveStatement", //保存提交对账单
 };
