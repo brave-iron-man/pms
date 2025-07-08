@@ -93,11 +93,6 @@ const Home = () => {
                     type={'editable-card'}
                     activeKey={activeKey}
                     items={tabs}
-                    renderTabBar={(props, DefaultTabBar: any) => {
-                        console.log(props);
-                        console.log(DefaultTabBar);
-                        return <DefaultTabBar {...props} forceRender={true} />;
-                    }}
                     onEdit={onEdit}
                     tabBarExtraContent={{
                         left: <span style={{ padding: '8px 16px', cursor: 'pointer' }}>总览</span>,
