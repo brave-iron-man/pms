@@ -1,29 +1,29 @@
 export const columns: any = [
     {
         title: '合同编号',
-        dataIndex: 'primers_code',
+        dataIndex: 'contract_code',
         width: 150,
         props: {
-            tableName: 'b_bindex',
+            tableName: 'm_contract',
             singleSearch: true,
         },
     },
     {
         title: '合同生效日期',
-        dataIndex: 'inventory_status',
+        dataIndex: 'effective_date',
         width: 180,
         props: {
-            tableName: 'b_bindex',
+            tableName: 'm_contract',
             showTime: true,
         },
     },
     {
         title: '合同状态',
-        dataIndex: 'gene_name',
+        dataIndex: 'contract_status',
         width: 120,
         render: (data: ObjType) => data?.label || '-',
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             checkboxOptions: [
                 {
                     label: '测试',
@@ -34,11 +34,11 @@ export const columns: any = [
     },
     {
         title: '返还状态',
-        dataIndex: 'primers_type',
+        dataIndex: 'return_status',
         width: 120,
         render: (data: ObjType) => data?.label || '-',
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             checkboxOptions: [
                 {
                     label: '测试',
@@ -49,73 +49,73 @@ export const columns: any = [
     },
     {
         title: '合同签署方式',
-        dataIndex: 'primers_name',
+        dataIndex: 'sign_type',
         width: 180,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSearch: true,
         },
     },
     {
         title: '合同名称',
-        dataIndex: 'primers_sequence',
+        dataIndex: 'name_cn',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSearch: true,
         },
     },
     {
         title: '客户单位',
-        dataIndex: 'fragment_length',
+        dataIndex: 'name_cn',
         width: 200,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_customer',
             singleSearch: true,
         },
     },
     {
         title: '课题组',
-        dataIndex: 'storage_code',
+        dataIndex: 'name_cn',
         width: 150,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_group',
             singleSearch: true,
         },
     },
     {
         title: '客户姓名',
-        dataIndex: 'customer_name',
+        dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contact',
             singleSearch: true,
         },
     },
     {
         title: '创建人',
-        dataIndex: 'base_num',
+        dataIndex: 'create_username',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             singleSearch: true,
         },
     },
     {
         title: '乙方联系人',
-        dataIndex: 'purification_method',
+        dataIndex: 'sale_man',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             singleSearch: true,
         },
     },
     {
         title: '是否邮寄',
-        dataIndex: 'od_tube',
+        dataIndex: 'post_date',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             checkboxOptions: [
                 {
                     label: '是',
@@ -130,47 +130,47 @@ export const columns: any = [
     },
     {
         title: '邮寄日期',
-        dataIndex: 'split_tube_num',
+        dataIndex: 'post_date',
         width: 180,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             showTime: true,
         },
     },
     {
         title: '合同返还日期',
-        dataIndex: 'embellish_5',
+        dataIndex: 'return_date',
         width: 180,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             showTime: true,
         },
     },
     {
         title: '返还周期',
-        dataIndex: 'embellish_5',
+        dataIndex: 'return_cycle',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
-        title: '摧返时间',
-        dataIndex: 'embellish_3',
+        title: '催返时间',
+        dataIndex: 'insert_time',
         width: 180,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'p_contractreturn',
             showTime: true,
         },
     },
     {
         title: '操作人员',
-        dataIndex: 'embellish_mid',
+        dataIndex: 'insert_username',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'p_contractreturn',
             singleSearch: true,
         },
     },
@@ -179,16 +179,17 @@ export const columns: any = [
         dataIndex: 'remark',
         width: 200,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'p_contractreturn',
             singleSearch: true,
         },
     },
     {
+        // TODO：和催返时间同名
         title: '操作时间',
-        dataIndex: 'remark',
+        dataIndex: 'insert_time',
         width: 200,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'p_contractreturn',
             showTime: true,
         },
     },

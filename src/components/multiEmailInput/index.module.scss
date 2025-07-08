@@ -1,0 +1,94 @@
+.container {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 16px;
+
+    .label {
+        display: flex;
+        align-items: center;
+        margin-right: 30px;
+        font-size: 14px;
+        color: rgba(0, 0, 0, 0.6);
+        white-space: nowrap;
+        font-family: "PingFang";
+    }
+
+    .star {
+        margin-right: 3px;
+        font-size: 16px;
+        color: #f05e55;
+    }
+
+    .emailBox {
+        position: relative;
+        width: 580px;
+        height: 60px;
+        padding: 5px;
+        overflow: auto;
+        border: 1px solid #d9d9d9;
+        border-radius: 5px;
+    }
+
+    .emailTxt {
+        opacity: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        font-size: 12px;
+        color: #555;
+    }
+
+    .emailPlaceholder {
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        z-index: 1;
+        font-size: 12px;
+        color: #999;
+    }
+
+    .emailList {
+        display: inline-block;
+        height: 20px;
+        line-height: 18px;
+        white-space: nowrap;
+        padding-left: 5px;
+        margin-right: 5px;
+        margin-bottom: 5px;
+        font-size: 12px;
+        color: #555;
+        border-radius: 4px;
+        border: 1px solid #7aa9f6;
+    }
+
+    .emailDelete {
+        display: inline-block;
+        padding: 0 5px;
+        margin-left: 5px;
+        font-size: 12px;
+        cursor: pointer;
+        color: #7aa9f6;
+        border-left: 1px solid #7aa9f6;
+    }
+
+    .emailInput {
+        width: 20px;
+        height: 20px;
+        color: #555;
+        outline: none;
+        border: none !important;
+        box-shadow: none !important;
+        font-size: 12px;
+        padding: 5px 0px;
+
+        &:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+
+
+    .hide {
+        display: none;
+    }
+}

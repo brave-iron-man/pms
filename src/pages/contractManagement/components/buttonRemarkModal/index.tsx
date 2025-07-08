@@ -5,10 +5,12 @@ import { ButtonType } from '@/uiComponents/button';
 
 const marginRight = { marginRight: 16 };
 interface Props {
+    exclusive?: boolean;
     type: ButtonType;
     text: string;
     title: string;
     icon: string;
+    titleIcon?: string;
     required?: boolean;
     layout?: 'horizontal' | 'vertical' | 'inline';
     selectedRowKeys: React.Key[];
@@ -17,9 +19,11 @@ interface Props {
 const Index = ({
     type = 'primary',
     layout = 'vertical',
+    exclusive = false,
     text,
     title,
     icon,
+    titleIcon,
     required = false,
     selectedRowKeys,
     list,
@@ -27,10 +31,13 @@ const Index = ({
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
     const onChnage = () => {
-        // if (!selectedRowKeys.length) {
-        //     message.warning('请选择操作内容！');
-        //     return;
-        // }
+        if (!selectedRowKeys.length) {
+            message.warning('请选择操作内容！');
+            return;
+        } else if (exclusive && selectedRowKeys.length > 1) {
+            message.warning('请选择单条操作内容！');
+            return;
+        }
         setOpen(true);
     };
 
@@ -45,7 +52,13 @@ const Index = ({
             <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
                 {text}
             </BaseButton>
-            <BaseModal open={open} title={title} titleIcon={icon} onCancel={() => setOpen(false)} onOk={handleOk}>
+            <BaseModal
+                open={open}
+                title={title}
+                titleIcon={titleIcon || icon}
+                onCancel={() => setOpen(false)}
+                onOk={handleOk}
+            >
                 <Form form={form} layout={layout}>
                     <Form.Item
                         label="备注"

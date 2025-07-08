@@ -8,6 +8,30 @@ export const apiMap: ApisMap = {
   getStatementInfoList: "/pms/statement/getStatementInfoList", // 待提交列表
   createStatement: "/pms/statement/createStatement", // 创建对账单
   getStatementSendInfoList: "/pms/statement/getStatementSendInfoList", // 已发送列表
+  contractList: "/pms/contract/page", // 商务-合同管理-合同数据-合同列表
+  contractListExport: "/pms/contract/export", // 商务-合同管理-合同数据-合同列表导出
+  contractOpen: "/pms/contract/open", // 商务-合同管理-合同数据-启用合同
+  contractClose: "/pms/contract/close", // 商务-合同管理-合同数据-关闭合同
+  contractFreeze: "/pms/contract/freeze", // 商务-合同管理-合同数据-冻结合同
+  contractFile: "/pms/contract/file", // 商务-合同管理-合同数据-归档合同
+  getContractDTO: "/pms/contract/getContractDTO", // 商务-合同管理-合同数据-获取合同信息-发送邮件用
+  contractDown: "/pms/contract/down", // 商务-合同管理-合同数据-下载合同附件word
+  contractReturnList: "/pms/contractReturn/page", // 商务-合同管理-合同返还列表
+  contractReturnListExport: "/pms/contractReturn/export", // 商务-合同管理-合同返还列表-导出
+  contractConfirmReturn: "/pms/contractReturn/return", // 商务-合同管理-合同返还-确认返还合同
+  contractNotReturn: "/pms/contractReturn/noReturn", // 商务-合同管理-合同返还-确认不返还合同
+  contractReturnUrge: "/pms/contractReturn/urge", // 商务-合同管理-合同返还-合同催返
+  contractReturnBack: "/pms/contractReturn/returnBack", // 商务-合同管理-合同返还-合同 已返还&无需返还 退回
+  contractRecordPage: "/pms/contractReturn/recordPage", // 商务-合同管理-催返记录表-合同催返记录列表
+  contractRecordPageExport: "/pms/contractReturn/recordExport", // 商务-合同管理-催返记录表-合同催返记录列表--导出
+
+  preSave: "/pms/email/preSave", // 商务-合同管理-合同数据-组装具体数据信息预览or发送
+  getEmailData: "/pms/email/getData/", // /pms/email/getData/{biz_src}/{id} 商务-合同管理-合同数据-获取具体数据信息
+  sendEmail: "/pms/email/sendEmail", // 商务-合同管理-合同数据-发送邮件接口
+  listmodel: "/system/emailmodel/listmodel", // 邮件模板-列表查询
+  emailPreview: "/system/emailmodel/viewmodel/", // /system/emailmodel/viewmodel/{id} 邮件模板-预览
+  listtester: "/lib/schedule/listtester/", //  微生物提取检测派单-预派单-实验员列表 {platform}
+
   getStatementCode: "/pms/statement/getStatementCode", // 获取对账单编号
   saveStatement: "/pms/statement/saveStatement", //保存提交对账单
 };

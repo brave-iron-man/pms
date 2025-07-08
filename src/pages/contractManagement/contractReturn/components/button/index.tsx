@@ -7,35 +7,63 @@ import ConfirmReturn from './../confirmReturn';
 import UrgeButton from './../UrgeButton';
 import { tabsStore } from '@/stores';
 import { contractReturnStore } from '@/stores';
+import request, { apiMap } from '@/server';
 
 interface ReturnProps {
+    selectedRows: Record<string, any>[];
     selectedRowKeys: React.Key[];
     list: () => void;
 }
-const ReturnButton = ({ selectedRowKeys, list }: ReturnProps) => {
+// 待返还按钮
+const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
     const { addTabKeys } = tabsStore;
     const { setContractReturn } = contractReturnStore;
+
+    // 无需返还
+    const contractNotReturn = async (return_remark?: string) => {
+        const { status, msg } = await request.post(apiMap.contractNotReturn, { ids: selectedRowKeys, return_remark });
+        if (status.value === 200) {
+            message.success('无需返还成功！');
+            list();
+        } else {
+            message.error(msg);
+        }
+    };
+
     const onChange = () => {
         if (!selectedRowKeys.length) {
             message.warning('请选择操作内容！');
             return;
+        } else if (selectedRowKeys.length > 1) {
+            message.warning('每次只能操作一条数据！');
+            return;
+        } else {
+            // TODO：确认下是否能多选，如果能多选遇到有催返次数为0和不为0时怎么处理
+            const urgeReturnNum = selectedRows.every((item) => item.urge_return_num);
+            if (urgeReturnNum) {
+                message.warning('催返次数不能为0！');
+                return;
+            }
         }
+
         setContractReturn(selectedRowKeys);
         addTabKeys('reminderRecordList');
     };
+
     return (
         <Fragment>
-            <ConfirmReturn selectedRowKeys={[]} list={() => {}} />
+            <ConfirmReturn selectedRowKeys={selectedRowKeys} list={list} />
             <ButtonRemarkModal
-                type="cancel"
+                type="success"
                 text="无需返还"
                 title="确定合同无需返还"
-                icon="icon-file"
+                icon="icon-no_return"
+                titleIcon="icon-green_no_return"
                 selectedRowKeys={selectedRowKeys}
-                list={list}
+                list={contractNotReturn}
             />
-            <UrgeButton selectedKeys={selectedRowKeys} />
-            <BaseButton type="cancel" onClick={onChange}>
+            <UrgeButton selectedRows={selectedRows} list={list} />
+            <BaseButton type="success" icon="icon-check_records" onClick={onChange}>
                 查看催返记录表
             </BaseButton>
         </Fragment>
@@ -45,20 +73,34 @@ const ReturnButton = ({ selectedRowKeys, list }: ReturnProps) => {
 interface Props {
     activeKey: string;
     selectedRowKeys: React.Key[];
+    selectedRows: Record<string, any>[];
     list: () => void;
 }
-const Index = ({ activeKey, selectedRowKeys, list }: Props) => {
-    return activeKey === '1' ? (
-        <ReturnButton selectedRowKeys={selectedRowKeys} list={list} />
+const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
+    // 已返还和无需返还-退回
+    const back = async (return_remark?: string) => {
+        const { status, msg } = await request.post(apiMap.contractReturnBack, {
+            ids: selectedRowKeys,
+            return_remark,
+        });
+        if (status.value === 200) {
+            message.success('退回成功！');
+            list();
+        } else {
+            message.error(msg);
+        }
+    };
+    return activeKey === '0' ? (
+        <ReturnButton selectedRowKeys={selectedRowKeys} selectedRows={selectedRows} list={list} />
     ) : (
-        <ButtonModal
+        <ButtonRemarkModal
             type="danger"
             text="退回"
-            title="退回操作"
-            icon="icon-freeze"
-            content="确定退回吗？"
+            title="确定退回"
+            icon="icon-statement_recall"
+            titleIcon="icon-red_statement_recall"
             selectedRowKeys={selectedRowKeys}
-            list={list}
+            list={back}
         />
     );
 };

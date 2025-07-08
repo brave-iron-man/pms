@@ -1,44 +1,45 @@
 export const columns = [
     {
         title: '合同编号',
-        dataIndex: 'primers_code',
+        dataIndex: 'contract_code',
         width: 150,
         props: {
-            tableName: 'b_bindex',
+            tableName: 'm_contract',
             singleSearch: true,
         },
     },
     {
         title: '合同生效日期',
-        dataIndex: 'inventory_status',
+        dataIndex: 'effective_date',
         width: 180,
         props: {
-            tableName: 'b_bindex',
+            tableName: 'm_contract',
             showTime: true,
         },
-        render: (data: ObjType) => data?.label || '-',
     },
     {
         title: '合同状态',
-        dataIndex: 'gene_name',
+        dataIndex: 'contract_status',
+        width: 120,
+        render: (data: ObjType) => data?.label || '-',
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             checkboxOptions: [
                 {
-                    label: '测试',
-                    value: 1,
+
+                    label: "关闭",
+                    value: 3
                 },
             ],
         },
-        width: 120,
     },
     {
         title: '可操作状态',
-        dataIndex: 'primers_type',
+        dataIndex: 'pre_contract_status',
         width: 150,
         render: (data: ObjType) => data?.label || '-',
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             checkboxOptions: [
                 {
                     label: '测试',
@@ -49,445 +50,448 @@ export const columns = [
     },
     {
         title: '合同类型',
-        dataIndex: 'primers_name',
+        dataIndex: 'contract_type',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
     {
         title: '增值活动类型',
-        dataIndex: 'primers_sequence',
+        dataIndex: 'increment_type',
         width: 180,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
     {
         title: '增值比例',
-        dataIndex: 'fragment_length',
+        dataIndex: 'increment_ratio',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             serachValueType: 'number',
         },
     },
-    {
-        title: '增值状态',
-        dataIndex: 'storage_code',
-        width: 120,
-        props: {
-            tableName: 'l_sampleorder',
-            checkboxOptions: [
-                {
-                    label: '测试',
-                    value: 1,
-                },
-            ],
-        },
-    },
+    // TODO：丢失
+    // {
+    //     title: '增值状态',
+    //     dataIndex: 'storage_code',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'l_sampleorder',
+    //         checkboxOptions: [
+    //             {
+    //                 label: '测试',
+    //                 value: 1,
+    //             },
+    //         ],
+    //     },
+    // },
     {
         title: '合同名称',
-        dataIndex: 'customer_name',
+        dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
     {
         title: '客户单位',
-        dataIndex: 'base_num',
+        dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_customer',
             singleSeach: true,
         },
     },
     {
         title: '客户单位类型',
-        dataIndex: 'purification_method',
+        dataIndex: 'cus_type',
         width: 180,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_customer',
             singleSeach: true,
         },
     },
     {
         title: '课题组负责人',
-        dataIndex: 'od_tube',
+        dataIndex: 'group_director',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_group',
             singleSeach: true,
         },
     },
     {
         title: '客户姓名',
-        dataIndex: 'split_tube_num',
+        dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contact',
             singleSeach: true,
         },
     },
     {
         title: '客户电话',
-        dataIndex: 'embellish_5',
+        dataIndex: 'mobile',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contact',
             singleSeach: true,
         },
     },
     {
         title: '客户邮箱',
-        dataIndex: 'embellish_3',
+        dataIndex: 'email',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contact',
             singleSeach: true,
         },
     },
     {
         title: '客户地址',
-        dataIndex: 'embellish_mid',
+        dataIndex: 'address',
         width: 200,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contact',
             singleSeach: true,
         },
     },
     {
         title: '乙方单位名称',
-        dataIndex: 'remark',
+        dataIndex: 'part_company',
         width: 200,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
     {
         title: '乙方联系人',
-        dataIndex: 'remark',
+        dataIndex: 'sale_man',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
-    {
-        title: '所属大区',
-        dataIndex: 'remark',
-        width: 120,
-        props: {
-            tableName: 'l_genetask',
-            singleSeach: true,
-        },
-    },
-    {
-        title: '所属区域',
-        dataIndex: 'remark',
-        width: 120,
-        props: {
-            tableName: 'l_genetask',
-            singleSeach: true,
-        },
-    },
+    // TODO：待定
+    // {
+    //     title: '所属大区',
+    //     dataIndex: 'remark',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'l_genetask',
+    //         singleSeach: true,
+    //     },
+    // },
+    // {
+    //     title: '所属区域',
+    //     dataIndex: 'remark',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'l_genetask',
+    //         singleSeach: true,
+    //     },
+    // },
     {
         title: '邮寄日期',
-        dataIndex: 'remark',
+        dataIndex: 'post_date',
         width: 180,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             showTime: true,
         },
     },
     {
         title: '合同返还日期',
-        dataIndex: 'remark',
+        dataIndex: 'return_date',
         width: 180,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             showTime: true,
         },
     },
     {
         title: '合同创建人',
-        dataIndex: 'remark',
+        dataIndex: 'create_username',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
     {
         title: '合同签约人',
-        dataIndex: 'remark',
+        dataIndex: 'sign_username',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
     {
         title: '合同金额',
-        dataIndex: 'remark',
+        dataIndex: 'total_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '已开票金额',
-        dataIndex: 'remark',
+        dataIndex: 'invoiced_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '已收款金额',
-        dataIndex: 'remark',
+        dataIndex: 'collected_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '转出金额',
-        dataIndex: 'remark',
+        dataIndex: 'transfer_out_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '转入金额',
-        dataIndex: 'remark',
+        dataIndex: 'transfer_in_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '总收款金额',
-        dataIndex: 'remark',
+        dataIndex: 'total_collected_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '已开题金额',
-        dataIndex: 'remark',
+        dataIndex: 'proposed_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '已结题金额',
-        dataIndex: 'remark',
+        dataIndex: 'completed_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '可开题金额',
-        dataIndex: 'remark',
+        dataIndex: 'open_proposal_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '开票应收金额',
-        dataIndex: 'remark',
+        dataIndex: 'invoice_rec_amount',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '开题应收金额',
-        dataIndex: 'remark',
+        dataIndex: 'proposal_rec_amount',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '结题应收金额',
-        dataIndex: 'remark',
+        dataIndex: 'completed_rec_amount',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '开题应开票金额',
-        dataIndex: 'remark',
+        dataIndex: 'proposal_invoice_amount',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '预收款金额',
-        dataIndex: 'remark',
+        dataIndex: 'pre_rec_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '增值金额',
-        dataIndex: 'remark',
+        dataIndex: 'increment_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '已用增值金额',
-        dataIndex: 'remark',
+        dataIndex: 'incremented_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
-    {
-        title: '可用增值金额',
-        dataIndex: 'remark',
-        width: 120,
-        props: {
-            tableName: 'l_genetask',
-            singleSeach: true,
-            searchValueType: 'number',
-        },
-    },
+    // TODO：待定
+    // {
+    //     title: '可用增值金额',
+    //     dataIndex: 'proposal_credit_amount',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'm_contract',
+    //         singleSeach: true,
+    //         searchValueType: 'number',
+    //     },
+    // },
     {
         title: '开题信用金额',
-        dataIndex: 'remark',
+        dataIndex: 'proposal_credit_amount',
         width: 150,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '分析结果信用金额',
-        dataIndex: 'remark',
+        dataIndex: 'analysis_credit_amount',
         width: 180,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '数据释放信用金额',
-        dataIndex: 'remark',
+        dataIndex: 'data_free_credit_amount',
         width: 180,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '垫款金额',
-        dataIndex: 'remark',
+        dataIndex: 'make_advances_amount',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '付款方式',
-        dataIndex: 'remark',
+        dataIndex: 'pay_method',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
     {
         title: '付款周期',
-        dataIndex: 'remark',
+        dataIndex: 'pay_cycle',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '首付比例',
-        dataIndex: 'remark',
+        dataIndex: 'down_payment_ratio',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '尾款比例',
-        dataIndex: 'remark',
+        dataIndex: 'final_payment_ratio',
         width: 120,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '备注',
-        dataIndex: 'remark',
+        dataIndex: 'crm_remark',
         width: 200,
         props: {
-            tableName: 'l_genetask',
+            tableName: 'm_contract',
             singleSeach: true,
         },
     },
@@ -496,26 +500,34 @@ export const columns = [
 export const buttonData = [
     {
         icon: 'icon-enable',
+        titleIcon: 'icon-green_enable',
         text: '启用',
         title: '确定要启用合同',
         type: 'success',
+        buttonType: 'open',
     },
     {
         icon: 'icon-freeze',
+        titleIcon: 'icon-b_freeze',
         text: '冻结',
         title: '确定要冻结合同',
         type: 'danger',
+        buttonType: 'freeze'
     },
     {
         icon: 'icon-abort',
+        titleIcon: 'icon-o_terminate',
         text: '关闭',
         title: '确定要关闭合同',
         type: 'warning',
+        butttonType: 'close'
     },
     {
         icon: 'icon-file',
+        titleIcon: 'icon-blue_file',
         text: '归档',
         title: '确定要归档合同',
         type: 'cancel',
+        butttonType: 'file',
     },
 ];

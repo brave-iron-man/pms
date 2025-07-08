@@ -1,49 +1,61 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { Form, DatePicker, Input, message } from 'antd';
 import dayjs from 'dayjs';
 import { BaseModal, BaseButton } from '@/uiComponents';
 import Testers from '@/components/testers';
+import request, { apiMap } from '@/server';
 
 type List = {
-    tester: string;
+    return_confirm_username: string;
     return_date: string;
-    remark?: string;
+    return_remark?: string;
 };
 interface Props {
     selectedRowKeys: React.Key[];
-    list: (value: List) => void;
+    list: () => void;
 }
 const Index = ({ selectedRowKeys, list }: Props) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
 
+    // 打开弹框
     const showModal = () => {
-        // if (!selectedRowKeys.length) {
-        //     message.warning('请选择操作内容！');
-        //     return;
-        // }
+        if (!selectedRowKeys.length) {
+            message.warning('请选择操作内容！');
+            return;
+        }
         setOpen(true);
     };
 
+    // 确认
     const handleOk = () => {
-        form.validateFields().then((data: List) => {
+        form.validateFields().then(async (data: List) => {
             data.return_date = dayjs(data.return_date).format('YYYY-MM-DD');
-            list(data);
+            const { status, msg } = await request.post(apiMap.contractConfirmReturn, { ids: selectedRowKeys, ...data });
+            if (status.value === 200) {
+                message.success('返还成功！');
+                handleCancel();
+                list();
+            } else {
+                message.error(msg);
+            }
             handleCancel();
         });
     };
+
+    // 取消
     const handleCancel = () => {
         setOpen(false);
         form.resetFields();
     };
     return (
         <Fragment>
-            <BaseButton type="cancel" onClick={showModal} style={{ marginRight: 16 }}>
+            <BaseButton type="cancel" onClick={showModal} icon="icon-confirm_return" style={{ marginRight: 16 }}>
                 确认返还
             </BaseButton>
             <BaseModal
                 title="确认返还操作"
-                titleIcon="icon-freeze"
+                titleIcon="icon-back"
                 width={500}
                 open={open}
                 onOk={handleOk}
@@ -52,10 +64,11 @@ const Index = ({ selectedRowKeys, list }: Props) => {
                 <Form form={form} layout="vertical">
                     <Form.Item
                         label="返还签收人"
-                        name="tester"
+                        name="return_confirm_username"
+                        valuePropName="defaultValue"
                         rules={[{ required: true, message: '请选择返还签收人' }]}
                     >
-                        <Testers placeholder="请选择返还签收人" mode="multiple" />
+                        <Testers placeholder="请选择返还签收人" form={form} formKey="return_confirm_username" />
                     </Form.Item>
                     <Form.Item
                         label="返还日期"
@@ -64,7 +77,7 @@ const Index = ({ selectedRowKeys, list }: Props) => {
                     >
                         <DatePicker placeholder="请选择返还日期" format="YYYY-MM-DD" style={{ width: '100%' }} />
                     </Form.Item>
-                    <Form.Item label="备注" name="remark" rules={[{ required: false, message: '请输入备注' }]}>
+                    <Form.Item label="备注" name="return_remark" rules={[{ required: false, message: '请输入备注' }]}>
                         <Input.TextArea placeholder="请输入备注" />
                     </Form.Item>
                 </Form>
