@@ -59,7 +59,8 @@ export const columns: any = [
     },
     {
         title: '合同名称',
-        dataIndex: 'name_cn',
+        dataIndex: 'contractName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -68,7 +69,8 @@ export const columns: any = [
     },
     {
         title: '客户单位',
-        dataIndex: 'name_cn',
+        dataIndex: 'customerName',
+        alias: 'name_cn',
         width: 200,
         props: {
             tableName: 'm_customer',
@@ -77,7 +79,8 @@ export const columns: any = [
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -86,7 +89,8 @@ export const columns: any = [
     },
     {
         title: '客户姓名',
-        dataIndex: 'name_cn',
+        dataIndex: 'contactName',
+        alias: 'name_cn',
         width: 120,
         props: {
             tableName: 'm_contact',
@@ -185,3 +189,10 @@ export const columns: any = [
         },
     },
 ];
+
+export const fieldsMap: Record<string, string> = {
+    contractName: 'name_cn',
+    customerName: 'name_cn',
+    groupName: 'name_cn',
+    contactName: 'name_cn',
+};

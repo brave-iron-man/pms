@@ -90,9 +90,7 @@ const Home = () => {
                     activeKey={activeKey}
                     items={tabs.map((tab) => ({
                         ...tab,
-                        children: (
-                            <Observer>{() => <div key={tab.key + tabKeys.join('-')}>{tab.children}</div>}</Observer>
-                        ),
+                        children: <Observer>{() => <div key={tab.key}>{tab.children}</div>}</Observer>,
                     }))}
                     onEdit={onEdit}
                     tabBarExtraContent={{

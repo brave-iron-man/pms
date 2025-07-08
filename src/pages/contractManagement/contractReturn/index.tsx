@@ -5,7 +5,8 @@ import Table from '@/components/table';
 import Button from './components/button';
 import { downloadChange } from '@/utils/request';
 import request, { apiMap } from '@/server';
-import { columns } from './data';
+import { handleRequestParams } from '@/utils/tools';
+import { columns, fieldsMap } from './data';
 
 const Index = () => {
     const [activeKey, setActiveKey] = useState<string>('0');
@@ -41,14 +42,14 @@ const Index = () => {
         const { data, status, msg } = await request.post(apiMap.contractReturnList, {
             page: pagesObj.page,
             page_size: pagesObj.size,
-            data_params: requestParams,
+            data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
                 columns.forEach((subItem: ObjType) => {
-                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.dataIndex];
+                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                 });
                 arr.push(obj);
             });
@@ -98,7 +99,7 @@ const Index = () => {
                     databaseTable: 'm_contract',
                     ids: selectedRowKeys,
                     pagination: pagesObj,
-                    requestParams,
+                    requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
                 <Button

@@ -4,7 +4,8 @@ import Table from '@/components/table';
 import Button from './components/buttons';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
-import { columns } from './data';
+import { handleRequestParams } from '@/utils/tools';
+import { columns, fieldsMap } from './data';
 const Index = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const [dataSource, setDataSource] = useState<any>([]);
@@ -32,7 +33,7 @@ const Index = () => {
         const { data, status, msg } = await request.post(apiMap.contractList, {
             page: pagesObj.page,
             page_size: pagesObj.size,
-            data_params: requestParams,
+            data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
@@ -81,7 +82,7 @@ const Index = () => {
                     databaseTable: 'm_contract',
                     ids: selectedRowKeys,
                     pagination: pagesObj,
-                    requestParams,
+                    requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
                 <Button selectedRowKeys={selectedRowKeys} list={contractList} />

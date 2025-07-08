@@ -11,7 +11,10 @@ class ContractManageStore {
     ids: [],
   };
 
-  contractReturn: React.Key = "";
+  contractReturn: Record<string, string | boolean> = {
+    contract_code: "",
+    isInitial: true,
+  };
 
   constructor() {
     makeAutoObservable(this);
@@ -27,7 +30,7 @@ class ContractManageStore {
     this.billApplicationDetail = data;
   };
 
-  setContractReturn = (contractReturn: React.Key) => {
+  setContractReturn = (contractReturn: Record<string, string | boolean>) => {
     this.contractReturn = contractReturn;
   };
 }

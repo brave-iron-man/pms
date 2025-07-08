@@ -93,7 +93,8 @@ export const columns = [
     // },
     {
         title: '合同名称',
-        dataIndex: 'name_cn',
+        dataIndex: 'contractName',
+        alias: 'name_cn',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -102,7 +103,8 @@ export const columns = [
     },
     {
         title: '客户单位',
-        dataIndex: 'name_cn',
+        dataIndex: 'customerName',
+        alias: 'name_cn',
         width: 120,
         props: {
             tableName: 'm_customer',
@@ -129,7 +131,8 @@ export const columns = [
     },
     {
         title: '客户姓名',
-        dataIndex: 'name_cn',
+        dataIndex: 'contactName',
+        alias: 'name_cn',
         width: 120,
         props: {
             tableName: 'm_contact',
@@ -531,3 +534,9 @@ export const buttonData = [
         butttonType: 'file',
     },
 ];
+
+export const fieldsMap: Record<string, string> = {
+    contractName: 'name_cn',
+    customerName: 'name_cn',
+    contactName: 'name_cn',
+};
