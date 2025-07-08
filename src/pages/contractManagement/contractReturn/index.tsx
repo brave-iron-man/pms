@@ -58,12 +58,12 @@ const Index = () => {
         setLoading(false);
         setDataSource(arr);
         setSelectedRowKeys([]);
-        setListData(data.result || null);
+        setListData(data?.result);
     };
 
     const tabChange = (key: string) => {
         const params = JSON.parse(JSON.stringify(requestParams));
-        params.m_contract.return_status.value = key;
+        params.m_contract.return_status.value = Number(key);
         setActiveKey(key);
         setRequestParams(params);
     };
@@ -109,7 +109,7 @@ const Index = () => {
                 />
             </Table>
         );
-    }, [activeKey, pagesObj, requestParams, dataSource, selectedRowKeys]);
+    }, [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys]);
 
     return (
         <div className="global-container">

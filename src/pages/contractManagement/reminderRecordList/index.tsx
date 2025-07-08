@@ -1,14 +1,27 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { flushSync } from 'react-dom';
 import { message } from 'antd';
 import Table from '@/components/table';
-import { contractReturnStore } from '@/stores';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
+import { contractManageStore } from '@/stores';
 import { columns } from './data';
 
+const getInitialData = (value: React.Key) => {
+    return value
+        ? {
+              m_contract: {
+                  contract_code: {
+                      is_null: -1,
+                      is_precision: -1,
+                      value: value,
+                  },
+              },
+          }
+        : undefined;
+};
+
 const Index = () => {
-    const { contractReturn } = contractReturnStore;
+    const { contractReturn } = contractManageStore;
     const [loading, setLoading] = useState<boolean>(false);
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
@@ -19,6 +32,7 @@ const Index = () => {
     });
 
     const [requestParams, setRequestParams] = useState<ObjType>({
+        ...getInitialData(contractReturn),
         p_contractreturn: {
             insert_time: {
                 order_type: 'DESC',
@@ -26,18 +40,33 @@ const Index = () => {
         },
     });
 
-    useEffect(() => {
-        if (!contractReturn.length) return;
-        flushSync(() => {
-            const params = JSON.parse(JSON.stringify(requestParams));
-            params.m_contract.contract_code.value = contractReturn[0];
-            setRequestParams(params);
-        });
-    }, [contractReturn]);
+    // useEffect(() => {
+    //     // 判断催返记录表页面是否已经存在，如果存在走监听，不存在走赋值
+    //     const contractReturnChnage = (e: Record<string, any>) => {
+    //         const params = JSON.parse(JSON.stringify(requestParams));
+    //         if (params?.m_contract?.contract_code) {
+    //             params.m_contract.contract_code.value = contractReturn;
+    //         } else {
+    //             params.m_contract = {
+    //                 contract_code: {
+    //                     is_null: -1,
+    //                     is_precision: -1,
+    //                     value: contractReturn,
+    //                 },
+    //             };
+    //         }
+    //         setRequestParams(params);
+    //     };
+    //     window.addEventListener('contractReturn', contractReturnChnage);
+
+    //     return () => {
+    //         window.removeEventListener('contractReturn', contractReturnChnage);
+    //     };
+    // }, []);
 
     useEffect(() => {
         contractRecordPage();
-    }, [pagesObj, requestParams]);
+    }, [pagesObj, requestParams, contractReturn]);
 
     // 合同列表
     const contractRecordPage = async () => {
@@ -59,10 +88,11 @@ const Index = () => {
         } else {
             message.error(msg);
         }
+        console.log(arr);
         setLoading(false);
         setDataSource(arr);
         setSelectedRowKeys([]);
-        setListData(data.result || null);
+        setListData(data?.result);
     };
 
     // 复选框事件

@@ -49,7 +49,7 @@ const Index = () => {
         setLoading(false);
         setDataSource(arr);
         setSelectedRowKeys([]);
-        setListData(data.result || null);
+        setListData(data?.result);
     }, [pagesObj, requestParams]);
 
     // 复选框事件

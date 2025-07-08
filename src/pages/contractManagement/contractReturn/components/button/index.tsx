@@ -1,13 +1,13 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment } from 'react';
 import { message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonModal from '@/pages/contractManagement/components/buttonModal';
 import ButtonRemarkModal from '@/pages/contractManagement/components/buttonRemarkModal';
 import ConfirmReturn from './../confirmReturn';
 import UrgeButton from './../UrgeButton';
-import { tabsStore } from '@/stores';
-import { contractReturnStore } from '@/stores';
+import { tabsStore, contractManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
+import { getItem } from '@/utils/tools';
 
 interface ReturnProps {
     selectedRows: Record<string, any>[];
@@ -17,7 +17,7 @@ interface ReturnProps {
 // 待返还按钮
 const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
     const { addTabKeys } = tabsStore;
-    const { setContractReturn } = contractReturnStore;
+    const { setContractReturn } = contractManageStore;
 
     // 无需返还
     const contractNotReturn = async (return_remark?: string) => {
@@ -38,16 +38,22 @@ const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
             message.warning('每次只能操作一条数据！');
             return;
         } else {
-            // TODO：确认下是否能多选，如果能多选遇到有催返次数为0和不为0时怎么处理
+            // 单选
             const urgeReturnNum = selectedRows.every((item) => item.urge_return_num);
-            if (urgeReturnNum) {
+            if (!urgeReturnNum) {
                 message.warning('催返次数不能为0！');
                 return;
             }
         }
 
-        setContractReturn(selectedRowKeys);
+        // 判断催返记录表页面是否已经存在，如果存在走监听，不存在走赋值
+        const tabData = getItem('tabStore');
+        setContractReturn(selectedRows[0].contract_code);
         addTabKeys('reminderRecordList');
+
+        if (tabData?.tabKeys.includes('reminderRecordList')) {
+            window.dispatchEvent(new Event('contractReturn'));
+        }
     };
 
     return (

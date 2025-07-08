@@ -9,11 +9,20 @@ import { payMethod, getPartyInfo, getServiceContent } from './tool';
 const modelName: Record<string, string> = { contract: 'PMS商务合同', contract_statement: 'PMS商务对账' };
 
 interface Props {
-    biz_src: 'contract' | 'contract_statement'; // contract-合同邮件，contract_statement-对账邮件
+    text?: string;
+    title?: string;
+    okText?: string;
     selectedRowKeys: React.Key[];
+    biz_src: 'contract' | 'contract_statement'; // contract-合同邮件，contract_statement-对账邮件
     // list: () => void;
 }
-const Index = ({ biz_src = 'contract', selectedRowKeys }: Props) => {
+const Index = ({
+    text = '发送邮件',
+    title = '发送邮件',
+    okText = '发送邮件',
+    biz_src = 'contract',
+    selectedRowKeys,
+}: Props) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
     const [recordIds, setRecordIds] = useState<string[]>([]);
@@ -163,13 +172,13 @@ const Index = ({ biz_src = 'contract', selectedRowKeys }: Props) => {
     return (
         <Fragment>
             <BaseButton type="cancel" icon="icon-mailing" style={{ marginRight: 16 }} onClick={onChange}>
-                发送邮件
+                {text}
             </BaseButton>
             <Drawer
                 width={1200}
+                title={title}
+                okText={okText}
                 cancelText="取消"
-                okText="发送邮件"
-                title="发送邮件"
                 open={open}
                 closeIcon={false}
                 onClose={handleCancel}
