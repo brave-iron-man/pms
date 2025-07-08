@@ -8,6 +8,8 @@ import { Form } from "antd";
 import InvoiceVerification from "./invoiceVerification";
 import ProposList from "./proposList";
 import request, { apiMap } from "@/server";
+import { observer } from "mobx-react-lite";
+import SubmitButtonModal from "./submitButtonModal";
 import { contractManageStore } from "@/stores";
 
 export interface ListDataType {
@@ -50,21 +52,16 @@ const Index = () => {
   return (
     <div className="detail-container">
       <DetailHeader text="对账单申请详情">
-        <BaseButton
-          type="cancel"
-          iconType="symbol"
-          icon="icon-primer"
-          style={{ marginRight: "10px" }}
-        >
-          保存
-        </BaseButton>
-        <BaseButton
-          type="cancel"
-          iconType="symbol"
-          icon="icon-primer"
-        >
-          提交
-        </BaseButton>
+        <SubmitButtonModal
+          form={form}
+          resultList={resultList}
+          type={"save"}
+        />
+        <SubmitButtonModal
+          form={form}
+          resultList={resultList}
+          type={"submit"}
+        />
       </DetailHeader>
       <SubTitle title={"基本信息"} />
       <BasicForm
@@ -90,4 +87,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default observer(Index);

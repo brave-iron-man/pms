@@ -169,7 +169,6 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   useEffect(() => {
-    console.log(resultList);
     setDataSource(resultList.invoiceInfo);
   }, [resultList]);
 

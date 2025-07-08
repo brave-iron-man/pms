@@ -9,4 +9,5 @@ export const apiMap: ApisMap = {
   createStatement: "/pms/statement/createStatement", // 创建对账单
   getStatementSendInfoList: "/pms/statement/getStatementSendInfoList", // 已发送列表
   getStatementCode: "/pms/statement/getStatementCode", // 获取对账单编号
+  saveStatement: "/pms/statement/saveStatement", //保存提交对账单
 };
