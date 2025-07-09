@@ -67,6 +67,8 @@ const Index: React.FC<IProps> = (props) => {
       <BaseButton
         type={"primary"}
         onClick={openModal}
+        icon={"icon-add_print-copy"}
+        iconType="font"
         style={{ margin: "0 16px 16px 0" }}
       >
         添加

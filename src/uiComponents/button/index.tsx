@@ -40,7 +40,7 @@ const BaseButton: React.FC<BaseButtonProps> = (props) => {
     ...rest
   } = props;
 
-  const defaultFontStyle = { fontSize: "16px" };
+  const defaultFontStyle = { fontSize: "12px" };
 
   const defaultSymbolStyle = {
     width: "16px",
