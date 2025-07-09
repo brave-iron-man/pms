@@ -3,11 +3,18 @@ type ApisMap = Record<string, string>;
 // 接口地址
 export const apiMap: ApisMap = {
   // ==========================================公共接口==============================================
-  // ============================合同管理==============================
+  // ==========================================合同管理==============================
+  // =================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表
   getStatementInfoList: "/pms/statement/getStatementInfoList", // 待提交列表
   createStatement: "/pms/statement/createStatement", // 创建对账单
   getStatementSendInfoList: "/pms/statement/getStatementSendInfoList", // 已发送列表
+  getStatementCode: "/pms/statement/getStatementCode", // 获取对账单编号
+  saveStatement: "/pms/statement/saveStatement", //保存提交对账单
+  retract: "/pms/statement/retract", // 已提交，撤回
+  viewStatement: "/pms/statement/viewStatement", // 预览对账单
+  exportForExcel: "pms/statement/exportForExcel", // 导出对账单
+  // ================================合同数据==============================
   contractList: "/pms/contract/page", // 商务-合同管理-合同数据-合同列表
   contractListExport: "/pms/contract/export", // 商务-合同管理-合同数据-合同列表导出
   contractOpen: "/pms/contract/open", // 商务-合同管理-合同数据-启用合同
@@ -31,7 +38,4 @@ export const apiMap: ApisMap = {
   listmodel: "/system/emailmodel/listmodel", // 邮件模板-列表查询
   emailPreview: "/system/emailmodel/viewmodel/", // /system/emailmodel/viewmodel/{id} 邮件模板-预览
   listtester: "/lib/schedule/listtester/", //  微生物提取检测派单-预派单-实验员列表 {platform}
-
-  getStatementCode: "/pms/statement/getStatementCode", // 获取对账单编号
-  saveStatement: "/pms/statement/saveStatement", //保存提交对账单
 };

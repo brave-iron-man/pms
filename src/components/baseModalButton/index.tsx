@@ -15,6 +15,7 @@ interface IProps {
   selectedKeys: string[];
   operateText: string;
   inputField?: string;
+  otherParams?: ObjType;
   resetKeys?: () => void;
   refreshList?: () => void;
 }
@@ -34,6 +35,7 @@ const Index: React.FC<IProps> = (props) => {
     modalText,
     inputField,
     is_remark,
+    otherParams,
   } = props;
 
   const [open, setOpen] = useState(false);
@@ -50,7 +52,10 @@ const Index: React.FC<IProps> = (props) => {
     try {
       const res = await request.post(requestUrl, {
         ids: selectedKeys,
-        [inputField as any]: inputData,
+        datas: {
+          [inputField as any]: inputData,
+          ...otherParams,
+        },
       });
       const { status } = res;
       if (status.value === 200) {
@@ -83,7 +88,7 @@ const Index: React.FC<IProps> = (props) => {
         onOk={handleOk}
       >
         <div>{modalText}</div>
-        {is_remark && (
+        {is_remark && inputField && (
           <Input.TextArea
             placeholder="请输入备注"
             style={{ marginTop: "10px" }}
