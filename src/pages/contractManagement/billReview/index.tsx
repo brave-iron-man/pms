@@ -125,20 +125,20 @@ const Index = () => {
 
     const submitStatus = {
       p_statement: {
-        process_state: {
-          values: key === "2" ? [0] : [1],
+        approval_state: {
+          value: key === "1" ? 0 : 1,
           is_null: -1,
           is_precision: 1,
         },
       },
       pl_operaterecord: {
         tab_status: {
-          value: key === "2" ? -1 : 0,
+          value: key === "1" ? -1 : 0,
           is_null: -1,
           is_precision: 1,
         },
         operate_type: {
-          value: 1010,
+          value: 1011,
           is_null: -1,
           is_precision: 1,
         },
@@ -146,12 +146,9 @@ const Index = () => {
     };
 
     const PARAM_MAP: Record<string, ObjType> = {
-      "1": {
-        m_contract: {},
-      },
+      "1": submitStatus,
       "2": submitStatus,
-      "3": submitStatus,
-      "4": {
+      "3": {
         p_statereportrecord: {},
       },
     };
@@ -162,19 +159,6 @@ const Index = () => {
   const onSelectChange = useCallback((selectedRowKeys: any) => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
-
-  const createBillApply = useCallback(() => {
-    if (selectedRowKeys.length < 1) {
-      message.warning("请选择要生成对账单的申请单");
-      return;
-    }
-    setBillApplicationDetail({
-      ids: selectedRowKeys,
-    });
-    setTimeout(() => {
-      addTabKeys("billApplicationDetail");
-    });
-  }, [selectedRowKeys]);
 
   const tabItems = useMemo(() => {
     return [
@@ -188,7 +172,7 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getWaitApplyList}
+            onRefresh={getWaitSubmitList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -202,10 +186,16 @@ const Index = () => {
           >
             <BaseButton
               type="cancel"
-              onClick={createBillApply}
+              icon="icon-primer"
+              style={{ marginRight: "10px" }}
+            >
+              审核
+            </BaseButton>
+            <BaseButton
+              type="cancel"
               icon="icon-primer"
             >
-              生成对账单
+              退回
             </BaseButton>
           </Table>
         ),
@@ -232,24 +222,32 @@ const Index = () => {
             setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"提交"}
-              buttonIcon={"icon-primer"}
-              modalTitleIcon={"icon-primer"}
-              modalTitle={"提交操作"}
-              modalText={"确定要把单据提交到下一个页面吗？"}
-              requestUrl={""}
-              is_remark={true}
-              selectedKeys={selectedRowKeys}
-              operateText={"提交"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
+            <BaseButton
+              type="cancel"
+              icon="icon-primer"
+              style={{ marginRight: "10px" }}
+            >
+              发送对账单
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              icon="icon-primer"
+              style={{ marginRight: "10px" }}
+            >
+              预览对账单
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              icon="icon-primer"
+              style={{ marginRight: "10px" }}
+            >
+              导出对账单
+            </BaseButton>
             <BaseButton
               type="cancel"
               icon="icon-primer"
             >
-              删除
+              反审核
             </BaseButton>
           </Table>
         ),
@@ -299,7 +297,7 @@ const Index = () => {
 
   const getTableList = () => {
     const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getWaitApplyList,
+      "1": getWaitSubmitList,
       "2": getWaitSubmitList,
       "3": getSendList,
     };

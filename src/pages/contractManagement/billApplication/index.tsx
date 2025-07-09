@@ -176,6 +176,31 @@ const Index = () => {
     });
   }, [selectedRowKeys]);
 
+  const exportForExcel = async () => {
+    try {
+      if (selectedRowKeys.length < 1) {
+        message.warning("请选择要导出的数据");
+        return;
+      }
+      const res = await request.post(apiMap.exportForExcel, {
+        ids: selectedRowKeys,
+        datas: {
+          node: "对账单申请",
+          subNode: activeKey === "3" ? "已提交" : "已发送",
+        },
+      });
+      const { status, data, msg } = res;
+      if (status.value === 200) {
+        message.success("导出成功");
+        window.open(data.url, "_self");
+      } else {
+        message.error(`导出失败:${msg}`);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const tabItems = useMemo(() => {
     return [
       {
@@ -290,9 +315,12 @@ const Index = () => {
               modalTitleIcon={"icon-primer"}
               modalTitle={"撤回操作"}
               modalText={"确定要把已提交的单据撤回吗？"}
-              requestUrl={""}
+              requestUrl={apiMap.retract}
               is_remark={true}
               selectedKeys={selectedRowKeys}
+              otherParams={{ node: "apply" }}
+              refreshList={getWaitSubmitList}
+              inputField={"remark"}
               operateText={"撤回"}
               resetKeys={() => setSelectedRowKeys([])}
             />
@@ -313,6 +341,8 @@ const Index = () => {
             <BaseButton
               type="cancel"
               icon="icon-primer"
+              onClick={exportForExcel}
+              style={{ marginRight: "10px" }}
             >
               导出对账单
             </BaseButton>
@@ -344,6 +374,8 @@ const Index = () => {
             <BaseButton
               type="cancel"
               icon="icon-primer"
+              onClick={exportForExcel}
+              style={{ marginRight: "10px" }}
             >
               导出对账单
             </BaseButton>
