@@ -40,7 +40,7 @@ const Index = () => {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
                 columns.forEach((subItem: ObjType) => {
-                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.dataIndex];
+                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                 });
                 arr.push(obj);
             });
@@ -50,7 +50,7 @@ const Index = () => {
         setLoading(false);
         setDataSource(arr);
         setSelectedRowKeys([]);
-        setListData(data?.result);
+        setListData(data);
     }, [pagesObj, requestParams]);
 
     // 复选框事件

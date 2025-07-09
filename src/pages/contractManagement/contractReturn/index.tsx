@@ -59,7 +59,7 @@ const Index = () => {
         setLoading(false);
         setDataSource(arr);
         setSelectedRowKeys([]);
-        setListData(data?.result);
+        setListData(data);
     };
 
     const tabChange = (key: string) => {

@@ -523,7 +523,7 @@ export const buttonData = [
         text: '关闭',
         title: '确定要关闭合同',
         type: 'warning',
-        butttonType: 'close'
+        buttonType: 'close'
     },
     {
         icon: 'icon-file',
@@ -531,7 +531,7 @@ export const buttonData = [
         text: '归档',
         title: '确定要归档合同',
         type: 'cancel',
-        butttonType: 'file',
+        buttonType: 'file',
     },
 ];
 
