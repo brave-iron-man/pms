@@ -1,36 +1,36 @@
 import { useEffect, useState } from 'react';
-import ProjectEntryTabs from '@/components/projectEntryTabs';
+import { EntryTabs } from '@/components/projectEntryTabs';
 import { message, TabsProps, Tabs } from 'antd';
 import { BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 
 const TAB_DATAMAP: ObjType = {
     contractData: {
-        icon: 'icon-jianding_enter',
+        icon: 'icon-contract_data',
         label: '合同数据',
         color: '#2BBA25',
         task_name: 'contractData',
     },
     contractReturn: {
-        icon: 'icon-job_list',
+        icon: 'icon-contract_return',
         label: '合同返还',
         color: '#FF762E',
         task_name: 'contractReturn',
     },
     reminderRecordList: {
-        icon: 'icon-result_list',
+        icon: 'icon-collection_list',
         label: '催返记录表',
         color: '#C578F6',
         task_name: 'reminderRecordList',
     },
     billApplication: {
-        icon: 'icon-result',
+        icon: 'icon-bill_application',
         label: '对账单申请',
         color: '#00BEF8',
         task_name: 'billApplication',
     },
     billReview: {
-        icon: 'icon-report_audit',
+        icon: 'icon-bill_review',
         label: '对账单审核',
         color: '#FF9500',
         task_name: 'billReview',
@@ -45,7 +45,7 @@ const Index = () => {
         {
             key: 'a',
             label: '合同管理',
-            children: <ProjectEntryTabs listData={list} />,
+            children: <EntryTabs listData={list} />,
         },
     ];
 
@@ -72,25 +72,21 @@ const Index = () => {
             const dataset = [
                 {
                     task_name: 'contractData',
-                    num: 10,
                 },
                 {
                     task_name: 'contractReturn',
-                    num: 10,
                 },
                 {
                     task_name: 'reminderRecordList',
-                    num: 10,
                 },
                 {
                     task_name: 'billApplication',
-                    num: 10,
                 },
                 {
                     task_name: 'billReview',
-                    num: 10,
                 },
             ];
+
             const entryTabs = dataset.map((item) => ({
                 ...item,
                 ...TAB_DATAMAP[item.task_name],

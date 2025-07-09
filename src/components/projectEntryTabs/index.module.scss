@@ -3,9 +3,7 @@
   flex-wrap: wrap;
   margin-top: 12px;
 
-  .wraper {
-    width: 250px;
-    height: 72px;
+  .commonWraper {
     padding: 16px;
     display: flex;
     justify-content: space-between;
@@ -20,48 +18,65 @@
     &:hover {
       border-color: #4099ff;
     }
+  }
+
+  .wraper {
+    width: 250px;
+    height: 72px;
+    @extend .commonWraper;
 
     .content {
       display: flex;
       align-items: center;
-
-      .left {
-        margin-right: 8px;
-
-        .icon {
-          width: 36px;
-          height: 36px;
-        }
-      }
-
-      .right {
-        .name {
-          font-size: 14px;
-          font-family: SourceHanSansCN, SourceHanSansCN;
-          font-weight: 400;
-          color: rgba(0, 0, 0, 0.6);
-          line-height: 14px;
-        }
-
-        .nums {
-          font-size: "Roboto";
-
-          .numerator {
-            color: #00bdff;
-            font-size: 20px;
-            line-height: 20px;
-            font-weight: bold;
-          }
-
-          .tag {
-            margin-left: 6px;
-            margin-bottom: 2px;
-            font-size: 12px;
-            font-family: "SourceHanSansCN";
-            color: rgba(0, 0, 0, 0.4);
-          }
-        }
-      }
     }
+
+    .left {
+      margin-right: 8px;
+    }
+
+
+    .nums {
+      font-size: "Roboto";
+    }
+
+    .numerator {
+      color: #00bdff;
+      font-size: 20px;
+      line-height: 20px;
+      font-weight: bold;
+    }
+
   }
+
+  .wraperNoNum {
+    @extend .commonWraper;
+    flex-direction: column;
+    width: 122px;
+    height: 94px;
+  }
+
+
+  // 共同样式
+  .icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .name {
+    font-size: 14px;
+    font-family: SourceHanSansCN, SourceHanSansCN;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 14px;
+  }
+
+
+  .tag {
+    margin-left: 6px;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-family: "SourceHanSansCN";
+    color: rgba(0, 0, 0, 0.4);
+  }
+
 }
