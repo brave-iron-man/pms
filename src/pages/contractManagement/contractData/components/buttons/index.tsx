@@ -12,7 +12,7 @@ interface IProps {
 }
 const Index = ({ selectedRowKeys, list }: IProps) => {
     // 启用、冻结、关闭、归档
-    const contractOpen = (type: string) => {
+    const contractOpenChange = (type: string) => {
         const apis: Record<string, string> = {
             open: apiMap.contractOpen,
             freeze: apiMap.contractClose,
@@ -72,7 +72,7 @@ const Index = ({ selectedRowKeys, list }: IProps) => {
                     key={index}
                     exclusive={true}
                     selectedRowKeys={selectedRowKeys}
-                    list={contractOpen(item.buttonType)}
+                    list={contractOpenChange(item.buttonType)}
                 />
             ))}
             <SendEmail biz_src="contract" selectedRowKeys={selectedRowKeys} />

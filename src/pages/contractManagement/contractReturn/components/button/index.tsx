@@ -1,7 +1,6 @@
 import React, { Fragment } from 'react';
 import { message } from 'antd';
 import { BaseButton } from '@/uiComponents';
-import ButtonModal from '@/pages/contractManagement/components/buttonModal';
 import ButtonRemarkModal from '@/pages/contractManagement/components/buttonRemarkModal';
 import ConfirmReturn from './../confirmReturn';
 import UrgeButton from './../UrgeButton';
@@ -45,15 +44,12 @@ const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
                 return;
             }
         }
-
-        // 判断催返记录表页面是否已经存在，如果存在走监听，不存在走赋值
         const tabData = getItem('tabStore');
-        setContractReturn(selectedRows[0].contract_code);
+        setContractReturn({
+            contract_code: selectedRows[0].contract_code,
+            isInitial: !tabData?.tabKeys?.includes('reminderRecordList'),
+        });
         addTabKeys('reminderRecordList');
-
-        // if (tabData?.tabKeys.includes('reminderRecordList')) {
-        //     window.dispatchEvent(new Event('contractReturn'));
-        // }
     };
 
     return (

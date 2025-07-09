@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import ProjectEntryTabs from "@/components/projectEntryTabs";
+import { EntryTabs } from "@/components/projectEntryTabs";
 import { message, TabsProps, Tabs } from "antd";
 import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
@@ -45,7 +45,7 @@ const Index = () => {
     {
       key: "a",
       label: "合同管理",
-      children: <ProjectEntryTabs listData={list} />,
+      children: <EntryTabs listData={list} />,
     },
   ];
 
@@ -72,30 +72,25 @@ const Index = () => {
       const dataset = [
         {
           task_name: "contractData",
-          num: 10,
         },
         {
           task_name: "contractReturn",
-          num: 10,
         },
         {
           task_name: "reminderRecordList",
-          num: 10,
         },
         {
           task_name: "billApplication",
-          num: 10,
         },
         {
           task_name: "billReview",
-          num: 10,
         },
       ];
+
       const entryTabs = dataset.map((item) => ({
         ...item,
         ...TAB_DATAMAP[item.task_name],
       }));
-      console.log(entryTabs);
       setList(entryTabs);
     } else {
       message.error(msg);

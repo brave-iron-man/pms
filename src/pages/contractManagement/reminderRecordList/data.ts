@@ -2,6 +2,7 @@ export const columns: any = [
     {
         title: '合同编号',
         dataIndex: 'contract_code',
+        fixed: 'left',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -58,7 +59,8 @@ export const columns: any = [
     },
     {
         title: '合同名称',
-        dataIndex: 'name_cn',
+        dataIndex: 'contractName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -67,7 +69,8 @@ export const columns: any = [
     },
     {
         title: '客户单位',
-        dataIndex: 'name_cn',
+        dataIndex: 'customerName',
+        alias: 'name_cn',
         width: 200,
         props: {
             tableName: 'm_customer',
@@ -76,7 +79,8 @@ export const columns: any = [
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -85,7 +89,8 @@ export const columns: any = [
     },
     {
         title: '客户姓名',
-        dataIndex: 'name_cn',
+        dataIndex: 'contactName',
+        alias: 'name_cn',
         width: 120,
         props: {
             tableName: 'm_contact',
@@ -183,14 +188,11 @@ export const columns: any = [
             singleSearch: true,
         },
     },
-    {
-        // TODO：和催返时间同名
-        title: '操作时间',
-        dataIndex: 'insert_time',
-        width: 200,
-        props: {
-            tableName: 'p_contractreturn',
-            showTime: true,
-        },
-    },
 ];
+
+export const fieldsMap: Record<string, string> = {
+    contractName: 'name_cn',
+    customerName: 'name_cn',
+    groupName: 'name_cn',
+    contactName: 'name_cn',
+};
