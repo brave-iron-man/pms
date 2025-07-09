@@ -1,5 +1,5 @@
 interface IconProps {
-  type: "font" | "symbol";
+  type?: "font" | "symbol";
   icon: string;
   iconClass?: string;
   style?: React.CSSProperties;

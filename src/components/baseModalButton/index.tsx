@@ -52,10 +52,12 @@ const Index: React.FC<IProps> = (props) => {
     try {
       const res = await request.post(requestUrl, {
         ids: selectedKeys,
-        datas: {
-          [inputField as any]: inputData,
-          ...otherParams,
-        },
+        datas: inputField
+          ? {
+              [inputField as any]: inputData,
+              ...otherParams,
+            }
+          : undefined,
       });
       const { status } = res;
       if (status.value === 200) {

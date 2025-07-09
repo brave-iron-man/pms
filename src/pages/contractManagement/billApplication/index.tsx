@@ -228,7 +228,7 @@ const Index = () => {
             <BaseButton
               type="cancel"
               onClick={createBillApply}
-              icon="icon-primer"
+              icon="icon-statement_add"
             >
               生成对账单
             </BaseButton>
@@ -260,25 +260,29 @@ const Index = () => {
             <BaseModalButton
               buttonType={"cancel"}
               buttonName={"提交"}
-              buttonIcon={"icon-primer"}
-              modalTitleIcon={"icon-primer"}
+              buttonIcon={"icon-statement_submit"}
+              modalTitleIcon={"icon-statement_submit"}
               modalTitle={"提交操作"}
               modalText={"确定要把单据提交到下一个页面吗？"}
-              requestUrl={""}
+              requestUrl={apiMap.submitStatement}
               is_remark={true}
+              inputField={"remark"}
+              refreshList={getWaitSubmitList}
               selectedKeys={selectedRowKeys}
               operateText={"提交"}
               resetKeys={() => setSelectedRowKeys([])}
             />
             <BaseModalButton
-              buttonType={"cancel"}
+              buttonType={"danger"}
               buttonName={"删除"}
-              buttonIcon={"icon-primer"}
-              modalTitleIcon={"icon-primer"}
+              buttonIcon={"icon-statement_del"}
+              modalTitleIcon={"icon-red_statement_del"}
               modalTitle={"删除操作"}
               modalText={"确定要删除此单据吗？"}
-              requestUrl={""}
+              requestUrl={apiMap.delStatement}
+              refreshList={getWaitSubmitList}
               is_remark={true}
+              inputField={"remark"}
               selectedKeys={selectedRowKeys}
               operateText={"删除"}
               resetKeys={() => setSelectedRowKeys([])}
@@ -309,10 +313,10 @@ const Index = () => {
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           >
             <BaseModalButton
-              buttonType={"cancel"}
+              buttonType={"danger"}
               buttonName={"撤回"}
-              buttonIcon={"icon-primer"}
-              modalTitleIcon={"icon-primer"}
+              buttonIcon={"icon-statement_recall"}
+              modalTitleIcon={"icon-red_statement_recall"}
               modalTitle={"撤回操作"}
               modalText={"确定要把已提交的单据撤回吗？"}
               requestUrl={apiMap.retract}
@@ -325,22 +329,22 @@ const Index = () => {
               resetKeys={() => setSelectedRowKeys([])}
             />
             <BaseButton
-              type="cancel"
-              icon="icon-primer"
+              type="success"
+              icon="icon-statement_send"
               style={{ marginRight: "10px" }}
             >
               发送对账单
             </BaseButton>
             <BaseButton
               type="cancel"
-              icon="icon-primer"
+              icon="icon-statement_refer"
               style={{ marginRight: "10px" }}
             >
               预览对账单
             </BaseButton>
             <BaseButton
               type="cancel"
-              icon="icon-primer"
+              icon="icon-statement_export"
               onClick={exportForExcel}
               style={{ marginRight: "10px" }}
             >
@@ -373,7 +377,7 @@ const Index = () => {
           >
             <BaseButton
               type="cancel"
-              icon="icon-primer"
+              icon="icon-statement_export"
               onClick={exportForExcel}
               style={{ marginRight: "10px" }}
             >
