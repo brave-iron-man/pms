@@ -181,6 +181,7 @@ const Index: React.FC<IProps> = (props) => {
       />
       <BaseButton
         type="danger"
+        icon={"icon-del1"}
         style={{ marginBottom: "16px" }}
         onClick={handleDelete}
       >

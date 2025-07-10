@@ -13,7 +13,11 @@ export const apiMap: ApisMap = {
   saveStatement: "/pms/statement/saveStatement", //保存提交对账单
   retract: "/pms/statement/retract", // 已提交，撤回
   viewStatement: "/pms/statement/viewStatement", // 预览对账单
-  exportForExcel: "pms/statement/exportForExcel", // 导出对账单
+  exportForExcel: "/pms/statement/exportForExcel", // 导出对账单
+  retractBack: "/pms/statement/retract", // 待审核-退回
+  approval: "/pms/statement/approval", // 待审核-审核
+  submitStatement: "/pms/statement/submitStatement", // 待提交-提交
+  delStatement: "/pms/statement/delStatement", // 删除合同数据
   // ================================合同数据==============================
   contractList: "/pms/contract/page", // 商务-合同管理-合同数据-合同列表
   contractListExport: "/pms/contract/export", // 商务-合同管理-合同数据-合同列表导出

@@ -57,9 +57,9 @@ const Index: React.FC<IProps> = (props) => {
   return (
     <>
       <BaseButton
-        type="cancel"
+        type={type === "submit" ? "cancel" : "success"}
         iconType="symbol"
-        icon="icon-primer"
+        icon={type === "submit" ? "icon-submitc" : "icon-save"}
         style={{ marginRight: "10px" }}
         onClick={() => setOpen(true)}
       >
