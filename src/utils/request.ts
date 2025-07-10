@@ -45,3 +45,27 @@ export const downloadChange = ({
         }
     };
 };
+
+// 对账单预览
+interface ViewStatement {
+    ids: React.Key[];
+    isOpen?: boolean;
+}
+export const viewStatement = async ({
+    ids = [],
+    isOpen = false,
+}: ViewStatement) => {
+    const { data, status, msg } = await request.post(apiMap.viewStatement, { ids });
+    if (status.value === 200) {
+        if (isOpen) {
+            const origin = import.meta.env.VITE_WEBSITE_BASE_URL;
+            window.open(`${origin}/report/bill?id=${data.record_id}`, "_blank");
+        }
+    } else {
+        message.error(msg)
+    }
+    return {
+        id: data.record_id,
+        status: status.value,
+    }
+};

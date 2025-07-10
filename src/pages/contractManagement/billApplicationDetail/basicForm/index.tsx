@@ -82,7 +82,6 @@ const Index: React.FC<IProps> = (props) => {
         receiveTotalClosingMoney: 0,
       }
     );
-
     form.setFieldsValue({
       total_contract_money: totalContractMoney,
       total_invoice_money: totalInvoiceMoney,

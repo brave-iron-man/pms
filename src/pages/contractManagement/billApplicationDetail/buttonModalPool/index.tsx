@@ -7,7 +7,9 @@ import "../styles/edittable.scss";
 interface IProps {
   defaultColumns: ObjType[];
   restData: ObjType[];
-  setVaule: (value: ObjType[]) => void;
+  setVaule:
+    | ((value: ObjType[]) => void)
+    | ((updater: (prevState: ObjType[]) => ObjType[]) => void);
 }
 
 const Index: React.FC<IProps> = (props) => {
@@ -48,7 +50,7 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   const addToList = () => {
-    setVaule(selectedRows);
+    setVaule(((val: ObjType[]) => [...val, ...selectedRows]) as any);
     const newData = poolData.filter(
       (item: ObjType) => !selectedRowKeys.includes(item.id)
     );
