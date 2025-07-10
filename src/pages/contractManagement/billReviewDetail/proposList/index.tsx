@@ -1,10 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Table } from "antd";
-import { BaseButton } from "@/uiComponents";
-import { EditableRow, EditableCell } from "../editableModule";
-import ButtonModalPool from "../buttonModalPool";
 import "../styles/edittable.scss";
-import { TableRowSelection } from "antd/es/table/interface";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -141,12 +137,6 @@ const Index: React.FC<IProps> = (props) => {
     return columnData;
   }, [pagesObj, defaultColumns]);
 
-  const tableSelect: TableRowSelection<ObjType>["onChange"] = (
-    newSelectedRowKeys
-  ) => {
-    setSelectedRowKeys(newSelectedRowKeys);
-  };
-
   const tableChange = (page: number, size: number) => {
     setPagesObj({ page, size });
   };
@@ -162,10 +152,6 @@ const Index: React.FC<IProps> = (props) => {
         dataSource={dataSource}
         scroll={{ x: 600 }}
         rowKey={"id"}
-        rowSelection={{
-          selectedRowKeys: selectedRowKeys,
-          onChange: tableSelect,
-        }}
         pagination={{
           total: dataSource.length,
           showTotal: (total) => `共 ${total} 条`,

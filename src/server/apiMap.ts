@@ -18,6 +18,7 @@ export const apiMap: ApisMap = {
   approval: "/pms/statement/approval", // 待审核-审核
   submitStatement: "/pms/statement/submitStatement", // 待提交-提交
   delStatement: "/pms/statement/delStatement", // 删除合同数据
+  getViewStatementInfo: "/pms/statement/getViewStatementInfo", // 获取审核详情数据
   // ================================合同数据==============================
   contractList: "/pms/contract/page", // 商务-合同管理-合同数据-合同列表
   contractListExport: "/pms/contract/export", // 商务-合同管理-合同数据-合同列表导出

@@ -27,7 +27,7 @@ const Index: React.FC<IProps> = (props) => {
       const { data, status } = await request.get(apiMap.getStatementCode);
       if (status.value === 200) {
         form.setFieldsValue({
-          statementCode: data.statementCode,
+          statement_code: data.statementCode,
           build_date: dayjs(new Date()),
         });
       }
@@ -98,16 +98,14 @@ const Index: React.FC<IProps> = (props) => {
   return (
     <Form
       form={form}
-      labelCol={{ span: 10 }}
-      wrapperCol={{ span: 14 }}
-      style={{ marginTop: "16px" }}
-      layout="horizontal"
+      style={{ padding: "20px" }}
+      layout="vertical"
     >
       <Row>
         <Col span={5}>
           <Form.Item
             label="对账单编号"
-            name="statementCode"
+            name="statement_code"
           >
             <Input
               placeholder="请输入对账单编号"

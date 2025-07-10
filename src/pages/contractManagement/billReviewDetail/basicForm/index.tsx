@@ -1,7 +1,9 @@
 import React, { useEffect } from "react";
 import { Form, Input, Row, Col, DatePicker, Select, FormInstance } from "antd";
 import request, { apiMap } from "@/server";
+import { toJS } from "mobx";
 import dayjs from "dayjs";
+import { contractManageStore } from "@/stores";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -22,23 +24,24 @@ const dimOptions = [
 
 const Index: React.FC<IProps> = (props) => {
   const { form, resultList } = props;
-  const getStatementCode = async () => {
-    try {
-      const { data, status } = await request.get(apiMap.getStatementCode);
-      if (status.value === 200) {
-        form.setFieldsValue({
-          statementCode: data.statementCode,
-          build_date: dayjs(new Date()),
-        });
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
-  useEffect(() => {
-    getStatementCode();
-  }, []);
+  // useEffect(() => {
+  //   const {
+  //     build_date,
+  //     operate_time,
+  //     reconcile_end,
+  //     reconcile_start,
+  //     ...rest
+  //   } = toJS(billReviewDetail).formData;
+  //   console.log(toJS(billReviewDetail).formData);
+  //   form.setFieldsValue({
+  //     ...rest,
+  //     build_date: dayjs(build_date),
+  //     operate_time: dayjs(operate_time),
+  //     reconcile_start: dayjs(reconcile_start),
+  //     reconcile_end: dayjs(reconcile_end),
+  //   });
+  // }, [billReviewDetail]);
 
   useEffect(() => {
     const {
@@ -98,16 +101,14 @@ const Index: React.FC<IProps> = (props) => {
   return (
     <Form
       form={form}
-      labelCol={{ span: 10 }}
-      wrapperCol={{ span: 14 }}
-      style={{ marginTop: "16px" }}
-      layout="horizontal"
+      style={{ padding: "20px" }}
+      layout="vertical"
     >
       <Row>
         <Col span={5}>
           <Form.Item
             label="对账单编号"
-            name="statementCode"
+            name="statement_code"
           >
             <Input
               placeholder="请输入对账单编号"

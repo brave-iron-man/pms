@@ -9,13 +9,14 @@ import { columns } from "./data";
 import { message } from "antd";
 
 const Index = () => {
-  const { setBillApplicationDetail } = contractManageStore;
+  const { setBillReviewDetail } = contractManageStore;
   const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 100,
@@ -89,10 +90,24 @@ const Index = () => {
     }
   }, [pagesObj, requestParams]);
 
+  const gotoReviewDetail = () => {
+    if (selectedRowKeys.length !== 1) {
+      message.warning("请选择一条要查看的单子");
+      return;
+    }
+    setBillReviewDetail({
+      ids: selectedRowKeys,
+    });
+    setTimeout(() => {
+      addTabKeys("billReviewDetail");
+    });
+  };
+
   const tabChange = useCallback((key: string) => {
     setActiveKey(key);
     setRequestParams({});
     setSelectedRowKeys([]);
+    setSelectedRows([]);
     setPagesObj({
       page: 1,
       size: 100,
@@ -131,9 +146,13 @@ const Index = () => {
     if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
   }, []);
 
-  const onSelectChange = useCallback((selectedRowKeys: any) => {
-    setSelectedRowKeys(selectedRowKeys);
-  }, []);
+  const onSelectChange = useCallback(
+    (selectedRowKeys: string[], selectedRows: ObjType[]) => {
+      setSelectedRowKeys(selectedRowKeys);
+      setSelectedRows(selectedRows);
+    },
+    []
+  );
 
   const tabItems = useMemo(() => {
     return [
@@ -155,24 +174,18 @@ const Index = () => {
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange as any,
             }}
             setPagesObj={setPagesObj}
           >
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"审核"}
-              buttonIcon={"icon-statement_review"}
-              modalTitleIcon={"icon-blue_statement_review"}
-              modalTitle={"审核操作"}
-              modalText={"确定审核通过吗？"}
-              requestUrl={apiMap.approval}
-              is_remark={true}
-              selectedKeys={selectedRowKeys}
-              operateText={"审核"}
-              refreshList={getWaitReviewList}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
+            <BaseButton
+              type="cancel"
+              style={{ marginRight: "10px" }}
+              onClick={gotoReviewDetail}
+              icon="icon-statement_review"
+            >
+              审核
+            </BaseButton>
             <BaseModalButton
               buttonType={"danger"}
               buttonName={"退回"}
@@ -209,7 +222,7 @@ const Index = () => {
             dataSource={dataSource}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange as any,
             }}
             setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
@@ -261,7 +274,7 @@ const Index = () => {
             dataSource={dataSource}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange as any,
             }}
             setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}

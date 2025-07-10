@@ -26,8 +26,8 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "流程状态",
-      dataIndex: "process_state",
+      title: "审核状态",
+      dataIndex: "approval_state",
       width: 120,
       props: {
         tableName: "p_statement",
@@ -51,6 +51,7 @@ export const columns = (tab: string): any => {
         tableName: "p_statement",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "对账起始日期",
@@ -200,15 +201,6 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "审核状态",
-      dataIndex: "process_state",
-      width: 120,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
       title: "生成日期",
       dataIndex: "build_date",
       width: 130,
@@ -225,6 +217,7 @@ export const columns = (tab: string): any => {
         tableName: "p_statereportrecord",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "对账起始日期",
@@ -373,7 +366,7 @@ export const columns = (tab: string): any => {
   ];
 
   const reviewColumn = reviewedColumn.filter(
-    (item) => item.dataIndex !== "process_state"
+    (item) => item.dataIndex !== "approval_state"
   );
 
   const COLUMN_MAP: Record<string, any> = {

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import DetailHeader from "@/components/detailHeader";
-import { BaseButton } from "@/uiComponents";
 import SubTitle from "@/components/subTitle";
 import BasicForm from "./basicForm";
 import ContractList from "./contractList";
@@ -11,6 +10,7 @@ import request, { apiMap } from "@/server";
 import { observer } from "mobx-react-lite";
 import SubmitButtonModal from "./submitButtonModal";
 import { contractManageStore } from "@/stores";
+import { toJS } from "mobx";
 
 export interface ListDataType {
   invoiceInfo: ObjType[];
@@ -19,6 +19,8 @@ export interface ListDataType {
 }
 
 const Index = () => {
+  const { billReviewDetail } = contractManageStore;
+  const [reviewData, setReviewData] = useState<ListDataType>();
   const [form] = Form.useForm();
   const [listData, setListData] = useState<ListDataType>({
     invoiceInfo: [],
@@ -30,15 +32,16 @@ const Index = () => {
     contractInfo: [],
     proposalTaskInfo: [],
   });
-  const { billApplicationDetail } = contractManageStore;
-  const createBill = async () => {
+
+  const previewBill = async () => {
     try {
-      const { status, data } = await request.post(apiMap.createStatement, {
-        ids: billApplicationDetail.ids,
+      const { status, data } = await request.get(apiMap.getViewStatementInfo, {
+        record_id: toJS(billReviewDetail).ids[0],
       });
       if (status.value === 200) {
-        setListData(data);
-        setResultList(data);
+        console.log(data);
+        // setListData(data);
+        // setResultList(data);
       }
     } catch (error) {
       console.log(error);
@@ -46,8 +49,8 @@ const Index = () => {
   };
 
   useEffect(() => {
-    createBill();
-  }, [billApplicationDetail]);
+    previewBill();
+  }, [billReviewDetail]);
 
   return (
     <div className="detail-container">
