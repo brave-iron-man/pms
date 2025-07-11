@@ -51,8 +51,15 @@ const Index = () => {
   return (
     <div className="detail-container">
       <DetailHeader text="对账单审核详情">
-        <SubmitButtonModal type={"back"} />
-        <SubmitButtonModal type={"pass"} />
+        <SubmitButtonModal
+          type={"back"}
+          resultList={resultList}
+        />
+        <SubmitButtonModal
+          type={"pass"}
+          form={form}
+          resultList={resultList}
+        />
       </DetailHeader>
       <SubTitle title={"基本信息"} />
       <BasicForm

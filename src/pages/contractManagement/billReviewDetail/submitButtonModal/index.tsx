@@ -6,21 +6,45 @@ import request, { apiMap } from "@/server";
 import { contractManageStore } from "@/stores";
 import dayjs from "dayjs";
 import { toJS } from "mobx";
+import { ListDataType } from "..";
 
 interface IProps {
   type: "back" | "pass";
+  form?: FormInstance;
+  resultList: ListDataType;
 }
 
 const Index: React.FC<IProps> = (props) => {
   const { billReviewDetail } = contractManageStore;
-  const { type } = props;
+  const { type, resultList, form } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
 
+  const transTime = (val: Date) => {
+    return dayjs(val).format("YYYY-MM-DD");
+  };
+
   const confirmPass = async () => {
     try {
-      const { status, msg } = await request.post(apiMap.approval, {
-        ids: toJS(billReviewDetail.ids),
+      const values = await form?.validateFields();
+      const { build_date, reconcile_end, reconcile_start, ...rest } = values;
+
+      const { status, msg } = await request.post(apiMap.saveStatement, {
+        datas: {
+          statement: {
+            ...rest,
+            id: toJS(billReviewDetail.ids)[0],
+            build_date: transTime(build_date),
+            reconcile_end: transTime(reconcile_end),
+            reconcile_start: transTime(reconcile_start),
+          },
+          stateContractList: resultList.contractInfo,
+          stateInvoiceList: resultList.invoiceInfo,
+          stateProposalTaskList: resultList.proposalTaskInfo,
+          node: "approval",
+          flag: true,
+          remark: inputValue,
+        },
       });
       if (status.value === 200) {
         message.success("审核成功");
