@@ -1,18 +1,10 @@
 import React, { useEffect } from "react";
 import { Form, Input, Row, Col, DatePicker, Select, FormInstance } from "antd";
-import request, { apiMap } from "@/server";
-import { toJS } from "mobx";
 import dayjs from "dayjs";
-import { contractManageStore } from "@/stores";
 
-interface ListDataType {
-  invoiceInfo: ObjType[];
-  contractInfo: ObjType[];
-  proposalTaskInfo: ObjType[];
-}
 interface IProps {
   form: FormInstance;
-  resultList: ListDataType;
+  formData: ObjType;
 }
 
 const dimOptions = [
@@ -23,80 +15,19 @@ const dimOptions = [
 ];
 
 const Index: React.FC<IProps> = (props) => {
-  const { form, resultList } = props;
-
-  // useEffect(() => {
-  //   const {
-  //     build_date,
-  //     operate_time,
-  //     reconcile_end,
-  //     reconcile_start,
-  //     ...rest
-  //   } = toJS(billReviewDetail).formData;
-  //   console.log(toJS(billReviewDetail).formData);
-  //   form.setFieldsValue({
-  //     ...rest,
-  //     build_date: dayjs(build_date),
-  //     operate_time: dayjs(operate_time),
-  //     reconcile_start: dayjs(reconcile_start),
-  //     reconcile_end: dayjs(reconcile_end),
-  //   });
-  // }, [billReviewDetail]);
+  const { form, formData } = props;
 
   useEffect(() => {
-    const {
-      totalContractMoney,
-      totalInvoiceMoney,
-      totalReceiveMoney,
-      totalOpeningMoney,
-      totalClosedMoney,
-      receiveTotalInvoiceMoney,
-      receiveTotalOpeningMoney,
-      receiveTotalClosingMoney,
-    } = resultList.contractInfo.reduce(
-      (acc, item) => ({
-        totalContractMoney:
-          acc.totalContractMoney + (Number(item.total_amount) || 0),
-        totalInvoiceMoney:
-          acc.totalInvoiceMoney + (Number(item.invoice_rec_amount) || 0),
-        totalReceiveMoney:
-          acc.totalReceiveMoney + (Number(item.total_collected_amount) || 0),
-        totalOpeningMoney:
-          acc.totalOpeningMoney + (Number(item.proposed_amount) || 0),
-        totalClosedMoney:
-          acc.totalClosedMoney + (Number(item.completed_amount) || 0),
-        receiveTotalInvoiceMoney:
-          acc.receiveTotalInvoiceMoney + (Number(item.invoice_rec_amount) || 0),
-        receiveTotalOpeningMoney:
-          acc.receiveTotalOpeningMoney +
-          (Number(item.proposal_rec_amount) || 0),
-        receiveTotalClosingMoney:
-          acc.receiveTotalClosingMoney +
-          (Number(item.completed_rec_amount) || 0),
-      }),
-      {
-        totalContractMoney: 0,
-        totalInvoiceMoney: 0,
-        totalReceiveMoney: 0,
-        totalOpeningMoney: 0,
-        totalClosedMoney: 0,
-        receiveTotalInvoiceMoney: 0,
-        receiveTotalOpeningMoney: 0,
-        receiveTotalClosingMoney: 0,
-      }
-    );
-
+    const { build_date, reconcile_start, reconcile_end, dimension, ...rest } =
+      formData;
     form.setFieldsValue({
-      total_contract_money: totalContractMoney,
-      total_invoice_money: totalInvoiceMoney,
-      total_receive_money: totalReceiveMoney,
-      total_opening_money: totalOpeningMoney,
-      total_closed_money: totalClosedMoney,
-      receive_total_invoice_money: receiveTotalInvoiceMoney,
-      receive_total_opening_money: receiveTotalOpeningMoney,
-      receive_total_closing_money: receiveTotalClosingMoney,
+      ...rest,
+      build_date: dayjs(build_date),
+      reconcile_start: dayjs(reconcile_start),
+      reconcile_end: dayjs(reconcile_end),
+      dimension: dimension?.value,
     });
-  }, [resultList]);
+  }, [formData]);
 
   return (
     <Form

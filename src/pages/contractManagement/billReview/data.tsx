@@ -1,6 +1,7 @@
-import { tabsStore } from "@/stores";
+import { tabsStore, contractManageStore } from "@/stores";
 
 const { addTabKeys } = tabsStore;
+const { setBillReviewDetail } = contractManageStore;
 
 export const columns = (tab: string): any => {
   const reviewedColumn = [
@@ -12,12 +13,17 @@ export const columns = (tab: string): any => {
         tableName: "p_statement",
         singleSearch: true,
       },
-      render: (text: string) => {
+      render: (text: string, record: ObjType) => {
         return (
           <a
             onClick={(e) => {
               e.preventDefault();
-              addTabKeys("billReviewDetail");
+              setBillReviewDetail({
+                ids: [record.id],
+              });
+              setTimeout(() => {
+                addTabKeys("billReviewDetail");
+              });
             }}
           >
             {text}

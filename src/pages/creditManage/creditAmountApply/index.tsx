@@ -1,0 +1,281 @@
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { BaseButton, BaseTabs } from "@/uiComponents";
+import request, { apiMap } from "@/server";
+import Table from "@/components/table";
+import { useLoading } from "@/hooks";
+import { contractManageStore, tabsStore } from "@/stores";
+import BaseModalButton from "@/components/baseModalButton";
+import { columns } from "./data";
+import { message } from "antd";
+
+const Index = () => {
+  const { setBillApplicationDetail } = contractManageStore;
+  const { addTabKeys } = tabsStore;
+  const [activeKey, setActiveKey] = useState<string>("1");
+  const [loading, withLoading] = useLoading();
+  const [dataSource, setDataSource] = useState<ObjType[]>([]);
+  const [listData, setListData] = useState<TableListType>();
+  const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [pagesObj, setPagesObj] = useState<PageSizeType>({
+    page: 1,
+    size: 100,
+  });
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    m_contract: {},
+  });
+
+  // 待申请列表
+  const getWaitApplyList = useCallback(async () => {
+    try {
+      const res = await request.post(apiMap.getContractInfoList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      const { status, data } = res;
+      if (status.value === 200) {
+        setListData(data);
+        const dataArr: ObjType[] = data.result.map((item: ObjType) => {
+          return {
+            id: item.m_contract.id,
+            name_cn: item.m_contact.name_cn,
+            group_director: item.m_group.group_director,
+            contract_code: item.m_contract.contract_code,
+            service_content: item.m_contract.service_content,
+            effective_date: item.m_contract.effective_date,
+            sale_man: item.m_contract.sale_man,
+            part_b_company: item.m_contract.part_b_company,
+            sign_username: item.m_contract.sign_username,
+            total_amount: item.m_contract.total_amount,
+            invoiced_amount: item.m_contract.invoiced_amount,
+            collected_amount: item.m_contract.collected_amount,
+            transfer_out_amount: item.m_contract.transfer_out_amount,
+            transfer_in_amount: item.m_contract.transfer_in_amount,
+            total_collected_amount: item.m_contract.total_collected_amount,
+            proposed_amount: item.m_contract.proposed_amount,
+            completed_amount: item.m_contract.completed_amount,
+            invoice_rec_amount: item.m_contract.invoice_rec_amount,
+            pre_rec_amount: item.m_contract.pre_rec_amount,
+            increment_amount: item.m_contract.increment_amount,
+            open_increment_amount: item.m_contract.open_increment_amount,
+          };
+        });
+        setDataSource(dataArr);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  }, [pagesObj, requestParams]);
+
+  // 待提交列表
+  const getWaitSubmitList = useCallback(async () => {
+    try {
+      const res = await request.post(apiMap.getStatementInfoList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      const { status, data } = res;
+      if (status.value === 200) {
+        setListData(data);
+        const dataArr: ObjType[] = data.result.map((item: any) => {
+          return {
+            ...item.p_statement,
+            operate_remark: item.pl_operaterecord.operate_remark,
+            operate_time: item.pl_operaterecord.operate_time,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+          };
+        });
+        setDataSource(dataArr);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }, [pagesObj, requestParams]);
+
+  const tabChange = useCallback((key: string) => {
+    setActiveKey(key);
+    setRequestParams({});
+    setSelectedRowKeys([]);
+    setPagesObj({
+      page: 1,
+      size: 100,
+    });
+
+    const submitStatus = {
+      p_statement: {
+        process_state: {
+          values: key === "2" ? [0] : [1],
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+      pl_operaterecord: {
+        tab_status: {
+          value: key === "2" ? -1 : 0,
+          is_null: -1,
+          is_precision: 1,
+        },
+        operate_type: {
+          value: 1010,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+    };
+
+    const PARAM_MAP: Record<string, ObjType> = {
+      "1": {
+        m_contract: {},
+      },
+      "2": submitStatus,
+    };
+
+    if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
+  }, []);
+
+  const onSelectChange = useCallback((selectedRowKeys: any) => {
+    setSelectedRowKeys(selectedRowKeys);
+  }, []);
+
+  const tabItems = useMemo(() => {
+    return [
+      {
+        key: "1",
+        label: "待提交",
+        children: (
+          <Table
+            style={{ marginTop: "20px" }}
+            columns={columns("1")}
+            loading={loading}
+            listData={listData}
+            pageSize={pagesObj}
+            onRefresh={getWaitApplyList}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
+            paginationPosition={"bottom"}
+            dataSource={dataSource}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+            rowSelection={{
+              selectedRowKeys: selectedRowKeys,
+              onChange: onSelectChange,
+            }}
+            setPagesObj={setPagesObj}
+          >
+            <BaseButton
+              type="cancel"
+              style={{ marginRight: "10px" }}
+            >
+              新建申请
+            </BaseButton>
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"提交"}
+              buttonIcon={"icon-statement_submit"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"提交操作"}
+              modalText={"确定要把单据提交到下一个页面吗？"}
+              requestUrl={apiMap.submitStatement}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getWaitSubmitList}
+              selectedKeys={selectedRowKeys}
+              operateText={"提交"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+            <BaseModalButton
+              buttonType={"danger"}
+              buttonName={"删除"}
+              buttonIcon={"icon-del1"}
+              modalTitleIcon={"icon-del1"}
+              modalTitle={"删除操作"}
+              modalText={"确定要删除此单据吗？"}
+              requestUrl={apiMap.submitStatement}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getWaitSubmitList}
+              selectedKeys={selectedRowKeys}
+              operateText={"删除"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          </Table>
+        ),
+      },
+      {
+        key: "2",
+        label: "已提交",
+        children: (
+          <Table
+            style={{ marginTop: "20px" }}
+            columns={columns("2")}
+            loading={loading}
+            listData={listData}
+            pageSize={pagesObj}
+            onRefresh={getWaitSubmitList}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
+            paginationPosition={"bottom"}
+            dataSource={dataSource}
+            rowSelection={{
+              selectedRowKeys: selectedRowKeys,
+              onChange: onSelectChange,
+            }}
+            setPagesObj={setPagesObj}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          >
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"撤回"}
+              buttonIcon={"icon-statement_submit"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"撤回操作"}
+              modalText={"确定要把单据撤回吗？"}
+              requestUrl={apiMap.submitStatement}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getWaitSubmitList}
+              selectedKeys={selectedRowKeys}
+              operateText={"撤回"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          </Table>
+        ),
+      },
+    ];
+  }, [
+    dataSource,
+    columns,
+    loading,
+    setPagesObj,
+    getWaitApplyList,
+    selectedRowKeys,
+    pagesObj,
+    listData,
+  ]);
+
+  const getTableList = () => {
+    const DATA_MAP: Record<string, () => Promise<void>> = {
+      "1": getWaitApplyList,
+      "2": getWaitSubmitList,
+    };
+    if (DATA_MAP[activeKey]) {
+      withLoading(DATA_MAP[activeKey]());
+    }
+  };
+
+  useEffect(() => {
+    getTableList();
+  }, [pagesObj, requestParams]);
+
+  return (
+    <div className="global-container">
+      <BaseTabs
+        activeKey={activeKey}
+        onChange={tabChange}
+        items={tabItems}
+      />
+    </div>
+  );
+};
+
+export default Index;

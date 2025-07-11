@@ -1,0 +1,125 @@
+import { useEffect, useState } from "react";
+import { EntryTabs } from "@/components/projectEntryTabs";
+import { message, TabsProps, Tabs } from "antd";
+import { BaseTabs } from "@/uiComponents";
+import request, { apiMap } from "@/server";
+
+const TAB_DATAMAP: ObjType = {
+  creditAmountWriteOff: {
+    icon: "icon-contract_data",
+    label: "信用金额核销",
+    color: "#2BBA25",
+    task_name: "creditAmountWriteOff",
+  },
+  creditAmountApply: {
+    icon: "icon-contract_return",
+    label: "信用金额申请",
+    color: "#FF762E",
+    task_name: "creditAmountApply",
+  },
+  creditAmountReview: {
+    icon: "icon-collection_list",
+    label: "信用金额审核",
+    color: "#C578F6",
+    task_name: "creditAmountReview",
+  },
+  creditAmountShare: {
+    icon: "icon-bill_application",
+    label: "信用金额额度分配",
+    color: "#00BEF8",
+    task_name: "creditAmountShare",
+  },
+  creditAmountLedger: {
+    icon: "icon-bill_review",
+    label: "信用金额使用台账",
+    color: "#FF9500",
+    task_name: "creditAmountLedger",
+  },
+  groupCreditAmountLedger: {
+    icon: "icon-bill_review",
+    label: "课题组信用金额使用台账",
+    color: "#FF9500",
+    task_name: "groupCreditAmountLedger",
+  },
+};
+
+const Index = () => {
+  const [activeKey, setActiveKey] = useState<string>("a");
+  const [list, setList] = useState<any>([]);
+
+  const items: TabsProps["items"] = [
+    {
+      key: "a",
+      label: "信用管理",
+      children: <EntryTabs listData={list} />,
+    },
+  ];
+
+  const tabChange = (key: string) => {
+    setActiveKey(key);
+  };
+
+  const getDetectionCounts = async () => {
+    const res: any = await request.post("/lib/geneHome/getGeneCounts", {
+      page: 1,
+      page_size: 10,
+      data_params: {
+        vl_genecount: {
+          gene_platform: {
+            value: "鉴定",
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+      },
+    });
+    const { data, status, msg } = res;
+    if (status.value === 200) {
+      const dataset = [
+        {
+          task_name: "creditAmountWriteOff",
+        },
+        {
+          task_name: "creditAmountApply",
+        },
+        {
+          task_name: "creditAmountReview",
+        },
+        {
+          task_name: "creditAmountShare",
+        },
+        {
+          task_name: "creditAmountLedger",
+        },
+        {
+          task_name: "groupCreditAmountLedger",
+        },
+      ];
+
+      const entryTabs = dataset.map((item) => ({
+        ...item,
+        ...TAB_DATAMAP[item.task_name],
+      }));
+      setList(entryTabs);
+    } else {
+      message.error(msg);
+    }
+  };
+
+  useEffect(() => {
+    getDetectionCounts();
+  }, [activeKey]);
+
+  return (
+    <div className={"enterTabs"}>
+      <Tabs
+        destroyOnHidden={true}
+        activeKey={activeKey}
+        items={items}
+        onChange={tabChange}
+      />
+    </div>
+  );
+};
+
+export default Index;

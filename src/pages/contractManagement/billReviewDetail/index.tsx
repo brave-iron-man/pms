@@ -20,13 +20,9 @@ export interface ListDataType {
 
 const Index = () => {
   const { billReviewDetail } = contractManageStore;
-  const [reviewData, setReviewData] = useState<ListDataType>();
+  const [formData, setFormData] = useState<ObjType>({});
   const [form] = Form.useForm();
-  const [listData, setListData] = useState<ListDataType>({
-    invoiceInfo: [],
-    contractInfo: [],
-    proposalTaskInfo: [],
-  });
+
   const [resultList, setResultList] = useState<ListDataType>({
     invoiceInfo: [],
     contractInfo: [],
@@ -35,13 +31,13 @@ const Index = () => {
 
   const previewBill = async () => {
     try {
-      const { status, data } = await request.get(apiMap.getViewStatementInfo, {
-        record_id: toJS(billReviewDetail).ids[0],
+      const { status, data } = await request.post(apiMap.getStatementDetail, {
+        ids: toJS(billReviewDetail).ids,
       });
       if (status.value === 200) {
-        console.log(data);
-        // setListData(data);
-        // setResultList(data);
+        const { baseInfo, ...rest } = data;
+        setResultList(rest);
+        setFormData(baseInfo);
       }
     } catch (error) {
       console.log(error);
@@ -56,24 +52,23 @@ const Index = () => {
     <div className="detail-container">
       <DetailHeader text="对账单审核详情">
         <SubmitButtonModal
-          form={form}
+          type={"back"}
           resultList={resultList}
-          type={"save"}
         />
         <SubmitButtonModal
+          type={"pass"}
           form={form}
           resultList={resultList}
-          type={"submit"}
         />
       </DetailHeader>
       <SubTitle title={"基本信息"} />
       <BasicForm
         form={form}
-        resultList={resultList}
+        formData={formData}
       />
       <SubTitle title={"合同列表"} />
       <ContractList
-        listData={listData}
+        listData={resultList}
         setResultList={setResultList}
       />
       <SubTitle title={"发票核销列表"} />
