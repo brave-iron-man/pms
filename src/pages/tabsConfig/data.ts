@@ -12,5 +12,6 @@ export const componentTabs: ObjType = {
 export const componentSet: ObjType = import.meta.glob([
   "@/pages/contractManagement/*/index.tsx",
   "@/pages/bussinessLedger/*/index.tsx",
+  "@/pages/addedValueManage/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);
