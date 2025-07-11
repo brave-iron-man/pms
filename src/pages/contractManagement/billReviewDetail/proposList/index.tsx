@@ -27,77 +27,62 @@ const Index: React.FC<IProps> = (props) => {
       title: "任务单状态",
       dataIndex: "apply_no",
       width: 120,
-      editable: true,
     },
     {
       title: "子项目编号",
       dataIndex: "sub_project_code",
-      editable: true,
     },
     {
       title: "开题单号",
       dataIndex: "task_code",
-      editable: true,
     },
     {
       title: "开题单类型",
       dataIndex: "customer_unit",
-      editable: true,
     },
     {
       title: "开题样本数量",
       dataIndex: "project_group",
-      editable: true,
     },
     {
       title: "开题金额",
       dataIndex: "project_group_leader",
-      editable: true,
     },
     {
       title: "测序平台",
       dataIndex: "invoice_date",
-      editable: true,
     },
     {
       title: "入库单号",
       dataIndex: "storage_codes",
-      editable: true,
     },
     {
       title: "收样日期",
       dataIndex: "type",
-      editable: true,
     },
     {
       title: "开题日期",
       dataIndex: "proposal_time",
-      editable: true,
     },
     {
       title: "结题日期",
       dataIndex: "total_amount",
-      editable: true,
     },
     {
       title: "结题金额",
       dataIndex: "red_blue_letter",
-      editable: true,
     },
     {
       title: "结题核销金额",
       dataIndex: "contract_amount",
-      editable: true,
     },
     {
       title: "结题应收金额",
       dataIndex: "invoice_age",
-      editable: true,
     },
     {
       title: "应收账龄",
       dataIndex: "first_payment_amount",
-      editable: true,
     },
   ];
 

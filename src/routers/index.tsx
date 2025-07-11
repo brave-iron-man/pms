@@ -7,6 +7,7 @@ const BussinessLedger = lazy(() => import("@/pages/bussinessLedger"));
 const ContractManagement = lazy(() => import("@/pages/contractManagement"));
 const NotFind = lazy(() => import("@/pages/notFind"));
 const AddedValueManage = lazy(() => import("@/pages/addedValueManage"));
+const CreditManage = lazy(() => import("@/pages/creditManage"));
 
 export const routers: IRouterModule[] = [
   {
@@ -29,6 +30,12 @@ export const routers: IRouterModule[] = [
             path: "addedValueManage",
             label: "增值管理",
             element: <AddedValueManage />,
+          },
+          {
+            key: "creditManage",
+            path: "creditManage",
+            label: "信用管理",
+            element: <CreditManage />,
           },
           {
             key: "bussinessLedger",

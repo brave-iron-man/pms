@@ -26,82 +26,66 @@ const Index: React.FC<IProps> = (props) => {
       title: "发票申请单号",
       dataIndex: "apply_no",
       width: 120,
-      editable: true,
     },
     {
       title: "发票申请人",
       dataIndex: "apply_username",
-      editable: true,
     },
     {
       title: "发票所有人",
       dataIndex: "own_username",
-      editable: true,
     },
     {
       title: "所属大区",
       dataIndex: "customer_unit",
-      editable: true,
     },
     {
       title: "所属区域",
       dataIndex: "project_group",
-      editable: true,
     },
     {
       title: "发票号",
       dataIndex: "invoice_no",
-      editable: true,
     },
     {
       title: "开票日期",
       dataIndex: "invoice_date",
-      editable: true,
     },
     {
       title: "开票抬头",
       dataIndex: "header",
-      editable: true,
     },
     {
       title: "发票类型",
       dataIndex: "type",
-      editable: true,
     },
     {
       title: "税率",
       dataIndex: "tax_rate",
-      editable: true,
     },
     {
       title: "价税合计",
       dataIndex: "total_amount",
-      editable: true,
     },
     {
       title: "红蓝子",
       dataIndex: "red_blue_letter",
-      editable: true,
     },
     {
       title: "发票状态",
       dataIndex: "contract_amount",
-      editable: true,
     },
     {
       title: "发票账龄",
       dataIndex: "invoice_age",
-      editable: true,
     },
     {
       title: "已核销金额",
       dataIndex: "first_payment_amount",
-      editable: true,
     },
     {
       title: "应收余额",
       dataIndex: "rec_amount",
-      editable: true,
     },
   ];
 
