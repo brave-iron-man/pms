@@ -49,4 +49,4 @@ export default tseslint.config({
 })
 ```
 
-# 本项目使用node版本22.3.0或22.14.0等
+# 本项目使用node版本23.10.0
