@@ -1,0 +1,16 @@
+.container {
+    // padding: "24px 0";
+    padding-top: 24px;
+    background-color: #f0f2f5;
+
+    :global {
+        .ant-collapse-header {
+            width: fit-content;
+        }
+
+        .ant-collapse-item {
+            border: none;
+            background-color: #fff;
+        }
+    }
+}
