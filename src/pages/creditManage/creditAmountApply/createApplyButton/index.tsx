@@ -1,0 +1,91 @@
+import React, { useCallback } from "react";
+import { Dropdown, MenuProps, message } from "antd";
+import { BaseButton, BaseIcon } from "@/uiComponents";
+import { UpOutlined } from "@ant-design/icons";
+import { tabsStore, creditManageStore } from "@/stores";
+import style from "./index.module.scss";
+
+interface IProps {
+  selectedKeys: string[];
+}
+
+const Index: React.FC<IProps> = (props) => {
+  const { selectedKeys } = props;
+  const { addTabKeys } = tabsStore;
+  const { setCreditAmountApplyDetail } = creditManageStore;
+
+  const handleClick = useCallback(
+    (key: string) => {
+      if (selectedKeys.length < 1) {
+        message.warning("请选择数据");
+        return;
+      }
+      setCreditAmountApplyDetail({
+        ids: selectedKeys,
+      });
+      setTimeout(() => {
+        addTabKeys(key);
+      });
+    },
+    [selectedKeys]
+  );
+
+  const items: MenuProps["items"] = [
+    {
+      key: "1",
+      label: (
+        <div
+          className={style.menuItem}
+          onClick={() => handleClick("creditAmountApplyDetail")}
+        >
+          <BaseIcon
+            icon={"icon-proposal"}
+            iconClass={style.icon}
+          />
+          <span className={style.menuItemText}>开题信用金额</span>
+        </div>
+      ),
+    },
+    {
+      key: "2",
+      label: (
+        <div className={style.menuItem}>
+          <BaseIcon
+            icon={"icon-analysis"}
+            iconClass={style.icon}
+          />
+          <span className={style.menuItemText}>分析结果释放信用金额</span>
+        </div>
+      ),
+    },
+    {
+      key: "3",
+      label: (
+        <div className={style.menuItem}>
+          <BaseIcon
+            icon={"icon-original"}
+            iconClass={style.icon}
+          />
+          <span className={style.menuItemText}>原始数据释放信用金额</span>
+        </div>
+      ),
+    },
+  ];
+
+  return (
+    <Dropdown
+      menu={{ items }}
+      trigger={["click"]}
+    >
+      <BaseButton
+        type={"primary"}
+        style={{ marginRight: "10px" }}
+      >
+        <span>新建申请</span>
+        <UpOutlined />
+      </BaseButton>
+    </Dropdown>
+  );
+};
+
+export default Index;

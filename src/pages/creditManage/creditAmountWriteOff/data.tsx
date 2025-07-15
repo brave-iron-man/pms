@@ -3,13 +3,13 @@ import { tabsStore } from "@/stores";
 const { addTabKeys } = tabsStore;
 
 export const columns = (tab: string): any => {
-  const waitApplyColumn = [
+  const waitWriteOffColumn = [
     {
-      title: "合同编号",
-      dataIndex: "contract_code",
+      title: "申请单号",
+      dataIndex: "flow_no",
       width: 120,
       props: {
-        tableName: "m_contract",
+        tableName: "p_credittask",
         singleSearch: true,
       },
       render: (text: string) => {
@@ -26,280 +26,224 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "合同生效日期",
-      dataIndex: "effective_date",
+      title: "所属销售",
+      dataIndex: "apply_user",
       width: 150,
       props: {
-        tableName: "m_contract",
+        tableName: "p_credittask",
         showTime: true,
       },
     },
     {
-      title: "合同服务内容",
-      dataIndex: "service_content",
+      title: "所属部门",
+      width: 150,
+    },
+    {
+      title: "所属大区",
+      width: 120,
+    },
+    {
+      title: "所属区域",
+      width: 120,
+    },
+    {
+      title: "信用金额类型",
+      dataIndex: "credit_type",
       props: {
-        tableName: "m_contract",
+        tableName: "p_credittask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "逾期状态",
+      dataIndex: "is_overdue",
+      props: {
+        tableName: "p_creditverif",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "已逾期/天",
+      dataIndex: "overdue_days",
+      width: 150,
+      props: {
+        tableName: "p_creditverif",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "信用期/天",
+      dataIndex: "credit_days",
+      props: {
+        tableName: "p_creditverif",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "申请日期",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+      width: 140,
+    },
+    {
+      title: "预计核销日期",
+      dataIndex: "verif_date",
+      props: {
+        tableName: "p_credittask",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "申请信用金额",
+      dataIndex: "apply_credit_amount",
+      props: {
+        tableName: "p_credittask",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "已用信用金额",
+      dataIndex: "used_credit_amount",
+      props: {
+        tableName: "p_credittask",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "已释放信用金额",
+      dataIndex: "released_credit_amount",
+      props: {
+        tableName: "p_credittask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "可使用信用金额",
+      dataIndex: "rest_credit_amount",
+      props: {
+        tableName: "p_credittask",
+        singleSearch: true,
+      },
+      width: 140,
+    },
+    {
+      title: "已核销信用金额",
+      dataIndex: "verified_credit_amount",
+      props: {
+        tableName: "p_creditverif",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "未核销信用金额",
+      dataIndex: "unverified_credit_amount",
+      props: {
+        tableName: "p_creditverif",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "入库单号",
+      dataIndex: "storage_code",
+      props: {
+        tableName: "p_creditcontract",
+        singleSearch: true,
+      },
+      width: 140,
+    },
+    {
+      title: "开题单号",
+      dataIndex: "task_code",
+      props: {
+        tableName: "p_creditcontract",
+        singleSearch: true,
+      },
+      width: 140,
+    },
+    {
+      title: "合同编号",
+      dataIndex: "contract_code",
+      props: {
+        tableName: "p_creditcontract",
         singleSearch: true,
       },
       width: 150,
     },
     {
       title: "客户单位",
-      dataIndex: "name_cn",
+      dataIndex: "part_a_company",
       props: {
-        tableName: "m_contract",
+        tableName: "p_creditcontract",
         singleSearch: true,
       },
-      width: 120,
+      width: 150,
     },
-    // todo 待替换
     {
       title: "课题组",
-      dataIndex: "primers_name",
-      width: 120,
-    },
-    {
-      title: "课题组负责人",
-      dataIndex: "group_director",
+      dataIndex: "group_name",
       props: {
-        tableName: "m_contract",
+        tableName: "p_creditcontract",
         singleSearch: true,
       },
       width: 150,
     },
-    // todo
     {
       title: "客户姓名",
-      dataIndex: "customer_name",
+      dataIndex: "contact_name",
       props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "乙方单位名称",
-      dataIndex: "part_b_company",
-      width: 150,
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "合同签约人",
-      dataIndex: "sign_username",
-      props: {
-        tableName: "m_contract",
+        tableName: "p_creditcontract",
         singleSearch: true,
       },
       width: 150,
     },
+  ];
+
+  const writeOffColumn = [
     {
-      title: "乙方联系人",
-      dataIndex: "sale_man",
+      title: "申请单号",
+      dataIndex: "flow_no",
+      width: 150,
       props: {
-        tableName: "m_contract",
+        tableName: "p_credittask",
         singleSearch: true,
       },
-      width: 140,
     },
-    // todo
     {
-      title: "所属大区",
-      dataIndex: "purification_method",
+      title: "销售姓名",
+      dataIndex: "apply_user",
       width: 120,
+      props: {
+        tableName: "p_credittask",
+        singleSearch: true,
+      },
     },
     {
       title: "所属区域",
-      dataIndex: "od_tube",
-      width: 120,
-    },
-    {
-      title: "合同金额",
-      dataIndex: "total_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "已开票金额",
-      dataIndex: "invoiced_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "已收款金额",
-      dataIndex: "collected_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 140,
-    },
-    {
-      title: "转出金额",
-      dataIndex: "transfer_out_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "转入金额",
-      dataIndex: "transfer_in_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "总收款金额",
-      dataIndex: "total_collected_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 140,
-    },
-    {
-      title: "增值总金额",
-      dataIndex: "increment_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 140,
-    },
-    {
-      title: "已用增值金额",
-      dataIndex: "incremented_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "可用增值金额",
-      dataIndex: "open_increment_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "已开题金额",
-      dataIndex: "proposed_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "已结题金额",
-      dataIndex: "completed_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "开票应收金额",
-      dataIndex: "invoice_rec_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "开题应收金额",
-      dataIndex: "proposal_rec_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "结题应收金额",
-      dataIndex: "completed_rec_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "预收款金额",
-      dataIndex: "pre_rec_amount",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "备注",
-      dataIndex: "crm_remark",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-  ];
-
-  const waitSubmitColumn = [
-    {
-      title: "对账单编号",
-      dataIndex: "statement_code",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "流程状态",
-      dataIndex: "process_state",
-      width: 120,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "生成日期",
-      dataIndex: "build_date",
       width: 130,
-      props: {
-        tableName: "p_statement",
-        showTime: true,
-      },
     },
     {
-      title: "对账维度",
-      dataIndex: "dimension",
+      title: "信用金额类型",
+      dataIndex: "credit_type",
       width: 120,
       props: {
-        tableName: "p_statement",
+        tableName: "p_credittask",
         singleSearch: true,
       },
     },
     {
-      title: "对账起始日期",
+      title: "核销日期",
       dataIndex: "reconcile_start",
       width: 150,
       props: {
@@ -308,7 +252,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "对账截止日期",
+      title: "申请日期",
       dataIndex: "reconcile_end",
       width: 150,
       props: {
@@ -317,7 +261,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "客户姓名",
+      title: "到期日期",
       dataIndex: "contact_name",
       width: 150,
       props: {
@@ -326,7 +270,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "客户电话",
+      title: "已使用信用金额",
       dataIndex: "contact_mobile",
       width: 150,
       props: {
@@ -335,7 +279,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "客户邮箱",
+      title: "已核销信用金额",
       dataIndex: "contact_email",
       width: 150,
       props: {
@@ -344,7 +288,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "销售姓名",
+      title: "未核销信用金额",
       dataIndex: "sale_name",
       width: 150,
       props: {
@@ -353,7 +297,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "合同总金额",
+      title: "入库单号",
       dataIndex: "total_contract_money",
       width: 150,
       props: {
@@ -362,7 +306,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "开票总金额",
+      title: "开题单号",
       dataIndex: "total_invoice_money",
       width: 150,
       props: {
@@ -371,7 +315,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "收款总金额",
+      title: "合同编号",
       dataIndex: "total_receive_money",
       width: 150,
       props: {
@@ -380,7 +324,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "开题总金额",
+      title: "客户单位",
       dataIndex: "total_opening_money",
       width: 150,
       props: {
@@ -389,7 +333,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "开票应收总金额",
+      title: "课题组",
       dataIndex: "receive_total_invoice_money",
       width: 170,
       props: {
@@ -398,418 +342,24 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "开题应收总金额",
+      title: "客户姓名",
       dataIndex: "receive_total_opening_money",
       width: 170,
       props: {
         tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "结题应收总金额",
-      dataIndex: "receive_total_closing_money",
-      width: 170,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "操作人员",
-      dataIndex: "operate_user_name",
-      width: 150,
-      props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "备注",
-      dataIndex: "operate_remark",
-      width: 120,
-      props: {
-        tableName: "pl_operaterecord",
         singleSearch: true,
       },
     },
   ];
 
-  const submitedColumn = [
-    {
-      title: "对账单编号",
-      dataIndex: "statement_code",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "审核状态",
-      dataIndex: "process_state",
-      width: 120,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "生成日期",
-      dataIndex: "build_date",
-      width: 130,
-      props: {
-        tableName: "p_statement",
-        showTime: true,
-      },
-    },
-    {
-      title: "对账维度",
-      dataIndex: "dimension",
-      width: 120,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "对账起始日期",
-      dataIndex: "reconcile_start",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        showTime: true,
-      },
-    },
-    {
-      title: "对账截止日期",
-      dataIndex: "reconcile_end",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        showTime: true,
-      },
-    },
-    {
-      title: "客户姓名",
-      dataIndex: "contact_name",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "客户电话",
-      dataIndex: "contact_mobile",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "客户邮箱",
-      dataIndex: "contact_email",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "销售姓名",
-      dataIndex: "sale_name",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "合同总金额",
-      dataIndex: "total_contract_money",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开票总金额",
-      dataIndex: "total_invoice_money",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "收款总金额",
-      dataIndex: "total_receive_money",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开题总金额",
-      dataIndex: "total_opening_money",
-      width: 150,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开票应收总金额",
-      dataIndex: "receive_total_invoice_money",
-      width: 170,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开题应收总金额",
-      dataIndex: "receive_total_opening_money",
-      width: 170,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "结题应收总金额",
-      dataIndex: "receive_total_closing_money",
-      width: 170,
-      props: {
-        tableName: "p_statement",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "操作人员",
-      dataIndex: "operate_user_name",
-      width: 150,
-      props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "备注",
-      dataIndex: "operate_remark",
-      width: 120,
-      props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "操作时间",
-      dataIndex: "operate_time",
-      width: 120,
-      props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
-      },
-    },
-  ];
-
-  const sendColumn = [
-    {
-      title: "对账单编号",
-      dataIndex: "statement_code",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "审核状态",
-      dataIndex: "process_state",
-      width: 120,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "生成日期",
-      dataIndex: "build_date",
-      width: 130,
-      props: {
-        tableName: "p_statereportrecord",
-        showTime: true,
-      },
-    },
-    {
-      title: "对账维度",
-      dataIndex: "dimension",
-      width: 120,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "对账起始日期",
-      dataIndex: "reconcile_start",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        showTime: true,
-      },
-    },
-    {
-      title: "对账截止日期",
-      dataIndex: "reconcile_end",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        showTime: true,
-      },
-    },
-    {
-      title: "客户姓名",
-      dataIndex: "contact_name",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "客户电话",
-      dataIndex: "contact_mobile",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "客户邮箱",
-      dataIndex: "contact_email",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "销售姓名",
-      dataIndex: "sale_name",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "合同总金额",
-      dataIndex: "total_contract_money",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开票总金额",
-      dataIndex: "total_invoice_money",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "收款总金额",
-      dataIndex: "total_receive_money",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开题总金额",
-      dataIndex: "total_opening_money",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开票应收总金额",
-      dataIndex: "receive_total_invoice_money",
-      width: 170,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开题应收总金额",
-      dataIndex: "receive_total_opening_money",
-      width: 170,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "结题应收总金额",
-      dataIndex: "receive_total_closing_money",
-      width: 170,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "操作人员",
-      dataIndex: "insert_username",
-      width: 150,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "备注",
-      dataIndex: "operate_remark",
-      width: 120,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "操作时间",
-      dataIndex: "insert_time",
-      width: 120,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-  ];
   const COLUMN_MAP: Record<string, any> = {
-    "1": waitApplyColumn,
-    "2": waitSubmitColumn,
-    "3": submitedColumn,
-    "4": sendColumn,
+    "1": waitWriteOffColumn,
+    "2": writeOffColumn,
   };
 
   if (COLUMN_MAP[tab]) {
     return COLUMN_MAP[tab];
   }
 
-  return waitApplyColumn;
+  return waitWriteOffColumn;
 };

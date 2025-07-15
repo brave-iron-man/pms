@@ -59,4 +59,16 @@ export const apiMap: ApisMap = {
   addValueCheck: '/pms/increment/check', // 增值管理-增值启用审核-审核增值申请单
   addValueApplyDetail: '/pms/increment/detail/', // /pms/increment/detail/{id}增值管理-增值启用申请-获取保存的申请单信息
 
+  // ==========================================信用管理===========================================
+  // =====================================信用金额申请=====================================
+  getApplyCreditTaskList: "/pms/credit/getApplyCreditTaskList", // 查询待处理申请单列表
+  submitCreditTask: "/pms/credit/submitCreditTask", // 查询待处理-提交
+  delCreditTask: "/pms/credit/delCreditTask", // 待处理-删除
+  getCreditTaskList: "/pms/credit/getCreditTaskList", // 已处理列表
+  creditRetract: "/pms/credit/retract", // 撤回
+  getTaskDetailInfo: "/pms/credit/getTaskDetailInfo", // 信用金任务单明细
+  // =====================================信用金额审核======================================
+  creditApproval: "/pms/credit/approval", // 审核通过
+  // =====================================信用金额核销======================================
+  getVerifyCreditTaskList: "/pms/credit/getVerifyCreditTaskList", // 获取待核销任务列表
 };

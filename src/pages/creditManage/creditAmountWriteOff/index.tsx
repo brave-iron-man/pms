@@ -21,43 +21,51 @@ const Index = () => {
     size: 100,
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
-    m_contract: {},
+    p_creditverif: {
+      is_verif: {
+        value: -1,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
   });
 
-  // 待申请列表
-  const getWaitApplyList = useCallback(async () => {
+  // 待核销列表
+  const getWaitWriteOffList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.getContractInfoList, {
+      const res = await request.post(apiMap.getVerifyCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
       });
       const { status, data } = res;
       if (status.value === 200) {
+        console.log(data);
         setListData(data);
         const dataArr: ObjType[] = data.result.map((item: ObjType) => {
           return {
-            id: item.m_contract.id,
-            name_cn: item.m_contact.name_cn,
-            group_director: item.m_group.group_director,
-            contract_code: item.m_contract.contract_code,
-            service_content: item.m_contract.service_content,
-            effective_date: item.m_contract.effective_date,
-            sale_man: item.m_contract.sale_man,
-            part_b_company: item.m_contract.part_b_company,
-            sign_username: item.m_contract.sign_username,
-            total_amount: item.m_contract.total_amount,
-            invoiced_amount: item.m_contract.invoiced_amount,
-            collected_amount: item.m_contract.collected_amount,
-            transfer_out_amount: item.m_contract.transfer_out_amount,
-            transfer_in_amount: item.m_contract.transfer_in_amount,
-            total_collected_amount: item.m_contract.total_collected_amount,
-            proposed_amount: item.m_contract.proposed_amount,
-            completed_amount: item.m_contract.completed_amount,
-            invoice_rec_amount: item.m_contract.invoice_rec_amount,
-            pre_rec_amount: item.m_contract.pre_rec_amount,
-            increment_amount: item.m_contract.increment_amount,
-            open_increment_amount: item.m_contract.open_increment_amount,
+            id: item.p_credittask.id,
+            flow_no: item.p_credittask.flow_no,
+            apply_user: item.p_credittask.apply_user,
+            credit_type: item.p_credittask.credit_type,
+            is_overdue: item.p_credittask.is_overdue,
+            overdue_days: item.p_creditverif.overdue_days,
+            credit_days: item.p_creditverif.credit_days,
+            operate_time: item.pl_operaterecord.operate_time,
+            verif_date: item.p_credittask.operate_time,
+            apply_credit_amount: item.p_credittask.apply_credit_amount,
+            used_credit_amount: item.p_credittask.used_credit_amount,
+            released_credit_amount: item.p_credittask.released_credit_amount,
+            rest_credit_amount: item.p_credittask.rest_credit_amount,
+            verified_credit_amount: item.p_creditverif.verified_credit_amount,
+            unverified_credit_amount:
+              item.p_creditverif.unverified_credit_amount,
+            storage_code: item.p_creditcontract.storage_code,
+            task_code: item.p_creditcontract.task_code,
+            contract_code: item.p_creditcontract.contract_code,
+            part_a_company: item.p_creditcontract.part_a_company,
+            group_name: item.p_creditcontract.group_name,
+            contact_name: item.p_creditcontract.contact_name,
           };
         });
         setDataSource(dataArr);
@@ -67,10 +75,10 @@ const Index = () => {
     }
   }, [pagesObj, requestParams]);
 
-  // 待提交列表
-  const getWaitSubmitList = useCallback(async () => {
+  // 已核销列表
+  const getWriteOffList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.getStatementInfoList, {
+      const res = await request.post(apiMap.getVerifyCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -80,10 +88,28 @@ const Index = () => {
         setListData(data);
         const dataArr: ObjType[] = data.result.map((item: any) => {
           return {
-            ...item.p_statement,
-            operate_remark: item.pl_operaterecord.operate_remark,
+            id: item.p_credittask.id,
+            flow_no: item.p_credittask.flow_no,
+            apply_user: item.p_credittask.apply_user,
+            credit_type: item.p_credittask.credit_type,
+            is_overdue: item.p_credittask.is_overdue,
+            overdue_days: item.p_creditverif.overdue_days,
+            credit_days: item.p_creditverif.credit_days,
             operate_time: item.pl_operaterecord.operate_time,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
+            verif_date: item.p_credittask.operate_time,
+            apply_credit_amount: item.p_credittask.apply_credit_amount,
+            used_credit_amount: item.p_credittask.used_credit_amount,
+            released_credit_amount: item.p_credittask.released_credit_amount,
+            rest_credit_amount: item.p_credittask.rest_credit_amount,
+            verified_credit_amount: item.p_creditverif.verified_credit_amount,
+            unverified_credit_amount:
+              item.p_creditverif.unverified_credit_amount,
+            storage_code: item.p_creditcontract.storage_code,
+            task_code: item.p_creditcontract.task_code,
+            contract_code: item.p_creditcontract.contract_code,
+            part_a_company: item.p_creditcontract.part_a_company,
+            group_name: item.p_creditcontract.group_name,
+            contact_name: item.p_creditcontract.contact_name,
           };
         });
         setDataSource(dataArr);
@@ -102,33 +128,23 @@ const Index = () => {
       size: 100,
     });
 
-    const submitStatus = {
-      p_statement: {
-        process_state: {
-          values: key === "2" ? [0] : [1],
-          is_null: -1,
-          is_precision: 1,
-        },
-      },
-      pl_operaterecord: {
-        tab_status: {
-          value: key === "2" ? -1 : 0,
-          is_null: -1,
-          is_precision: 1,
-        },
-        operate_type: {
-          value: 1010,
-          is_null: -1,
-          is_precision: 1,
-        },
-      },
-    };
-
     const PARAM_MAP: Record<string, ObjType> = {
       "1": {
-        m_contract: {},
+        p_creditverif: {
+          is_verif: {
+            value: -1,
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
       },
-      "2": submitStatus,
+      "2": {
+        is_verif: {
+          value: 1,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
     };
 
     if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
@@ -150,7 +166,7 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getWaitApplyList}
+            onRefresh={getWaitWriteOffList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -172,7 +188,7 @@ const Index = () => {
               requestUrl={apiMap.submitStatement}
               is_remark={true}
               inputField={"remark"}
-              refreshList={getWaitSubmitList}
+              refreshList={getWriteOffList}
               selectedKeys={selectedRowKeys}
               operateText={"提交"}
               resetKeys={() => setSelectedRowKeys([])}
@@ -190,7 +206,7 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getWaitSubmitList}
+            onRefresh={getWriteOffList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -210,7 +226,7 @@ const Index = () => {
     columns,
     loading,
     setPagesObj,
-    getWaitApplyList,
+    getWaitWriteOffList,
     selectedRowKeys,
     pagesObj,
     listData,
@@ -218,8 +234,8 @@ const Index = () => {
 
   const getTableList = () => {
     const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getWaitApplyList,
-      "2": getWaitSubmitList,
+      "1": getWaitWriteOffList,
+      "2": getWriteOffList,
     };
     if (DATA_MAP[activeKey]) {
       withLoading(DATA_MAP[activeKey]());

@@ -20,13 +20,31 @@ const Index = () => {
     size: 100,
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
-    m_contract: {},
+    p_credittask: {
+      approval_state: {
+        value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+    pl_operaterecord: {
+      tab_status: {
+        value: -1,
+        is_null: -1,
+        is_precision: 1,
+      },
+      operate_type: {
+        value: 1220,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
   });
 
-  // 待申请列表
-  const getWaitApplyList = useCallback(async () => {
+  // 待审核列表
+  const getWaitReviewList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.getContractInfoList, {
+      const res = await request.post(apiMap.getCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -34,29 +52,24 @@ const Index = () => {
       const { status, data } = res;
       if (status.value === 200) {
         setListData(data);
-        const dataArr: ObjType[] = data.result.map((item: ObjType) => {
+        console.log(res);
+        const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.m_contract.id,
-            name_cn: item.m_contact.name_cn,
-            group_director: item.m_group.group_director,
-            contract_code: item.m_contract.contract_code,
-            service_content: item.m_contract.service_content,
-            effective_date: item.m_contract.effective_date,
-            sale_man: item.m_contract.sale_man,
-            part_b_company: item.m_contract.part_b_company,
-            sign_username: item.m_contract.sign_username,
-            total_amount: item.m_contract.total_amount,
-            invoiced_amount: item.m_contract.invoiced_amount,
-            collected_amount: item.m_contract.collected_amount,
-            transfer_out_amount: item.m_contract.transfer_out_amount,
-            transfer_in_amount: item.m_contract.transfer_in_amount,
-            total_collected_amount: item.m_contract.total_collected_amount,
-            proposed_amount: item.m_contract.proposed_amount,
-            completed_amount: item.m_contract.completed_amount,
-            invoice_rec_amount: item.m_contract.invoice_rec_amount,
-            pre_rec_amount: item.m_contract.pre_rec_amount,
-            increment_amount: item.m_contract.increment_amount,
-            open_increment_amount: item.m_contract.open_increment_amount,
+            id: item.p_credittask.id,
+            flow_no: item.p_credittask.flow_no,
+            credit_type: item.p_credittask.credit_type,
+            apply_user: item.p_credittask.apply_user,
+            contract_code: item.p_creditcontract.contract_code,
+            part_a_company: item.p_creditcontract.part_a_company,
+            group_name: item.p_creditcontract.group_name,
+            contact_name: item.p_creditcontract.contact_name,
+            apply_credit_amount: item.p_credittask.apply_credit_amount,
+            storage_code: item.p_creditcontract.storage_code,
+            task_code: item.p_creditcontract.task_code,
+            apply_reason: item.p_credittask.apply_reason,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+            operate_remark: item.pl_operaterecord.operate_remark,
+            operate_time: item.pl_operaterecord.operate_time,
           };
         });
         setDataSource(dataArr);
@@ -66,10 +79,10 @@ const Index = () => {
     }
   }, [pagesObj, requestParams]);
 
-  // 待提交列表
-  const getWaitSubmitList = useCallback(async () => {
+  // 已审核列表
+  const getReviewedList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.getStatementInfoList, {
+      const res = await request.post(apiMap.getCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -79,10 +92,22 @@ const Index = () => {
         setListData(data);
         const dataArr: ObjType[] = data.result.map((item: any) => {
           return {
-            ...item.p_statement,
+            id: item.p_credittask.id,
+            flow_no: item.p_credittask.flow_no,
+            approval_state: item.p_credittask.approval_state,
+            credit_type: item.p_credittask.credit_type,
+            apply_user: item.p_credittask.apply_user,
+            contract_code: item.p_creditcontract.contract_code,
+            part_a_company: item.p_creditcontract.part_a_company,
+            group_name: item.p_creditcontract.group_name,
+            contact_name: item.p_creditcontract.contact_name,
+            apply_credit_amount: item.p_credittask.apply_credit_amount,
+            storage_code: item.p_creditcontract.storage_code,
+            task_code: item.p_creditcontract.task_code,
+            apply_reason: item.p_credittask.apply_reason,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
           };
         });
         setDataSource(dataArr);
@@ -101,22 +126,22 @@ const Index = () => {
       size: 100,
     });
 
-    const submitStatus = {
-      p_statement: {
-        process_state: {
-          values: key === "2" ? [0] : [1],
+    const reviewStatus = {
+      p_credittask: {
+        approval_state: {
+          value: key === "1" ? 0 : 1,
           is_null: -1,
           is_precision: 1,
         },
       },
       pl_operaterecord: {
         tab_status: {
-          value: key === "2" ? -1 : 0,
+          value: key === "1" ? -1 : 0,
           is_null: -1,
           is_precision: 1,
         },
         operate_type: {
-          value: 1010,
+          value: 1220,
           is_null: -1,
           is_precision: 1,
         },
@@ -124,10 +149,8 @@ const Index = () => {
     };
 
     const PARAM_MAP: Record<string, ObjType> = {
-      "1": {
-        m_contract: {},
-      },
-      "2": submitStatus,
+      "1": reviewStatus,
+      "2": reviewStatus,
     };
 
     if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
@@ -149,7 +172,7 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getWaitApplyList}
+            onRefresh={getWaitReviewList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -168,10 +191,10 @@ const Index = () => {
               modalTitleIcon={"icon-blue_statement_review"}
               modalTitle={"审核操作"}
               modalText={"确定审核通过此单据吗？"}
-              requestUrl={apiMap.submitStatement}
+              requestUrl={apiMap.creditApproval}
               is_remark={true}
               inputField={"remark"}
-              refreshList={getWaitSubmitList}
+              refreshList={getWaitReviewList}
               selectedKeys={selectedRowKeys}
               operateText={"审核"}
               resetKeys={() => setSelectedRowKeys([])}
@@ -181,12 +204,15 @@ const Index = () => {
               buttonName={"退回"}
               buttonIcon={"icon-statement_recall"}
               modalTitleIcon={"icon-red_statement_recall"}
-              modalTitle={"提交操作"}
-              modalText={"确定要把单据提交到下一个页面吗？"}
-              requestUrl={apiMap.submitStatement}
+              modalTitle={"退回操作"}
+              modalText={"确定要退回此单据吗？"}
+              requestUrl={apiMap.creditRetract}
               is_remark={true}
               inputField={"remark"}
-              refreshList={getWaitSubmitList}
+              otherParams={{
+                node: "approval",
+              }}
+              refreshList={getWaitReviewList}
               selectedKeys={selectedRowKeys}
               operateText={"提交"}
               resetKeys={() => setSelectedRowKeys([])}
@@ -204,7 +230,7 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getWaitSubmitList}
+            onRefresh={getReviewedList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -224,7 +250,7 @@ const Index = () => {
     columns,
     loading,
     setPagesObj,
-    getWaitApplyList,
+    getWaitReviewList,
     selectedRowKeys,
     pagesObj,
     listData,
@@ -232,8 +258,8 @@ const Index = () => {
 
   const getTableList = () => {
     const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getWaitApplyList,
-      "2": getWaitSubmitList,
+      "1": getWaitReviewList,
+      "2": getReviewedList,
     };
     if (DATA_MAP[activeKey]) {
       withLoading(DATA_MAP[activeKey]());
