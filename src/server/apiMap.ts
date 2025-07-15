@@ -43,4 +43,16 @@ export const apiMap: ApisMap = {
   listmodel: "/system/emailmodel/listmodel", // 邮件模板-列表查询
   emailPreview: "/system/emailmodel/viewmodel/", // /system/emailmodel/viewmodel/{id} 邮件模板-预览
   listtester: "/lib/schedule/listtester/", //  微生物提取检测派单-预派单-实验员列表 {platform}
+  // ==========================================信用管理===========================================
+  // =====================================信用金额申请=====================================
+  getApplyCreditTaskList: "/pms/credit/getApplyCreditTaskList", // 查询待处理申请单列表
+  submitCreditTask: "/pms/credit/submitCreditTask", // 查询待处理-提交
+  delCreditTask: "/pms/credit/delCreditTask", // 待处理-删除
+  getCreditTaskList: "/pms/credit/getCreditTaskList", // 已处理列表
+  creditRetract: "/pms/credit/retract", // 撤回
+  getTaskDetailInfo: "/pms/credit/getTaskDetailInfo", // 信用金任务单明细
+  // =====================================信用金额审核======================================
+  creditApproval: "/pms/credit/approval", // 审核通过
+  // =====================================信用金额核销======================================
+  getVerifyCreditTaskList: "/pms/credit/getVerifyCreditTaskList", // 获取待核销任务列表
 };

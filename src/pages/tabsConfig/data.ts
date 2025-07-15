@@ -9,7 +9,11 @@ export const componentTabs: ObjType = {
   reminderRecordList: "合同管理-催返记录表",
   creditAmountWriteOff: "信用管理-信用金额核销",
   creditAmountApply: "信用管理-信用金额申请",
+  creditAmountApplyDetail: "信用管理-信用金额申请详情",
   creditAmountReview: "信用管理-信用金额审核",
+  creditAmountShare: "信用管理-信用金额额度分配",
+  groupCreditAmountLedger: "信用管理-课题组信用金额使用台账",
+  reverseWriteOffApply: "核销管理-收款反核销申请",
 };
 
 export const componentSet: ObjType = import.meta.glob([
@@ -17,5 +21,6 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/bussinessLedger/*/index.tsx",
   "@/pages/addedValueManage/*/index.tsx",
   "@/pages/creditManage/*/index.tsx",
+  "@/pages/writeOffManage/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);
