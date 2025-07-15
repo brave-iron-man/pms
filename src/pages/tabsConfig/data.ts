@@ -17,7 +17,7 @@ export const componentTabs: ObjType = {
   addValueChangeReview: '增值管理-增值变更审核',
   addValueDisableApply: '增值管理-增值禁用申请',
   addValueDisableReview: '增值管理-增值禁用审核',
-  addValueApplyDetail: '增值管理-增值申请-启用申请详情',
+  addValueApplyDetail: '增值管理-增值申请-增值启用申请详情',
   addValueApplyPreviewDetail: '增值管理-增值申请-增值提前启用申请详情',
   addValueChangeApplyDetail: '增值管理-增值变更申请-增值启用申请详情',
   addValueChangeApplyPreviewDetail: '增值管理-增值变更申请-增值提前启用申请详情',
@@ -29,9 +29,17 @@ export const componentTabs: ObjType = {
   addValueDataInvocationDetail: '增值管理-增值数据-增值启用管理-增值启用申请详情',
   addValueDataInvocationPreviewDetail: '增值管理-增值数据-增值启用管理-增值提前启用申请详情',
   addValueDataDisabledDetail: '增值管理-增值数据-增值禁用管理-增值启用申请详情',
+
+  receiptData: '预收管理-收款单数据',
+  advanceClaimApply: '预收管理-垫款认领申请',
+  advanceClaimReview: '预收管理-垫款认领审核',
+  receiptDataDetail: '预收管理-收款单数据详情',
+  advanceClaimApplyDetail: '预收管理-垫款认领申请详情',
+  advanceClaimReviewDetail: '预收管理-垫款认领审核详情',
 };
 
 export const componentSet: ObjType = import.meta.glob([
+  "@/pages/advanceManage/*/index.tsx",
   "@/pages/contractManagement/*/index.tsx",
   "@/pages/bussinessLedger/*/index.tsx",
   "@/pages/addedValueManage/*/index.tsx",

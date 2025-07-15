@@ -11,41 +11,35 @@ const defaultTooltip =
     '压缩包仅支持：zip/rar/7z; 图片仅支持：png/jpg/jpeg; 文件仅支持：tsv/csv/xls/xlsx/txt;最多上传50个文件，单个文件≤100MB';
 
 interface Params {
-    newAttachments: any[];
-    allAttachments: any[];
+    newAttachments: Record<string, any>[];
+    allAttachments: Record<string, any>[];
 }
 interface Props {
-    form?: any;
-    formKey?: string;
     id?: string;
     path?: string;
-    // isSave?: boolean;
     title?: string;
     multiple?: boolean;
     maxCount?: number;
     tooltip?: string;
     items?: any[];
+    isForm?: boolean;
     disabled?: boolean;
-    // isUpdate?: boolean;
     acceptSuffix?: string[];
-    onChange?: (params: Params) => void;
+    onChange?: (params: Record<string, any>[] | Params) => void; // 数组时是所有文件，json时是分新上传文件和所有文件
 }
 const Index = ({
     id,
     title,
-    form,
     tooltip,
     path = '',
-    formKey = 'files',
-    // isSave = true,
     multiple = false,
     maxCount = 50,
     items = [],
+    isForm = true,
     disabled = false,
     acceptSuffix = ['zip', 'rar', '7z', 'png', 'jpg', 'jpeg', 'tsv', 'csv', 'xls', 'xlsx', 'txt'],
     onChange,
 }: Props) => {
-    console.log(111);
     const [list, setList] = useState<any>(items);
     useEffect(() => {
         setList(items);
@@ -61,17 +55,7 @@ const Index = ({
                 isNew && newAttachments.push(rest);
             }
         });
-        if (form) {
-            form.setFieldsValue({
-                ...form.getFieldsValue(),
-                [formKey]: allAttachments,
-            });
-        } else {
-            onChange?.({
-                newAttachments,
-                allAttachments,
-            });
-        }
+        onChange?.(isForm ? allAttachments : { newAttachments, allAttachments });
     }, [list]);
     // 上传文件
     const uplaodFile = (file: RcFile, unique: string, controller: AbortController) => {
@@ -120,20 +104,6 @@ const Index = ({
                 }
             });
     };
-
-    // 保存文件
-    // const save = async (files: any = []) => {
-    //     if (!files.length) return;
-    //     const { status, msg }: any = await request.post(apiMap.resultEntryAttachmentUpload, {
-    //         param: {
-    //             ids: [id],
-    //             files,
-    //         },
-    //     });
-    //     if (status.value !== 200) {
-    //         message.error(msg);
-    //     }
-    // };
 
     // 删除附件接口
     const deleteFile = (index: number) => {

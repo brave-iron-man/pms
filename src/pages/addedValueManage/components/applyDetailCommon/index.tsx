@@ -25,29 +25,29 @@ const Index = () => {
                         key: '1',
                         label: '申请内容',
                         children: (
-                            <Form form={form} layout="vertical">
-                                <Row gutter={22}>
-                                    <Col span={6} className="gutter-row">
+                            <Form form={form} wrapperCol={{ span: 22 }} layout="vertical">
+                                <Row>
+                                    <Col span={6}>
                                         <Form.Item label="申请单号" name="apply_code">
                                             <Input placeholder="请输入申请单号" disabled />
                                         </Form.Item>
                                     </Col>
-                                    <Col span={6} className="gutter-row">
+                                    <Col span={6}>
                                         <Form.Item label="申请人员" name="apply_name">
                                             <Input placeholder="请输入申请人员" disabled />
                                         </Form.Item>
                                     </Col>
-                                    <Col span={6} className="gutter-row">
+                                    <Col span={6}>
                                         <Form.Item label="所属部门" name="part">
                                             <Input placeholder="请输入所属部门" disabled />
                                         </Form.Item>
                                     </Col>
-                                    <Col span={6} className="gutter-row">
+                                    <Col span={6}>
                                         <Form.Item label="申请增值启用比例" name="applyRatio">
                                             <Input placeholder="请输入申请增值启用比例 " disabled />
                                         </Form.Item>
                                     </Col>
-                                    <Col span={6} className="gutter-row">
+                                    <Col span={6}>
                                         <Form.Item
                                             label="申请增值启用金额 "
                                             name="applyAmount"
@@ -69,7 +69,7 @@ const Index = () => {
                                 </Row>
                                 <Row>
                                     <Form.Item label="附件" name="file" valuePropName="items" style={{ width: '100%' }}>
-                                        <FilesUpload form={form} formKey="files" />
+                                        <FilesUpload />
                                     </Form.Item>
                                 </Row>
                             </Form>
