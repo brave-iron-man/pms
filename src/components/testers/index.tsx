@@ -10,6 +10,7 @@ interface IProps {
     placeholder?: string;
     mode?: 'multiple' | 'tags';
     defaultValue?: string | string[];
+    onChange?: (value: SelectProps['value']) => void;
 }
 
 // "A", // 所有组
@@ -19,13 +20,12 @@ interface IProps {
 // "G", // 基因工程
 
 const Index = ({
-    form,
-    formKey = 'tester',
     mode,
     defaultValue = '',
     width = '100%',
     platform = 'A',
     placeholder = '请选择人员',
+    onChange,
 }: IProps) => {
     const randomRef = useRef(Math.random()); // axios请求做了防抖机制，同一个接口请求参数相同且正在请求中时再次调用会被取消
     const [testerList, setTesterList] = useState<SelectProps['options']>([]);
@@ -58,12 +58,9 @@ const Index = ({
     };
 
     // 选择事件
-    const onChange = (value: string | string[]) => {
+    const selectChange = (value: string | string[]) => {
         setTesterValue(value);
-        form?.setFieldsValue({
-            ...form.getFieldsValue(),
-            [formKey]: value,
-        });
+        onChange?.(value);
     };
     return (
         <Select
@@ -72,7 +69,7 @@ const Index = ({
             options={testerList}
             mode={mode || undefined}
             placeholder={placeholder}
-            onChange={onChange}
+            onChange={selectChange}
         />
     );
 };

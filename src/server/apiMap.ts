@@ -43,4 +43,20 @@ export const apiMap: ApisMap = {
   listmodel: "/system/emailmodel/listmodel", // 邮件模板-列表查询
   emailPreview: "/system/emailmodel/viewmodel/", // /system/emailmodel/viewmodel/{id} 邮件模板-预览
   listtester: "/lib/schedule/listtester/", //  微生物提取检测派单-预派单-实验员列表 {platform}
+
+  uploadFile: "/sample/common/uploadFile/", // /sample/common/uploadFile/{folder}-通用-上传单个文件
+  uploadFiles: "/sample/common/uploadFiles/", // /sample/common/uploadFiles/{folder} 通用-上传多个文件
+
+  addValueDataList: "/pms/increment/page", // 增值管理-增值数据-增值数据列表
+  addValueDataListExport: "/pms/increment/export", // 增值管理-增值数据-增值数据列表--导出
+  applyPage: "/pms/increment/applyPage", // 增值管理-增值启用申请-增值申请列表
+  applyPageExport: "/pms/increment/applyExport", // 增值管理-增值启用申请-增值申请列表--导出
+  getContractData: "/pms/increment/getContractData", // 增值管理-增值启用申请-获取合同数据
+  addValueApplySave: '/pms/increment/save', // 增值管理-增值启用申请-保存增值申请单
+  addValueApplySubmit: '/pms/increment/submit', // 增值管理-增值启用申请-提交增值申请单
+  addValueApplyDelete: '/pms/increment/delete', // 增值管理-增值启用申请-删除增值申请单
+  addValueApplyRetract: '/pms/increment/retract', // 增值管理-增值启用申请-撤回增值申请单
+  addValueCheck: '/pms/increment/check', // 增值管理-增值启用审核-审核增值申请单
+  addValueApplyDetail: '/pms/increment/detail/', // /pms/increment/detail/{id}增值管理-增值启用申请-获取保存的申请单信息
+
 };

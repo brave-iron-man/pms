@@ -29,7 +29,6 @@ interface Props {
 }
 const Index = ({
     id,
-    title,
     tooltip,
     path = '',
     multiple = false,
@@ -43,7 +42,7 @@ const Index = ({
     const [list, setList] = useState<any>(items);
     useEffect(() => {
         setList(items);
-    }, [items]);
+    }, [JSON.stringify(items)]);
 
     useEffect(() => {
         const newAttachments: any[] = [];
@@ -68,10 +67,11 @@ const Index = ({
             controller,
         });
         setList([...list]);
-        const formData = new FormData();
-        formData.append('files', file);
+        const formData: Record<string, any> = new FormData();
+        formData.append('id', id);
+        formData.append('file', file);
         request
-            .post(apiMap.uplodsfile + path, formData, {
+            .post(apiMap.uploadFile + path, formData, {
                 signal: controller.signal,
                 headers: { 'Content-Type': 'multipart/form-data' },
                 onUploadProgress: (e: AxiosProgressEvent) => {
@@ -85,7 +85,6 @@ const Index = ({
             .then(({ msg, status, data }: any) => {
                 const index = list.findIndex((item: any) => item.id === unique);
                 if (status.value === 200) {
-                    // isSave && save([{ ...data[0] }]);
                     list.splice(index, 1, { isNew: true, ...data[0] });
                 } else {
                     message.error(msg);

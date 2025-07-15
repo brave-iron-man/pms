@@ -68,7 +68,7 @@ const Index = ({ selectedRowKeys, list }: Props) => {
                         valuePropName="defaultValue"
                         rules={[{ required: true, message: '请选择返还签收人' }]}
                     >
-                        <Testers placeholder="请选择返还签收人" form={form} formKey="return_confirm_username" />
+                        <Testers placeholder="请选择返还签收人" />
                     </Form.Item>
                     <Form.Item
                         label="返还日期"

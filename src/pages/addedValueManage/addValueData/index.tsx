@@ -12,25 +12,31 @@ const Index = () => {
     const [activeKey, setActiveKey] = useState<string>('0');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-    const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
     const [pagesObj, setPagesObj] = useState<any>({
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
+    const [requestParams, setRequestParams] = useState<ObjType>({
+        m_contract: {
+            insert_time: {
+                order_type: 'DESC',
+            },
+        },
+    });
 
     useEffect(() => {
-        // contractReturnList();
+        addValueDataList();
     }, [activeKey, pagesObj, requestParams]);
 
     // 合同列表
-    const contractReturnList = async () => {
+    const addValueDataList = async () => {
         setLoading(true);
-        const { data, status, msg } = await request.post(apiMap.contractReturnList, {
+        const { data, status, msg } = await request.post(apiMap.addValueDataList, {
             page: pagesObj.page,
             page_size: pagesObj.size,
+            data_params: requestParams,
             // data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
@@ -61,7 +67,6 @@ const Index = () => {
     // 复选框事件
     const onSelectChange = useCallback((selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
         setSelectedRowKeys(selectedRowKeys);
-        setSelectedRows(selectedRows);
     }, []);
 
     const tableItem = useMemo(() => {
@@ -82,9 +87,9 @@ const Index = () => {
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,
                 }}
-                //    onRefresh={contractReturnList}
+                onRefresh={addValueDataList}
                 //    onDownload={downloadChange({
-                //        api: apiMap.contractReturnListExport,
+                //        api: apiMap.addValueDataListExport,
                 //        databaseTable: 'm_contract',
                 //        ids: selectedRowKeys,
                 //        pagination: pagesObj,
