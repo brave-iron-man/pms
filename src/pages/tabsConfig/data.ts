@@ -29,16 +29,20 @@ export const componentTabs: ObjType = {
   addValueDataInvocationDetail: '增值管理-增值数据-增值启用管理-增值启用申请详情',
   addValueDataInvocationPreviewDetail: '增值管理-增值数据-增值启用管理-增值提前启用申请详情',
   addValueDataDisabledDetail: '增值管理-增值数据-增值禁用管理-增值启用申请详情',
-
   receiptData: '预收管理-收款单数据',
   advanceClaimApply: '预收管理-垫款认领申请',
   advanceClaimReview: '预收管理-垫款认领审核',
   receiptDataDetail: '预收管理-收款单数据详情',
   advanceClaimApplyDetail: '预收管理-垫款认领申请详情',
   advanceClaimReviewDetail: '预收管理-垫款认领审核详情',
+  receivableData: '应收管理-应收数据',
+  receivableDataDetail: '应收管理-应收数据详情',
+  badDebtReview: '应收管理-坏账审核',
+  badDebtReviewDetail: '应收管理-坏账审核详情',
 };
 
 export const componentSet: ObjType = import.meta.glob([
+  "@/pages/receivableManage/*/index.tsx",
   "@/pages/advanceManage/*/index.tsx",
   "@/pages/contractManagement/*/index.tsx",
   "@/pages/bussinessLedger/*/index.tsx",

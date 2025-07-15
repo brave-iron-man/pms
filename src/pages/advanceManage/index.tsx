@@ -32,7 +32,7 @@ const Index = () => {
     const items: TabsProps['items'] = [
         {
             key: 'a',
-            label: '增值管理',
+            label: '预收管理',
             children: <EntryTabs listData={list} />,
         },
     ];

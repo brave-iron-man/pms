@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { Form, Row, Col, Input, Table } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import HeaderDetial from '@/components/headerDetail';
-import Collapse from '@/pages/addedValueManage/components/collapse';
+import Collapse from '@/components/collapse';
 import FilesUpload from '@/components/filesUpload';
 import { contractColumns, writeOffColumns, proposalColumns } from './data';
 const marginBottom = { marginBottom: 24 };

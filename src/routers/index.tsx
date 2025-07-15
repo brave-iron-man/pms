@@ -9,6 +9,7 @@ const NotFind = lazy(() => import('@/pages/notFind'));
 const AddedValueManage = lazy(() => import('@/pages/addedValueManage'));
 const CreditManage = lazy(() => import('@/pages/creditManage'));
 const AdvanceManage = lazy(() => import('@/pages/advanceManage'));
+const ReceivableManage = lazy(() => import('@/pages/receivableManage'));
 
 export const routers: IRouterModule[] = [
     {
@@ -43,6 +44,12 @@ export const routers: IRouterModule[] = [
                         path: 'advanceManage',
                         label: '预收管理',
                         element: <AdvanceManage />,
+                    },
+                    {
+                        key: 'receivableManage',
+                        path: 'receivableManage',
+                        label: '应收管理',
+                        element: <ReceivableManage />,
                     },
                     {
                         key: 'bussinessLedger',

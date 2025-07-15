@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
 import { Form, Input, Select, Row, Col, InputNumber } from 'antd';
+import HeaderDetail from '@/components/headerDetail';
 import Button from './button';
 import { formItems } from './data';
-import styles from './index.module.scss';
 
 const components: Record<string, any> = {
     input: Input,
@@ -15,12 +15,12 @@ const Index = () => {
     const [form] = Form.useForm();
     return (
         <div className="detail-container">
-            <div className={styles.header}>
-                <div>垫款认领申请详情</div>
-                <div>
-                    <Button type="apply" />
-                </div>
-            </div>
+            <HeaderDetail
+                title="垫款认领申请详情"
+                containerStyle={{ marginBottom: 24, boxShadow: '0 24px 0px #f5f5f5' }}
+            >
+                <Button type="apply" />
+            </HeaderDetail>
             <Form form={form} wrapperCol={{ span: 22 }} layout="vertical" style={{ padding: 16 }}>
                 <Row>
                     {formItems.map((item: Record<string, any>) => {
