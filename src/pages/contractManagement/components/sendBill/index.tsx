@@ -5,22 +5,29 @@ import Editor from '@/components/editor';
 import MultiEmailInput from '@/components/multiEmailInput';
 import request, { apiMap } from '@/server';
 import { viewStatement } from '@/utils/request';
+import { ButtonType } from '@/uiComponents/button';
 
 const modelName: Record<string, string> = { contract: 'PMS商务合同', contract_statement: 'PMS商务对账' };
 
 interface Props {
     text?: string;
+    type?: ButtonType;
+    icon?: string;
     title?: string;
     okText?: string;
+    buttonStyle?: React.CSSProperties;
     selectedRowKeys: React.Key[];
     biz_src: 'contract' | 'contract_statement'; // contract-合同邮件，contract_statement-对账邮件
 }
 const Index = ({
+    type = 'success',
+    icon = 'icon-statement_send',
     text = '发送邮件',
     title = '发送邮件',
     okText = '发送邮件',
     biz_src = 'contract',
-    selectedRowKeys,
+    selectedRowKeys = [],
+    buttonStyle = { marginRight: 16 },
 }: Props) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
@@ -166,7 +173,7 @@ const Index = ({
 
     return (
         <Fragment>
-            <BaseButton type="cancel" icon="icon-mailing" style={{ marginRight: 16 }} onClick={onChange}>
+            <BaseButton type={type} icon={icon} style={buttonStyle} onClick={onChange}>
                 {text}
             </BaseButton>
             <Drawer

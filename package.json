@@ -5,9 +5,9 @@
     "type": "module",
     "scripts": {
         "start": "vite --host",
-        "dev": "tsc -b && vite build",
-        "test": "tsc -b && vite build",
-        "build": "tsc -b && vite build",
+        "dev": "tsc && vite build --mode dev",
+        "test": "tsc && vite build --mode test",
+        "build": "tsc && vite build",
         "lint": "eslint .",
         "preview": "vite preview"
     },

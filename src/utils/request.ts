@@ -58,8 +58,8 @@ export const viewStatement = async ({
     const { data, status, msg } = await request.post(apiMap.viewStatement, { ids });
     if (status.value === 200) {
         if (isOpen) {
-            const origin = import.meta.env.VITE_WEBSITE_BASE_URL;
-            window.open(`${origin}/report/bill?id=${data.record_id}`, "_blank");
+            const url = import.meta.env.VITE_WEBSITE_BASE_URL;
+            window.open(`${url}/reportall/bill?id=${data.record_id}`, "_blank");
         }
     } else {
         message.error(msg)

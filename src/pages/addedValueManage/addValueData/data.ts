@@ -1,0 +1,551 @@
+export const columns = [
+    {
+        title: '合同编号',
+        dataIndex: 'contract_code',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSearch: true,
+        },
+    },
+    {
+        title: '合同生效日期',
+        dataIndex: 'effective_date',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '增值活动类型',
+        dataIndex: 'increment_type',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '参考增值比例',
+        dataIndex: 'increment_type',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '参考增值金额',
+        dataIndex: 'increment_type',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '客户单位',
+        dataIndex: 'customerName',
+        alias: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'm_customer',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '课题组',
+        dataIndex: 'name_cn',
+        width: 150,
+        props: {
+            tableName: 'm_group',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '课题组负责人',
+        dataIndex: 'group_director',
+        width: 150,
+        props: {
+            tableName: 'm_group',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '客户姓名',
+        dataIndex: 'contactName',
+        alias: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'm_contact',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '乙方联系人',
+        dataIndex: 'sale_man',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '合同金额',
+        dataIndex: 'total_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: "已收款金额",
+        dataIndex: "collected_amount",
+        width: 140,
+        props: {
+            tableName: "m_contract",
+            singleSearch: true,
+        },
+    },
+    {
+        title: '已开题金额',
+        dataIndex: 'proposed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '已结题金额',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '最近核销日期',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '首次开题日期',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '操作人员',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '备注',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '操作时间',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+];
+
+export const invocationColumns = [
+    {
+        title: '合同编号',
+        dataIndex: 'contract_code',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSearch: true,
+        },
+    },
+    {
+        title: '合同生效日期',
+        dataIndex: 'effective_date',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '增值活动类型',
+        dataIndex: 'increment_type',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '增值比例',
+        dataIndex: 'increment_type',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '增值金额',
+        dataIndex: 'increment_type',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '客户单位',
+        dataIndex: 'customerName',
+        alias: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'm_customer',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '课题组',
+        dataIndex: 'name_cn',
+        width: 150,
+        props: {
+            tableName: 'm_group',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '课题组负责人',
+        dataIndex: 'group_director',
+        width: 150,
+        props: {
+            tableName: 'm_group',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '客户姓名',
+        dataIndex: 'contactName',
+        alias: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'm_contact',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '乙方联系人',
+        dataIndex: 'sale_man',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '合同金额',
+        dataIndex: 'total_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: "已收款金额",
+        dataIndex: "collected_amount",
+        width: 140,
+        props: {
+            tableName: "m_contract",
+            singleSearch: true,
+        },
+    },
+    {
+        title: '已开题金额',
+        dataIndex: 'proposed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '已结题金额',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '最近核销日期',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '首次开题日期',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '操作人员',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '备注',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '操作时间',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+];
+
+export const disabledColumns = [
+    {
+        title: '合同编号',
+        dataIndex: 'contract_code',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSearch: true,
+        },
+    },
+    {
+        title: '合同生效日期',
+        dataIndex: 'effective_date',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '增值活动类型',
+        dataIndex: 'increment_type',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '增值比例',
+        dataIndex: 'increment_type',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '增值金额',
+        dataIndex: 'increment_type',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '客户单位',
+        dataIndex: 'customerName',
+        alias: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'm_customer',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '课题组',
+        dataIndex: 'name_cn',
+        width: 150,
+        props: {
+            tableName: 'm_group',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '课题组负责人',
+        dataIndex: 'group_director',
+        width: 150,
+        props: {
+            tableName: 'm_group',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '客户姓名',
+        dataIndex: 'contactName',
+        alias: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'm_contact',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '乙方联系人',
+        dataIndex: 'sale_man',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '合同金额',
+        dataIndex: 'total_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: "已收款金额",
+        dataIndex: "collected_amount",
+        width: 140,
+        props: {
+            tableName: "m_contract",
+            singleSearch: true,
+        },
+    },
+    {
+        title: '已开题金额',
+        dataIndex: 'proposed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '已结题金额',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '申请禁用原因',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '已使用增值金额',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '可用增值金额',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '操作人员',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '备注',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '操作时间',
+        dataIndex: 'completed_amount',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+];

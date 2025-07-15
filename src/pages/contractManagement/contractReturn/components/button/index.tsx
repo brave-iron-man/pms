@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 import { message } from 'antd';
 import { BaseButton } from '@/uiComponents';
-import ButtonRemarkModal from '@/pages/contractManagement/components/buttonRemarkModal';
+import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import ConfirmReturn from './../confirmReturn';
 import UrgeButton from './../UrgeButton';
 import { tabsStore, contractManageStore } from '@/stores';

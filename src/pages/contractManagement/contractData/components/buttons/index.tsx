@@ -1,7 +1,7 @@
 import React, { Fragment, useMemo } from 'react';
 import { Dropdown, MenuProps, message } from 'antd';
 import { BaseButton } from '@/uiComponents';
-import ButtonRemarkModal from '@/pages/contractManagement/components/buttonRemarkModal';
+import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { buttonData } from '@/pages/contractManagement/contractData/data';
 import SendEmail from '@/pages/contractManagement/components/sendEmail';
 import request, { apiMap } from '@/server';
