@@ -10,6 +10,7 @@ interface Props {
     text: string;
     title: string;
     icon: string;
+    label?: string;
     titleIcon?: string;
     required?: boolean;
     layout?: 'horizontal' | 'vertical' | 'inline';
@@ -20,6 +21,7 @@ const Index = ({
     type = 'primary',
     layout = 'vertical',
     exclusive = false,
+    label = '备注',
     text,
     title,
     icon,
@@ -41,10 +43,15 @@ const Index = ({
         setOpen(true);
     };
 
+    const handleCancel = () => {
+        setOpen(false);
+        form.resetFields();
+    };
+
     const handleOk = () => {
         form.validateFields().then(({ remark }: any) => {
-            setOpen(false);
             list(remark);
+            handleCancel();
         });
     };
     return (
@@ -52,16 +59,10 @@ const Index = ({
             <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
                 {text}
             </BaseButton>
-            <BaseModal
-                open={open}
-                title={title}
-                titleIcon={titleIcon || icon}
-                onCancel={() => setOpen(false)}
-                onOk={handleOk}
-            >
+            <BaseModal open={open} title={title} titleIcon={titleIcon || icon} onCancel={handleCancel} onOk={handleOk}>
                 <Form form={form} layout={layout}>
                     <Form.Item
-                        label="备注"
+                        label={label}
                         name="remark"
                         rules={[
                             {

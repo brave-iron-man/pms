@@ -21,24 +21,14 @@ export const componentTabs: ObjType = {
   addValueChangeReview: "增值管理-增值变更审核",
   addValueDisableApply: "增值管理-增值禁用申请",
   addValueDisableReview: "增值管理-增值禁用审核",
-  addValueApplyDetail: "增值管理-增值申请-增值启用申请详情",
-  addValueApplyPreviewDetail: "增值管理-增值申请-增值提前启用申请详情",
-  addValueChangeApplyDetail: "增值管理-增值变更申请-增值启用申请详情",
-  addValueChangeApplyPreviewDetail:
-    "增值管理-增值变更申请-增值提前启用申请详情",
-  addValueChangeReviewDetail: "增值管理-增值变更审核-增值启用申请详情",
-  addValueChangeReviewPreviewDetail:
-    "增值管理-增值变更审核-增值提前启用申请详情",
-  addValueDataActivityPreviewDetail:
-    "增值管理-增值数据-增值活动管理-增值提前启用申请详情",
-  addValueDataPreDetail: "增值管理-增值数据-预增值管理-增值启用申请详情",
-  addValueDataPrePreviewDetail:
-    "增值管理-增值数据-预增值管理-增值提前启用申请详情",
-  addValueDataInvocationDetail:
-    "增值管理-增值数据-增值启用管理-增值启用申请详情",
-  addValueDataInvocationPreviewDetail:
-    "增值管理-增值数据-增值启用管理-增值提前启用申请详情",
-  addValueDataDisabledDetail: "增值管理-增值数据-增值禁用管理-增值启用申请详情",
+  addValueDataActivityDetail: "增值管理-增值数据-增值活动管理申请详情",
+  addValueDataPreviewDetail: "增值管理-增值数据-预增值管理用申请详情",
+  addValueDataInvocationDetail: "增值管理-增值数据-增值启用管理申请详情",
+  addValueDataDisabledDetail: "增值管理-增值数据-增值禁用管理申请详情",
+  addValueApplyDetail: "增值管理-增值申请详情",
+  addValueReviewDetail: "增值管理-增值启用审核详情",
+  addValueChangeApplyDetail: "增值管理-增值变更申请详情",
+  addValueChangeReviewDetail: "增值管理-增值变更审核详情",
   receiptData: "预收管理-收款单数据",
   advanceClaimApply: "预收管理-垫款认领申请",
   advanceClaimReview: "预收管理-垫款认领审核",

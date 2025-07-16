@@ -58,6 +58,7 @@ export const apiMap: ApisMap = {
   addValueApplyRetract: '/pms/increment/retract', // 增值管理-增值启用申请-撤回增值申请单
   addValueCheck: '/pms/increment/check', // 增值管理-增值启用审核-审核增值申请单
   addValueApplyDetail: '/pms/increment/detail/', // /pms/increment/detail/{id}增值管理-增值启用申请-获取保存的申请单信息
+  addValueCheckBack: "/pms/increment/back", // 增值管理-增值启用审核-退回增值申请单
 
   // ==========================================信用管理===========================================
   // =====================================信用金额申请=====================================

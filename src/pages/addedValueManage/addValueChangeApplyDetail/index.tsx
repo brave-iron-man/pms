@@ -4,4 +4,5 @@ import ApplyDetailCommon from '@/pages/addedValueManage/components/applyDetailCo
 const Index = () => {
     return <ApplyDetailCommon />;
 };
+
 export default Index;
