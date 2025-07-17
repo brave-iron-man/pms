@@ -52,12 +52,12 @@ export const apiMap: ApisMap = {
   applyPage: "/pms/increment/applyPage", // 增值管理-增值启用申请-增值申请列表
   applyPageExport: "/pms/increment/applyExport", // 增值管理-增值启用申请-增值申请列表--导出
   getContractData: "/pms/increment/getContractData", // 增值管理-增值启用申请-获取合同数据
-  addValueApplySave: '/pms/increment/save', // 增值管理-增值启用申请-保存增值申请单
-  addValueApplySubmit: '/pms/increment/submit', // 增值管理-增值启用申请-提交增值申请单
-  addValueApplyDelete: '/pms/increment/delete', // 增值管理-增值启用申请-删除增值申请单
-  addValueApplyRetract: '/pms/increment/retract', // 增值管理-增值启用申请-撤回增值申请单
-  addValueCheck: '/pms/increment/check', // 增值管理-增值启用审核-审核增值申请单
-  addValueApplyDetail: '/pms/increment/detail/', // /pms/increment/detail/{id}增值管理-增值启用申请-获取保存的申请单信息
+  addValueApplySave: "/pms/increment/save", // 增值管理-增值启用申请-保存增值申请单
+  addValueApplySubmit: "/pms/increment/submit", // 增值管理-增值启用申请-提交增值申请单
+  addValueApplyDelete: "/pms/increment/delete", // 增值管理-增值启用申请-删除增值申请单
+  addValueApplyRetract: "/pms/increment/retract", // 增值管理-增值启用申请-撤回增值申请单
+  addValueCheck: "/pms/increment/check", // 增值管理-增值启用审核-审核增值申请单
+  addValueApplyDetail: "/pms/increment/detail/", // /pms/increment/detail/{id}增值管理-增值启用申请-获取保存的申请单信息
 
   // ==========================================信用管理===========================================
   // =====================================信用金额申请=====================================
@@ -71,4 +71,6 @@ export const apiMap: ApisMap = {
   creditApproval: "/pms/credit/approval", // 审核通过
   // =====================================信用金额核销======================================
   getVerifyCreditTaskList: "/pms/credit/getVerifyCreditTaskList", // 获取待核销任务列表
+  // =====================================信用金金额分配====================================
+  getCreditPoolInfo: "/pms/credit/getCreditPoolInfo", // 查询信用金金额分配
 };

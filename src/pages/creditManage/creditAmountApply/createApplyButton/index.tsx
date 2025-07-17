@@ -5,30 +5,13 @@ import { UpOutlined } from "@ant-design/icons";
 import { tabsStore, creditManageStore } from "@/stores";
 import style from "./index.module.scss";
 
-interface IProps {
-  selectedKeys: string[];
-}
-
-const Index: React.FC<IProps> = (props) => {
-  const { selectedKeys } = props;
+const Index: React.FC = () => {
   const { addTabKeys } = tabsStore;
   const { setCreditAmountApplyDetail } = creditManageStore;
 
-  const handleClick = useCallback(
-    (key: string) => {
-      if (selectedKeys.length < 1) {
-        message.warning("请选择数据");
-        return;
-      }
-      setCreditAmountApplyDetail({
-        ids: selectedKeys,
-      });
-      setTimeout(() => {
-        addTabKeys(key);
-      });
-    },
-    [selectedKeys]
-  );
+  const handleClick = useCallback((key: string) => {
+    addTabKeys(key);
+  }, []);
 
   const items: MenuProps["items"] = [
     {

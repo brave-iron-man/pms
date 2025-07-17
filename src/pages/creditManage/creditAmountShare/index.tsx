@@ -7,7 +7,7 @@ import AreaList from "./areaList";
 const Index: React.FC = () => {
   return (
     <div className="detail-container">
-      <DetailHeader text={"开题信用金额申请详情"} />
+      <DetailHeader text={"信用金额额度分配"} />
       <SubTitle title={"所属部门"} />
       <DepartmentList />
       <SubTitle title={"所属大区"} />
