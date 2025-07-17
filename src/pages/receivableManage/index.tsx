@@ -11,6 +11,12 @@ const TAB_DATAMAP: ObjType = {
         color: '#2BBA25',
         task_name: 'receivableData',
     },
+    badDebtApply: {
+        icon: 'icon-appreciation_check',
+        label: '坏账申请',
+        color: '#C578F6',
+        task_name: 'badDebtApply',
+    },
     badDebtReview: {
         icon: 'icon-appreciation_check',
         label: '坏账审核',
@@ -54,6 +60,9 @@ const Index = () => {
             const dataset = [
                 {
                     task_name: 'receivableData',
+                },
+                {
+                    task_name: 'badDebtApply',
                 },
                 {
                     task_name: 'badDebtReview',

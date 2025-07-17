@@ -37,7 +37,8 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -65,7 +66,7 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '增值活动类型',
-        dataIndex: 'completed_amount',
+        dataIndex: 'increment_type',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -75,7 +76,17 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '增值比例',
-        dataIndex: 'total_amount',
+        dataIndex: 'increment_ratio',
+        width: 120,
+        props: {
+            tableName: 'm_contract',
+            singleSeach: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '增值金额',
+        dataIndex: 'increment_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -95,7 +106,7 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: "已开票金额",
-        dataIndex: "collected_amount",
+        dataIndex: "invoiced_amount",
         width: 140,
         props: {
             tableName: "m_contract",
@@ -113,7 +124,7 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '转出金额',
-        dataIndex: 'proposed_amount',
+        dataIndex: 'transfer_out_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -123,7 +134,7 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '转入金额',
-        dataIndex: 'proposed_amount',
+        dataIndex: 'transfer_in_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -133,7 +144,7 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '总收款金额',
-        dataIndex: 'proposed_amount',
+        dataIndex: 'total_collected_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -153,7 +164,7 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '已结题金额',
-        dataIndex: 'proposed_amount',
+        dataIndex: 'completed_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -457,3 +468,9 @@ export const proposalColumns: ObjType[] = [
         },
     },
 ];
+
+export const fieldsMap: Record<string, string> = {
+    customerName: 'name_cn',
+    groupName: 'name_cn',
+    contactName: 'name_cn',
+};

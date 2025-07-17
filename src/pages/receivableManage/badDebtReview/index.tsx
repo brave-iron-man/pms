@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { message } from 'antd';
 import Table from '@/components/table';
 import { BaseTabs } from '@/uiComponents';
-import Button from '@/pages/receivableManage/components/reviewButton';
+import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';

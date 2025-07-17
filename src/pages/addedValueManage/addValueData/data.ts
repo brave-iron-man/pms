@@ -564,7 +564,7 @@ export const fieldsMap: Record<string, string> = {
 };
 
 export const activeKeyMap: Record<string, number> = {
-    1: -1,
-    3: 0,
-    4: 1,
+    '-1': -1,
+    1: 0,
+    2: 1,
 };

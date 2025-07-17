@@ -39,6 +39,8 @@ export const componentTabs: ObjType = {
   advanceClaimReviewDetail: "预收管理-垫款认领审核详情",
   receivableData: "应收管理-应收数据",
   receivableDataDetail: "应收管理-应收数据详情",
+  badDebtApply: "应收管理-坏账申请",
+  badDebtApplyDetail: "应收管理-坏账申请详情",
   badDebtReview: "应收管理-坏账审核",
   badDebtReviewDetail: "应收管理-坏账审核详情",
 };

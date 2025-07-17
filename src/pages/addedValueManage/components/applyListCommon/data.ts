@@ -1,9 +1,11 @@
 export const columns = [
     {
         title: '申请单号',
+        dataIndex: 'flow_no',
+        fixed: 'left',
         width: 150,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSearch: true,
         },
     },
@@ -27,7 +29,7 @@ export const columns = [
     },
     {
         title: '增值状态',
-        dataIndex: 'increment_type',
+        dataIndex: 'increment_status',
         width: 180,
         props: {
             tableName: 'm_contract',
@@ -38,7 +40,7 @@ export const columns = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'm_customer',
             singleSeach: true,
@@ -46,7 +48,8 @@ export const columns = [
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -94,7 +97,7 @@ export const columns = [
     {
         title: "已收款金额",
         dataIndex: "collected_amount",
-        width: 140,
+        width: 120,
         props: {
             tableName: "m_contract",
             singleSearch: true,
@@ -112,7 +115,7 @@ export const columns = [
     },
     {
         title: '增值活动类型',
-        dataIndex: 'completed_amount',
+        dataIndex: 'increment_type',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -122,94 +125,102 @@ export const columns = [
     },
     {
         title: '所属销售',
-        dataIndex: 'completed_amount',
+        dataIndex: 'saleMan',
+        alias: 'sale_man',
         width: 120,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSeach: true,
         },
     },
     {
         title: '所属部门',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'department',
+        width: 150,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSeach: true,
         },
     },
     {
         title: '所属大区',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'region',
+        width: 150,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSeach: true,
         },
     },
     {
         title: '所属区域',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'area',
+        width: 150,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSeach: true,
         },
     },
     {
         title: '申请增值启用比例',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'increment_ratio',
+        width: 180,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '申请增值启用金额',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'increment_amount',
+        width: 180,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSeach: true,
             searchValueType: 'number',
         },
     },
     {
         title: '申请原因',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'reason',
+        width: 180,
         props: {
-            tableName: 'm_contract',
+            tableName: 'p_increment',
             singleSeach: true,
         },
     },
     {
         title: '操作人员',
-        dataIndex: 'completed_amount',
+        dataIndex: 'operate_user_name',
         width: 120,
         props: {
-            tableName: 'm_contract',
+            tableName: 'pl_operaterecord',
             singleSeach: true,
         },
     },
     {
         title: '备注',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'operate_remark',
+        width: 180,
         props: {
-            tableName: 'm_contract',
+            tableName: 'pl_operaterecord',
             singleSeach: true,
         },
     },
     {
         title: '操作时间',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'operate_time',
+        width: 150,
         props: {
-            tableName: 'm_contract',
+            tableName: 'pl_operaterecord',
             showTime: true,
         },
     },
 ];
+
+export const fieldsMap: Record<string, string> = {
+    customerName: 'name_cn',
+    groupName: 'name_cn',
+    contactName: 'name_cn',
+    saleMan: 'sale_man',
+};
