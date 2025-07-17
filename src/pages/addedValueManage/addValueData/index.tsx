@@ -10,7 +10,7 @@ import { handleRequestParams } from '@/utils/tools';
 import { columns, invocationColumns, disabledColumns, fieldsMap, activeKeyMap } from './data';
 
 const Index = () => {
-    const [activeKey, setActiveKey] = useState<string>('1');
+    const [activeKey, setActiveKey] = useState<string>('-1');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
@@ -65,7 +65,7 @@ const Index = () => {
 
     const tabChange = (key: string) => {
         const params = JSON.parse(JSON.stringify(requestParams));
-        if (key === '2') {
+        if (key === '0') {
             delete params.m_contract.increment_status;
             params.m_contract = {
                 ...params.m_contract,
@@ -144,22 +144,22 @@ const Index = () => {
                 onChange={tabChange}
                 items={[
                     {
-                        key: '1',
+                        key: '-1',
                         label: '增值活动管理',
                         children: tableItem(columns),
                     },
                     {
-                        key: '2',
+                        key: '0',
                         label: '预增值管理',
                         children: tableItem(columns),
                     },
                     {
-                        key: '3',
+                        key: '1',
                         label: '增值启用管理',
                         children: tableItem(invocationColumns),
                     },
                     {
-                        key: '4',
+                        key: '2',
                         label: '增值禁用管理',
                         children: tableItem(disabledColumns),
                     },

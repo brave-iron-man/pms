@@ -4,23 +4,24 @@ import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { tabsStore, addValueManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
+import { detailDataMap } from '@/pages/addedValueManage/data';
 
 const marginRight = { marginRight: 16 };
 const typeMap: Record<string, any> = {
     activity: {
-        detail: 'addValueDataActivityDetail',
+        detail: detailDataMap['-1'],
         setData: addValueManageStore.setAddValueDataActivity,
     },
     preview: {
-        detail: 'addValueDataPreviewDetail',
+        detail: detailDataMap[0],
         setData: addValueManageStore.setAddValueDataPreview,
     },
     invocation: {
-        detail: 'addValueDataInvocationDetail',
+        detail: detailDataMap[1],
         setData: addValueManageStore.setAddValueDataInvocation,
     },
     disabled: {
-        detail: 'addValueDataDisabledDetail',
+        detail: detailDataMap[2],
         setData: addValueManageStore.setAddValueDataDisabled,
     },
 };
@@ -35,6 +36,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
 
     // 禁用
     const addValueApplySave = (type: number) => {
+        // 保存接口
         return async (reason?: string) => {
             const { data, status, msg } = await request.post(apiMap.addValueApplySave, {
                 increment: {
@@ -44,8 +46,9 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 },
             });
             if (status.value === 200) {
+                // 提交接口
                 const res = await request.post(apiMap.addValueApplySubmit, {
-                    ids: [],
+                    ids: [data.id],
                 });
                 if (res.status.value === 200) {
                     list();
@@ -67,12 +70,14 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
         typeMap[type].setData({
             title,
             isAdvance,
-            id: selectedRowKeys[0],
+            activeKey,
+            contract_id: selectedRows[0].id,
+            contract_code: selectedRows[0].contract_code,
         });
         addTabKeys(typeMap[type].detail);
     };
 
-    if (activeKey === '1') {
+    if (activeKey === '-1') {
         return (
             <Fragment>
                 <BaseButton
@@ -102,7 +107,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 />
             </Fragment>
         );
-    } else if (activeKey === '2') {
+    } else if (activeKey === '0') {
         return (
             <Fragment>
                 <BaseButton
@@ -136,6 +141,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 <ButtonRemarkModal
                     text="禁用"
                     type="danger"
+                    label="申请原因"
                     icon="icon-forbidden"
                     titleIcon="icon-red_forbidden"
                     title="确定要对单据进行禁用操作"
@@ -145,7 +151,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 />
             </Fragment>
         );
-    } else if (activeKey === '3') {
+    } else if (activeKey === '1') {
         return (
             <Fragment>
                 <BaseButton
@@ -165,6 +171,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 <ButtonRemarkModal
                     text="禁用"
                     type="danger"
+                    label="申请原因"
                     icon="icon-forbidden"
                     titleIcon="icon-red_forbidden"
                     title="确定要对单据进行禁用操作"

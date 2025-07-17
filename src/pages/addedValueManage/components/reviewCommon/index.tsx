@@ -6,13 +6,28 @@ import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
-import { operateType } from '@/pages/addedValueManage/data';
-import { columns } from './data';
+import { operateType, codeStyle, detailMap } from '@/pages/addedValueManage/data';
+import { addValueManageStore, tabsStore } from '@/stores';
+import { columns, fieldsMap } from './data';
+
+const typeMap: Record<string, any> = {
+    reveiew: {
+        title: '增值启用审核详情',
+        detail: detailMap.reveiew,
+        setData: addValueManageStore.setAddValueReview,
+    },
+    changeReveiew: {
+        title: '增值变更审核详情',
+        detail: detailMap.changeReveiew,
+        setData: addValueManageStore.setAddValueChangeReview,
+    },
+};
 
 type Props = {
     type: string;
 };
 const Index = ({ type }: Props) => {
+    const { addTabKeys } = tabsStore;
     const [activeKey, setActiveKey] = useState<string>('-1');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -50,16 +65,26 @@ const Index = ({ type }: Props) => {
         const { data, status, msg } = await request.post(apiMap.applyPage, {
             page: pagesObj.page,
             page_size: pagesObj.size,
-            data_params: requestParams,
-            // data_params: handleRequestParams(requestParams, fieldsMap),
+            data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.m_contract.id };
-                // columns.forEach((subItem: ObjType) => {
-                //     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
-                // });
+                let obj: ObjType = { id: item.p_increment.id };
+                columns.forEach((subItem: ObjType) => {
+                    if (type !== 'disabledReview' && subItem.dataIndex === 'flow_no') {
+                        obj[subItem.dataIndex] = (
+                            <span
+                                style={codeStyle}
+                                onClick={() => goDetail(item.p_increment.id, item.m_contract.contract_code)}
+                            >
+                                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
+                            </span>
+                        );
+                    } else {
+                        obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+                    }
+                });
                 arr.push(obj);
             });
         } else {
@@ -71,6 +96,17 @@ const Index = ({ type }: Props) => {
         setListData(data);
     };
 
+    // 去详情
+    const goDetail = (id: string, contract_code: string) => {
+        typeMap[type].setData({
+            id,
+            type,
+            contract_code,
+            activeKey,
+            title: typeMap[type].title,
+        });
+        addTabKeys(typeMap[type].detail);
+    };
     const tabChange = (key: string) => {
         const params = JSON.parse(JSON.stringify(requestParams));
         params.pl_operaterecord.tab_status.value = Number(key);
@@ -102,13 +138,13 @@ const Index = ({ type }: Props) => {
                     onChange: onSelectChange,
                 }}
                 onRefresh={applyPage}
-                //    onDownload={downloadChange({
-                //        api: apiMap.applyPageExport,
-                //        databaseTable: 'm_contract',
-                //        ids: selectedRowKeys,
-                //        pagination: pagesObj,
-                //        requestParams: handleRequestParams(requestParams, fieldsMap),
-                //    })}
+                onDownload={downloadChange({
+                    api: apiMap.applyPageExport,
+                    databaseTable: 'p_increment',
+                    ids: selectedRowKeys,
+                    pagination: pagesObj,
+                    requestParams: handleRequestParams(requestParams, fieldsMap),
+                })}
             >
                 <Button activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={applyPage} />
             </Table>

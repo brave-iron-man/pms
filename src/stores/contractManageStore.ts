@@ -26,6 +26,7 @@ class ContractManageStore {
       name: "contractManageStore",
       properties: [
         "billApplicationDetail",
+        "contractReturn",
         "billReviewDetail",
       ],
       storage: window.sessionStorage,

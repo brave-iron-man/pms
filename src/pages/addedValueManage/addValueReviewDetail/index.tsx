@@ -4,7 +4,7 @@ import { addValueManageStore } from '@/stores';
 
 const Index = () => {
     const { addValueReview } = addValueManageStore;
-    return <ApplyDetailCommon {...addValueReview} />;
+    return <ApplyDetailCommon {...addValueReview} type="review" />;
 };
 
 export default Index;

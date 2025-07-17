@@ -4,6 +4,6 @@ import { addValueManageStore } from '@/stores';
 
 const Index = () => {
     const { addValueApply } = addValueManageStore;
-    return <ApplyDetailCommon {...addValueApply} />;
+    return <ApplyDetailCommon {...addValueApply} type="apply" />;
 };
 export default Index;

@@ -4,6 +4,6 @@ import { addValueManageStore } from '@/stores';
 
 const Index = () => {
     const { addValueDataPreview } = addValueManageStore;
-    return <ApplyDetailCommon {...addValueDataPreview} />;
+    return <ApplyDetailCommon {...addValueDataPreview} type="data" />;
 };
 export default Index;

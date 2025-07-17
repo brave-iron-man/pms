@@ -1,3 +1,4 @@
+// 页面状态
 export const operateType: Record<string, number> = {
     apply: 1020,
     review: 1021,
@@ -5,4 +6,26 @@ export const operateType: Record<string, number> = {
     changeReview: 1023,
     disabledApply: 1024,
     disabledReview: 1025,
+};
+
+// 申请单号颜色
+export const codeStyle = {
+    cursor: "pointer",
+    color: "#4099ff",
+};
+
+// 增值启用申请、变更申请、审核、变更审核详情页名称
+export const detailMap: Record<string, string> = {
+    apply: "addValueApplyDetail",
+    review: "addValueReviewDetail",
+    changeApply: "addValueChangeApplyDetail",
+    changeReview: "addValueChangeReviewDetail",
+};
+
+// 增值数据-增值活动管理、预增值管理、增值启用管理、增值禁用管理详情页名称
+export const detailDataMap: Record<string, string> = {
+    '-1': 'addValueDataActivityDetail',
+    0: 'addValueDataPreviewDetail',
+    1: 'addValueDataInvocationDetail',
+    2: 'addValueDataDisabledDetail',
 };

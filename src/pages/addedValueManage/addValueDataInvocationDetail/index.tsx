@@ -4,7 +4,7 @@ import { addValueManageStore } from '@/stores';
 
 const Index = () => {
     const { addValueDataInvocation } = addValueManageStore;
-    return <ApplyDetailCommon {...addValueDataInvocation} />;
+    return <ApplyDetailCommon {...addValueDataInvocation} type="data" />;
 };
 
 export default Index;
