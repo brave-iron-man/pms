@@ -6,6 +6,7 @@ import Collapse from '@/components/collapse';
 import FilesUpload from '@/components/filesUpload';
 import Button from './button';
 import request, { apiMap } from '@/server';
+import { getType } from './tool';
 import { contractColumns, writeOffColumns, proposalColumns } from './data';
 const marginBottom = { marginBottom: 24 };
 
@@ -35,6 +36,30 @@ const Index = (props: Props) => {
         // 非增值数据进入调取接口
         if (props.type !== 'data') {
             addValueApplyDetail();
+        }
+    }, [props]);
+
+    useEffect(() => {
+        if (props.type === 'data') {
+            const { id, contract_code, type, activeKey, isAdvance } = props;
+            // setRest({
+            //     id,
+            //     contract_code,
+            //     ...getType({
+            //         type,
+            //         activeKey,
+            //         isAdvance,
+            //     }),
+            // });
+            // form.setFieldsValue({
+            //     fileInfo: [],
+            //     reason: '',
+            //     flow_no: '',
+            //     sale_man: '',
+            //     increment_ratio: ,
+            //     increment_amount: incrementInfo.increment_amount,
+            //     insert_username: incrementInfo.insert_username,
+            // });
         }
     }, [props]);
 
