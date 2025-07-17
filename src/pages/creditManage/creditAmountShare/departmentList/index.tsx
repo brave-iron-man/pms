@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLoading } from "@/hooks";
 import { observer } from "mobx-react-lite";
-import request from "@/server";
+import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 
 const Index = () => {
@@ -12,117 +12,94 @@ const Index = () => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    p_creditpool: {
+      dept_level: {
+        value: 1,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+  });
 
   const column: any = [
     {
-      title: "引物编号",
-      dataIndex: "primers_code",
+      title: "所属部门",
+      dataIndex: "department",
+      width: 120,
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "所属人",
+      dataIndex: "employee",
+      width: 120,
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "总开题信用金额",
+      dataIndex: "gene_name",
       width: 140,
       props: {
-        tableName: "b_bindex",
+        tableName: "p_creditpool",
         singleSearch: true,
       },
     },
     {
-      title: "库存状态",
-      dataIndex: "inventory_status",
-      width: 120,
-      props: {
-        tableName: "b_bindex",
-        singleSearch: true,
-      },
-      render: (data: ObjType) => data?.label || "-",
-    },
-    {
-      title: "基因名称",
-      dataIndex: "gene_name",
-      props: {
-        tableName: "b_bindex",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "前/后/其他",
+      title: "总分析结果释放信用金额",
       dataIndex: "primers_type",
-      width: 120,
-      render: (data: ObjType) => data?.label || "-",
-    },
-    {
-      title: "引物名称",
-      dataIndex: "primers_name",
-      width: 120,
-    },
-    {
-      title: "引物序列",
-      dataIndex: "primers_sequence",
-      width: 160,
-    },
-    {
-      title: "片段长度",
-      dataIndex: "fragment_length",
-      width: 160,
-    },
-    {
-      title: "入库单号",
-      dataIndex: "storage_code",
-      width: 120,
+      width: 170,
       props: {
-        tableName: "l_sampleorder",
+        tableName: "p_creditpool",
         singleSearch: true,
       },
     },
     {
-      title: "客户名称",
-      dataIndex: "customer_name",
-      width: 120,
+      title: "总原始数据释放信用金额",
+      dataIndex: "primers_name",
+      width: 170,
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
     },
     {
-      title: "碱基数",
-      dataIndex: "base_num",
+      title: "操作人员",
+      dataIndex: "primers_sequence",
       width: 120,
-    },
-    {
-      title: "纯化方法",
-      dataIndex: "purification_method",
-      width: 120,
-    },
-    {
-      title: "OD/管",
-      dataIndex: "od_tube",
-      width: 120,
-    },
-    {
-      title: "分装管数",
-      dataIndex: "split_tube_num",
-      width: 120,
-    },
-    {
-      title: "5'修饰",
-      dataIndex: "embellish_5",
-      width: 120,
-    },
-    {
-      title: "3'修饰",
-      dataIndex: "embellish_3",
-      width: 120,
-    },
-    {
-      title: "中间修饰",
-      dataIndex: "embellish_mid",
-      width: 120,
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "fragment_length",
       width: 120,
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "操作时间",
+      dataIndex: "storage_code",
+      width: 120,
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
     },
   ];
 
-  const getPrimerList = useCallback(async () => {
+  const getDepartmentList = useCallback(async () => {
     try {
-      const res = await request.post(`/lib/primers/library/page`, {
+      const res = await request.post(apiMap.getCreditPoolInfo, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -130,13 +107,9 @@ const Index = () => {
       const { status, data } = res;
       if (status.value === 200) {
         setListData(data);
+        console.log(data);
         const dataArr: ObjType[] = data.result.map((item: ObjType) => {
-          return {
-            ...item.b_bindex,
-            id: item.b_bindex.id,
-            storage_code: item.l_sampleorder.storage_code,
-            customer_name: item.l_sampleorder.customer_name,
-          };
+          return item.p_creditpool;
         });
         setDataSource(dataArr);
       }
@@ -146,24 +119,25 @@ const Index = () => {
   }, [pagesObj, requestParams]);
 
   useEffect(() => {
-    withLoading(getPrimerList());
+    withLoading(getDepartmentList());
   }, [pagesObj, requestParams]);
 
   return (
-    <Table
-      style={{ marginTop: "20px" }}
-      columns={column}
-      loading={loading}
-      listData={listData}
-      pageSize={pagesObj}
-      onRefresh={getPrimerList}
-      requestParams={requestParams}
-      setRequestParams={setRequestParams}
-      paginationPosition={"default"}
-      dataSource={dataSource}
-      setPagesObj={setPagesObj}
-      scroll={{ x: 1800 }}
-    />
+    <div style={{ padding: "20px" }}>
+      <Table
+        columns={column}
+        loading={loading}
+        listData={listData}
+        pageSize={pagesObj}
+        onRefresh={getDepartmentList}
+        requestParams={requestParams}
+        setRequestParams={setRequestParams}
+        paginationPosition={"default"}
+        dataSource={dataSource}
+        setPagesObj={setPagesObj}
+        scroll={{ x: 1500 }}
+      />
+    </div>
   );
 };
 

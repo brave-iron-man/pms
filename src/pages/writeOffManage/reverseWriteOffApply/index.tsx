@@ -6,7 +6,6 @@ import { useLoading } from "@/hooks";
 import { contractManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
-import Base from "antd/es/typography/Base";
 
 const Index = () => {
   const { setBillApplicationDetail } = contractManageStore;

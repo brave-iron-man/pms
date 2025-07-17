@@ -164,7 +164,6 @@ const Index = () => {
         label: "待提交",
         children: (
           <Table
-            style={{ marginTop: "20px" }}
             columns={columns("1")}
             loading={loading}
             listData={listData}
@@ -181,7 +180,7 @@ const Index = () => {
             }}
             setPagesObj={setPagesObj}
           >
-            <CreateApplyButton selectedKeys={selectedRowKeys} />
+            <CreateApplyButton />
             <BaseModalButton
               buttonType={"cancel"}
               buttonName={"提交"}
@@ -220,7 +219,6 @@ const Index = () => {
         label: "已提交",
         children: (
           <Table
-            style={{ marginTop: "20px" }}
             columns={columns("2")}
             loading={loading}
             listData={listData}

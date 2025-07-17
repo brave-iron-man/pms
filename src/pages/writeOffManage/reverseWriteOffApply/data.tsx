@@ -3,7 +3,7 @@ import { tabsStore } from "@/stores";
 const { addTabKeys } = tabsStore;
 
 export const columns = (tab: string): any => {
-  const waitApplyColumn = [
+  const waitSubmitColumn = [
     {
       title: "申请单号",
       dataIndex: "flow_no",
@@ -14,7 +14,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "信用金额类型",
+      title: "所属销售",
       dataIndex: "credit_type",
       width: 150,
       props: {
@@ -23,7 +23,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "申请人员",
+      title: "所属部门",
       dataIndex: "apply_user",
       props: {
         tableName: "p_credittask",
@@ -32,7 +32,7 @@ export const columns = (tab: string): any => {
       width: 120,
     },
     {
-      title: "合同编号",
+      title: "所属大区",
       dataIndex: "contract_code",
       props: {
         tableName: "m_contract",
@@ -41,7 +41,7 @@ export const columns = (tab: string): any => {
       width: 120,
     },
     {
-      title: "客户单位",
+      title: "所属区域",
       dataIndex: "name_cn",
       props: {
         tableName: "m_contract",
@@ -50,7 +50,7 @@ export const columns = (tab: string): any => {
       width: 120,
     },
     {
-      title: "课题组",
+      title: "反核销合同编号",
       dataIndex: "group_name",
       props: {
         tableName: "m_group",
@@ -59,7 +59,7 @@ export const columns = (tab: string): any => {
       width: 150,
     },
     {
-      title: "客户姓名",
+      title: "反核销客户单位",
       dataIndex: "customer_name",
       props: {
         tableName: "m_customer",
@@ -68,7 +68,7 @@ export const columns = (tab: string): any => {
       width: 120,
     },
     {
-      title: "申请信用金额",
+      title: "反核销课题组",
       dataIndex: "apply_credit_amount",
       width: 150,
       props: {
@@ -77,7 +77,7 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "入库单号",
+      title: "反核销客户姓名",
       dataIndex: "storage_code",
       props: {
         tableName: "l_sampleorder",
@@ -86,7 +86,7 @@ export const columns = (tab: string): any => {
       width: 150,
     },
     {
-      title: "开题单号",
+      title: "反核销发票号",
       dataIndex: "task_code",
       props: {
         tableName: "o_proposaltask",
@@ -95,7 +95,7 @@ export const columns = (tab: string): any => {
       width: 140,
     },
     {
-      title: "申请原因",
+      title: "反核销金额",
       dataIndex: "apply_reason",
       props: {
         tableName: "p_credittask",
@@ -104,7 +104,7 @@ export const columns = (tab: string): any => {
       width: 150,
     },
     {
-      title: "操作人员",
+      title: "是否再次核销",
       dataIndex: "operate_user_name",
       props: {
         tableName: "pl_operaterecord",
@@ -113,11 +113,83 @@ export const columns = (tab: string): any => {
       width: 150,
     },
     {
-      title: "备注",
+      title: "再核销合同编号",
       dataIndex: "operate_remark",
       props: {
         tableName: "pl_operaterecord",
         singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "再核销客户单位",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "再核销客题组",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "再核销客户姓名",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "再核销发票号",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "再核销金额",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "申请原因",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "操作人员",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "备注",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
       },
       width: 120,
     },
@@ -132,7 +204,7 @@ export const columns = (tab: string): any => {
     },
   ];
 
-  const waitSubmitColumn = [
+  const submitColumn = [
     {
       title: "申请单号",
       dataIndex: "flow_no",
@@ -271,13 +343,13 @@ export const columns = (tab: string): any => {
   ];
 
   const COLUMN_MAP: Record<string, any> = {
-    "1": waitApplyColumn,
-    "2": waitSubmitColumn,
+    "1": waitSubmitColumn,
+    "2": submitColumn,
   };
 
   if (COLUMN_MAP[tab]) {
     return COLUMN_MAP[tab];
   }
 
-  return waitApplyColumn;
+  return waitSubmitColumn;
 };

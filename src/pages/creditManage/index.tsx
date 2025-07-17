@@ -29,11 +29,11 @@ const TAB_DATAMAP: ObjType = {
     color: "#00BEF8",
     task_name: "creditAmountShare",
   },
-  creditAmountLedger: {
+  creditAmountUseLedger: {
     icon: "icon-bill_review",
     label: "信用金额使用台账",
     color: "#FF9500",
-    task_name: "creditAmountLedger",
+    task_name: "creditAmountUseLedger",
   },
   groupCreditAmountLedger: {
     icon: "icon-bill_review",
@@ -89,7 +89,7 @@ const Index = () => {
           task_name: "creditAmountShare",
         },
         {
-          task_name: "creditAmountLedger",
+          task_name: "creditAmountUseLedger",
         },
         {
           task_name: "groupCreditAmountLedger",
