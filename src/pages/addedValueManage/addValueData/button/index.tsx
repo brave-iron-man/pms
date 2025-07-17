@@ -1,42 +1,136 @@
 import React, { Fragment } from 'react';
+import { message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
-import { tabsStore } from '@/stores';
+import { tabsStore, addValueManageStore } from '@/stores';
+import request, { apiMap } from '@/server';
 
 const marginRight = { marginRight: 16 };
+const typeMap: Record<string, any> = {
+    activity: {
+        detail: 'addValueDataActivityDetail',
+        setData: addValueManageStore.setAddValueDataActivity,
+    },
+    preview: {
+        detail: 'addValueDataPreviewDetail',
+        setData: addValueManageStore.setAddValueDataPreview,
+    },
+    invocation: {
+        detail: 'addValueDataInvocationDetail',
+        setData: addValueManageStore.setAddValueDataInvocation,
+    },
+    disabled: {
+        detail: 'addValueDataDisabledDetail',
+        setData: addValueManageStore.setAddValueDataDisabled,
+    },
+};
 interface Props {
     activeKey: string;
+    selectedRows: Record<string, any>[];
     selectedRowKeys: React.Key[];
     list: () => void;
 }
-const Index = ({ activeKey, selectedRowKeys, list }: Props) => {
+const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
     const { addTabKeys } = tabsStore;
 
-    if (activeKey === '0') {
+    // 禁用
+    const addValueApplySave = (type: number) => {
+        return async (reason?: string) => {
+            const { data, status, msg } = await request.post(apiMap.addValueApplySave, {
+                increment: {
+                    type, //0：启用；1：变更；2：禁用
+                    reason,
+                    contract_code: selectedRows[0].contract_code,
+                },
+            });
+            if (status.value === 200) {
+                const res = await request.post(apiMap.addValueApplySubmit, {
+                    ids: [],
+                });
+                if (res.status.value === 200) {
+                    list();
+                } else {
+                    message.error(res.msg);
+                }
+            } else {
+                message.error(msg);
+            }
+        };
+    };
+
+    // 去申请详情
+    const onChange = ({ type, title, isAdvance }: Record<string, any>) => {
+        if (!selectedRowKeys.length) {
+            message.warning('请选择操作的数据！');
+            return;
+        }
+        typeMap[type].setData({
+            title,
+            isAdvance,
+            id: selectedRowKeys[0],
+        });
+        addTabKeys(typeMap[type].detail);
+    };
+
+    if (activeKey === '1') {
         return (
             <Fragment>
-                <BaseButton type="cancel" icon="icon-tiqinqiyong-copy" style={marginRight}>
+                <BaseButton
+                    type="cancel"
+                    style={marginRight}
+                    icon="icon-tiqinqiyong-copy"
+                    onClick={() =>
+                        onChange({
+                            isAdvance: true,
+                            type: 'activity',
+                            title: '增值提前启用申请详情',
+                        })
+                    }
+                >
                     提前启用
                 </BaseButton>
                 <ButtonRemarkModal
                     text="禁用"
                     type="danger"
+                    label="申请原因"
                     icon="icon-forbidden"
                     titleIcon="icon-red_forbidden"
                     title="确定要对单据进行禁用操作"
                     required={true}
                     selectedRowKeys={selectedRowKeys}
-                    list={() => {}}
+                    list={addValueApplySave(0)}
                 />
             </Fragment>
         );
-    } else if (activeKey === '1') {
+    } else if (activeKey === '2') {
         return (
             <Fragment>
-                <BaseButton type="cancel" icon="icon-tiqinqiyong-copy" style={marginRight}>
+                <BaseButton
+                    type="cancel"
+                    icon="icon-tiqinqiyong-copy"
+                    style={marginRight}
+                    onClick={() =>
+                        onChange({
+                            isAdvance: true,
+                            type: 'preview',
+                            title: '增值提前启用申请详情',
+                        })
+                    }
+                >
                     提前启用
                 </BaseButton>
-                <BaseButton type="success" icon="icon-enable1" style={marginRight}>
+                <BaseButton
+                    type="success"
+                    icon="icon-enable1"
+                    style={marginRight}
+                    onClick={() =>
+                        onChange({
+                            isAdvance: false,
+                            type: 'preview',
+                            title: '增值启用申请详情',
+                        })
+                    }
+                >
                     启用
                 </BaseButton>
                 <ButtonRemarkModal
@@ -47,19 +141,52 @@ const Index = ({ activeKey, selectedRowKeys, list }: Props) => {
                     title="确定要对单据进行禁用操作"
                     required={true}
                     selectedRowKeys={selectedRowKeys}
-                    list={() => {}}
+                    list={addValueApplySave(1)}
                 />
             </Fragment>
         );
-    } else if (activeKey === '2') {
+    } else if (activeKey === '3') {
         return (
-            <BaseButton type="cancel" icon="icon-reformation">
-                变更
-            </BaseButton>
+            <Fragment>
+                <BaseButton
+                    type="cancel"
+                    icon="icon-reformation"
+                    style={marginRight}
+                    onClick={() =>
+                        onChange({
+                            isAdvance: true,
+                            type: 'invocation',
+                            title: '增值变更申请详情',
+                        })
+                    }
+                >
+                    变更
+                </BaseButton>
+                <ButtonRemarkModal
+                    text="禁用"
+                    type="danger"
+                    icon="icon-forbidden"
+                    titleIcon="icon-red_forbidden"
+                    title="确定要对单据进行禁用操作"
+                    required={true}
+                    selectedRowKeys={selectedRowKeys}
+                    list={addValueApplySave(2)}
+                />
+            </Fragment>
         );
     }
     return (
-        <BaseButton type="success" icon="icon-enable1">
+        <BaseButton
+            type="success"
+            icon="icon-enable1"
+            onClick={() =>
+                onChange({
+                    isAdvance: false,
+                    type: 'disabled',
+                    title: '增值禁止申请详情',
+                })
+            }
+        >
             启用
         </BaseButton>
     );

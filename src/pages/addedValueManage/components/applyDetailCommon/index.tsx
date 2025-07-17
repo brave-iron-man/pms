@@ -6,11 +6,17 @@ import Collapse from '@/components/collapse';
 import FilesUpload from '@/components/filesUpload';
 import { contractColumns, writeOffColumns, proposalColumns } from './data';
 const marginBottom = { marginBottom: 24 };
-const Index = () => {
+
+interface Props {
+    title: string;
+    id: string;
+    isAdvance?: boolean;
+}
+const Index = (props: Props) => {
     const [form] = Form.useForm();
     return (
         <div className="detail-container">
-            <HeaderDetial title="增值启用申请详情">
+            <HeaderDetial title={props.title}>
                 <BaseButton type="success" icon="icon-save" style={{ marginRight: 16 }}>
                     保存
                 </BaseButton>

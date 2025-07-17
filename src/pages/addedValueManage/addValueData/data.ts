@@ -2,6 +2,7 @@ export const columns = [
     {
         title: '合同编号',
         dataIndex: 'contract_code',
+        fixed: 'left',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -28,7 +29,7 @@ export const columns = [
     },
     {
         title: '参考增值比例',
-        dataIndex: 'increment_type',
+        dataIndex: 'refer_increment_ratio',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -38,7 +39,7 @@ export const columns = [
     },
     {
         title: '参考增值金额',
-        dataIndex: 'increment_type',
+        dataIndex: 'refer_increment_amount',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -50,7 +51,7 @@ export const columns = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'm_customer',
             singleSeach: true,
@@ -58,7 +59,8 @@ export const columns = [
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -106,7 +108,7 @@ export const columns = [
     {
         title: "已收款金额",
         dataIndex: "collected_amount",
-        width: 140,
+        width: 120,
         props: {
             tableName: "m_contract",
             singleSearch: true,
@@ -134,8 +136,8 @@ export const columns = [
     },
     {
         title: '最近核销日期',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'verification_date',
+        width: 180,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -143,8 +145,8 @@ export const columns = [
     },
     {
         title: '首次开题日期',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'proposed_date',
+        width: 180,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -152,7 +154,7 @@ export const columns = [
     },
     {
         title: '操作人员',
-        dataIndex: 'completed_amount',
+        dataIndex: 'update_username',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -161,8 +163,8 @@ export const columns = [
     },
     {
         title: '备注',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'remark',
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSeach: true,
@@ -170,8 +172,8 @@ export const columns = [
     },
     {
         title: '操作时间',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'update_time',
+        width: 150,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -209,7 +211,7 @@ export const invocationColumns = [
     },
     {
         title: '增值比例',
-        dataIndex: 'increment_type',
+        dataIndex: 'increment_ratio',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -219,7 +221,7 @@ export const invocationColumns = [
     },
     {
         title: '增值金额',
-        dataIndex: 'increment_type',
+        dataIndex: 'increment_amount',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -231,7 +233,7 @@ export const invocationColumns = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'm_customer',
             singleSeach: true,
@@ -239,7 +241,8 @@ export const invocationColumns = [
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -287,7 +290,7 @@ export const invocationColumns = [
     {
         title: "已收款金额",
         dataIndex: "collected_amount",
-        width: 140,
+        width: 120,
         props: {
             tableName: "m_contract",
             singleSearch: true,
@@ -315,8 +318,8 @@ export const invocationColumns = [
     },
     {
         title: '最近核销日期',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'verification_date',
+        width: 180,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -324,8 +327,8 @@ export const invocationColumns = [
     },
     {
         title: '首次开题日期',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'proposed_date',
+        width: 180,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -333,7 +336,7 @@ export const invocationColumns = [
     },
     {
         title: '操作人员',
-        dataIndex: 'completed_amount',
+        dataIndex: 'update_username',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -342,8 +345,8 @@ export const invocationColumns = [
     },
     {
         title: '备注',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'remark',
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSeach: true,
@@ -351,8 +354,8 @@ export const invocationColumns = [
     },
     {
         title: '操作时间',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'update_time',
+        width: 150,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -390,7 +393,7 @@ export const disabledColumns = [
     },
     {
         title: '增值比例',
-        dataIndex: 'increment_type',
+        dataIndex: 'increment ratio',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -400,7 +403,7 @@ export const disabledColumns = [
     },
     {
         title: '增值金额',
-        dataIndex: 'increment_type',
+        dataIndex: 'increment_amount',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -420,7 +423,8 @@ export const disabledColumns = [
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -495,8 +499,9 @@ export const disabledColumns = [
         },
     },
     {
+        // TODO：待定-有多次如何展示
         title: '申请禁用原因',
-        dataIndex: 'completed_amount',
+        dataIndex: 'disabled_reason',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -505,25 +510,27 @@ export const disabledColumns = [
     },
     {
         title: '已使用增值金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'incremented_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
             singleSeach: true,
+            searchValueType: 'number',
         },
     },
     {
         title: '可用增值金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'open_increment_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
             singleSeach: true,
+            searchValueType: 'number',
         },
     },
     {
         title: '操作人员',
-        dataIndex: 'completed_amount',
+        dataIndex: 'update_username',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -532,8 +539,8 @@ export const disabledColumns = [
     },
     {
         title: '备注',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'remark',
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSeach: true,
@@ -541,11 +548,23 @@ export const disabledColumns = [
     },
     {
         title: '操作时间',
-        dataIndex: 'completed_amount',
-        width: 120,
+        dataIndex: 'update_time',
+        width: 150,
         props: {
             tableName: 'm_contract',
             showTime: true,
         },
     },
 ];
+
+export const fieldsMap: Record<string, string> = {
+    customerName: 'name_cn',
+    groupName: 'name_cn',
+    contactName: 'name_cn',
+};
+
+export const activeKeyMap: Record<string, number> = {
+    1: -1,
+    3: 0,
+    4: 1,
+};

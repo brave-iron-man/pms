@@ -1,7 +1,10 @@
 import React, { Component } from 'react';
 import ApplyDetailCommon from '@/pages/addedValueManage/components/applyDetailCommon';
+import { addValueManageStore } from '@/stores';
 
 const Index = () => {
-    return <ApplyDetailCommon />;
+    const { addValueReview } = addValueManageStore;
+    return <ApplyDetailCommon {...addValueReview} />;
 };
+
 export default Index;
