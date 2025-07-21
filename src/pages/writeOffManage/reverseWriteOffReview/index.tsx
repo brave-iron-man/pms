@@ -19,92 +19,57 @@ const Index = () => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({
-    p_credittask: {
-      process_state: {
-        values: [0, -1, -2],
-        is_null: -1,
-        is_precision: 1,
-      },
-    },
-  });
+  const [requestParams, setRequestParams] = useState<ObjType>({});
 
   // 待提交列表
-  const getWaitSubmitList = useCallback(async () => {
+  const getReviewList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.getApplyCreditTaskList, {
-        page: pagesObj.page,
-        page_size: pagesObj.size,
-        data_params: requestParams,
-      });
+      const TAB_MAP: Record<string, string> = {
+        "1": "1",
+        "2": "0",
+      };
+
+      const res = await request.post(
+        apiMap.writeOffApplyList + TAB_MAP[activeKey],
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: requestParams,
+        }
+      );
       const { status, data } = res;
       if (status.value === 200) {
         console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.p_credittask.id,
-            flow_no: item.p_credittask.flow_no,
-            credit_type: item.p_credittask.credit_type,
-            apply_user: item.p_credittask.apply_user,
-            contract_code: item.m_contract.contract_code,
-            name_cn: item.m_contact.name_cn,
-            group_name: item.m_group.group_name,
-            customer_name: item.m_customer.name_cn,
-            apply_credit_amount: item.p_credittask.apply_credit_amount,
-            storage_code: item.l_sampleorder.storage_code,
-            task_code: item.o_proposaltask.task_code,
-            apply_reason: item.p_credittask.apply_reason,
+            id: item.p_cancelverification.id,
+            application_code: item.p_cancelverification.application_code,
+            sale_name: item.p_cancelverification.sale_name,
+            cancel_contract_code:
+              item.p_cancelverification.cancel_contract_code,
+            cancel_customer_name:
+              item.p_cancelverification.cancel_customer_name,
+            cancel_group_name: item.p_cancelverification.cancel_group_name,
+            cancel_contact_name: item.p_cancelverification.cancel_contact_name,
+            cancel_invoice_no: item.p_cancelverification.cancel_invoice_no,
+            cancel_amount: item.p_cancelverification.cancel_amount,
+            is_redo: item.p_cancelverification.is_redo,
+            redo_customer_name: item.p_cancelverification.redo_customer_name,
+            redo_invoice_no: item.p_cancelverification.redo_invoice_no,
+            redo_amount: item.p_cancelverification.redo_amount,
+            reason: item.p_cancelverification.reason,
             operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_remark: item.pl_operaterecord.operate_remark,
+            remark: item.p_cancelverification.remark,
             operate_time: item.pl_operaterecord.operate_time,
           };
         });
-        setListData(data);
         setDataSource(dataArr);
+        setListData(data);
       }
     } catch (err) {
       console.log(err);
     }
-  }, [pagesObj, requestParams]);
-
-  // 已提交列表
-  const getSubmitedList = useCallback(async () => {
-    try {
-      const res = await request.post(apiMap.getCreditTaskList, {
-        page: pagesObj.page,
-        page_size: pagesObj.size,
-        data_params: requestParams,
-      });
-      const { status, data } = res;
-      if (status.value === 200) {
-        console.log(data);
-        setListData(data);
-        const dataArr: ObjType[] = data.result.map((item: any) => {
-          return {
-            id: item.p_credittask.id,
-            flow_no: item.p_credittask.flow_no,
-            approval_state: item.p_credittask.approval_state,
-            credit_type: item.p_credittask.credit_type,
-            apply_user: item.p_credittask.apply_user,
-            contract_code: item.p_creditcontract.contract_code,
-            part_a_company: item.p_creditcontract.part_a_company,
-            group_name: item.p_creditcontract.group_name,
-            contact_name: item.p_creditcontract.contact_name,
-            apply_credit_amount: item.p_credittask.apply_credit_amount,
-            storage_code: item.p_creditcontract.storage_code,
-            task_code: item.p_creditcontract.task_code,
-            apply_reason: item.p_credittask.apply_reason,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_remark: item.pl_operaterecord.operate_remark,
-            operate_time: item.pl_operaterecord.operate_time,
-          };
-        });
-        setDataSource(dataArr);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  }, [pagesObj, requestParams]);
+  }, [pagesObj, requestParams, activeKey]);
 
   const tabChange = useCallback((key: string) => {
     setActiveKey(key);
@@ -114,41 +79,6 @@ const Index = () => {
       page: 1,
       size: 100,
     });
-
-    const PARAM_MAP: Record<string, ObjType> = {
-      "1": {
-        p_credittask: {
-          process_state: {
-            values: [0, -1, -2],
-            is_null: -1,
-            is_precision: 1,
-          },
-        },
-      },
-      "2": {
-        p_credittask: {
-          process_state: {
-            value: 1,
-            is_null: -1,
-            is_precision: 1,
-          },
-        },
-        pl_operaterecord: {
-          tab_status: {
-            value: 0,
-            is_null: -1,
-            is_precision: 1,
-          },
-          operate_type: {
-            value: 1210,
-            is_null: -1,
-            is_precision: 1,
-          },
-        },
-      },
-    };
-
-    if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
   }, []);
 
   const onSelectChange = useCallback((selectedRowKeys: any) => {
@@ -167,7 +97,7 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getWaitSubmitList}
+            onRefresh={getReviewList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -179,38 +109,34 @@ const Index = () => {
             }}
             setPagesObj={setPagesObj}
           >
-            <BaseButton
-              type="cancel"
-              style={{ marginRight: "10px" }}
-            >
-              新建申请
-            </BaseButton>
             <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"提交"}
-              buttonIcon={"icon-statement_submit"}
+              buttonType={"primary"}
+              buttonName={"审核通过"}
+              buttonIcon={"icon-approve"}
               modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"提交操作"}
-              modalText={"确定要把单据提交到下一个页面吗？"}
-              requestUrl={apiMap.submitCreditTask}
+              modalTitle={"审核操作"}
+              modalText={"确定要通过审核吗？"}
+              requestUrl={apiMap.writeOffReview}
               is_remark={true}
               inputField={"remark"}
-              refreshList={getSubmitedList}
+              otherParams={{ tab_status: 0 }}
+              refreshList={getReviewList}
               selectedKeys={selectedRowKeys}
-              operateText={"提交"}
+              operateText={"审核"}
               resetKeys={() => setSelectedRowKeys([])}
             />
             <BaseModalButton
               buttonType={"danger"}
-              buttonName={"删除"}
+              buttonName={"退回"}
               buttonIcon={"icon-del1"}
               modalTitleIcon={"icon-del1"}
               modalTitle={"删除操作"}
               modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.delCreditTask}
+              requestUrl={apiMap.writeOffReview}
               is_remark={true}
               inputField={"remark"}
-              refreshList={getSubmitedList}
+              otherParams={{ tab_status: -1 }}
+              refreshList={getReviewList}
               selectedKeys={selectedRowKeys}
               operateText={"删除"}
               resetKeys={() => setSelectedRowKeys([])}
@@ -228,7 +154,7 @@ const Index = () => {
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
-            onRefresh={getSubmitedList}
+            onRefresh={getReviewList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -239,24 +165,7 @@ const Index = () => {
             }}
             setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          >
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"撤回"}
-              buttonIcon={"icon-statement_submit"}
-              modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"撤回操作"}
-              modalText={"确定要把单据撤回吗？"}
-              requestUrl={apiMap.creditRetract}
-              otherParams={{ node: "apply" }}
-              is_remark={true}
-              inputField={"remark"}
-              refreshList={getSubmitedList}
-              selectedKeys={selectedRowKeys}
-              operateText={"撤回"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-          </Table>
+          />
         ),
       },
     ];
@@ -265,7 +174,7 @@ const Index = () => {
     columns,
     loading,
     setPagesObj,
-    getWaitSubmitList,
+    getReviewList,
     selectedRowKeys,
     pagesObj,
     listData,
@@ -273,8 +182,8 @@ const Index = () => {
 
   const getTableList = () => {
     const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getWaitSubmitList,
-      "2": getSubmitedList,
+      "1": getReviewList,
+      "2": getReviewList,
     };
     if (DATA_MAP[activeKey]) {
       withLoading(DATA_MAP[activeKey]());

@@ -1,6 +1,7 @@
-import { tabsStore } from "@/stores";
+import { tabsStore, contractManageStore } from "@/stores";
 
 const { addTabKeys } = tabsStore;
+const { setBillApplicationDetail } = contractManageStore;
 
 export const columns = (tab: string): any => {
   const waitApplyColumn = [
@@ -12,12 +13,17 @@ export const columns = (tab: string): any => {
         tableName: "m_contract",
         singleSearch: true,
       },
-      render: (text: string) => {
+      render: (text: string, record: ObjType) => {
         return (
           <a
             onClick={(e) => {
               e.preventDefault();
-              addTabKeys("billApplicationDetail");
+              setBillApplicationDetail({
+                ids: [record.id],
+              });
+              setTimeout(() => {
+                addTabKeys("billApplicationDetail");
+              });
             }}
           >
             {text}

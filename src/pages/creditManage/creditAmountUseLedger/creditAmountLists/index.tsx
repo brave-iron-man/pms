@@ -1,9 +1,9 @@
 import React from "react";
-import DetailHeader from "@/components/detailHeader";
 import SubTitle from "@/components/subTitle";
 import DepartmentList from "./departmentList";
 import RegionList from "./regionList";
 import AreaList from "./areaList";
+import SalesList from "./salesList";
 const Index: React.FC = () => {
   return (
     <div className="detail-container">
@@ -13,6 +13,8 @@ const Index: React.FC = () => {
       <RegionList />
       <SubTitle title={"所属区域"} />
       <AreaList />
+      <SubTitle title={"所属销售"} />
+      <SalesList />
     </div>
   );
 };

@@ -13,13 +13,13 @@ const TAB_DATAMAP: ObjType = {
   },
   reverseWriteOffApply: {
     icon: "icon-contract_return",
-    label: "发票收款反核销申请",
+    label: "收款反核销申请",
     color: "#FF762E",
     task_name: "reverseWriteOffApply",
   },
   reverseWriteOffReview: {
     icon: "icon-collection_list",
-    label: "发票收款反核销审核",
+    label: "收款反核销审核",
     color: "#C578F6",
     task_name: "reverseWriteOffReview",
   },
