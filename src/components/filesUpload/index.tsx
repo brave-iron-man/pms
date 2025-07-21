@@ -31,9 +31,8 @@ const Index = ({
         // 避免上传完图片后出现抖动
         const isExist = fileInfo.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
         if (!isExist) {
-            console.log(111);
             setList(fileInfo);
-            getFiles({ onChange, fileInfo, isForm, formFileType });
+            getFiles({ onChange, list: fileInfo, isForm, formFileType });
         }
     }, [JSON.stringify(fileInfo)]);
 
