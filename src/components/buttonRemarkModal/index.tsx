@@ -12,10 +12,14 @@ interface Props {
     title: string;
     icon: string;
     label?: string;
+    content?: string;
     titleIcon?: string;
     required?: boolean;
+    isRemark?: boolean;
+    disabled?: boolean;
+    buttonStyle?: React.CSSProperties;
     layout?: 'horizontal' | 'vertical' | 'inline';
-    selectedRowKeys: React.Key[];
+    selectedRowKeys?: React.Key[];
     list: (value?: string) => void;
 }
 const Index = ({
@@ -28,7 +32,11 @@ const Index = ({
     title,
     icon,
     titleIcon,
+    content,
+    buttonStyle,
+    disabled,
     required = false,
+    isRemark = true,
     selectedRowKeys,
     list,
 }: Props) => {
@@ -36,7 +44,7 @@ const Index = ({
     const [open, setOpen] = useState<boolean>(false);
     const onChnage = () => {
         if (isVerify) {
-            if (!selectedRowKeys.length) {
+            if (!selectedRowKeys?.length) {
                 message.warning('请选择操作内容！');
                 return;
             } else if (exclusive && selectedRowKeys.length > 1) {
@@ -53,31 +61,48 @@ const Index = ({
     };
 
     const handleOk = () => {
-        form.validateFields().then(({ remark }: any) => {
-            list(remark);
+        if (isRemark) {
+            form.validateFields()
+                .then(({ remark }: any) => {
+                    list(remark);
+                    handleCancel();
+                })
+                .catch(() => {});
+        } else {
+            list();
             handleCancel();
-        });
+        }
     };
     return (
         <Fragment>
-            <BaseButton type={type} icon={icon} onClick={onChnage} style={marginRight}>
+            <BaseButton
+                type={type}
+                icon={icon}
+                disabled={disabled}
+                onClick={onChnage}
+                style={{ ...marginRight, ...buttonStyle }}
+            >
                 {text}
             </BaseButton>
             <BaseModal open={open} title={title} titleIcon={titleIcon || icon} onCancel={handleCancel} onOk={handleOk}>
-                <Form form={form} layout={layout}>
-                    <Form.Item
-                        label={label}
-                        name="remark"
-                        rules={[
-                            {
-                                required,
-                                message: '请输入备注!',
-                            },
-                        ]}
-                    >
-                        <Input.TextArea style={{ width: '100%' }} placeholder="请输入备注" />
-                    </Form.Item>
-                </Form>
+                {isRemark ? (
+                    <Form form={form} layout={layout}>
+                        <Form.Item
+                            label={label}
+                            name="remark"
+                            rules={[
+                                {
+                                    required,
+                                    message: '请输入备注!',
+                                },
+                            ]}
+                        >
+                            <Input.TextArea style={{ width: '100%' }} placeholder="请输入备注" />
+                        </Form.Item>
+                    </Form>
+                ) : (
+                    content
+                )}
             </BaseModal>
         </Fragment>
     );

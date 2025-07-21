@@ -11,6 +11,7 @@ interface AddValueDataActivity {
   id?: string; // 申请单id
   // 申请用到
   contract_id?: string; // 合同id
+  sale_man?: string; // 销售
   isAdvance?: boolean;  // false-采购申请单  true-合同
 
 }
@@ -19,6 +20,7 @@ class AddValueManageStore {
     contract_id: '',
     isAdvance: true,
     contract_code: '',
+    sale_man: '',
     type: '',
     id: '',
     title: '',
@@ -29,6 +31,7 @@ class AddValueManageStore {
     contract_id: '',
     isAdvance: true,
     contract_code: '',
+    sale_man: '',
     type: '',
     id: '',
     title: '',
@@ -39,6 +42,7 @@ class AddValueManageStore {
     contract_id: '',
     isAdvance: true,
     contract_code: '',
+    sale_man: '',
     type: '',
     id: '',
     title: '',
@@ -49,6 +53,7 @@ class AddValueManageStore {
     contract_id: '',
     isAdvance: true,
     contract_code: '',
+    sale_man: '',
     type: '',
     id: '',
     title: '',

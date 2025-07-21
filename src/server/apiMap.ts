@@ -46,6 +46,7 @@ export const apiMap: ApisMap = {
 
   uploadFile: "/sample/common/uploadFile/", // /sample/common/uploadFile/{folder}-通用-上传单个文件
   uploadFiles: "/sample/common/uploadFiles/", // /sample/common/uploadFiles/{folder} 通用-上传多个文件
+  deletefile: "/sample/common/deletefile/", // 通用附件删除接口
 
   addValueDataList: "/pms/increment/page", // 增值管理-增值数据-增值数据列表
   addValueDataListExport: "/pms/increment/export", // 增值管理-增值数据-增值数据列表--导出

@@ -24,7 +24,7 @@ export const componentTabs: ObjType = {
   addValueDisableApply: "增值管理-增值禁用申请",
   addValueDisableReview: "增值管理-增值禁用审核",
   addValueDataActivityDetail: "增值管理-增值数据-增值活动管理申请详情",
-  addValueDataPreviewDetail: "增值管理-增值数据-预增值管理用申请详情",
+  addValueDataPreviewDetail: "增值管理-增值数据-预增值管理申请详情",
   addValueDataInvocationDetail: "增值管理-增值数据-增值启用管理申请详情",
   addValueDataDisabledDetail: "增值管理-增值数据-增值禁用管理申请详情",
   addValueApplyDetail: "增值管理-增值申请详情",

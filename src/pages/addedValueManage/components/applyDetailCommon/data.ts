@@ -1,3 +1,14 @@
+const projectStatus: Record<string, string> = {
+    '-1': '待处理',
+    0: '已开题',
+    1: '建库中',
+    2: '建库完成',
+    3: '分析派单',
+    4: '分析中',
+    5: '分析完成',
+    6: '已结题',
+};
+export const marginBottom = { marginBottom: 24 };
 export const contractColumns: ObjType[] = [
     {
         title: "序号",
@@ -12,7 +23,6 @@ export const contractColumns: ObjType[] = [
         fixed: "left",
         width: 150,
         props: {
-            tableName: 'm_contract',
             singleSearch: true,
         },
     },
@@ -21,27 +31,22 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'effective_date',
         width: 180,
         props: {
-            tableName: 'm_contract',
             showTime: true,
         },
     },
     {
         title: '客户单位',
-        dataIndex: 'customerName',
-        alias: 'name_cn',
+        dataIndex: 'customer_ame',
         width: 120,
         props: {
-            tableName: 'm_customer',
             singleSeach: true,
         },
     },
     {
         title: '课题组',
-        dataIndex: 'groupName',
-        alias: 'name_cn',
+        dataIndex: 'group_name',
         width: 150,
         props: {
-            tableName: 'm_group',
             singleSeach: true,
         },
     },
@@ -50,17 +55,14 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'group_director',
         width: 150,
         props: {
-            tableName: 'm_group',
             singleSeach: true,
         },
     },
     {
         title: '客户姓名',
-        dataIndex: 'contactName',
-        alias: 'name_cn',
+        dataIndex: 'contact_name',
         width: 120,
         props: {
-            tableName: 'm_contact',
             singleSeach: true,
         },
     },
@@ -69,7 +71,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'increment_type',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -79,7 +80,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'increment_ratio',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -89,7 +89,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'increment_amount',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -99,7 +98,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'total_amount',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -109,7 +107,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: "invoiced_amount",
         width: 140,
         props: {
-            tableName: "m_contract",
             singleSearch: true,
         },
     },
@@ -118,7 +115,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: "collected_amount",
         width: 140,
         props: {
-            tableName: "m_contract",
             singleSearch: true,
         },
     },
@@ -127,7 +123,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'transfer_out_amount',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -137,7 +132,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'transfer_in_amount',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -147,7 +141,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'total_collected_amount',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -157,7 +150,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'proposed_amount',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -167,7 +159,6 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'completed_amount',
         width: 120,
         props: {
-            tableName: 'm_contract',
             singleSeach: true,
             searchValueType: 'number',
         },
@@ -188,7 +179,6 @@ export const writeOffColumns: ObjType[] = [
         fixed: "left",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -197,7 +187,6 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "own_username",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -206,7 +195,6 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "apply_no",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -215,16 +203,14 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "invoice_no",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
     {
         title: "发票状态",
-        dataIndex: "invoice_no",
+        dataIndex: "invoice_status",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -233,7 +219,6 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "invoice_date",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -242,7 +227,6 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "type",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -251,27 +235,24 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "tax_rate",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
         title: "不含税金额",
-        dataIndex: "tax_rate",
+        dataIndex: "tax_inclusive_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
         title: "税额",
-        dataIndex: "tax_rate",
+        dataIndex: "tax_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
@@ -281,26 +262,23 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "total_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
         title: "核销日期",
-        dataIndex: "first_payment_amount",
+        dataIndex: "verification_date",
         width: 120,
         props: {
-            tableName: "m_invoice",
             showTime: true,
         },
     },
     {
         title: "已核销金额",
-        dataIndex: "first_payment_amount",
+        dataIndex: "verification_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
@@ -310,7 +288,6 @@ export const writeOffColumns: ObjType[] = [
         dataIndex: "rec_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
@@ -331,16 +308,15 @@ export const proposalColumns: ObjType[] = [
         fixed: "left",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
     {
         title: "任务单状态",
-        dataIndex: "apply_no",
+        dataIndex: "project_status",
         width: 120,
+        render: (text: number) => projectStatus[text]!,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -349,7 +325,6 @@ export const proposalColumns: ObjType[] = [
         dataIndex: "sub_project_code",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -358,54 +333,50 @@ export const proposalColumns: ObjType[] = [
         dataIndex: "proposal_time",
         width: 120,
         props: {
-            tableName: "m_invoice",
             showTime: true,
         },
     },
     {
+        // TODO：待定
         title: "开题单类型",
         dataIndex: "customer_unit",
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
     {
         title: "开题样本数量",
-        dataIndex: "project_group",
+        dataIndex: "sample_num",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
         title: "开题金额",
-        dataIndex: "project_group_leader",
+        dataIndex: "proposed_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
+        // TODO：待定
         title: "提成比例",
-        dataIndex: "project_group_leader",
+        dataIndex: "commission_rate",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
         title: "测序平台",
-        dataIndex: "invoice_date",
+        dataIndex: "seq_machine",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
@@ -414,63 +385,53 @@ export const proposalColumns: ObjType[] = [
         dataIndex: "storage_codes",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
         },
     },
     {
+        // TODO：待定
         title: "收样日期",
-        dataIndex: "type",
+        dataIndex: "receive_date",
         width: 120,
         props: {
-            tableName: "m_invoice",
             showTime: true,
         },
     },
 
     {
+        // TODO：待定
         title: "结题日期",
-        dataIndex: "total_amount",
+        dataIndex: "finish_date",
         width: 120,
         props: {
-            tableName: "m_invoice",
             showTime: true,
         },
     },
     {
         title: "结题金额",
-        dataIndex: "red_blue_letter",
+        dataIndex: "completed_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
         title: "已核销金额",
-        dataIndex: "contract_amount",
+        dataIndex: "verification_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
     {
         title: "未核销金额",
-        dataIndex: "invoice_age",
+        dataIndex: "rec_amount",
         width: 120,
         props: {
-            tableName: "m_invoice",
             singleSearch: true,
             searchValueType: 'number',
         },
     },
 ];
-
-export const fieldsMap: Record<string, string> = {
-    customerName: 'name_cn',
-    groupName: 'name_cn',
-    contactName: 'name_cn',
-};

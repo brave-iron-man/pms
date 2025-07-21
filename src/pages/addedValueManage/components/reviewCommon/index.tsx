@@ -103,6 +103,7 @@ const Index = ({ type }: Props) => {
             type,
             contract_code,
             activeKey,
+            list: applyPage,
             title: typeMap[type].title,
         });
         addTabKeys(typeMap[type].detail);

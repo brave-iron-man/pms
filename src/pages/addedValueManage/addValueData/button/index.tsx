@@ -38,23 +38,15 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
     const addValueApplySave = (type: number) => {
         // 保存接口
         return async (reason?: string) => {
-            const { data, status, msg } = await request.post(apiMap.addValueApplySave, {
+            const { status, msg } = await request.post(apiMap.addValueApplySave, {
                 increment: {
-                    type, //0：启用；1：变更；2：禁用
                     reason,
+                    type, //0：启用；1：变更；2：禁用
                     contract_code: selectedRows[0].contract_code,
                 },
             });
             if (status.value === 200) {
-                // 提交接口
-                const res = await request.post(apiMap.addValueApplySubmit, {
-                    ids: [data.id],
-                });
-                if (res.status.value === 200) {
-                    list();
-                } else {
-                    message.error(res.msg);
-                }
+                list();
             } else {
                 message.error(msg);
             }
@@ -68,9 +60,12 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
             return;
         }
         typeMap[type].setData({
+            list,
             title,
             isAdvance,
             activeKey,
+            type: 'data',
+            sale_man: selectedRows[0].sale_man,
             contract_id: selectedRows[0].id,
             contract_code: selectedRows[0].contract_code,
         });
@@ -103,7 +98,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                     title="确定要对单据进行禁用操作"
                     required={true}
                     selectedRowKeys={selectedRowKeys}
-                    list={addValueApplySave(0)}
+                    list={addValueApplySave(2)}
                 />
             </Fragment>
         );
@@ -147,7 +142,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                     title="确定要对单据进行禁用操作"
                     required={true}
                     selectedRowKeys={selectedRowKeys}
-                    list={addValueApplySave(1)}
+                    list={addValueApplySave(2)}
                 />
             </Fragment>
         );

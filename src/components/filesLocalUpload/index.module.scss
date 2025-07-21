@@ -1,0 +1,103 @@
+.container {
+
+  .uploadIcon {
+    font-size: 16px !important;
+  }
+
+  .require {
+    line-height: 1;
+    margin-top: 16px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-family: "SourceHanSansCN";
+    color: rgba(0, 0, 0, 0.4);
+  }
+
+  .requireStar {
+    font-size: 12px;
+    color: #FF3939;
+  }
+
+  .fileBox {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .file {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding-left: 6px;
+    padding-right: 13px;
+    margin-bottom: 16px;
+    margin-right: 16px;
+    border-radius: 2px;
+    border: 1px solid #DCDFE6;
+  }
+
+  .fileBlock {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 32px;
+  }
+
+  .fileName {
+    min-width: 109px;
+    max-width: 230px;
+    margin-right: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .deleteBlock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+
+    &::after {
+      position: relative;
+      left: 5px;
+      content: "";
+      display: block;
+      height: 14px;
+      border-right: 1px solid #E4E7ED;
+    }
+  }
+
+  .icon {
+    position: relative;
+    z-index: 9999;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    fill: currentColor;
+    overflow: hidden;
+  }
+
+  .delete,
+  .download {
+    cursor: pointer;
+    @extend .icon;
+  }
+
+  .delete::after {
+    position: relative;
+    left: 5px;
+    content: "";
+    display: block;
+    height: 14px;
+    border-right: 1px solid #E4E7ED;
+  }
+
+  .disabled {
+    cursor: not-allowed;
+  }
+
+}

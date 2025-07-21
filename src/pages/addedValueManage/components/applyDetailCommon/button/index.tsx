@@ -6,82 +6,119 @@ import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 import { detailMap, detailDataMap } from '@/pages/addedValueManage/data';
 
+const typeTooltip: Record<string, string> = {
+    save: '保存成功！',
+    submit: '提交成功！',
+};
 interface IProps {
-    id?: string;
-    contract_code: string;
     form: any;
     type: string;
-    isAdvance?: boolean;
     activeKey: string;
+    incrementInfoRest: Record<string, any>;
     snapshotInfo: Record<string, any>;
+    setSpinning: (value: boolean) => void;
+    setIncrementInfoRest: (value: Record<string, any>) => void;
+    list?: () => void;
 }
 
-const getType = ({ type, isAdvance, activeKey }: Record<string, any>) => {
-    let obj = {};
-    // sub_type: 0-提前启用、1-启用
-    // type: 0-启用、1-变更、2-禁用
-    if (type === 'data') {
-        // 增值数据-增值活理和预增值管理
-        if (activeKey === '-1') {
-            obj = { sub_type: 0, type: 0 };
-        } else if (activeKey === '0') {
-            obj = { sub_type: isAdvance ? 0 : 1, type: 0 };
-        } else if (activeKey === '2') {
-            obj = { type: 1 };
-        } else {
-            obj = { type: 2 };
-        }
-    }
-    return obj;
-};
-
-const Index = ({ id, form, type, isAdvance, activeKey, contract_code, snapshotInfo }: IProps) => {
+const Index = ({
+    form,
+    type,
+    activeKey,
+    snapshotInfo,
+    incrementInfoRest,
+    setSpinning,
+    setIncrementInfoRest,
+    list,
+}: IProps) => {
+    const { removeTabKeys } = tabsStore;
     // 保存
     const addValueApplySave = (k: string) => {
         return (remark?: string | unknown) => {
-            form.validateFields().then(async ({ fileInfo, ...rest }: Record<string, any>) => {
-                const { data, status, msg } = await request.post(apiMap.addValueApplySave, {
-                    increment: {
-                        id,
-                        ...rest,
-                        ...getType({
-                            type,
-                            activeKey,
-                            isAdvance,
-                        }),
-                        contract_code,
-                    },
-                    fileInfo,
-                    snapshotInfo,
-                });
-                if (status.value === 200) {
-                    if (k === 'save') {
-                    } else {
-                        const res = await request.post(apiMap.addValueApplySubmit, {
-                            ids: [data.id],
-                            remark,
+            form.validateFields().then(
+                async ({ fileInfo, increment_ratio, increment_amount, ...other }: Record<string, any>) => {
+                    setSpinning(true);
+                    const { data, status, msg } = await request.post(apiMap.addValueApplySave, {
+                        increment: {
+                            ...other,
+                            ...incrementInfoRest,
+                            increment_ratio: Number(increment_ratio),
+                            increment_amount: Number(increment_amount),
+                        },
+                        fileInfo,
+                        snapshotInfo,
+                    });
+
+                    if (status.value === 200) {
+                        // 多文件上传
+                        const formData = new FormData();
+                        formData.append('id', data.id);
+                        fileInfo.forEach((item: File) => {
+                            formData.append('files', item);
                         });
-                        if (res.status.value === 200) {
-                        } else {
-                            message.error(res.msg);
-                        }
+                        request
+                            .post(apiMap.uploadFiles + 'pms.contract.increment', formData, {
+                                headers: { 'Content-Type': 'multipart/form-data' },
+                            })
+                            .then(async (files) => {
+                                setSpinning(false);
+                                if (files.status.value === 200) {
+                                    if (k === 'save') {
+                                        commonChange(k);
+                                    } else {
+                                        const res = await request.post(apiMap.addValueApplySubmit, {
+                                            ids: [data.id],
+                                            remark,
+                                        });
+                                        if (res.status.value === 200) {
+                                            commonChange(k);
+                                        } else {
+                                            message.error(res.msg);
+                                        }
+                                    }
+                                } else {
+                                    message.error(files.msg);
+                                    setIncrementInfoRest({ ...incrementInfoRest, id: data.id });
+                                }
+                            })
+                            .catch(() => {
+                                setSpinning(false);
+                            });
+                    } else {
+                        message.error(msg);
                     }
-                } else {
-                    message.error(msg);
                 }
-            });
+            );
         };
+    };
+
+    const commonChange = (k: string) => {
+        list?.();
+        message.success(typeTooltip[k]);
+        removeTabKeys(type === 'data' ? detailDataMap[activeKey] : detailMap[type]);
     };
 
     return (
         <Fragment>
-            <BaseButton type="success" icon="icon-save" style={{ marginRight: 16 }} onClick={addValueApplySave('save')}>
+            <BaseButton
+                type="success"
+                icon="icon-save"
+                disabled={type !== 'data' && activeKey === '0'}
+                style={{ marginRight: 16 }}
+                onClick={addValueApplySave('save')}
+            >
                 保存
             </BaseButton>
-            {/* <ButtonRemarkModal text="提交" type="cancel" icon="icon-submitc" title="提交操作" isVerify={false} /> */}
-            <BaseButton type="cancel" icon="icon-submitc" onClick={addValueApplySave('submit')}>
-                提交
-            </BaseButton>
+            <ButtonRemarkModal
+                text="提交"
+                type="cancel"
+                icon="icon-submitc"
+                isVerify={false}
+                title="确定要把单据提交到下一个页面"
+                buttonStyle={{ marginRight: 0 }}
+                disabled={type !== 'data' && activeKey === '0'}
+                list={addValueApplySave('submit')}
+            />
         </Fragment>
     );
 };
