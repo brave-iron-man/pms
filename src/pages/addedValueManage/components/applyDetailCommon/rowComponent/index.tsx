@@ -115,10 +115,10 @@ const Index = ({ id, type, totalAmount, isAdvance, activeKey }: Props) => {
                 </Form.Item>
             </Col>
             <Col span={24}>
-                <Form.Item label="附件" name="fileInfo" valuePropName="items" style={{ width: '100%' }}>
+                <Form.Item label="附件" name="fileInfo" valuePropName="fileInfo" style={{ width: '100%' }}>
                     <FilesUpload
-                        id={id}
-                        path="pms.contract.increment"
+                        // id={id}
+                        // path="pms.contract.increment"
                         disabled={type !== 'data' && activeKey === '0'}
                     />
                 </Form.Item>

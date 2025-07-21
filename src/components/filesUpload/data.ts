@@ -12,7 +12,7 @@ export interface Props {
     multiple?: boolean; // 是否支持多选
     maxCount?: number; // 最大上传数量
     tooltip?: string; //文件上传提示
-    items?: any[]; // 初始文件列表
+    fileInfo?: any[]; // 初始文件列表
     isForm?: boolean; // 是否是表单
     disabled?: boolean;
     acceptSuffix?: string[]; // 接受文件后缀

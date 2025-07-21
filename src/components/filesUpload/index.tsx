@@ -14,7 +14,7 @@ const Index = ({
     id,
     tooltip,
     path = '',
-    items = [],
+    fileInfo = [],
     maxCount = 50,
     multiple = true,
     isForm = true,
@@ -25,13 +25,17 @@ const Index = ({
     onChange,
 }: Props) => {
     const counter = useRef(0); // 因请求做了防抖，当多文件上传时会被取消，所以加一个计数器在请求连接后面
-    const [list, setList] = useState<any>(items);
+    const [list, setList] = useState<any>(fileInfo);
 
     useEffect(() => {
         // 避免上传完图片后出现抖动
-        const isExist = items.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
-        !isExist && setList(items);
-    }, [JSON.stringify(items)]);
+        const isExist = fileInfo.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
+        if (!isExist) {
+            console.log(111);
+            setList(fileInfo);
+            getFiles({ onChange, fileInfo, isForm, formFileType });
+        }
+    }, [JSON.stringify(fileInfo)]);
 
     // 上传文件
     const uplaodFile = (file: RcFile, unique: string) => {

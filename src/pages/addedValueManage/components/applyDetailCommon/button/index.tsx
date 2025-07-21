@@ -50,49 +50,66 @@ const Index = ({
                     });
 
                     if (status.value === 200) {
-                        // 多文件上传
-                        const formData = new FormData();
-                        formData.append('id', data.id);
-                        fileInfo.forEach((item: File) => {
-                            formData.append('files', item);
-                        });
-                        request
-                            .post(apiMap.uploadFiles + 'pms.contract.increment', formData, {
-                                headers: { 'Content-Type': 'multipart/form-data' },
-                            })
-                            .then(async (files) => {
-                                setSpinning(false);
-                                if (files.status.value === 200) {
-                                    if (k === 'save') {
-                                        commonChange(k);
-                                    } else {
-                                        const res = await request.post(apiMap.addValueApplySubmit, {
-                                            ids: [data.id],
-                                            remark,
-                                        });
-                                        if (res.status.value === 200) {
-                                            commonChange(k);
-                                        } else {
-                                            message.error(res.msg);
-                                        }
-                                    }
-                                } else {
-                                    message.error(files.msg);
-                                    setIncrementInfoRest({ ...incrementInfoRest, id: data.id });
-                                }
-                            })
-                            .catch(() => {
-                                setSpinning(false);
+                        // 防止保存或提交时上传文件失败或提交失败，次数申请单id已经生成当再次保存或提交要把id传入
+                        setIncrementInfoRest({ ...incrementInfoRest, id: data.id });
+                        if (fileInfo.length) {
+                            uploadFiles({
+                                fileInfo,
+                                id: data.id,
+                                k,
+                                remark,
                             });
+                        } else {
+                            saveSubmitChange(k, data);
+                        }
                     } else {
                         message.error(msg);
+                        setSpinning(false);
                     }
                 }
             );
         };
     };
 
-    const commonChange = (k: string) => {
+    // 多文件上传
+    const uploadFiles = async ({ fileInfo, id, k, remark }: Record<string, any>) => {
+        const formData = new FormData();
+        formData.append('id', id);
+        fileInfo.forEach((item: File) => {
+            formData.append('files', item);
+        });
+        const { status, msg } = await request.post(apiMap.uploadFiles + 'pms.contract.increment', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+
+        if (status.value === 200) {
+            saveSubmitChange(k, id, remark);
+        } else {
+            message.error(msg);
+            setSpinning(false);
+        }
+    };
+
+    // 保存和提交事件
+    const saveSubmitChange = async (k: string, id: string, remark?: string | unknown) => {
+        if (k === 'save') {
+            successChange(k);
+        } else {
+            // 提交接口
+            const { status, msg } = await request.post(apiMap.addValueApplySubmit, {
+                ids: [id],
+                remark,
+            });
+            if (status.value === 200) {
+                successChange(k);
+            } else {
+                message.error(msg);
+            }
+        }
+        setSpinning(false);
+    };
+
+    const successChange = (k: string) => {
         list?.();
         message.success(typeTooltip[k]);
         removeTabKeys(type === 'data' ? detailDataMap[activeKey] : detailMap[type]);

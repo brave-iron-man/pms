@@ -11,7 +11,7 @@ import { defaultTooltip, defaultAcceptSuffix, Props } from './data';
 
 const Index = ({
     tooltip,
-    items = [],
+    fileInfo = [],
     maxCount = 50,
     multiple = true,
     disabled = false,
@@ -19,13 +19,16 @@ const Index = ({
     acceptSuffix = defaultAcceptSuffix,
     onChange,
 }: Props) => {
-    const [list, setList] = useState<any>(items);
+    const [list, setList] = useState<any>(fileInfo);
 
     useEffect(() => {
         // 避免上传完图片后出现抖动
-        const isExist = items.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
-        !isExist && setList(items);
-    }, [JSON.stringify(items)]);
+        const isExist = fileInfo.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
+        if (!isExist) {
+            setList(fileInfo);
+            getFiles({ onChange, fileInfo });
+        }
+    }, [JSON.stringify(fileInfo)]);
 
     // 删除附件接口
     const deleteFile = async (index: number) => {
