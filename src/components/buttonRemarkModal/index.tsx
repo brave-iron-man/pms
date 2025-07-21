@@ -55,22 +55,17 @@ const Index = ({
         setOpen(true);
     };
 
-    const handleCancel = () => {
-        setOpen(false);
-        form.resetFields();
-    };
-
     const handleOk = () => {
         if (isRemark) {
             form.validateFields()
                 .then(({ remark }: any) => {
                     list(remark);
-                    handleCancel();
+                    setOpen(false);
                 })
                 .catch(() => {});
         } else {
             list();
-            handleCancel();
+            setOpen(false);
         }
     };
     return (
@@ -84,9 +79,15 @@ const Index = ({
             >
                 {text}
             </BaseButton>
-            <BaseModal open={open} title={title} titleIcon={titleIcon || icon} onCancel={handleCancel} onOk={handleOk}>
+            <BaseModal
+                open={open}
+                title={title}
+                titleIcon={titleIcon || icon}
+                onCancel={() => setOpen(false)}
+                onOk={handleOk}
+            >
                 {isRemark ? (
-                    <Form form={form} layout={layout}>
+                    <Form form={form} layout={layout} clearOnDestroy={true}>
                         <Form.Item
                             label={label}
                             name="remark"

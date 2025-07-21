@@ -169,7 +169,6 @@ const Index = ({
 
     const handleCancel = () => {
         setOpen(false);
-        form.resetFields();
         setRecordIds([]);
         setEmailId('');
         setContractData({});
@@ -190,7 +189,7 @@ const Index = ({
                 onClose={handleCancel}
                 onOk={sendEmail}
             >
-                <Form form={form} colon={false}>
+                <Form form={form} colon={false} clearOnDestroy={true}>
                     <Form.Item
                         label="收件人"
                         name="send_to"
