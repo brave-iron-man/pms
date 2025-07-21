@@ -34,7 +34,7 @@ const Index: React.FC<IProps> = (props) => {
     operateText,
     modalText,
     inputField,
-    is_remark,
+    is_remark = true,
     otherParams,
   } = props;
 

@@ -74,4 +74,11 @@ export const apiMap: ApisMap = {
   getVerifyCreditTaskList: "/pms/credit/getVerifyCreditTaskList", // 获取待核销任务列表
   // =====================================信用金金额分配====================================
   getCreditPoolInfo: "/pms/credit/getCreditPoolInfo", // 查询信用金金额分配
+  // ======================================核销管理=========================================
+  writeOffApplyList: "/pms/verification/list/", // {tag}
+  writeOffApplyDelete: "/pms/verification/delete", // 删除核销申请
+  submitFromList: "/pms/verification/submitFromList", // 申请单提交(列表页)
+  unsubmit: "/pms/verification/unsubmit", // 申请单撤回
+  writeOffReview: "/pms/verification/audit", // 申请单审核
+  getWriteOffDetail: "/pms/verification/detail/", // {id} 获取申请单详情
 };

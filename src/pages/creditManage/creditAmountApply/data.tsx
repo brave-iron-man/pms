@@ -12,6 +12,16 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
+      render: (text: string) => (
+        <a
+          onClick={(e) => {
+            e.preventDefault();
+            addTabKeys("creditAmountApplyDetail");
+          }}
+        >
+          {text}
+        </a>
+      ),
     },
     {
       title: "信用金额类型",

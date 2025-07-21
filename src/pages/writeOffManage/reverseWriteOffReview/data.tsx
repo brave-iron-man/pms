@@ -1,283 +1,225 @@
-import { tabsStore } from "@/stores";
+import { tabsStore, writeOffManageStore } from "@/stores";
 
 const { addTabKeys } = tabsStore;
+const { setReverseWriteOffReviewDetail } = writeOffManageStore;
 
 export const columns = (tab: string): any => {
-  const waitApplyColumn = [
+  const reviewColumn = [
     {
       title: "申请单号",
-      dataIndex: "flow_no",
+      dataIndex: "application_code",
       width: 120,
       props: {
-        tableName: "p_credittask",
+        tableName: "p_cancelverification",
         singleSearch: true,
       },
-    },
-    {
-      title: "信用金额类型",
-      dataIndex: "credit_type",
-      width: 150,
-      props: {
-        tableName: "p_credittask",
-        showTime: true,
-      },
-    },
-    {
-      title: "申请人员",
-      dataIndex: "apply_user",
-      props: {
-        tableName: "p_credittask",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "合同编号",
-      dataIndex: "contract_code",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "客户单位",
-      dataIndex: "name_cn",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "课题组",
-      dataIndex: "group_name",
-      props: {
-        tableName: "m_group",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "客户姓名",
-      dataIndex: "customer_name",
-      props: {
-        tableName: "m_customer",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "申请信用金额",
-      dataIndex: "apply_credit_amount",
-      width: 150,
-      props: {
-        tableName: "p_credittask",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "入库单号",
-      dataIndex: "storage_code",
-      props: {
-        tableName: "l_sampleorder",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "开题单号",
-      dataIndex: "task_code",
-      props: {
-        tableName: "o_proposaltask",
-        singleSearch: true,
-      },
-      width: 140,
-    },
-    {
-      title: "申请原因",
-      dataIndex: "apply_reason",
-      props: {
-        tableName: "p_credittask",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "操作人员",
-      dataIndex: "operate_user_name",
-      props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "备注",
-      dataIndex: "operate_remark",
-      props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "操作时间",
-      dataIndex: "operate_time",
-      props: {
-        tableName: "pl_operaterecord",
-        showTime: true,
-      },
-      width: 150,
-    },
-  ];
-
-  const waitSubmitColumn = [
-    {
-      title: "申请单号",
-      dataIndex: "flow_no",
-      width: 150,
-      props: {
-        tableName: "p_credittask",
-        singleSearch: true,
+      render: (text: string, record: ObjType) => {
+        return (
+          <a
+            onClick={(e) => {
+              e.preventDefault();
+              setReverseWriteOffReviewDetail({
+                ids: [record.id],
+              });
+              setTimeout(() => {
+                addTabKeys("reverseWriteOffReviewDetail");
+              });
+            }}
+          >
+            {text}
+          </a>
+        );
       },
     },
     {
       title: "审核状态",
-      dataIndex: "approval_state",
       width: 120,
-      props: {
-        tableName: "p_credittask",
-        singleSearch: true,
-      },
+      dataIndex: "process_state",
     },
     {
-      title: "信用额度类型",
-      dataIndex: "credit_type",
+      title: "所属销售",
+      dataIndex: "sale_name",
       width: 150,
       props: {
-        tableName: "p_credittask",
+        tableName: "p_cancelverification",
         showTime: true,
       },
     },
     {
-      title: "申请人员",
-      dataIndex: "apply_user",
+      title: "所属部门",
       width: 120,
+    },
+    {
+      title: "所属大区",
+      width: 120,
+    },
+    {
+      title: "所属区域",
+      width: 120,
+    },
+    {
+      title: "反核销合同编号",
+      dataIndex: "cancel_contract_code",
       props: {
-        tableName: "p_creditcontract",
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "反核销客户单位",
+      dataIndex: "cancel_customer_name",
+      props: {
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "反核销课题组",
+      dataIndex: "cancel_group_name",
+      width: 160,
+      props: {
+        tableName: "p_cancelverification",
         singleSearch: true,
       },
     },
     {
-      title: "合同编号",
-      dataIndex: "contract_code",
-      width: 150,
+      title: "反核销客户姓名",
+      dataIndex: "cancel_contact_name",
       props: {
-        tableName: "p_creditcontract",
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "反核销发票号",
+      dataIndex: "cancel_invoice_no",
+      props: {
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "反核销金额",
+      dataIndex: "cancel_amount",
+      props: {
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "是否再次核销",
+      dataIndex: "is_redo",
+      props: {
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "再核销合同编号",
+      dataIndex: "redo_contract_code",
+      props: {
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "再核销客户单位",
+      dataIndex: "redo_customer_name",
+      props: {
+        tableName: "p_cancelverification",
         showTime: true,
       },
+      width: 170,
+    },
+    // 无
+    {
+      title: "再核销客题组",
+      width: 150,
     },
     {
-      title: "客户单位",
-      dataIndex: "part_a_company",
-      width: 150,
+      title: "再核销客户姓名",
+      dataIndex: "redo_contact_name",
       props: {
-        tableName: "p_creditcontract",
+        tableName: "p_cancelverification",
         showTime: true,
       },
+      width: 170,
     },
     {
-      title: "课题组",
-      dataIndex: "group_name",
-      width: 150,
+      title: "再核销发票号",
+      dataIndex: "redo_invoice_no",
       props: {
-        tableName: "p_creditcontract",
-        singleSearch: true,
+        tableName: "p_cancelverification",
+        showTime: true,
       },
+      width: 160,
     },
     {
-      title: "客户姓名",
-      dataIndex: "contact_name",
-      width: 150,
+      title: "再核销金额",
+      dataIndex: "redo_amount",
       props: {
-        tableName: "p_creditcontract",
-        singleSearch: true,
+        tableName: "p_cancelverification",
+        showTime: true,
       },
-    },
-    {
-      title: "申请信用金额",
-      dataIndex: "apply_credit_amount",
       width: 150,
-      props: {
-        tableName: "p_credittask",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "入库单号",
-      dataIndex: "storage_code",
-      width: 150,
-      props: {
-        tableName: "p_creditcontract",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "开题单号",
-      dataIndex: "task_code",
-      width: 150,
-      props: {
-        tableName: "p_creditcontract",
-        singleSearch: true,
-      },
     },
     {
       title: "申请原因",
-      dataIndex: "apply_reason",
-      width: 150,
+      dataIndex: "reason",
       props: {
-        tableName: "p_credittask",
-        singleSearch: true,
+        tableName: "p_cancelverification",
+        showTime: true,
       },
+      width: 150,
     },
     {
       title: "操作人员",
       dataIndex: "operate_user_name",
-      width: 150,
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true,
+        showTime: true,
       },
+      width: 150,
     },
     {
       title: "备注",
-      dataIndex: "operate_remark",
-      width: 120,
+      dataIndex: "remark",
       props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
+        tableName: "p_cancelverification",
+        showTime: true,
       },
+      width: 120,
     },
     {
       title: "操作时间",
       dataIndex: "operate_time",
-      width: 150,
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true,
+        showTime: true,
       },
+      width: 150,
     },
   ];
 
+  const waitReviewColumn = reviewColumn.filter(
+    (item) => item.dataIndex !== "process_state"
+  );
+
   const COLUMN_MAP: Record<string, any> = {
-    "1": waitApplyColumn,
-    "2": waitSubmitColumn,
+    "1": waitReviewColumn,
+    "2": reviewColumn,
   };
 
   if (COLUMN_MAP[tab]) {
     return COLUMN_MAP[tab];
   }
 
-  return waitApplyColumn;
+  return waitReviewColumn;
 };
