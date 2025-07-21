@@ -1,132 +1,117 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Upload, Progress, message } from 'antd';
-import { AxiosProgressEvent } from 'axios';
+import axios, { AxiosProgressEvent } from 'axios';
 import type { RcFile } from 'antd/es/upload';
 import { BaseButton } from '@/uiComponents';
 import { BaseIcon } from '@/uiComponents';
 import styles from './index.module.scss';
 import request, { apiMap } from '@/server';
+import { getFiles } from './tools';
+import { defaultTooltip, defaultAcceptSuffix, Props } from './data';
 
-const defaultTooltip =
-    '压缩包仅支持：zip/rar/7z; 图片仅支持：png/jpg/jpeg; 文件仅支持：tsv/csv/xls/xlsx/txt;最多上传50个文件，单个文件≤100MB';
-
-interface Params {
-    newAttachments: Record<string, any>[];
-    allAttachments: Record<string, any>[];
-}
-interface Props {
-    id?: string;
-    path?: string;
-    title?: string;
-    multiple?: boolean;
-    maxCount?: number;
-    tooltip?: string;
-    items?: any[];
-    isForm?: boolean;
-    disabled?: boolean;
-    acceptSuffix?: string[];
-    onChange?: (params: Record<string, any>[] | Params) => void; // 数组时是所有文件，json时是分新上传文件和所有文件
-}
+const CancelToken = axios.CancelToken;
 const Index = ({
     id,
     tooltip,
     path = '',
-    multiple = false,
+    fileInfo = [],
     maxCount = 50,
-    items = [],
+    multiple = true,
     isForm = true,
     disabled = false,
-    acceptSuffix = ['zip', 'rar', '7z', 'png', 'jpg', 'jpeg', 'tsv', 'csv', 'xls', 'xlsx', 'txt'],
+    title = '上传文件',
+    formFileType = 'successFiles',
+    acceptSuffix = defaultAcceptSuffix,
     onChange,
 }: Props) => {
-    const [list, setList] = useState<any>(items);
-    useEffect(() => {
-        setList(items);
-    }, [JSON.stringify(items)]);
+    const counter = useRef(0); // 因请求做了防抖，当多文件上传时会被取消，所以加一个计数器在请求连接后面
+    const [list, setList] = useState<any>(fileInfo);
 
     useEffect(() => {
-        const newAttachments: any[] = [];
-        const allAttachments: any[] = [];
-        list?.forEach((item: any) => {
-            const { isNew, ...rest } = item;
-            if (!rest.status) {
-                allAttachments.push(rest);
-                isNew && newAttachments.push(rest);
-            }
-        });
-        onChange?.(isForm ? allAttachments : { newAttachments, allAttachments });
-    }, [list]);
+        // 避免上传完图片后出现抖动
+        const isExist = fileInfo.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
+        if (!isExist) {
+            setList(fileInfo);
+            getFiles({ onChange, list: fileInfo, isForm, formFileType });
+        }
+    }, [JSON.stringify(fileInfo)]);
+
     // 上传文件
-    const uplaodFile = (file: RcFile, unique: string, controller: AbortController) => {
+    const uplaodFile = (file: RcFile, unique: string) => {
         list.push({
             id: unique,
             isNew: true,
             percent: 0,
             file_name: file.name,
             status: 'active',
-            controller,
+            cancel: null,
         });
         setList([...list]);
+        getFiles({ onChange, list, isForm, formFileType });
         const formData: Record<string, any> = new FormData();
         formData.append('id', id);
         formData.append('file', file);
         request
-            .post(apiMap.uploadFile + path, formData, {
-                signal: controller.signal,
+            .post(apiMap.uploadFile + path + `?random=${++counter.current}`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
+                cancelToken: new CancelToken(function executor(c) {
+                    list.at(-1).cancel = c;
+                }),
                 onUploadProgress: (e: AxiosProgressEvent) => {
-                    const index = list.findIndex((item: any) => item.id === unique);
+                    // 因局部作用域问题导致删除正在上传的文件时此作用域的list不会被删除，所以需要再次筛选
+                    const arr = list.filter((item: any) => item.cancel);
+                    const index = arr.findIndex((item: any) => item.id === unique);
                     if (e.progress !== 1) {
-                        list[index].percent = (e.progress || 0) * 100;
-                        setList([...list]);
+                        arr[index].percent = (e.progress || 0) * 100;
+                        setList([...arr]);
                     }
                 },
             })
             .then(({ msg, status, data }: any) => {
                 const index = list.findIndex((item: any) => item.id === unique);
                 if (status.value === 200) {
-                    list.splice(index, 1, { isNew: true, ...data[0] });
+                    list.splice(index, 1, { isNew: true, ...data });
                 } else {
                     message.error(msg);
                     list[index].percent = 100;
                     list[index].status = 'exception';
                 }
                 setList([...list]);
+                getFiles({ onChange, list, isForm });
             })
             .catch((err) => {
                 // 排除手动取消请求
-                if (err.message !== 'canceled') {
+                if (!err.message.includes('canceled')) {
                     const index = list.findIndex((item: any) => item.id === unique);
                     list[index].percent = 100;
                     list[index].status = 'exception';
                     setList([...list]);
+                    getFiles({ onChange, list, isForm, formFileType });
                 }
             });
     };
 
     // 删除附件接口
-    const deleteFile = (index: number) => {
+    const deleteFile = async (index: number) => {
         if (disabled) {
             message.warning('文件不能删除！');
             return;
         }
+
         if (list[index].status) {
-            list[index].status === 'active' && list[index].controller.abort();
-            list.splice(index, 1);
-            setList([...list]);
-            return;
+            list[index].cancel();
+            list[index].cancel = null;
+        } else {
+            const { status, msg } = await request.get(list[index].del_url);
+            if (status.value !== 200) {
+                message.error(msg);
+                return;
+            }
         }
-        request
-            .get(apiMap.deletefile + path + `/${list[index].id}`)
-            .then(({ status, msg }: any) => {
-                if (status.value === 200) {
-                    list.splice(index, 1);
-                    setList([...list]);
-                } else {
-                    message.error(msg);
-                }
-            })
-            .catch(() => {});
+
+        list.splice(index, 1);
+        setList([...list]);
+        getFiles({ onChange, list, isForm, formFileType });
     };
 
     // 图片上传前
@@ -148,8 +133,19 @@ const Index = ({
     // 自定义antd图片上传
     const customRequest = ({ file }: Record<string, any>) => {
         const unique = Math.random().toString();
-        const controller = new AbortController();
-        uplaodFile(file, unique, controller);
+        uplaodFile(file, unique);
+    };
+
+    // 文件下载
+    const downloadChange = (index: number) => {
+        if (list[index].status === 'active') {
+            message.warning('文件正在上传中，不能下载！');
+            return;
+        } else if (list[index].status === 'exception') {
+            message.warning('文件上传失败，不能下载！');
+            return;
+        }
+        window.open(list[index].down_url, '_self');
     };
 
     return (
@@ -169,7 +165,7 @@ const Index = ({
                     iconType="font"
                     iconClass={styles.uploadIcon}
                 >
-                    上传文件
+                    {title}
                 </BaseButton>
             </Upload>
             <div className={styles.require}>
@@ -185,11 +181,15 @@ const Index = ({
                                 <div className={styles.deleteBlock}>
                                     <BaseIcon
                                         icon="icon-del"
-                                        iconClass={`${styles.delete}`}
+                                        iconClass={`${styles.delete} ${disabled ? styles.disabled : ''}`}
                                         onClick={() => deleteFile(index)}
                                     />
                                 </div>
-                                <BaseIcon icon="icon-down1" iconClass={`${styles.download}`} />
+                                <BaseIcon
+                                    icon="icon-down1"
+                                    iconClass={`${styles.download}`}
+                                    onClick={() => downloadChange(index)}
+                                />
                                 {item.status && (
                                     <Progress
                                         size="small"

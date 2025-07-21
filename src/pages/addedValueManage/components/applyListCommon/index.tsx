@@ -107,6 +107,7 @@ const Index = ({ type }: Props) => {
             type,
             ...params,
             activeKey,
+            list: applyPage,
             title:
                 type === 'changeApply'
                     ? '增值变更申请详情'

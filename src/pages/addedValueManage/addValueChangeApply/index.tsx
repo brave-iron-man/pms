@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
-import ApplyCommon from '@/pages/addedValueManage/components/applyListCommon';
+import ApplyListCommon from '@/pages/addedValueManage/components/applyListCommon';
 
 const Index = () => {
-    return <ApplyCommon type="changeType" />;
+    return <ApplyListCommon type="changeApply" />;
 };
 
 export default Index;

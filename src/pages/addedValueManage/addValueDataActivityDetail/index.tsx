@@ -1,7 +1,10 @@
 import React, { Component } from 'react';
-import PreviewApplyDetailCommon from '@/pages/addedValueManage/components/previewApplyDetailCommon';
+import { observer } from 'mobx-react-lite';
+import ApplyDetailCommon from '@/pages/addedValueManage/components/applyDetailCommon';
+import { addValueManageStore } from '@/stores';
 
 const Index = () => {
-    return <PreviewApplyDetailCommon />;
+    const { addValueDataActivity } = addValueManageStore;
+    return <ApplyDetailCommon {...addValueDataActivity} />;
 };
-export default Index;
+export default observer(Index);

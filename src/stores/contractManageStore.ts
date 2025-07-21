@@ -19,14 +19,11 @@ class ContractManageStore {
   };
 
   constructor() {
-    makeAutoObservable(this, {
-      contractReturn: observable,
-    });
+    makeAutoObservable(this);
     makePersistable(this, {
       name: "contractManageStore",
       properties: [
         "billApplicationDetail",
-        "contractReturn",
         "billReviewDetail",
       ],
       storage: window.sessionStorage,

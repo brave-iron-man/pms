@@ -27,7 +27,7 @@ const Index = () => {
             },
             increment_status: {
                 is_null: -1,
-                is_precision: -1,
+                is_precision: 1,
                 value: activeKeyMap[activeKey],
             },
         },
@@ -66,11 +66,10 @@ const Index = () => {
     const tabChange = (key: string) => {
         const params = JSON.parse(JSON.stringify(requestParams));
         if (key === '0') {
-            delete params.m_contract.increment_status;
             params.m_contract = {
                 ...params.m_contract,
                 collected_amount: {
-                    value_end: 30000,
+                    value: 30000,
                     is_null: -1,
                     is_precision: -1,
                 },
@@ -83,12 +82,8 @@ const Index = () => {
         } else {
             delete params.m_contract.collected_amount;
             delete params.m_contract.verification_date;
-            params.m_contract.increment_status = {
-                is_null: -1,
-                is_precision: -1,
-                value: activeKeyMap[activeKey],
-            };
         }
+        params.m_contract.increment_status.value = activeKeyMap[key];
         setActiveKey(key);
         setRequestParams(params);
     };
