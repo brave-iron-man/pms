@@ -3,6 +3,7 @@ export const marginBottom = { marginBottom: 24 };
 export const contractColumns = [
     {
         title: '合同编号',
+        dataIndex: 'contract_code',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -11,7 +12,8 @@ export const contractColumns = [
     },
     {
         title: '合同生效日期',
-        width: 150,
+        dataIndex: 'effective_date',
+        width: 180,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -19,6 +21,7 @@ export const contractColumns = [
     },
     {
         title: '合同类型',
+        dataIndex: 'contract_type',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -27,7 +30,9 @@ export const contractColumns = [
     },
     {
         title: '合同名称',
-        width: 150,
+        dataIndex: 'contractName',
+        alias: 'name_cn',
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -35,16 +40,18 @@ export const contractColumns = [
     },
     {
         title: '客户单位',
-        dataIndex: 'increment_type',
+        dataIndex: 'customerName',
+        alias: 'name_cn',
         width: 180,
         props: {
-            tableName: 'm_contract',
+            tableName: 'm_customer',
             singleSeach: true,
         },
     },
     {
         title: '课题组',
-        dataIndex: 'name_cn',
+        dataIndex: 'groupName',
+        alias: 'name_cn',
         width: 150,
         props: {
             tableName: 'm_group',
@@ -53,15 +60,6 @@ export const contractColumns = [
     },
     {
         title: '课题组负责人',
-        dataIndex: 'name_cn',
-        width: 150,
-        props: {
-            tableName: 'm_group',
-            singleSeach: true,
-        },
-    },
-    {
-        title: '客户姓名',
         dataIndex: 'group_director',
         width: 150,
         props: {
@@ -70,9 +68,18 @@ export const contractColumns = [
         },
     },
     {
-        title: '客户电话',
+        title: '客户姓名',
         dataIndex: 'contactName',
         alias: 'name_cn',
+        width: 150,
+        props: {
+            tableName: 'm_contact',
+            singleSeach: true,
+        },
+    },
+    {
+        title: '客户电话',
+        dataIndex: 'mobile',
         width: 120,
         props: {
             tableName: 'm_contact',
@@ -81,8 +88,8 @@ export const contractColumns = [
     },
     {
         title: '客户邮箱',
-        dataIndex: 'sale_man',
-        width: 120,
+        dataIndex: 'email',
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSeach: true,
@@ -90,8 +97,8 @@ export const contractColumns = [
     },
     {
         title: "乙方单位",
-        dataIndex: "collected_amount",
-        width: 140,
+        dataIndex: "part_b_company",
+        width: 200,
         props: {
             tableName: "m_contract",
             singleSearch: true,
@@ -99,8 +106,8 @@ export const contractColumns = [
     },
     {
         title: '销售姓名',
-        dataIndex: 'effective_date',
-        width: 180,
+        dataIndex: 'sale_man',
+        width: 120,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -118,8 +125,8 @@ export const contractColumns = [
     },
     {
         title: '销售电话',
-        dataIndex: 'total_amount',
-        width: 120,
+        dataIndex: 'sale_email',
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSeach: true,
@@ -127,7 +134,7 @@ export const contractColumns = [
     },
     {
         title: '合同金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'total_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -137,7 +144,7 @@ export const contractColumns = [
     },
     {
         title: '已开票金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'invoiced_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -147,7 +154,7 @@ export const contractColumns = [
     },
     {
         title: '已收款金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'collected_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -157,7 +164,7 @@ export const contractColumns = [
     },
     {
         title: '总收款金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'total_collected_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -167,7 +174,7 @@ export const contractColumns = [
     },
     {
         title: '已开题金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'proposed_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -187,7 +194,7 @@ export const contractColumns = [
     },
     {
         title: '增值金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'increment_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -197,7 +204,7 @@ export const contractColumns = [
     },
     {
         title: '已用增值金额',
-        dataIndex: 'completed_amount',
+        dataIndex: 'incremented_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -210,7 +217,7 @@ export const contractColumns = [
 export const invoiceColumns = [
     {
         title: '发票申请单号',
-        dataIndex: 'invoice_code',
+        dataIndex: 'apply_no',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -219,7 +226,7 @@ export const invoiceColumns = [
     },
     {
         title: '发票申请人',
-        dataIndex: 'invoice_code',
+        dataIndex: 'apply_username',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -228,7 +235,7 @@ export const invoiceColumns = [
     },
     {
         title: '发票所有人',
-        dataIndex: 'invoice_code',
+        dataIndex: 'own_username',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -237,7 +244,7 @@ export const invoiceColumns = [
     },
     {
         title: '所属大区',
-        dataIndex: 'invoice_code',
+        dataIndex: 'region',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -246,7 +253,7 @@ export const invoiceColumns = [
     },
     {
         title: '所属区域',
-        dataIndex: 'invoice_code',
+        dataIndex: 'area',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -255,7 +262,7 @@ export const invoiceColumns = [
     },
     {
         title: '发票号',
-        dataIndex: 'invoice_code',
+        dataIndex: 'invoice_no',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -264,7 +271,7 @@ export const invoiceColumns = [
     },
     {
         title: '开票日期',
-        dataIndex: 'invoice_code',
+        dataIndex: 'invoice_date',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -273,7 +280,7 @@ export const invoiceColumns = [
     },
     {
         title: '开票抬头',
-        dataIndex: 'invoice_code',
+        dataIndex: 'header',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -282,7 +289,7 @@ export const invoiceColumns = [
     },
     {
         title: '发票类型',
-        dataIndex: 'invoice_code',
+        dataIndex: 'type',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -291,7 +298,7 @@ export const invoiceColumns = [
     },
     {
         title: '税率',
-        dataIndex: 'invoice_code',
+        dataIndex: 'tax_rate',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -301,7 +308,7 @@ export const invoiceColumns = [
     },
     {
         title: '不含税金额',
-        dataIndex: 'invoice_code',
+        dataIndex: 'tax_inclusive_amount',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -311,7 +318,7 @@ export const invoiceColumns = [
     },
     {
         title: '税额',
-        dataIndex: 'invoice_code',
+        dataIndex: 'tax_amount',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -321,7 +328,7 @@ export const invoiceColumns = [
     },
     {
         title: '价税合计',
-        dataIndex: 'invoice_code',
+        dataIndex: 'total_amount',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -331,7 +338,7 @@ export const invoiceColumns = [
     },
     {
         title: '发票状态',
-        dataIndex: 'invoice_code',
+        dataIndex: 'invoice_status',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -340,7 +347,7 @@ export const invoiceColumns = [
     },
     {
         title: '发票账龄',
-        dataIndex: 'invoice_code',
+        dataIndex: 'invoice_age',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -350,7 +357,7 @@ export const invoiceColumns = [
     },
     {
         title: '已核销金额',
-        dataIndex: 'invoice_code',
+        dataIndex: 'verification_amount',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -360,7 +367,7 @@ export const invoiceColumns = [
     },
     {
         title: '应收余额',
-        dataIndex: 'invoice_code',
+        dataIndex: 'rec_amount',
         width: 150,
         props: {
             tableName: 'm_invoice',
@@ -376,142 +383,153 @@ export const projectColumns = [
         dataIndex: 'task_status',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
         },
     },
     {
         title: '子项目编号',
-        dataIndex: 'task_status',
+        dataIndex: 'sub_project_code',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
         },
     },
     {
         title: '开题单号',
-        dataIndex: 'task_status',
+        dataIndex: 'task_code',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
         },
     },
     {
         title: '开题单类型',
-        dataIndex: 'task_status',
+        dataIndex: 'task_type',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
         },
     },
     {
         title: '开题样本数量',
-        dataIndex: 'task_status',
+        dataIndex: 'sample_num',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '开题金额',
-        dataIndex: 'task_status',
+        dataIndex: 'opening_money',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '测序平台',
-        dataIndex: 'task_status',
+        dataIndex: 'seq_machine',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
-            searchTypeValue: 'number',
         },
     },
     {
         title: '入库单号',
-        dataIndex: 'task_status',
+        dataIndex: 'storage_codes',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
-            searchTypeValue: 'number',
         },
     },
     {
         title: '收样日期',
-        dataIndex: 'task_status',
+        dataIndex: 'collect_date',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             showTime: true,
         },
     },
     {
         title: '开题日期',
-        dataIndex: 'task_status',
+        dataIndex: 'proposal_start',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             showTime: true,
         },
     },
     {
         title: '结题日期',
-        dataIndex: 'task_status',
+        dataIndex: 'proposal_end',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             showTime: true,
         },
     },
     {
         title: '结题金额',
-        dataIndex: 'task_status',
+        dataIndex: 'closed_money',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '结题核销金额',
-        dataIndex: 'task_status',
+        dataIndex: 'written_closed_money',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '结题应收金额',
-        dataIndex: 'task_status',
+        dataIndex: 'rec_closing_money',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '应收账龄',
-        dataIndex: 'task_status',
+        dataIndex: 'rec_age',
         width: 150,
         props: {
-            tableName: 'm_task',
+            tableName: 'p_stateproposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
 ];
+
+export const columnsMap: Record<string, any> = {
+    contract: contractColumns,
+    invoice: invoiceColumns,
+    project: projectColumns,
+};
+
+export const fieldsMap: Record<string, string> = {
+    contractName: 'name_cn',
+    customerName: 'name_cn',
+    groupName: 'name_cn',
+    contactName: 'name_cn',
+};

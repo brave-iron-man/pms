@@ -6,11 +6,9 @@ import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
-import { tabsStore } from '@/stores';
-import { columns } from './data';
+import { columns, fieldsMap } from './data';
 
 const Index = () => {
-    const { addTabKeys } = tabsStore;
     const [activeKey, setActiveKey] = useState<string>('0');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -21,27 +19,35 @@ const Index = () => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
+    const [requestParams, setRequestParams] = useState<ObjType>({
+        m_contract: {
+            contract_code: {
+                is_null: -1,
+                is_precision: -1,
+                order_type: 'DESC',
+            },
+        },
+    });
 
     useEffect(() => {
-        // contractReturnList();
+        receivableDataList();
     }, [activeKey, pagesObj, requestParams]);
 
-    // 合同列表
-    const contractReturnList = async () => {
+    // 应收数据列表
+    const receivableDataList = async () => {
         setLoading(true);
-        const { data, status, msg } = await request.post(apiMap.contractReturnList, {
+        const { data, status, msg } = await request.post(apiMap.receivableDataList + activeKey, {
             page: pagesObj.page,
             page_size: pagesObj.size,
-            // data_params: handleRequestParams(requestParams, fieldsMap),
+            data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
-                // columns.forEach((subItem: ObjType) => {
-                //     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
-                // });
+                columns.forEach((subItem: ObjType) => {
+                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+                });
                 arr.push(obj);
             });
         } else {
@@ -54,10 +60,7 @@ const Index = () => {
     };
 
     const tabChange = (key: string) => {
-        // const params = JSON.parse(JSON.stringify(requestParams));
-        // params.m_contract.return_status.value = Number(key);
         setActiveKey(key);
-        // setRequestParams(params);
     };
 
     // 复选框事件
@@ -84,17 +87,21 @@ const Index = () => {
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,
                 }}
-                //    onRefresh={contractReturnList}
-                //    onDownload={downloadChange({
-                //        api: apiMap.contractReturnListExport,
-                //        databaseTable: 'm_contract',
-                //        ids: selectedRowKeys,
-                //        pagination: pagesObj,
-                //        requestParams: handleRequestParams(requestParams, fieldsMap),
-                //    })}
+                onRefresh={receivableDataList}
+                onDownload={downloadChange({
+                    api: apiMap.receivableDataListExport,
+                    databaseTable: 'm_contract',
+                    ids: selectedRowKeys,
+                    pagination: pagesObj,
+                    requestParams: handleRequestParams(requestParams, fieldsMap),
+                })}
             >
-                <div onClick={() => addTabKeys('receivableDataDetail')}>去详情</div>
-                <Button activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={() => {}} />
+                <Button
+                    activeKey={activeKey}
+                    selectedRowKeys={selectedRowKeys}
+                    selectedRows={selectedRows}
+                    list={receivableDataList}
+                />
             </Table>
         );
     }, [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys]);

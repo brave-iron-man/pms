@@ -82,4 +82,22 @@ export const apiMap: ApisMap = {
   unsubmit: "/pms/verification/unsubmit", // 申请单撤回
   writeOffReview: "/pms/verification/audit", // 申请单审核
   getWriteOffDetail: "/pms/verification/detail/", // {id} 获取申请单详情
+
+  receivableDataList: "/pms/receivable/list/", // /pms/receivable/list/{tag} 应收管理-获取应收数据列表
+  receivableDataListExport: "/pms/receivable/export/", // /pms/receivable/export/{tag} 应收管理-获取应收数据列表导出
+  receivableDataContractList: "/pms/receivable/getContractList", //  应收管理-应收详情-获取合同列表
+  receivableDataInvoiceList: "/pms/receivable/getInvoiceList", //  应收管理-应收详情-获取发票列表
+  receivableDataProjectList: "/pms/receivable/getProjectList", //  应收管理-应收详情-获取项目列表
+  badDebtApplySave: '/pms/baddebt/save', // 应收管理-申请单保存
+  badDebtApplySubmit: '/pms/baddebt/submit', // 应收管理-申请单提交(详情页)
+  badDebtApplyListSubmit: '/pms/baddebt/submitFromList', // 应收管理-申请单提交(列表页)
+  badDebtApplyListDelete: '/pms/baddebt/delete', // 应收管理-申请单删除
+  badDebtApplyListWithdraw: '/pms/baddebt/unsubmit', // 应收管理-申请单撤回
+  badDebtAuditDetail: '/pms/baddebt/audit', // 应收管理-申请单审批(详情页)
+  badDebtAuditList: '/pms/baddebt/auditFromList', // 应收管理-申请单审批(列表页)
+  badDebtApplyAuditList: "/pms/baddebt/list/", // /pms/baddebt/list/{tag} 应收管理-坏账申请和审核列表
+  badDebtApplyAuditListExport: "/pms/baddebt/export/", // /pms/baddebt/export/{tag 应收管理-坏账申请和审核列表导出
+  badDebtApplyDetail: "/pms/baddebt/detail/", // /pms/baddebt/detail/{id} 应收管理-获取申请单详情
+  badDebtContractList: '/pms/baddebt/getContractList', // 应收管理-获取坏账项目列表
+  badDebtInvoiceList: '/pms/baddebt/getInvoiceList', // 应收管理-获取坏账发票列表
 };

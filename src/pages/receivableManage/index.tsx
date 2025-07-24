@@ -6,19 +6,19 @@ import request, { apiMap } from '@/server';
 
 const TAB_DATAMAP: ObjType = {
     receivableData: {
-        icon: 'icon-appreciation',
+        icon: 'icon-receipt_data',
         label: '应收数据',
         color: '#2BBA25',
         task_name: 'receivableData',
     },
     badDebtApply: {
-        icon: 'icon-appreciation_check',
+        icon: 'icon-a-bad_debt_apply',
         label: '坏账申请',
         color: '#C578F6',
         task_name: 'badDebtApply',
     },
     badDebtReview: {
-        icon: 'icon-appreciation_check',
+        icon: 'icon-a-bad_debt_check',
         label: '坏账审核',
         color: '#C578F6',
         task_name: 'badDebtReview',
