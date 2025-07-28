@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { BaseButton } from "@/uiComponents";
 import { Col, Form, Input, Row, Select, Upload, DatePicker } from "antd";
 import { FormInstance } from "antd/lib";
@@ -8,6 +8,7 @@ interface IProps {
 }
 const Index: React.FC<IProps> = (props) => {
   const { form } = props;
+  const [isRedo, setIsRedo] = useState<number>(form.getFieldValue("is_redo"));
 
   return (
     <Form
@@ -159,7 +160,7 @@ const Index: React.FC<IProps> = (props) => {
             label="申请原因"
             name="reason"
           >
-            <Input.TextArea rows={4} />
+            <Input.TextArea disabled />
           </Form.Item>
         </Col>
         {/* 再核销 */}
@@ -185,7 +186,9 @@ const Index: React.FC<IProps> = (props) => {
             name="is_redo"
           >
             <Select
+              disabled
               style={{ width: "100%" }}
+              onChange={(value) => setIsRedo(value)}
               options={[
                 {
                   label: "是",
@@ -200,73 +203,75 @@ const Index: React.FC<IProps> = (props) => {
           </Form.Item>
         </Col>
       </Row>
-      <Row>
-        <Col span={4}>
-          <Form.Item
-            label="合同编号"
-            name="redo_contract_code"
-          >
-            <Input />
-          </Form.Item>
-        </Col>
+      {isRedo === 1 && (
+        <Row>
+          <Col span={4}>
+            <Form.Item
+              label="合同编号"
+              name="redo_contract_code"
+            >
+              <Input disabled />
+            </Form.Item>
+          </Col>
 
-        <Col
-          span={4}
-          offset={1}
-        >
-          <Form.Item
-            label="客户单位"
-            name="redo_customer_name"
+          <Col
+            span={4}
+            offset={1}
           >
-            <Input />
-          </Form.Item>
-        </Col>
+            <Form.Item
+              label="客户单位"
+              name="redo_customer_name"
+            >
+              <Input disabled />
+            </Form.Item>
+          </Col>
 
-        <Col
-          span={4}
-          offset={1}
-        >
-          <Form.Item
-            label="客户姓名"
-            name="redo_contact_name"
+          <Col
+            span={4}
+            offset={1}
           >
-            <Input />
-          </Form.Item>
-        </Col>
+            <Form.Item
+              label="客户姓名"
+              name="redo_contact_name"
+            >
+              <Input disabled />
+            </Form.Item>
+          </Col>
 
-        <Col
-          span={4}
-          offset={1}
-        >
-          <Form.Item
-            label="发票号"
-            name="redo_invoice_no"
+          <Col
+            span={4}
+            offset={1}
           >
-            <Input />
-          </Form.Item>
-        </Col>
+            <Form.Item
+              label="发票号"
+              name="redo_invoice_no"
+            >
+              <Input disabled />
+            </Form.Item>
+          </Col>
 
-        <Col
-          span={4}
-          offset={1}
-        >
-          <Form.Item
-            label="收款单号"
-            name="cancel_receipt_no"
+          <Col
+            span={4}
+            offset={1}
           >
-            <Input />
-          </Form.Item>
-        </Col>
+            <Form.Item
+              label="收款单号"
+              name="cancel_receipt_no"
+            >
+              <Input disabled />
+            </Form.Item>
+          </Col>
 
-        <Col span={4}>
-          <Form.Item
-            label="核销金额"
-            name="redo_amount"
-          >
-            <Input />
-          </Form.Item>
-        </Col>
-      </Row>
+          <Col span={4}>
+            <Form.Item
+              label="核销金额"
+              name="redo_amount"
+            >
+              <Input disabled />
+            </Form.Item>
+          </Col>
+        </Row>
+      )}
     </Form>
   );
 };

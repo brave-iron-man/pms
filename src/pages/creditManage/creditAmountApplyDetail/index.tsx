@@ -1,62 +1,161 @@
-import React, { useEffect } from "react";
-import { Form } from "antd";
+import React, { useCallback, useEffect, useState } from "react";
+import { Form, message } from "antd";
 import DetailHeader from "@/components/detailHeader";
-import { BaseButton } from "@/uiComponents";
 import SubTitle from "@/components/subTitle";
 import ApplyForm from "./applyForm";
 import ContractList from "./contractList";
+import PContractList from "./pcontractList";
 import AmountDetailTable from "./amountDetailTable";
 import { creditManageStore } from "@/stores";
 import request, { apiMap } from "@/server";
+import dayjs from "dayjs";
+import SubmitButtonModal from "./submitButtonModal";
+import { observer } from "mobx-react-lite";
+
+const CREDIT_DETAIL_NAME = {
+  0: "开题信用金额申请明细",
+  1: "分析结果释放信用金额明细",
+  2: "原始数据释放信用明细",
+};
 
 const Index = () => {
   const [form] = Form.useForm();
   const { creditAmountApplyDetail } = creditManageStore;
+  const { credit_type, ids, node, subNode } = creditAmountApplyDetail;
+  const [selectedSale, setSelectedSale] = useState<ObjType>({
+    dept_id: "",
+    id: "",
+  });
+  const [selectedOrder, setSelectedOrder] = useState<ObjType>({
+    id: "",
+    code: "",
+    field: credit_type === 1 ? "proposaltask_id" : "sampleorder_id",
+  });
+  const [contractId, setContractId] = useState<string>("");
+  const [detailValues, setDetailValues] = useState<ObjType>({
+    baseInfo: {},
+    contractInfo: {},
+    creditInfo: {},
+  });
 
   const getDetailData = async () => {
     try {
-      const res = await request.post(apiMap.getTaskDetailInfo, {
-        ids: creditAmountApplyDetail.ids,
-        datas: {
-          node: "apply",
-          subNode: "pending",
-        },
-      });
-      console.log(res);
+      const { data, msg, status } = await request.post(
+        apiMap.getTaskDetailInfo,
+        {
+          ids: ids,
+          datas: {
+            node: node,
+            subNode: subNode,
+          },
+        }
+      );
+      if (status.value === 200) {
+        setDetailValues(data);
+        form.setFieldsValue({
+          ...data.baseInfo,
+          verif_date: dayjs(data.baseInfo.verif_date),
+        });
+        setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
+      } else {
+        message.error(msg);
+      }
     } catch (err) {
       console.log(err);
     }
   };
 
+  const resetAllData = useCallback(() => {
+    form.resetFields();
+
+    setSelectedSale({
+      dept_id: "",
+      id: "",
+    });
+
+    setSelectedOrder({
+      id: "",
+      code: "",
+      field: credit_type === 1 ? "proposaltask_id" : "sampleorder_id",
+    });
+
+    setContractId("");
+
+    setDetailValues({
+      baseInfo: {},
+      contractInfo: {},
+      creditInfo: {},
+    });
+  }, [credit_type, form]);
+
   useEffect(() => {
-    getDetailData();
-  }, [creditAmountApplyDetail]);
+    if (creditAmountApplyDetail.ids[0]) {
+      getDetailData();
+    }
+  }, [creditAmountApplyDetail.ids]);
+
+  useEffect(() => {
+    if (creditAmountApplyDetail.type === "add") {
+      resetAllData();
+    }
+  }, [creditAmountApplyDetail.type]);
 
   return (
     <div className="detail-container">
-      <DetailHeader text={"开题信用金额申请详情"}>
-        <BaseButton
-          type="success"
-          icon={"icon-save"}
-          style={{ marginRight: "10px" }}
-        >
-          保存
-        </BaseButton>
-        <BaseButton
-          type="cancel"
-          icon={"icon-submitc"}
-        >
-          提交
-        </BaseButton>
+      <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
+        <SubmitButtonModal
+          type={"save"}
+          form={form}
+          node={"apply"}
+          selectedOrder={selectedOrder}
+          selectedSale={selectedSale}
+          baseInfo={detailValues.baseInfo}
+          credit_type={credit_type}
+          contractId={contractId}
+          id={ids[0]}
+        />
+        <SubmitButtonModal
+          type={"submit"}
+          form={form}
+          node={"apply"}
+          selectedOrder={selectedOrder}
+          selectedSale={selectedSale}
+          baseInfo={detailValues.baseInfo}
+          credit_type={credit_type}
+          contractId={contractId}
+          id={ids[0]}
+        />
       </DetailHeader>
       <SubTitle title={"申请内容"} />
-      <ApplyForm form={form} />
+      <ApplyForm
+        form={form}
+        setSelectedOrder={setSelectedOrder}
+        baseInfo={detailValues.baseInfo}
+        selectedSale={selectedSale}
+        setSelectedSale={setSelectedSale}
+      />
       <SubTitle title={"合同列表"} />
-      <ContractList />
-      <SubTitle title={"开题信用金额明细"} />
-      <AmountDetailTable />
+      {credit_type !== 1 && (
+        <ContractList
+          contractInfo={detailValues.contractInfo}
+          storageCode={selectedOrder.code}
+          setContractId={setContractId}
+        />
+      )}
+      {credit_type === 1 && (
+        <PContractList
+          contractInfo={detailValues.contractInfo}
+          code={selectedOrder.code}
+          setContractId={setContractId}
+        />
+      )}
+      <SubTitle title={CREDIT_DETAIL_NAME[credit_type]} />
+      <AmountDetailTable
+        creditInfo={detailValues.creditInfo}
+        type={credit_type}
+      />
     </div>
   );
 };
 
-export default Index;
+export default observer(Index);

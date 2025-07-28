@@ -69,6 +69,16 @@ export const apiMap: ApisMap = {
   getCreditTaskList: "/pms/credit/getCreditTaskList", // 已处理列表
   creditRetract: "/pms/credit/retract", // 撤回
   getTaskDetailInfo: "/pms/credit/getTaskDetailInfo", // 信用金任务单明细
+  saveCreditTask: "/pms/credit/saveCreditTask", // 保存 提交
+  getEmployeeInfo: "/pms/credit/getEmployeeInfo", // 获取销售信息
+  getCreditTaskCode: "/pms/credit/getCreditTaskCode", // 获取信用申请单编号
+  getDepartmentInfo: "/pms/credit/getDepartmentInfo", // 获取部门信息
+  getStorageCodeInfo: "/pms/credit/getStorageCodeInfo", // 获取入库单号
+  getProposalCodeInfo: "/pms/credit/getProposalCodeInfo", // 获取开题单号
+  getContractInfoListByStorageCode:
+    "/pms/credit/getContractInfoListByStorageCode", // 根据入库单号获取合同信息
+  getContractInfoListByProposalCode:
+    "pms/credit/getContractInfoListByProposalCode", // 根据开题单号获取合同信息
   // =====================================信用金额审核======================================
   creditApproval: "/pms/credit/approval", // 审核通过
   // =====================================信用金额核销======================================
@@ -82,4 +92,10 @@ export const apiMap: ApisMap = {
   unsubmit: "/pms/verification/unsubmit", // 申请单撤回
   writeOffReview: "/pms/verification/audit", // 申请单审核
   getWriteOffDetail: "/pms/verification/detail/", // {id} 获取申请单详情
+  getContractBySalesman: "/pms/verification/getContractBySalesman", // 根据销售员查询合同
+  getInvoiceByContract: "/pms/verification/getInvoiceByContract", // 根据合同查发票
+  getVerificationBySalesman: "/pms/verification/getVerificationBySalesman", // 根据销售员查询核销单
+  writeOffDetailSubmit: "/pms/verification/submit", // 申请单提交(详情页)
+  writeOffDetailSave: "/pms/verification/save", // 申请单保存(详情页)
+  getCreditLedger: "/pms/credit/getCreditLedger", // 信用金额使用台账
 };

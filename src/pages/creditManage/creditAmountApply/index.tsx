@@ -191,7 +191,7 @@ const Index = () => {
               requestUrl={apiMap.submitCreditTask}
               is_remark={true}
               inputField={"remark"}
-              refreshList={getSubmitedList}
+              refreshList={getWaitSubmitList}
               selectedKeys={selectedRowKeys}
               operateText={"提交"}
               resetKeys={() => setSelectedRowKeys([])}
@@ -206,7 +206,7 @@ const Index = () => {
               requestUrl={apiMap.delCreditTask}
               is_remark={true}
               inputField={"remark"}
-              refreshList={getSubmitedList}
+              refreshList={getWaitSubmitList}
               selectedKeys={selectedRowKeys}
               operateText={"删除"}
               resetKeys={() => setSelectedRowKeys([])}
@@ -229,6 +229,7 @@ const Index = () => {
             paginationPosition={"bottom"}
             dataSource={dataSource}
             rowSelection={{
+              type: "radio",
               selectedRowKeys: selectedRowKeys,
               onChange: onSelectChange,
             }}

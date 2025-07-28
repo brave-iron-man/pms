@@ -9,8 +9,15 @@ const Index: React.FC = () => {
   const { addTabKeys } = tabsStore;
   const { setCreditAmountApplyDetail } = creditManageStore;
 
-  const handleClick = useCallback((key: string) => {
-    addTabKeys(key);
+  const handleClick = useCallback((key: string, type: 0 | 1 | 2) => {
+    setCreditAmountApplyDetail({
+      ids: [],
+      type: "add",
+      subNode: "pending",
+      node: "apply",
+      credit_type: type,
+    });
+    setTimeout(() => addTabKeys(key));
   }, []);
 
   const items: MenuProps["items"] = [
@@ -19,7 +26,7 @@ const Index: React.FC = () => {
       label: (
         <div
           className={style.menuItem}
-          onClick={() => handleClick("creditAmountApplyDetail")}
+          onClick={() => handleClick("creditAmountApplyDetail", 0)}
         >
           <BaseIcon
             icon={"icon-proposal"}
@@ -32,7 +39,10 @@ const Index: React.FC = () => {
     {
       key: "2",
       label: (
-        <div className={style.menuItem}>
+        <div
+          className={style.menuItem}
+          onClick={() => handleClick("creditAmountApplyDetail", 1)}
+        >
           <BaseIcon
             icon={"icon-analysis"}
             iconClass={style.icon}
@@ -44,7 +54,10 @@ const Index: React.FC = () => {
     {
       key: "3",
       label: (
-        <div className={style.menuItem}>
+        <div
+          className={style.menuItem}
+          onClick={() => handleClick("creditAmountApplyDetail", 2)}
+        >
           <BaseIcon
             icon={"icon-original"}
             iconClass={style.icon}
