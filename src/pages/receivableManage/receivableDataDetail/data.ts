@@ -45,7 +45,7 @@ export const contractColumns = [
         width: 180,
         props: {
             tableName: 'm_customer',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -55,7 +55,7 @@ export const contractColumns = [
         width: 150,
         props: {
             tableName: 'm_group',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -64,7 +64,7 @@ export const contractColumns = [
         width: 150,
         props: {
             tableName: 'm_group',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -74,7 +74,7 @@ export const contractColumns = [
         width: 150,
         props: {
             tableName: 'm_contact',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -83,7 +83,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contact',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -92,7 +92,7 @@ export const contractColumns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -120,7 +120,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_customer',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -129,7 +129,7 @@ export const contractColumns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -138,7 +138,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -148,7 +148,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -158,7 +158,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -168,7 +168,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -178,7 +178,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -188,7 +188,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -198,7 +198,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -208,7 +208,7 @@ export const contractColumns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },

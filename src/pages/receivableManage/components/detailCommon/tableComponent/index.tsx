@@ -39,7 +39,25 @@ const Index = ({
     const [open, setOpen] = useState<boolean>(false);
 
     const handleSave = (row: ObjType) => {
+        console.log(row);
         const keys = Object.keys(row);
+        // contractData.forEach((item, index) => {
+        //     contractEditFields.forEach((k) => {
+        //         const key = k + '_' + index;
+        //         if (keys.includes(key)) {
+        //             item[k] = row[key];
+        //         }
+        //     });
+        // });
+        // invoiceData.forEach((item, index) => {
+        //     invoiceEditFields.forEach((k) => {
+        //         const key = k + '_' + index;
+        //         if (keys.includes(key)) {
+        //             item[k] = row[key];
+        //         }
+        //     });
+        // });
+
         const newContractData = [...contractData];
         const newInvoiceData = [...invoiceData];
         newContractData.forEach((item, index) => {

@@ -1,6 +1,6 @@
 import { decimalNumRe } from "@/utils/regular";
 const validator = (value: string, msg: string) => {
-    if (!value) {
+    if (!value && value) {
         return Promise.reject(`请输入${msg}`);
     }
     else if (!decimalNumRe.test(value)) {

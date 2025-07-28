@@ -121,7 +121,7 @@ const Index = ({ type }: IProps) => {
                 }}
                 onRefresh={badDebtApplyAuditList}
                 onDownload={downloadChange({
-                    api: apiMap.badDebtApplyAuditListExport,
+                    api: apiMap.badDebtApplyAuditListExport + activeKeyMap[type][activeKey],
                     databaseTable: 'p_baddebt',
                     ids: selectedRowKeys,
                     pagination: pagesObj,

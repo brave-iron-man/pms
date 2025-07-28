@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import HeaderDetail from '@/components/headerDetail';
 import Collapse from '@/components/collapse';
-import { BaseButton } from '@/uiComponents';
 import Table from './tableComponent';
+import Button from './button';
 import { tabsStore, receivableManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
 import { marginBottom } from './data';
@@ -51,7 +51,9 @@ const Index = () => {
     }, [receivableData]);
     return (
         <div className="detail-container">
-            <HeaderDetail title="应收数据详情">{/* <BaseButton type="cancel">提交</BaseButton> */}</HeaderDetail>
+            <HeaderDetail title="应收数据详情">
+                <Button />
+            </HeaderDetail>
             <Collapse defaultActiveKey={['1', '2', '3']} items={items} />
         </div>
     );

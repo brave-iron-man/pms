@@ -1,15 +1,19 @@
-import React, { useEffect, useState, useCallback, useMemo, act } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { message } from 'antd';
 import Table from '@/components/table';
 import { BaseTabs, BaseButton } from '@/uiComponents';
+import ReceiptNoApplyModal from './receiptNoApplyModal';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
-import { tabsStore } from '@/stores';
-import { columns, claimColumns, writeOffColumns } from './data';
+import { tabsStore, advanceManageStore } from '@/stores';
+import { columns, claimColumns, writeOffColumns, codeStyle } from './data';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
+    const { setReceiptApply } = advanceManageStore;
+    const [open, setOpen] = useState<boolean>(false);
+    const [receiptNo, setReceiptNo] = useState<string>('');
     const [activeKey, setActiveKey] = useState<string>('0');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -20,27 +24,48 @@ const Index = () => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
+    const [requestParams, setRequestParams] = useState<ObjType>({
+        m_receipt: {
+            un_verification_amount: {
+                value: 0.01,
+                is_null: -1,
+                is_precision: -1,
+            },
+            un_make_advances_amount: {
+                value: 0.01,
+                is_null: -1,
+                is_precision: -1,
+            },
+        },
+    });
 
     useEffect(() => {
-        // contractReturnList();
+        getAdvanceReceiptList();
     }, [activeKey, pagesObj, requestParams]);
 
     // 合同列表
-    const contractReturnList = async () => {
+    const getAdvanceReceiptList = async () => {
         setLoading(true);
-        const { data, status, msg } = await request.post(apiMap.contractReturnList, {
+        const { data, status, msg } = await request.post(apiMap.getAdvanceReceiptList, {
             page: pagesObj.page,
             page_size: pagesObj.size,
-            // data_params: handleRequestParams(requestParams, fieldsMap),
+            data_params: requestParams,
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.m_contract.id };
-                // columns.forEach((subItem: ObjType) => {
-                //     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
-                // });
+                let obj: ObjType = { id: item.m_receipt.id };
+                columns.forEach((subItem: ObjType) => {
+                    if (activeKey === '1' && subItem.dataIndex === 'receipt_no') {
+                        obj[subItem.dataIndex] = (
+                            <span style={codeStyle} onClick={() => goreceiptList(item.m_receipt.receipt_no)}>
+                                {item[subItem.props.tableName][subItem.dataIndex]}
+                            </span>
+                        );
+                    } else {
+                        obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.dataIndex];
+                    }
+                });
                 arr.push(obj);
             });
         } else {
@@ -52,11 +77,52 @@ const Index = () => {
         setListData(data);
     };
 
+    // 查看垫款记录
+    const goreceiptList = (value: string) => {
+        setOpen(true);
+        setReceiptNo(value);
+    };
+
     const tabChange = (key: string) => {
-        // const params = JSON.parse(JSON.stringify(requestParams));
-        // params.m_contract.return_status.value = Number(key);
+        const params = JSON.parse(JSON.stringify(requestParams));
+        if (key === '0') {
+            params.m_receipt.un_verification_amount = {
+                ...params.m_receipt.un_verification_amount,
+                value: 0.01,
+                is_null: -1,
+                is_precision: -1,
+            };
+            params.m_receipt.un_make_advances_amount = {
+                ...params.m_receipt.un_make_advances_amount,
+                value: 0.01,
+                is_null: -1,
+                is_precision: -1,
+            };
+        } else if (key === '1') {
+            params.m_receipt.un_verification_amount = {
+                ...params.m_receipt.un_verification_amount,
+                value: 0.01,
+                is_null: -1,
+                is_precision: -1,
+            };
+            params.m_receipt.un_make_advances_amount = {
+                ...params.m_receipt.un_make_advances_amount,
+                value: 0,
+                is_null: -1,
+                is_precision: 1,
+            };
+        } else {
+            params.m_receipt.un_verification_amount = {
+                ...params.m_receipt.un_verification_amount,
+                value: 0,
+                is_null: -1,
+                is_precision: 1,
+            };
+
+            delete params.m_receipt.un_make_advances_amount;
+        }
         setActiveKey(key);
-        // setRequestParams(params);
+        setRequestParams(params);
     };
 
     // 复选框事件
@@ -69,6 +135,7 @@ const Index = () => {
         return (columns: ObjType[]) => (
             <Table
                 style={{ marginTop: '20px' }}
+                rowKey="receipt_no"
                 columns={columns}
                 loading={loading}
                 listData={listData}
@@ -80,19 +147,45 @@ const Index = () => {
                 paginationPosition={'bottom'}
                 scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                 rowSelection={{
+                    type: 'radio',
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,
                 }}
-                //    onRefresh={contractReturnList}
-                //    onDownload={downloadChange({
-                //        api: apiMap.contractReturnListExport,
-                //        databaseTable: 'm_contract',
-                //        ids: selectedRowKeys,
-                //        pagination: pagesObj,
-                //        requestParams: handleRequestParams(requestParams, fieldsMap),
-                //    })}
+                onRefresh={getAdvanceReceiptList}
+                onDownload={downloadChange({
+                    api: apiMap.getAdvanceReceiptListExport,
+                    databaseTable: 'm_receipt',
+                    ids: selectedRowKeys,
+                    pagination: pagesObj,
+                    requestParams,
+                })}
             >
-                {activeKey === '0' && <BaseButton type="cancel">垫款认领</BaseButton>}
+                {activeKey === '0' && (
+                    <BaseButton
+                        type="primary"
+                        icon="icon-advance_claim"
+                        iconType="font"
+                        onClick={() => {
+                            if (!selectedRowKeys.length) {
+                                message.warning('请选择要操作的数据！');
+                                return;
+                            }
+                            setReceiptApply({
+                                type: 'receipt',
+                                name_cn: selectedRows[0].name_cn,
+                                part_b_company: selectedRows[0].part_b_company,
+                                payment_date: selectedRows[0].payment_date,
+                                receipt_amount: selectedRows[0].receipt_amount,
+                                un_verification_amount: selectedRows[0].un_verification_amount,
+                                receipt_no: selectedRowKeys[0],
+                                list: getAdvanceReceiptList,
+                            });
+                            addTabKeys('receiptDataDetail');
+                        }}
+                    >
+                        垫款认领
+                    </BaseButton>
+                )}
             </Table>
         );
     }, [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys]);
@@ -120,6 +213,7 @@ const Index = () => {
                     },
                 ]}
             />
+            <ReceiptNoApplyModal receipt_no={receiptNo} open={open} setOpen={setOpen} />
         </div>
     );
 };

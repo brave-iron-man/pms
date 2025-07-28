@@ -6,8 +6,9 @@ interface Props {
     open: boolean;
     setOpen: (valiue: boolean) => void;
     list: (value?: string) => void;
+    title?: string;
 }
-const Index = ({ open, setOpen, list }: Props) => {
+const Index = ({ open, setOpen, list, title = '确定要把订单通过审核' }: Props) => {
     const [form] = Form.useForm();
 
     const handleOk = () => {
@@ -19,7 +20,7 @@ const Index = ({ open, setOpen, list }: Props) => {
     return (
         <BaseModal
             open={open}
-            title="确定要把订单通过审核"
+            title={title}
             titleIcon="icon-bad_debt_submit"
             onCancel={() => setOpen(false)}
             onOk={handleOk}

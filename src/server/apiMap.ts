@@ -88,6 +88,8 @@ export const apiMap: ApisMap = {
   receivableDataContractList: "/pms/receivable/getContractList", //  应收管理-应收详情-获取合同列表
   receivableDataInvoiceList: "/pms/receivable/getInvoiceList", //  应收管理-应收详情-获取发票列表
   receivableDataProjectList: "/pms/receivable/getProjectList", //  应收管理-应收详情-获取项目列表
+  receivableDataDetailExport: "/pms/receivable/exportDetail/", // /pms/receivable/exportDetail/{tag} 应收管理-导出应收详情
+  receivableDataSubmit: "/pms/receivable/submit", // 应收详情-提交
   badDebtApplySave: '/pms/baddebt/save', // 应收管理-申请单保存
   badDebtApplySubmit: '/pms/baddebt/submit', // 应收管理-申请单提交(详情页)
   badDebtApplyListSubmit: '/pms/baddebt/submitFromList', // 应收管理-申请单提交(列表页)
@@ -100,4 +102,19 @@ export const apiMap: ApisMap = {
   badDebtApplyDetail: "/pms/baddebt/detail/", // /pms/baddebt/detail/{id} 应收管理-获取申请单详情
   badDebtContractList: '/pms/baddebt/getContractList', // 应收管理-获取坏账项目列表
   badDebtInvoiceList: '/pms/baddebt/getInvoiceList', // 应收管理-获取坏账发票列表
+
+  getAdvanceReceiptList: '/pms/advances/getReceiptList', // 预收管理-收款单数据列表
+  getAdvanceReceiptListExport: '/pms/advances/exportReceiptList', // 预收管理-收款单据列表导出
+  getAdvanceList: '/pms/advances/getAdvanceList', // 预收管理-垫款认领申请、审核列表查询
+  getAdvanceListExport: '/pms/advances/exportAdvanceList', // 预收管理-垫款认领申请、审核列表导出
+  getAdvanceReceiptData: "/pms/advances/getReceiptData", // 预收管理-获取收款单信息
+  getAdvanceContractData: '/pms/advances/getContractData', // 预收管理-获取合同信息
+  getAdvanceIPData: '/pms/advances/getIPData', // 预收管理-获取绑定合同的发票、开提单信息
+  getAdvanceApplySave: '/pms/advances/save', // 预收管理-保存垫款认领申请单
+  getAdvanceApplySubmit: '/pms/advances/submit', // 预收管理-提交垫款认领申请单
+  getAdvanceApplyDelete: "/pms/advances/delete", // 预收管理-删除垫款认领申请单
+  getAdvanceApplyRetract: "/pms/advances/retract", // 预收管理-撤回垫款认领申请单
+  getAdvanceApplyCheck: "/pms/advances/check", // 预收管理-审核垫款认领申请单
+  getAdvanceApplyBack: "/pms/increment/back", // 预收管理-退回垫款认领申请单
+  getAdvanceApplyDetail: "/pms/advances/detail/", // /pms/advances/detail/{id} 预收管理-获取保存的垫款认领申请单
 };

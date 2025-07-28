@@ -6,7 +6,7 @@ import Button from './button';
 import ApplyContent from './applyContent';
 import TableComponent from './tableComponent';
 import request, { apiMap } from '@/server';
-import { marginBottom, IProps, headerStyle } from './data';
+import { marginBottom, IProps, headerStyle, projectColumns, invoiceColumns } from './data';
 
 const Index = (props: IProps) => {
     const [form] = Form.useForm();
@@ -52,12 +52,38 @@ const Index = (props: IProps) => {
             const contractList: ObjType[] = [];
             const invoiceList: ObjType[] = [];
             data.p_baddebt_contract.forEach((item: ObjType) => {
-                contractList.push(item.p_baddebt_contract);
+                if (props.type === 'apply') {
+                    const obj: ObjType = { id: item.p_baddebt_contract.id };
+                    projectColumns.slice(1).forEach((col) => {
+                        const value = item[col.props.tableName][col.alias || col.dataIndex];
+                        obj[col.dataIndex] = value?.value ?? value;
+                    });
+                    contractList.push(obj);
+                } else {
+                    contractList.push(item.p_baddebt_contract);
+                }
             });
+
             data.p_baddebt_invoice.forEach((item: ObjType) => {
-                const value = item.p_baddebt_invoice.rec_amount ?? item.p_baddebt_invoice.bad_debt_amount;
-                item.p_baddebt_invoice.bad_debt_amount = value;
-                invoiceList.push(item.p_baddebt_invoice);
+                if (props.type === 'apply') {
+                    const obj: ObjType = { id: item.p_baddebt_invoice.id };
+                    invoiceColumns.slice(1).forEach((col) => {
+                        if (col.dataIndex === 'bad_debt_amount') {
+                            obj.bad_debt_amount =
+                                item.p_baddebt_invoice.bad_debt_amount ?? item.p_baddebt_invoice.rec_amount;
+                        } else if (col.dataIndex === 'contract_code') {
+                            obj.contract_code = item.p_baddebt_invoice.contract_code;
+                        } else {
+                            const value = item[col.props.tableName][col.alias || col.dataIndex];
+                            obj[col.dataIndex] = value?.value ?? value;
+                        }
+                    });
+                    invoiceList.push(obj);
+                } else {
+                    const value = item.p_baddebt_invoice.bad_debt_amount ?? item.p_baddebt_invoice.rec_amount;
+                    item.p_baddebt_invoice.bad_debt_amount = value;
+                    invoiceList.push(item.p_baddebt_invoice);
+                }
             });
             setContractData(contractList);
             setInvoiceData(invoiceList);

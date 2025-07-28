@@ -39,7 +39,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'customer_ame',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -47,7 +47,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'group_name',
         width: 150,
         props: {
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -55,7 +55,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'group_director',
         width: 150,
         props: {
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -63,7 +63,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'contact_name',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -71,7 +71,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'increment_type',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -80,7 +80,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'increment_ratio',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -89,7 +89,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'increment_amount',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -98,7 +98,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'total_amount',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -123,7 +123,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'transfer_out_amount',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -132,7 +132,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'transfer_in_amount',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -141,7 +141,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'total_collected_amount',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -150,7 +150,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'proposed_amount',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -159,7 +159,7 @@ export const contractColumns: ObjType[] = [
         dataIndex: 'completed_amount',
         width: 120,
         props: {
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },

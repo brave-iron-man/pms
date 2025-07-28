@@ -7,6 +7,7 @@ import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 
 const typeMap: Record<string, string> = {
+    create: 'badDebtApplyDetail',
     apply: 'badDebtApplyDetail',
     review: 'badDebtReviewDetail',
 };
@@ -30,6 +31,8 @@ const deleteWithdrawApis: Record<string, string> = {
 const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData, invoiceData }: Apply) => {
     const { removeTabKeys } = tabsStore;
     const [applyId, setApplyId] = useState(id);
+    const [open, setOpen] = useState(false);
+    const [formValues, setFormValues] = useState<ObjType>({});
 
     useEffect(() => {
         setApplyId(id);
@@ -59,7 +62,7 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
     };
 
     // 保存接口
-    const badDebtApplySave = async ({ k, remark, formValues }: ObjType) => {
+    const save = async ({ k, remark, formValues }: ObjType) => {
         setSpinning(true);
         const { fileInfo, ...rest } = formValues;
         const { data, status, msg } = await request.post(apiMap.badDebtApplySave, {
@@ -87,7 +90,7 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
     };
 
     // 提交接口
-    const badDebtApplySubmit = async ({ id, remark, rest }: ObjType) => {
+    const submit = async ({ id, remark, rest }: ObjType) => {
         const { status, msg } = await request.post(apiMap.badDebtApplySubmit, {
             datas: {
                 remark,
@@ -114,19 +117,24 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
             setSpinning(false);
             removeTabKeys(typeMap[type]);
         } else {
-            badDebtApplySubmit({ id, remark, rest });
+            submit({ id, remark, rest });
         }
     };
 
     // 保存、提交
     const saveSubmitOnChange = (k: string) => {
-        return (remark?: string | unknown) => {
+        return () => {
             form.validateFields().then((value: ObjType) => {
-                badDebtApplySave({
-                    k,
-                    remark,
-                    formValues: value,
-                });
+                setFormValues(value);
+                if (k === 'save') {
+                    save({
+                        k,
+                        remark: undefined,
+                        formValues: value,
+                    });
+                } else {
+                    setOpen(true);
+                }
             });
         };
     };
@@ -154,7 +162,6 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
             type="primary"
             icon="icon-bad_debt_back"
             title="icon-bad_debt_back"
-            isVerify={false}
             list={deleteWithdraw('withdraw')}
         />
     ) : (
@@ -172,7 +179,7 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
                 type="cancel"
                 icon="icon-bad_debt_submit"
                 title="确定要把单据提交到下一个页面"
-                isVerify={false}
+                buttonStyle={{ marginRight: 0 }}
                 list={saveSubmitOnChange('submit')}
             />
             {type !== 'create' && (
@@ -181,11 +188,22 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
                     type="danger"
                     icon="icon-bad_debt_del"
                     title="确定要删除此单据"
-                    buttonStyle={{ marginRight: 0 }}
-                    isVerify={false}
+                    buttonStyle={{ marginRight: 0, marginLeft: 16 }}
                     list={deleteWithdraw('delete')}
                 />
             )}
+            <ReviewModal
+                open={open}
+                setOpen={setOpen}
+                title="确定要把单据提交到下一个页面"
+                list={(remark?: string) =>
+                    save({
+                        k: 'submit',
+                        remark,
+                        formValues,
+                    })
+                }
+            />
         </Fragment>
     );
 };
@@ -268,7 +286,6 @@ const ReviewButton = ({ type, disabled, id, list, form, setSpinning, contractDat
                     icon="icon-back1-copy"
                     title="确定要把订单退回到上一个页面"
                     buttonStyle={{ marginRight: 0 }}
-                    isVerify={false}
                     list={badDebtAuditDetail}
                 />
                 <ReviewModal open={open} setOpen={setOpen} list={uploadFiles} />

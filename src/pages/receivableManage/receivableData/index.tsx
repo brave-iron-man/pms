@@ -89,7 +89,7 @@ const Index = () => {
                 }}
                 onRefresh={receivableDataList}
                 onDownload={downloadChange({
-                    api: apiMap.receivableDataListExport,
+                    api: apiMap.receivableDataListExport + activeKey,
                     databaseTable: 'm_contract',
                     ids: selectedRowKeys,
                     pagination: pagesObj,

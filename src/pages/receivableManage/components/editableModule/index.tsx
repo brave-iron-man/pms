@@ -1,6 +1,6 @@
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useRef } from 'react';
 import type { GetRef, InputRef } from 'antd';
-import { Form, Input, TableProps, SelectProps, Select } from 'antd';
+import { Form, Input, TableProps, SelectProps, Select, InputNumber } from 'antd';
 import { decimalNumRe } from '@/utils/regular';
 import './index.scss';
 
@@ -63,17 +63,29 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
     handleSave,
     ...restProps
 }) => {
-    const inputRef = useRef<InputRef>(null);
     const form = useContext(EditableContext)!;
 
-    useEffect(() => {
-        if (editable) {
-            form.setFieldValue(dataIndex, record[alias]);
-        }
-    }, []);
+    // useEffect(() => {
+    // if (editable) {
+    //     form.setFieldValue(dataIndex, record[alias]);
+    // }
+    // }, []);
 
     const save = async () => {
         try {
+            const values = await form.validateFields([
+                `bad_project_amount_${rowIndex}`,
+                `bad_completed_amount_${rowIndex}`,
+                `bad_invoice_amount_${rowIndex}`,
+            ]);
+            handleSave({ ...record, ...values });
+        } catch (errInfo) {
+            console.log('Save failed:', errInfo);
+        }
+    };
+    const inputSave = async () => {
+        try {
+            // const values = await form.validateFields([dataIndex]);
             const values = await form.validateFields();
             handleSave({ ...record, ...values });
         } catch (errInfo) {
@@ -88,7 +100,7 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
             return [
                 {
                     required: true,
-                    validator: (rules: any, value: string) => {
+                    validator: (rules: any, value: number) => {
                         if (rowIndex || rowIndex === 0) {
                             const badDebtType = form.getFieldValue(`bad_debt_type_${rowIndex}`);
                             if (badDebtType === 1) {
@@ -105,9 +117,9 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                                 }
                             }
                         }
-                        if (!value) {
+                        if (!value && value !== 0) {
                             return Promise.reject(`请输入${title}`);
-                        } else if (!decimalNumRe.test(value)) {
+                        } else if (!decimalNumRe.test(value.toString())) {
                             return Promise.reject(`请输入正确的${title}`);
                         } else if (Number(value) < 0) {
                             return Promise.reject(`${title}不能小于0`);
@@ -119,13 +131,12 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
         };
 
         childNode = (
-            <Form.Item style={{ margin: 0 }} name={dataIndex} trigger="onChange" rules={rules || getRules()}>
+            <Form.Item style={{ margin: 0 }} name={dataIndex} rules={rules || getRules()} initialValue={record[alias]}>
                 {type === 'select' ? (
                     <Select
                         options={options}
                         onBlur={save}
                         onChange={() => {
-                            console.log(form);
                             form.validateFields([
                                 `bad_project_amount_${rowIndex}`,
                                 `bad_completed_amount_${rowIndex}`,
@@ -134,7 +145,13 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                         }}
                     />
                 ) : (
-                    <Input ref={inputRef} onPressEnter={save} onBlur={save} />
+                    <InputNumber
+                        style={{ width: '100%' }}
+                        min={0}
+                        step={0.01}
+                        onPressEnter={inputSave}
+                        onBlur={inputSave}
+                    />
                 )}
             </Form.Item>
         );

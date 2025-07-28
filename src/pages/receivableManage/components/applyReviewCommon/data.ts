@@ -34,7 +34,7 @@ export const applyColumns = [
         width: 180,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -44,7 +44,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -53,7 +53,7 @@ export const applyColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -62,7 +62,7 @@ export const applyColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -80,7 +80,7 @@ export const applyColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -89,7 +89,7 @@ export const applyColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -99,7 +99,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -109,7 +109,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -139,7 +139,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -148,7 +148,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -157,7 +157,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -166,7 +166,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -220,7 +220,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -229,7 +229,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -238,7 +238,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -247,7 +247,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -274,7 +274,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -292,7 +292,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -301,7 +301,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -310,7 +310,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -320,7 +320,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -330,7 +330,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -340,7 +340,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -350,7 +350,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -360,7 +360,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -370,7 +370,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -380,7 +380,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -390,7 +390,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -400,7 +400,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -410,7 +410,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -420,7 +420,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -429,7 +429,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -439,7 +439,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -449,7 +449,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -459,7 +459,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -468,7 +468,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'pl_operaterecord',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -477,7 +477,7 @@ export const applyColumns = [
         width: 120,
         props: {
             tableName: 'pl_operaterecord',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -527,7 +527,7 @@ export const reviewColumns = [
         width: 180,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -537,7 +537,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -546,7 +546,7 @@ export const reviewColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -555,7 +555,7 @@ export const reviewColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -573,7 +573,7 @@ export const reviewColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -582,7 +582,7 @@ export const reviewColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -592,7 +592,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -602,7 +602,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -632,7 +632,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -641,7 +641,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -650,7 +650,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -659,7 +659,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -713,7 +713,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -722,7 +722,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -731,7 +731,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -740,7 +740,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -767,7 +767,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -785,7 +785,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -794,7 +794,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -803,7 +803,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -813,7 +813,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -823,7 +823,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -833,7 +833,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -843,7 +843,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -853,7 +853,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -863,7 +863,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -873,7 +873,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -883,7 +883,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -893,7 +893,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -903,7 +903,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -913,7 +913,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -922,7 +922,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -932,7 +932,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -942,7 +942,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
             searchValueType: 'number',
         },
     },
@@ -952,7 +952,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'p_baddebt',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -961,7 +961,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'pl_operaterecord',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
@@ -970,7 +970,7 @@ export const reviewColumns = [
         width: 120,
         props: {
             tableName: 'pl_operaterecord',
-            singleSeach: true,
+            singleSearch: true,
         },
     },
     {
