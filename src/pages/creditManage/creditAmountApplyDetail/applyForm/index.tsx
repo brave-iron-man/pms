@@ -11,9 +11,9 @@ import {
   message,
 } from "antd";
 import { creditManageStore } from "@/stores";
-import { BaseButton } from "@/uiComponents";
 import StorageCodeModal from "./storageCodeModal";
 import ProposalTaskCodeModal from "./proposaltaskCodeModal";
+import FilesLocalUpload from "@/components/filesLocalUpload";
 import request, { apiMap } from "@/server";
 
 interface IProps {
@@ -37,6 +37,7 @@ const Index: React.FC<IProps> = (props) => {
   const [salesOption, setSalesOption] = useState<IOptionType[]>([]);
 
   const [employeeData, setEmployeeData] = useState<ObjType[]>([]);
+  const [flowNo, setFlowNo] = useState<string>("");
   const getSalesData = async () => {
     try {
       const { data, status } = await request.get(apiMap.getEmployeeInfo, {
@@ -63,6 +64,7 @@ const Index: React.FC<IProps> = (props) => {
     try {
       const { data, status, msg } = await request.get(apiMap.getCreditTaskCode);
       if (status.value === 200) {
+        setFlowNo(data.statementCode);
         form.setFieldsValue({
           flow_no: data.statementCode,
         });
@@ -264,14 +266,10 @@ const Index: React.FC<IProps> = (props) => {
             label="附件"
             rules={[{ required: true, message: "请上传附件!" }]}
           >
-            <Upload>
-              <BaseButton
-                type="cancel"
-                icon={"icon-Upload"}
-              >
-                上传附件
-              </BaseButton>
-            </Upload>
+            <FilesLocalUpload
+              id={flowNo}
+              path={"pms.credit.apply"}
+            />
           </Form.Item>
         </Col>
       </Row>

@@ -7,13 +7,12 @@ import {
   DatePicker,
   Select,
   FormInstance,
-  Upload,
   message,
 } from "antd";
 import { creditManageStore } from "@/stores";
-import { BaseButton } from "@/uiComponents";
 import StorageCodeModal from "./storageCodeModal";
 import ProposalTaskCodeModal from "./proposaltaskCodeModal";
+import FilesUpload from "@/components/filesUpload";
 import request, { apiMap } from "@/server";
 
 interface IProps {
@@ -35,7 +34,7 @@ const Index: React.FC<IProps> = (props) => {
   const { creditAmountReviewDetail } = creditManageStore;
   const { credit_type } = creditAmountReviewDetail;
   const [salesOption, setSalesOption] = useState<IOptionType[]>([]);
-
+  const [flowNo, setFlowNo] = useState<string>("");
   const [employeeData, setEmployeeData] = useState<ObjType[]>([]);
   const getSalesData = async () => {
     try {
@@ -63,6 +62,7 @@ const Index: React.FC<IProps> = (props) => {
     try {
       const { data, status, msg } = await request.get(apiMap.getCreditTaskCode);
       if (status.value === 200) {
+        setFlowNo(data.statementCode);
         form.setFieldsValue({
           flow_no: data.statementCode,
         });
@@ -264,14 +264,11 @@ const Index: React.FC<IProps> = (props) => {
             label="附件"
             rules={[{ required: true, message: "请上传附件!" }]}
           >
-            <Upload>
-              <BaseButton
-                type="cancel"
-                icon={"icon-Upload"}
-              >
-                上传附件
-              </BaseButton>
-            </Upload>
+            <FilesUpload
+              id={flowNo}
+              path={"pms.credit.approval"}
+              disabled={creditAmountReviewDetail.type === "view"}
+            />
           </Form.Item>
         </Col>
       </Row>
