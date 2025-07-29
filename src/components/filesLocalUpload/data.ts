@@ -16,6 +16,6 @@ export interface Props {
     isForm?: boolean; // 是否是表单
     disabled?: boolean;
     acceptSuffix?: string[]; // 接受文件后缀
-    formFileType?: string; // allFiles-包含成功、失败、上传中的所有文件；successFiles-所有上传成功文件; newFiles-最新上传成功文件；activeFiles-上传中文件；exceptionFiles-上传失败文件
+    fileType?: string; // allFiles-包含上传成功和本地文件、localFiles-只包含本地文件、successFiles-只包含上传成功文件
     onChange?: (params: Record<string, any> | Record<string, any>[]) => void; // 数组时是所有文件，json时是分新上传文件和所有文件
 }

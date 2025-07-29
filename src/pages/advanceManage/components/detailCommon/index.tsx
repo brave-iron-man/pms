@@ -157,7 +157,7 @@ const Index = (props: Props) => {
                                 valuePropName="fileInfo"
                                 rules={[{ required: true, message: '请上传付款凭证' }]}
                             >
-                                <FileLocalUpload disabled={props.disabled} />
+                                <FileLocalUpload disabled={props.disabled} fileType="allFiles" />
                             </Form.Item>
                         </Col>
                     </Row>

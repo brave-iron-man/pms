@@ -49,12 +49,13 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
     // 多文件上传
     const uploadFiles = async ({ k, id, remark, formValues }: Record<string, any>) => {
         const { fileInfo, ...rest } = formValues;
-        if (!fileInfo.length) {
+        const files = fileInfo.filter((item: ObjType) => !item.down_url);
+        if (!files.length) {
             saveSubmitCommon({ k, remark, rest });
         } else {
             const formData = new FormData();
             formData.append('id', id);
-            fileInfo.forEach((item: File) => {
+            files.forEach((item: File) => {
                 formData.append('files', item);
             });
             const { status, msg } = await request.post(apiMap.uploadFiles + 'pms.advances.apply', formData, {
@@ -88,7 +89,6 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
             },
             snapshotInfo: {
                 receiptInfo: {
-                    // receipt_no: rest.receipt_no,
                     name_cn: rest.name_cn,
                     part_b_company: rest.part_b_company,
                     payment_date: rest.payment_date,
@@ -97,7 +97,6 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
                     remark: rest.remark,
                 },
                 contractInfo: {
-                    // contract_code: rest.contract_code,
                     customer_name: rest.customer_name,
                     contact: rest.contact,
                 },

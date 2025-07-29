@@ -16,6 +16,8 @@ const Index = ({
     multiple = true,
     disabled = false,
     title = '上传文件',
+    isForm = true,
+    fileType = 'localFiles',
     acceptSuffix = defaultAcceptSuffix,
     onChange,
 }: Props) => {
@@ -26,7 +28,7 @@ const Index = ({
         const isExist = fileInfo.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
         if (!isExist) {
             setList(fileInfo);
-            getFiles({ onChange, fileInfo });
+            getFiles({ onChange, list: fileInfo, fileType, isForm });
         }
     }, [JSON.stringify(fileInfo)]);
 
@@ -47,7 +49,7 @@ const Index = ({
 
         list.splice(index, 1);
         setList([...list]);
-        getFiles({ onChange, list });
+        getFiles({ onChange, list, fileType, isForm });
     };
 
     // 图片上传前
@@ -70,7 +72,7 @@ const Index = ({
     const customRequest = ({ file }: Record<string, any>) => {
         list.push(file);
         setList([...list]);
-        getFiles({ onChange, list });
+        getFiles({ onChange, list, fileType, isForm });
     };
 
     // 文件下载
