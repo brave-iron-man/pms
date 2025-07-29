@@ -11,6 +11,8 @@ const CreditManage = lazy(() => import("@/pages/creditManage"));
 const WriteOffManage = lazy(() => import("@/pages/writeOffManage"));
 const AdvanceManage = lazy(() => import("@/pages/advanceManage"));
 const ReceivableManage = lazy(() => import("@/pages/receivableManage"));
+const ProposalManage = lazy(() => import("@/pages/proposalManage"));
+const OutsourceManage = lazy(() => import("@/pages/outsourceManage"));
 
 export const routers: IRouterModule[] = [
   {
@@ -63,6 +65,25 @@ export const routers: IRouterModule[] = [
             path: "bussinessLedger",
             label: "商务台账",
             element: <BussinessLedger />,
+          },
+        ],
+      },
+      {
+        key: "operationCenter",
+        label: "运营中心",
+        icon: <SettingOutlined />,
+        children: [
+          {
+            key: "openingTask",
+            path: "openingTask",
+            label: "开题任务",
+            element: <ProposalManage />,
+          },
+          {
+            key: "outsourceManage",
+            path: "outsourceManage",
+            label: "委外管理",
+            element: <OutsourceManage />,
           },
         ],
       },
