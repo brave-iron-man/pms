@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import DetailHeader from "@/components/detailHeader";
 import { BaseButton } from "@/uiComponents";
-import { Form } from "antd";
+import { Form, message } from "antd";
 import DetailForm from "./detailForm";
 import SubTitle from "@/components/subTitle";
 import request, { apiMap } from "@/server";
@@ -52,6 +52,45 @@ const Index: React.FC = () => {
     }
   };
 
+  const approve = async () => {
+    try {
+      const values = await form.validateFields();
+      console.log(values);
+      const { status, msg } = await request.post(apiMap.writeOffReview, {
+        ids: reverseWriteOffReviewDetail.ids,
+        datas: {
+          tab_status: 0,
+          remark: "",
+        },
+      });
+      if (status.value === 200) {
+        message.success("审核成功！");
+      } else {
+        message.error("审核失败:" + msg);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const backData = async () => {
+    try {
+      const { status, msg } = await request.post(apiMap.unsubmit, {
+        ids: reverseWriteOffReviewDetail.ids,
+        datas: {
+          remark: "",
+        },
+      });
+      if (status.value === 200) {
+        message.success("退回成功");
+      } else {
+        message.error("退回失败:" + msg);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     detailData();
   }, [reverseWriteOffReviewDetail]);
@@ -60,12 +99,20 @@ const Index: React.FC = () => {
     <div className="detail-container">
       <DetailHeader text="对账单审核详情">
         <BaseButton
-          type="success"
+          type="primary"
+          icon={"icon-approve"}
+          onClick={approve}
           style={{ marginRight: "10px" }}
         >
-          保存
+          审核通过
         </BaseButton>
-        <BaseButton type="cancel">提交</BaseButton>
+        <BaseButton
+          type="danger"
+          icon={"icon-del1"}
+          onClick={backData}
+        >
+          退回
+        </BaseButton>
       </DetailHeader>
       <SubTitle title={"详情信息"} />
       <DetailForm form={form} />

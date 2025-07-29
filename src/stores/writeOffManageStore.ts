@@ -5,9 +5,14 @@ interface DetailDataType {
   ids: string[];
 }
 
+interface ApplyDetailType {
+  ids: string[];
+  type: "add" | "edit" | "view";
+}
 class WriteOffManageStore {
-  reverseWriteOffApplyDetail: DetailDataType = {
+  reverseWriteOffApplyDetail: ApplyDetailType = {
     ids: [],
+    type: "add",
   };
 
   reverseWriteOffReviewDetail: DetailDataType = {
@@ -18,13 +23,13 @@ class WriteOffManageStore {
     makeAutoObservable(this);
     makePersistable(this, {
       name: "writeOffManageStore",
-      properties: ["reverseWriteOffApplyDetail"],
+      properties: [],
       storage: window.sessionStorage,
       stringify: true,
     });
   }
 
-  setReverseWriteOffApplyDetail = (data: DetailDataType) => {
+  setReverseWriteOffApplyDetail = (data: ApplyDetailType) => {
     this.reverseWriteOffApplyDetail = data;
   };
 

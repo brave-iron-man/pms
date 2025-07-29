@@ -1,6 +1,7 @@
-import { tabsStore } from "@/stores";
+import { tabsStore, creditManageStore } from "@/stores";
 
 const { addTabKeys } = tabsStore;
+const { setCreditAmountReviewDetail } = creditManageStore;
 
 export const columns = (tab: string): any => {
   const waitReviewColumn = [
@@ -12,12 +13,19 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      render: (text: string) => {
+      render: (text: string, record: ObjType) => {
         return (
           <a
             onClick={(e) => {
               e.preventDefault();
-              addTabKeys("creditAmountReviewDetail");
+              setCreditAmountReviewDetail({
+                ids: [record.id],
+                type: "view",
+                subNode: "pending",
+                node: "approval",
+                credit_type: record.credit_type?.value || 0,
+              });
+              setTimeout(() => addTabKeys("creditAmountReviewDetail"));
             }}
           >
             {text}
@@ -152,6 +160,25 @@ export const columns = (tab: string): any => {
       props: {
         tableName: "p_credittask",
         singleSearch: true,
+      },
+      render: (text: string, record: ObjType) => {
+        return (
+          <a
+            onClick={(e) => {
+              e.preventDefault();
+              setCreditAmountReviewDetail({
+                ids: [record.id],
+                type: "view",
+                subNode: "pending",
+                node: "approval",
+                credit_type: record.credit_type?.value || 0,
+              });
+              setTimeout(() => addTabKeys("creditAmountReviewDetail"));
+            }}
+          >
+            {text}
+          </a>
+        );
       },
     },
     {

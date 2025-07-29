@@ -34,48 +34,64 @@ const Index = () => {
     },
     {
       title: "所属人",
-      dataIndex: "inventory_status",
+      dataIndex: "apply_user",
       width: 120,
       props: {
-        tableName: "b_bindex",
+        tableName: "p_creditpool",
         singleSearch: true,
       },
     },
     {
       title: "总开题信用金额",
-      dataIndex: "gene_name",
+      dataIndex: "rest_proposal_credit_quota",
       props: {
-        tableName: "b_bindex",
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
+      width: 130,
+    },
+    {
+      title: "总分析结果释放信用金额",
+      dataIndex: "rest_analysis_credit_quota",
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "总原始数据释放信用金额",
+      dataIndex: "rest_raw_credit_quota",
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "操作人员",
+      dataIndex: "update_username",
+      props: {
+        tableName: "p_creditpool",
         singleSearch: true,
       },
       width: 120,
     },
     {
-      title: "总分析结果释放信用金额",
-      dataIndex: "primers_type",
-      width: 120,
-    },
-    {
-      title: "总原始数据释放信用金额",
-      dataIndex: "primers_name",
-      width: 120,
-    },
-    {
-      title: "操作人员",
-      dataIndex: "primers_sequence",
-      width: 160,
-    },
-    {
       title: "备注",
-      dataIndex: "fragment_length",
-      width: 160,
+      dataIndex: "remark",
+      props: {
+        tableName: "p_creditpool",
+        singleSearch: true,
+      },
+      width: 120,
     },
     {
       title: "操作时间",
-      dataIndex: "storage_code",
+      dataIndex: "update_time",
       width: 120,
       props: {
-        tableName: "l_sampleorder",
+        tableName: "p_creditpool",
         singleSearch: true,
       },
     },

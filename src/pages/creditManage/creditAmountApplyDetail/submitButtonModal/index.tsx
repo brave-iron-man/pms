@@ -7,12 +7,28 @@ import dayjs from "dayjs";
 
 interface IProps {
   form: FormInstance;
-  resultList: any;
   type: "save" | "submit";
+  baseInfo: ObjType;
+  node: "apply" | "approval";
+  selectedSale: ObjType;
+  selectedOrder: ObjType;
+  credit_type: 0 | 1 | 2;
+  id?: string;
+  contractId?: string;
 }
 
 const Index: React.FC<IProps> = (props) => {
-  const { form, resultList, type } = props;
+  const {
+    form,
+    type,
+    baseInfo,
+    node,
+    selectedSale,
+    selectedOrder,
+    credit_type,
+    contractId,
+    id,
+  } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
 
@@ -24,20 +40,27 @@ const Index: React.FC<IProps> = (props) => {
     try {
       const formValues = await form.validateFields();
       if (formValues) {
-        const res = await request.post(apiMap.saveStatement, {
+        const res = await request.post(apiMap.saveCreditTask, {
           datas: {
-            statement: {
+            creditTask: {
+              ...baseInfo,
               ...formValues,
-              build_date: transTime(formValues.build_date),
-              reconcile_start: transTime(formValues.reconcile_start),
-              reconcile_end: transTime(formValues.reconcile_end),
+              id: id,
+              depart_id: selectedSale.dept_id,
+              apply_user_id: selectedSale.id,
+              detail_id: "",
+              sampleorder_id: "",
+              proposaltask_id: "",
+              [selectedOrder.field]: selectedOrder.id,
+              contract_id: "00033f7af3e74d21b4c853bedaaac4f8",
+              credit_type: credit_type,
+              apply_credit_amount: +formValues.apply_credit_amount,
+              proposal_amount: +formValues.proposal_amount,
+              verif_date: transTime(formValues.verif_date),
             },
-            stateContractList: resultList.contractInfo,
-            stateInvoiceList: resultList.invoiceInfo,
-            stateProposalTaskList: resultList.proposalTaskInfo,
-            node: "apply",
+            node: node,
+            remark: inputValue,
             flag: type === "submit" ? true : false,
-            remark: type === "submit" ? inputValue : undefined,
           },
         });
         const { status } = res;
@@ -67,6 +90,7 @@ const Index: React.FC<IProps> = (props) => {
       </BaseButton>
       <BaseModal
         title={type === "submit" ? "提交操作" : "保存操作"}
+        titleIcon={type === "submit" ? "icon-submitc" : "icon-save"}
         open={open}
         onOk={saveForm}
         onCancel={() => setOpen(false)}
@@ -76,13 +100,11 @@ const Index: React.FC<IProps> = (props) => {
             ? "确定要把单据提交到下一个页面吗？"
             : "确定保存吗？"}
         </span>
-        {type === "submit" && (
-          <Input
-            value={inputValue}
-            placeholder={"请输入备注信息"}
-            onChange={(e) => setInputValue(e.target.value)}
-          />
-        )}
+        <Input
+          value={inputValue}
+          placeholder={"请输入备注信息"}
+          onChange={(e) => setInputValue(e.target.value)}
+        />
       </BaseModal>
     </>
   );

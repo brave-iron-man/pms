@@ -1,20 +1,35 @@
 import React from "react";
 import SubTitle from "@/components/subTitle";
-import DepartmentList from "./departmentList";
-import RegionList from "./regionList";
-import AreaList from "./areaList";
-import SalesList from "./salesList";
-const Index: React.FC = () => {
+import CommonList from "./commonList";
+
+interface IProps {
+  creditType: 0 | 1 | 2;
+}
+
+const Index: React.FC<IProps> = (props) => {
+  const { creditType } = props;
   return (
     <div className="detail-container">
       <SubTitle title={"所属部门"} />
-      <DepartmentList />
+      <CommonList
+        creditType={creditType}
+        deptLevel={0}
+      />
       <SubTitle title={"所属大区"} />
-      <RegionList />
+      <CommonList
+        creditType={creditType}
+        deptLevel={1}
+      />
       <SubTitle title={"所属区域"} />
-      <AreaList />
+      <CommonList
+        creditType={creditType}
+        deptLevel={2}
+      />
       <SubTitle title={"所属销售"} />
-      <SalesList />
+      <CommonList
+        creditType={creditType}
+        deptLevel={3}
+      />
     </div>
   );
 };

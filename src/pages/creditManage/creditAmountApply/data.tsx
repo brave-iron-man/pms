@@ -1,6 +1,7 @@
-import { tabsStore } from "@/stores";
+import { tabsStore, creditManageStore } from "@/stores";
 
 const { addTabKeys } = tabsStore;
+const { setCreditAmountApplyDetail } = creditManageStore;
 
 export const columns = (tab: string): any => {
   const waitApplyColumn = [
@@ -12,11 +13,18 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      render: (text: string) => (
+      render: (text: string, record: ObjType) => (
         <a
           onClick={(e) => {
             e.preventDefault();
-            addTabKeys("creditAmountApplyDetail");
+            setCreditAmountApplyDetail({
+              ids: [record.id],
+              type: "edit",
+              subNode: "pending",
+              node: "apply",
+              credit_type: record.credit_type?.value || 0,
+            });
+            setTimeout(() => addTabKeys("creditAmountApplyDetail"));
           }}
         >
           {text}
@@ -31,6 +39,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         showTime: true,
       },
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "申请人员",
@@ -151,6 +160,23 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
+      render: (text: string, record: ObjType) => (
+        <a
+          onClick={(e) => {
+            e.preventDefault();
+            setCreditAmountApplyDetail({
+              ids: [record.id],
+              type: "view",
+              subNode: "processed",
+              node: "apply",
+              credit_type: record.credit_type?.value || 0,
+            });
+            setTimeout(() => addTabKeys("creditAmountApplyDetail"));
+          }}
+        >
+          {text}
+        </a>
+      ),
     },
     {
       title: "审核状态",
@@ -169,6 +195,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         showTime: true,
       },
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "申请人员",

@@ -9,7 +9,7 @@ export const componentTabs: ObjType = {
   reminderRecordList: "合同管理-催返记录表",
   creditAmountWriteOff: "信用管理-信用金额核销",
   creditAmountApply: "信用管理-信用金额申请",
-  creditAmountApplyDetail: "信用管理-信用金额申请详情",
+  creditAmountApplyDetail: "信用管理-信用金额申请明细",
   creditAmountReview: "信用管理-信用金额审核",
   creditAmountReviewDetail: "信用管理-信用金额审核详情",
   creditAmountShare: "信用管理-信用金额额度分配",

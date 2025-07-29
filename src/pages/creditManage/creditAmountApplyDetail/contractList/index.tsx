@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from "react";
-import { Popconfirm, Table, TableProps } from "antd";
+import { Table } from "antd";
 import { BaseButton } from "@/uiComponents";
-import { TableRowSelection } from "antd/es/table/interface";
+import request, { apiMap } from "@/server";
 
-const Index: React.FC = () => {
+interface IProps {
+  contractInfo: ObjType;
+  storageCode: string;
+  setContractId: (code: string) => void;
+}
+
+const Index: React.FC<IProps> = (props) => {
+  const { contractInfo, storageCode, setContractId } = props;
+
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 10,
   });
-  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
   const columns = [
     {
@@ -29,7 +36,7 @@ const Index: React.FC = () => {
     },
     {
       title: "客户单位",
-      dataIndex: "name_cn",
+      dataIndex: "part_a_company",
     },
     {
       title: "课题组",
@@ -37,7 +44,7 @@ const Index: React.FC = () => {
     },
     {
       title: "课题组负责人",
-      dataIndex: "group_leader",
+      dataIndex: "group_director",
     },
     {
       title: "客户姓名",
@@ -45,7 +52,7 @@ const Index: React.FC = () => {
     },
     {
       title: "合同返还日期",
-      dataIndex: "part_b_company",
+      dataIndex: "return_date",
     },
     {
       title: "合同金额",
@@ -93,7 +100,7 @@ const Index: React.FC = () => {
     },
     {
       title: "垫款金额",
-      dataIndex: "open_increment_amount",
+      dataIndex: "make_advances_amount",
     },
   ];
 
@@ -101,11 +108,51 @@ const Index: React.FC = () => {
     setPagesObj({ page, size });
   };
 
-  const tableSelect: TableRowSelection<ObjType>["onChange"] = (
-    newSelectedRowKeys
-  ) => {
-    setSelectedRowKeys(newSelectedRowKeys);
+  const getTableList = async () => {
+    try {
+      const { status, data } = await request.post(
+        apiMap.getContractInfoListByStorageCode,
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: {
+            l_sampleorder: {
+              storage_code: {
+                value: storageCode,
+                is_null: -1,
+                is_precision: 1,
+              },
+            },
+          },
+        }
+      );
+      if (status.value === 200) {
+        const dataArr = data.result.map((item: ObjType) => {
+          return {
+            id: item.l_sampleorder.id,
+            contract_code: item.l_sampleorder.contract_code,
+            effective_date: item.m_contract.effective_date,
+            group_name: item.m_group.name_cn,
+          };
+        });
+        setDataSource(dataArr);
+        console.log(data.result[0].l_sampleorder.id);
+        setContractId(data.result[0].l_sampleorder.id);
+      }
+    } catch (err) {
+      console.log(err);
+    }
   };
+
+  useEffect(() => {
+    if (Object.keys(contractInfo).length > 0) {
+      setDataSource([contractInfo]);
+    } else if (storageCode) {
+      getTableList();
+    } else {
+      setDataSource([]);
+    }
+  }, [contractInfo, storageCode]);
 
   return (
     <div style={{ padding: "16px" }}>
@@ -114,10 +161,6 @@ const Index: React.FC = () => {
         dataSource={dataSource}
         scroll={{ x: 600 }}
         rowKey={"id"}
-        rowSelection={{
-          selectedRowKeys: selectedRowKeys,
-          onChange: tableSelect,
-        }}
         columns={columns}
         pagination={{
           total: dataSource.length,
