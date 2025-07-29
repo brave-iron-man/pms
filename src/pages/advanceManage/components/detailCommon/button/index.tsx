@@ -57,7 +57,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
             fileInfo.forEach((item: File) => {
                 formData.append('files', item);
             });
-            const { status, msg } = await request.post(apiMap.uploadFiles + 'pms.advancec.apply', formData, {
+            const { status, msg } = await request.post(apiMap.uploadFiles + 'pms.advances.apply', formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
 

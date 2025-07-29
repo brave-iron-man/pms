@@ -20,4 +20,4 @@ export const downloadFile = (file: File) => {
     a.click(); // 触发点击事件开始下载
     window.URL.revokeObjectURL(url); // 释放之前创建的URL对象
     document.body.removeChild(a);
-};  
+};

@@ -20,7 +20,7 @@ const Index = ({
     isForm = true,
     disabled = false,
     title = '上传文件',
-    formFileType = 'successFiles',
+    fileType = 'successFiles',
     acceptSuffix = defaultAcceptSuffix,
     onChange,
 }: Props) => {
@@ -32,7 +32,7 @@ const Index = ({
         const isExist = fileInfo.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
         if (!isExist) {
             setList(fileInfo);
-            getFiles({ onChange, list: fileInfo, isForm, formFileType });
+            getFiles({ onChange, list: fileInfo, isForm, fileType });
         }
     }, [JSON.stringify(fileInfo)]);
 
@@ -47,7 +47,7 @@ const Index = ({
             cancel: null,
         });
         setList([...list]);
-        getFiles({ onChange, list, isForm, formFileType });
+        getFiles({ onChange, list, isForm, fileType });
         const formData: Record<string, any> = new FormData();
         formData.append('id', id);
         formData.append('file', file);
@@ -86,7 +86,7 @@ const Index = ({
                     list[index].percent = 100;
                     list[index].status = 'exception';
                     setList([...list]);
-                    getFiles({ onChange, list, isForm, formFileType });
+                    getFiles({ onChange, list, isForm, fileType });
                 }
             });
     };
@@ -111,7 +111,7 @@ const Index = ({
 
         list.splice(index, 1);
         setList([...list]);
-        getFiles({ onChange, list, isForm, formFileType });
+        getFiles({ onChange, list, isForm, fileType });
     };
 
     // 图片上传前
