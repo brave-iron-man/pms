@@ -162,6 +162,8 @@ const Index: React.FC<IProps> = (props) => {
       setDataSource([contractInfo]);
     } else if (code) {
       getTableList();
+    } else {
+      setDataSource([]);
     }
   }, [contractInfo, code]);
 
