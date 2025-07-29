@@ -6,21 +6,18 @@ import request, { apiMap } from '@/server';
 
 const TAB_DATAMAP: ObjType = {
     receiptData: {
-        icon: 'icon-appreciation',
+        icon: 'icon-receipt',
         label: '收款单数据',
-        color: '#2BBA25',
         task_name: 'receiptData',
     },
     advanceClaimApply: {
-        icon: 'icon-appreciation_apply',
+        icon: 'icon-advance_apply',
         label: '垫款认领申请',
-        color: '#FF762E',
         task_name: 'advanceClaimApply',
     },
     advanceClaimReview: {
-        icon: 'icon-appreciation_check',
+        icon: 'icon-advance_check',
         label: '垫款认领审核',
-        color: '#C578F6',
         task_name: 'advanceClaimReview',
     },
 };

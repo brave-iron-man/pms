@@ -6,7 +6,7 @@ import Button from './components/button';
 import { downloadChange } from '@/utils/request';
 import request, { apiMap } from '@/server';
 import { handleRequestParams } from '@/utils/tools';
-import { columns, fieldsMap } from './data';
+import { columns, fieldsMap, returnedColumns } from './data';
 
 const Index = () => {
     const [activeKey, setActiveKey] = useState<string>('0');
@@ -45,10 +45,11 @@ const Index = () => {
             data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
+        const columnsData = activeKey === '0' ? columns : returnedColumns;
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
-                columns.forEach((subItem: ObjType) => {
+                columnsData.forEach((subItem: ObjType) => {
                     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                 });
                 arr.push(obj);
@@ -76,7 +77,7 @@ const Index = () => {
     }, []);
 
     const tableItem = useMemo(() => {
-        return (
+        return (columns: Record<string, any>[]) => (
             <Table
                 style={{ marginTop: '20px' }}
                 columns={columns}
@@ -121,17 +122,17 @@ const Index = () => {
                     {
                         key: '0',
                         label: '待返还',
-                        children: tableItem,
+                        children: tableItem(columns),
                     },
                     {
                         key: '1',
                         label: '已返还',
-                        children: tableItem,
+                        children: tableItem(returnedColumns),
                     },
                     {
                         key: '2',
                         label: '无需返还',
-                        children: tableItem,
+                        children: tableItem(returnedColumns),
                     },
                 ]}
             />

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Form, Table, message, Spin } from 'antd';
 import HeaderDetial from '@/components/headerDetail';
 import Collapse from '@/components/collapse';
-import RowComponent from './rowComponent';
+import ApplyContent from './applyContent';
 import Button from './button';
 import request, { apiMap } from '@/server';
 import { getTypeAll } from '@/pages/addedValueManage/tools';
@@ -125,15 +125,14 @@ const Index = (props: Props) => {
                             key: '1',
                             label: '申请内容',
                             children: (
-                                <Form form={form} wrapperCol={{ span: 22 }} layout="vertical">
-                                    <RowComponent
-                                        type={props.type}
-                                        totalAmount={totalAmount}
-                                        isAdvance={props.isAdvance}
-                                        activeKey={props.activeKey}
-                                        id={incrementInfoRest.id}
-                                    />
-                                </Form>
+                                <ApplyContent
+                                    form={form}
+                                    type={props.type}
+                                    isAdvance={props.isAdvance}
+                                    activeKey={props.activeKey}
+                                    totalAmount={totalAmount}
+                                    id={incrementInfoRest.id}
+                                />
                             ),
                             style: marginBottom,
                         },

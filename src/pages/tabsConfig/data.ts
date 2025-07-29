@@ -37,7 +37,7 @@ export const componentTabs: ObjType = {
   receiptData: "预收管理-收款单数据",
   advanceClaimApply: "预收管理-垫款认领申请",
   advanceClaimReview: "预收管理-垫款认领审核",
-  receiptDataDetail: "预收管理-收款单数据详情",
+  receiptDataDetail: "预收管理-收款单数据-垫款认领申请详情",
   advanceClaimApplyDetail: "预收管理-垫款认领申请详情",
   advanceClaimReviewDetail: "预收管理-垫款认领审核详情",
   receivableData: "应收管理-应收数据",

@@ -1,5 +1,5 @@
 // 只有上传成功的文件,如果想要上传中和上传失败的在上传中和上传失败时再调用这个方法
-export const getFiles = ({ list, onChange, isForm, formFileType }: Record<string, any>) => {
+export const getFiles = ({ list, onChange, isForm, fileType }: Record<string, any>) => {
     const newFiles: any[] = [];
     const successFiles: any[] = [];
     const activeFiles: any[] = [];
@@ -23,5 +23,5 @@ export const getFiles = ({ list, onChange, isForm, formFileType }: Record<string
         activeFiles,
         exceptionFiles,
     };
-    onChange?.(isForm ? files[formFileType] : files);
+    onChange?.(isForm ? files[fileType] : files);
 }

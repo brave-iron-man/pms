@@ -130,7 +130,6 @@ const Index = ({
                 text="提交"
                 type="cancel"
                 icon="icon-submitc"
-                isVerify={false}
                 title="确定要把单据提交到下一个页面"
                 buttonStyle={{ marginRight: 0 }}
                 disabled={type !== 'data' && activeKey === '0'}

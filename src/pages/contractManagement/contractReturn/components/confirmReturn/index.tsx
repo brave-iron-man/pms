@@ -34,20 +34,14 @@ const Index = ({ selectedRowKeys, list }: Props) => {
             const { status, msg } = await request.post(apiMap.contractConfirmReturn, { ids: selectedRowKeys, ...data });
             if (status.value === 200) {
                 message.success('返还成功！');
-                handleCancel();
+                setOpen(false);
                 list();
             } else {
                 message.error(msg);
             }
-            handleCancel();
         });
     };
 
-    // 取消
-    const handleCancel = () => {
-        setOpen(false);
-        form.resetFields();
-    };
     return (
         <Fragment>
             <BaseButton type="cancel" onClick={showModal} icon="icon-confirm_return" style={{ marginRight: 16 }}>
@@ -59,9 +53,9 @@ const Index = ({ selectedRowKeys, list }: Props) => {
                 width={500}
                 open={open}
                 onOk={handleOk}
-                onCancel={handleCancel}
+                onCancel={() => setOpen(false)}
             >
-                <Form form={form} layout="vertical">
+                <Form form={form} layout="vertical" clearOnDestroy={true}>
                     <Form.Item
                         label="返还签收人"
                         name="return_confirm_username"

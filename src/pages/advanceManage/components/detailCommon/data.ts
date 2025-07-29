@@ -1,52 +1,60 @@
-import { values } from "mobx";
-
+import { decimalNumRe } from '@/utils/regular';
 export const formItems = [
     {
         type: 'input',
         label: '申请单号',
-        name: 'apply_code',
+        name: 'flow_no',
         componentProps: {
             disabled: true,
+            placeholder: '请输入申请单号',
         }
     },
     {
-        type: 'select',
+        type: 'input',
         label: '所属销售',
-        name: 'sales_name',
-        rules: [{ required: true, message: '请选择所属销售' }]
+        name: 'sale_man',
+        rules: [{ required: true, message: '请选择所属销售' }],
+        componentProps: {
+            placeholder: '请选择所属销售',
+        }
     },
     {
+        // TODO：待定
         type: 'input',
         label: '用户部门',
-        name: 'part',
+        name: 'department',
         componentProps: {
             disabled: true,
+            placeholder: '请选择用户部门',
         }
     },
     {
         type: 'inputSearch',
         label: '收款单号',
-        name: 'receipt_code',
+        name: 'receipt_no',
         rules: [{ required: true, message: '请选择收款单号' }],
         componentProps: {
             readOnly: true,
-            enterButton: '添加'
+            enterButton: '添加',
+            placeholder: '请选择收款单号',
         }
     },
     {
         type: 'input',
         label: '收款单位',
-        name: 'receipt_company',
+        name: 'part_b_company',
         componentProps: {
             disabled: true,
+            placeholder: '请输入收款单位',
         }
     },
     {
         type: 'input',
         label: '付款单位',
-        name: 'payment_company',
+        name: 'name_cn',
         componentProps: {
             disabled: true,
+            placeholder: '请输入付款单位',
         }
     },
     {
@@ -55,6 +63,7 @@ export const formItems = [
         name: 'payment_date',
         componentProps: {
             disabled: true,
+            placeholder: '请选择付款日期',
         }
     },
     {
@@ -63,23 +72,27 @@ export const formItems = [
         name: 'receipt_amount',
         componentProps: {
             disabled: true,
+            placeholder: '请输入收款金额',
         }
     },
     {
         type: 'input',
         label: '未核销金额',
-        name: 'unwritten_amount',
+        name: 'un_verification_amount',
         componentProps: {
             disabled: true,
+            placeholder: '请输入未核销金额',
         }
     },
     {
+        // TODO：待定
         type: 'textarea',
         label: '收款单备注',
-        name: 'receipt_remark',
+        name: 'remark',
         span: 24,
         componentProps: {
             disabled: true,
+            placeholder: '请输入收款单备注',
         }
     },
     {
@@ -89,93 +102,114 @@ export const formItems = [
         rules: [{ required: true, message: '请选择合同编号' }],
         componentProps: {
             readOnly: true,
-            enterButton: '添加'
+            enterButton: '添加',
+            placeholder: '请选择合同编号',
         }
     },
     {
         type: 'input',
         label: '客户单位',
-        name: 'customer_unit',
+        name: 'customer_name',
         componentProps: {
             disabled: true,
+            placeholder: '请输入客户单位',
         }
     },
     {
         type: 'input',
         label: '客户姓名',
-        name: 'customer_name',
+        name: 'contact',
         componentProps: {
             disabled: true,
+            placeholder: '请输入客户姓名',
         }
     },
-    {
-        type: 'input',
-        label: '乙方单位',
-        name: 'party_b_unit',
-        componentProps: {
-            disabled: true,
-        }
-    },
-    {
-        type: 'input',
-        label: '乙方联系人',
-        name: 'party_b_contact',
-        componentProps: {
-            disabled: true,
-        }
-    },
-    {
-        type: 'input',
-        label: '用户部门',
-        name: 'user_department',
-        componentProps: {
-            disabled: true,
-        }
-    },
+    // {
+    //     type: 'input',
+    //     label: '乙方单位',
+    //     name: 'part_b_company',
+    //     componentProps: {
+    //         disabled: true,
+    //         placeholder: '请输入乙方单位',
+    //     }
+    // },
+    // {
+    //     // TODO：待定
+    //     type: 'input',
+    //     label: '乙方联系人',
+    //     name: 'sale_man',
+    //     componentProps: {
+    //         disabled: true,
+    //         placeholder: '请输入乙方联系人',
+    //     }
+    // },
+    // // TODO：待定
+    // {
+    //     type: 'input',
+    //     label: '用户部门',
+    //     name: 'department',
+    //     componentProps: {
+    //         disabled: true,
+    //         placeholder: '请输入用户部门',
+    //     }
+    // },
     {
         type: 'inputSearch',
         label: '发票号',
-        name: 'invoice_number',
+        name: 'invoice_no',
         rules: [{ required: true, message: '请选择发票号' }],
         componentProps: {
             readOnly: true,
-            enterButton: '添加'
+            enterButton: '添加',
+            placeholder: '请选择发票号',
         }
     },
     {
         type: 'inputSearch',
         label: '开题单号',
-        name: 'opening_number',
+        name: 'task_code',
         rules: [{ required: true, message: '请选择开题单号' }],
         componentProps: {
             readOnly: true,
-            enterButton: '添加'
+            enterButton: '添加',
+            placeholder: '请选择开题单号',
         }
     },
     {
         type: 'inputNumber',
         label: '垫款金额',
-        name: 'pad_amount',
-        rules: [{ required: true, message: '请输入垫款金额' }],
+        name: 'make_advances_amount',
+        rules: [{
+            required: true, validator: (rule: any, value: number) => {
+                if (!value && value !== 0) {
+                    return Promise.reject('请输入垫款金额');
+                } else if (value < 0) {
+                    return Promise.reject('垫款金额不能小于0');
+                } else if (!decimalNumRe.test(value.toString())) {
+                    return Promise.reject('垫款金额必须为数字');
+                }
+                return Promise.resolve();
+            }
+        }],
         componentProps: {
             min: 0,
             step: 0.01,
+            placeholder: '请输入垫款金额',
         }
     },
     {
         type: 'textarea',
         label: '申请原因',
-        name: 'apply_reason',
+        name: 'reason',
         span: 24,
+        componentProps: {
+            placeholder: '请输入申请原因',
+        }
     },
-    // {
-    //     type: 'upload',
-    //     label: '付款凭证',
-    //     name: 'payment_proof',
-    //     valuePropName: 'items',
-    //     rules: [{ required: true, message: '请上传付款凭证' }],
-    // },
 ];
+
+export const headerStyle: ObjType = { position: 'sticky', top: 0, zIndex: 1, marginBottom: 24, boxShadow: '0 24px 0px #f5f5f5' };
+
 
 
 

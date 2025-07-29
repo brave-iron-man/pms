@@ -46,10 +46,11 @@ const Index = () => {
             data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
+        const columnsData = activeKey === '1' ? invocationColumns : activeKey === '2' ? disabledColumns : columns;
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
-                columns.forEach((subItem: ObjType) => {
+                columnsData.forEach((subItem: ObjType) => {
                     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                 });
                 arr.push(obj);
