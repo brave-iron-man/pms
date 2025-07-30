@@ -15,6 +15,7 @@ enum ContentType {
   xml = "text/xml",
 }
 
+console.log(import.meta.env.VITE_API_BASE_URL);
 
 const defaultConfig = {
   timeout: 100000,
