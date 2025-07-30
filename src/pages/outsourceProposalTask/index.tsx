@@ -7,7 +7,7 @@ import request, { apiMap } from "@/server";
 const TAB_DATAMAP: ObjType = {
   projectOrder: {
     icon: "icon-contract_data",
-    label: "项目订单",
+    label: "分析异常审核",
     color: "#2BBA25",
     task_name: "writeOffLedger",
   },
@@ -16,18 +16,6 @@ const TAB_DATAMAP: ObjType = {
     label: "项目开题",
     color: "#FF762E",
     task_name: "reverseWriteOffApply",
-  },
-  proposalAgency: {
-    icon: "icon-collection_list",
-    label: "开题代办",
-    color: "#C578F6",
-    task_name: "reverseWriteOffReview",
-  },
-  proposalSummary: {
-    icon: "icon-collection_list",
-    label: "开题汇总",
-    color: "#C578F6",
-    task_name: "reverseWriteOffReview",
   },
 };
 
@@ -38,7 +26,7 @@ const Index = () => {
   const items: TabsProps["items"] = [
     {
       key: "a",
-      label: "开题任务",
+      label: "委外开题任务",
       children: <EntryTabsNum listData={list} />,
     },
   ];
