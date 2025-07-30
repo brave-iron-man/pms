@@ -1,4 +1,4 @@
-import React, { Component, Fragment } from 'react';
+import React, { useRef, Fragment } from 'react';
 import { Form, Row, Col, Input, Select, InputNumber } from 'antd';
 import Collapse from '@/components/collapse';
 import HeaderDetail from '@/components/headerDetail';
@@ -14,6 +14,8 @@ const typeMap: ObjType = {
 };
 const Index = () => {
     const [form] = Form.useForm();
+    const subProjectRef = useRef<ObjType>(null);
+
     return (
         <div className="detail-container">
             <HeaderDetail title="开题单详情" containerStyle={headerStyle}>
@@ -60,7 +62,7 @@ const Index = () => {
                                             );
                                         })}
                                     </Row>
-                                    <SubProjectTable />
+                                    <SubProjectTable ref={subProjectRef} />
                                 </Fragment>
                             ),
                         },

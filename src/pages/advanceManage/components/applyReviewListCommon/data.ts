@@ -384,8 +384,8 @@ export const fieldsMap: Record<string, string> = {
 };
 
 export const operateType: Record<string, number> = {
-    apply: 1901,
-    review: 1902
+    apply: 1050,
+    review: 1051
 };
 
 // 申请单号颜色

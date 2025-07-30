@@ -1,10 +1,10 @@
-import React, { useState, Fragment, useRef } from 'react';
+import React, { useState, Fragment, useRef, forwardRef, useImperativeHandle } from 'react';
 import { message, Table } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import AddSubProjectTable from './../addSubProjectTable';
 import styles from './index.module.scss';
 import { columns } from './data';
-const Index = () => {
+const Index = (props: ObjType, ref: any) => {
     const addRef = useRef<any>(null);
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState<boolean>(false);
@@ -18,6 +18,10 @@ const Index = () => {
     });
     const [requestParams, setRequestParams] = useState<ObjType>({});
 
+    useImperativeHandle(ref, () => ({
+        data: dataSource,
+    }));
+
     // 删除
     const deleteChange = () => {
         if (!selectedRows.length) {
@@ -25,8 +29,8 @@ const Index = () => {
             return;
         }
         const data = dataSource.filter((item: ObjType) => !selectedRowKeys.includes(item.id));
-        // const
-        // setDataSource(data);
+        setDataSource(data);
+        addRef.current.setData([...selectedRows, ...addRef.current.data]);
     };
     // 复选框事件
     const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
@@ -46,8 +50,9 @@ const Index = () => {
                 </BaseButton>
             </div>
             <Table
+                loading={loading}
                 columns={columns}
-                dataSource={[]}
+                dataSource={dataSource}
                 pagination={false}
                 scroll={{ x: 1500, y: 600 }}
                 rowSelection={{
@@ -55,8 +60,14 @@ const Index = () => {
                     onChange: onSelectChange,
                 }}
             />
-            <AddSubProjectTable ref={addRef} open={open} setOpen={setOpen} />
+            <AddSubProjectTable
+                ref={addRef}
+                open={open}
+                setOpen={setOpen}
+                listData={dataSource}
+                setListData={setDataSource}
+            />
         </Fragment>
     );
 };
-export default Index;
+export default forwardRef(Index);
