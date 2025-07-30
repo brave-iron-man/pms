@@ -46,9 +46,12 @@ export const componentTabs: ObjType = {
   badDebtApplyDetail: "应收管理-坏账申请详情",
   badDebtReview: "应收管理-坏账审核",
   badDebtReviewDetail: "应收管理-坏账审核详情",
+  projectProposalDetail: "项目管理-项目开题详情",
 };
 
 export const componentSet: ObjType = import.meta.glob([
+  "@/pages/proposalManage/*/index.tsx",
+  "@/pages/outsourceManage/*/index.tsx",
   "@/pages/receivableManage/*/index.tsx",
   "@/pages/advanceManage/*/index.tsx",
   "@/pages/contractManagement/*/index.tsx",
