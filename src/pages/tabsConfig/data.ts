@@ -51,9 +51,12 @@ export const componentTabs: ObjType = {
   proposalAgency: "开题任务- 开题代办",
   proposalSummary: "开题任务-开题汇总",
   outSourceOrderReview: "委外订单-委外订单审核",
+  projectProposalDetail: "项目管理-项目开题详情",
 };
 
 export const componentSet: ObjType = import.meta.glob([
+  "@/pages/proposalManage/*/index.tsx",
+  "@/pages/outsourceManage/*/index.tsx",
   "@/pages/receivableManage/*/index.tsx",
   "@/pages/advanceManage/*/index.tsx",
   "@/pages/contractManagement/*/index.tsx",

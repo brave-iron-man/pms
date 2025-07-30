@@ -42,7 +42,6 @@ const Index = () => {
       children: <EntryTabsNum listData={list} />,
     },
   ];
-
   const tabChange = (key: string) => {
     setActiveKey(key);
   };
