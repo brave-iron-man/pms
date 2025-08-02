@@ -133,4 +133,12 @@ export const apiMap: ApisMap = {
   getAdvanceApplyCheck: "/pms/advances/check", // 预收管理-审核垫款认领申请单
   getAdvanceApplyBack: "/pms/increment/back", // 预收管理-退回垫款认领申请单
   getAdvanceApplyDetail: "/pms/advances/detail/", // /pms/advances/detail/{id} 预收管理-获取保存的垫款认领申请单
+  // ===========================开题任务=============================
+  getOrderList: "/pms/proposal/getOrderList", // 项目订单-数据列查询
+  copyOrderTask: "/pms/proposal/copyOrderTask", // 项目订单-复制开题任务
+  delOrderTask: "/pms/proposal/delOrderTask", // 项目订单-删除开题任务
+  acceptOrderTask: "/pms/proposal/acceptOrderTask", // 项目订单-接收开题任务
+  excelOrderList: "/pms/proposal/excelOrderList", // 项目订单-导出
+  // 开题任务-开题代办
+  getProposalList: "/pms/proposal/getProposalList", // 项目开题-获取列表
 };

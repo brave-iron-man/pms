@@ -20,78 +20,48 @@ const Index = () => {
     size: 100,
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
-    p_cancelverification: {},
+    o_proposaltask: {
+      data_status: {
+        value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+    pl_operaterecord: {
+      operate_type: {
+        value: 1103,
+        is_null: -1,
+        is_precision: 1,
+      },
+      tab_status: {
+        value: 110,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
   });
 
   const getSubmitList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "-1",
-        "2": "1",
-      };
-
-      const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.getProposalList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
+      console.log(data);
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
-          if (activeKey === "1") {
-            return {
-              id: item.p_cancelverification.id,
-              application_code: item.p_cancelverification.application_code,
-              sale_name: item.p_cancelverification.sale_name,
-              dept_name: item.p_cancelverification.dept_name,
-              contract_code: item.m_contract.contract_code,
-              customer_unit: item.m_customer.name_cn,
-              project_group: item.m_group.name_cn,
-              name_cn: item.m_contact.name_cn,
-              invoice_no: item.m_invoice.invoice_no,
-              cancel_amount: item.p_cancelverification.cancel_amount,
-              is_redo: item.p_cancelverification.is_redo,
-              redo_contract_code: item.contract2.contract_code,
-              redo_customer_name: item.customer2.name_cn,
-              redo_customer_group: item.group2.name_cn,
-              redo_invoice_no: item.invoice2.invoice_no,
-              redo_amount: item.p_cancelverification.redo_amount,
-              reason: item.p_cancelverification.reason,
-              operate_user_name: item.pl_operaterecord.operate_user_name,
-              remark: item.p_cancelverification.remark,
-              operate_time: item.pl_operaterecord.operate_time,
-            };
-          } else {
-            return {
-              id: item.p_cancelverification.id,
-              application_code: item.p_cancelverification.application_code,
-              sale_name: item.p_cancelverification.sale_name,
-              dept_name: item.p_cancelverification.dept_name,
-              cancel_contract_code:
-                item.p_cancelverification.cancel_contract_code,
-              cancel_customer_name:
-                item.p_cancelverification.cancel_customer_name,
-              cancel_group_name: item.p_cancelverification.cancel_group_name,
-              cancel_contact_name:
-                item.p_cancelverification.cancel_contact_name,
-              cancel_invoice_no: item.p_cancelverification.cancel_invoice_no,
-              cancel_amount: item.p_cancelverification.cancel_amount,
-              is_redo: item.p_cancelverification.is_redo,
-              redo_contract_code: item.p_cancelverification.redo_contract_code,
-              redo_customer_name: item.p_cancelverification.redo_customer_name,
-              redo_group_name: item.p_cancelverification.redo_group_name,
-              redo_contact_name: item.p_cancelverification.redo_contact_name,
-              redo_invoice_no: item.p_cancelverification.redo_invoice_no,
-              redo_amount: item.p_cancelverification.redo_amount,
-              reason: item.p_cancelverification.reason,
-              operate_user_name: item.pl_operaterecord.operate_user_name,
-              remark: item.p_cancelverification.remark,
-              operate_time: item.pl_operaterecord.operate_time,
-            };
-          }
+          return {
+            ...item.o_proposaltask,
+            name_cn: item.m_contract.name_cn,
+            product_name: item.m_project.name_cn,
+            pms_proj_type: item.m_project.pms_proj_type,
+            productline_name: item.m_productline.name_cn,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+            operate_remark: item.pl_operaterecord.operate_remark,
+            operate_time: item.pl_operaterecord.operate_time,
+          };
         });
         setDataSource(dataArr);
         setListData(data);
@@ -102,12 +72,38 @@ const Index = () => {
   }, [activeKey, pagesObj, requestParams]);
 
   const tabChange = useCallback((key: string) => {
+    const TABVALUE_MAP: Record<string, number> = {
+      "1": 110,
+      "2": 111,
+      "3": 112,
+    };
     setActiveKey(key);
     setRequestParams({});
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
       size: 100,
+    });
+    setRequestParams({
+      o_proposaltask: {
+        data_status: {
+          value: 0,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+      pl_operaterecord: {
+        operate_type: {
+          value: 1103,
+          is_null: -1,
+          is_precision: 1,
+        },
+        tab_status: {
+          value: TABVALUE_MAP[key],
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
     });
   }, []);
 
@@ -139,13 +135,21 @@ const Index = () => {
             }}
             setPagesObj={setPagesObj}
           >
-            <BaseButton
-              type="primary"
-              icon={"icon-counter_write_off_apply_for"}
-              style={{ marginRight: "10px" }}
-            >
-              提交
-            </BaseButton>
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"提交"}
+              buttonIcon={"icon-statement_submit"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"提交操作"}
+              modalText={"确定要把单据提交到下一个页面吗？"}
+              requestUrl={apiMap.submitFromList}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getSubmitList}
+              selectedKeys={selectedRowKeys}
+              operateText={"提交"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
             <BaseModalButton
               buttonType={"cancel"}
               buttonName={"终止并结算"}

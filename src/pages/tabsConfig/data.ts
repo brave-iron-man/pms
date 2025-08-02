@@ -51,6 +51,11 @@ export const componentTabs: ObjType = {
   proposalAgency: "开题任务- 开题代办",
   proposalSummary: "开题任务-开题汇总",
   outSourceOrderReview: "委外订单-委外订单审核",
+  outSourceQualityReview: "委外订单-委外订单质检审核",
+  outsourceProjectProposal: "委外开题任务-委外项目开题",
+  outsourceProposalSummary: "委外开题任务-委外开题汇总",
+  outsourceDataReturn: "委外数据-委外数据返回",
+  outsourceDataReview: "委外数据-委外数据审核",
   projectProposalDetail: "项目管理-项目开题详情",
 };
 

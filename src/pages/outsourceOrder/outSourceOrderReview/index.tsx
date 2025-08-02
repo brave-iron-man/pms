@@ -111,7 +111,7 @@ const Index = () => {
           >
             <BaseModalButton
               buttonType={"primary"}
-              buttonName={"复制订单"}
+              buttonName={"审核"}
               buttonIcon={"icon-approve"}
               modalTitleIcon={"icon-statement_submit"}
               modalTitle={"审核操作"}
@@ -123,22 +123,6 @@ const Index = () => {
               refreshList={getReviewList}
               selectedKeys={selectedRowKeys}
               operateText={"审核"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"接收"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: -1 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
               resetKeys={() => setSelectedRowKeys([])}
             />
 
@@ -158,7 +142,72 @@ const Index = () => {
               operateText={"删除"}
               resetKeys={() => setSelectedRowKeys([])}
             />
+
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"转自产"}
+              buttonIcon={"icon-del1"}
+              modalTitleIcon={"icon-del1"}
+              modalTitle={"转自产操作"}
+              modalText={"确定要删除此单据吗？"}
+              requestUrl={apiMap.writeOffReview}
+              is_remark={true}
+              inputField={"remark"}
+              otherParams={{ tab_status: -1 }}
+              refreshList={getReviewList}
+              selectedKeys={selectedRowKeys}
+              operateText={"删除"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
           </Table>
+        ),
+      },
+      {
+        key: "2",
+        label: "已审核",
+        children: (
+          <Table
+            style={{ marginTop: "20px" }}
+            columns={columns}
+            loading={loading}
+            listData={listData}
+            pageSize={pagesObj}
+            onRefresh={getReviewList}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
+            paginationPosition={"bottom"}
+            dataSource={dataSource}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+            rowSelection={{
+              selectedRowKeys: selectedRowKeys,
+              onChange: onSelectChange,
+            }}
+            setPagesObj={setPagesObj}
+          />
+        ),
+      },
+      {
+        key: "3",
+        label: "已删除",
+        children: (
+          <Table
+            style={{ marginTop: "20px" }}
+            columns={columns}
+            loading={loading}
+            listData={listData}
+            pageSize={pagesObj}
+            onRefresh={getReviewList}
+            requestParams={requestParams}
+            setRequestParams={setRequestParams}
+            paginationPosition={"bottom"}
+            dataSource={dataSource}
+            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+            rowSelection={{
+              selectedRowKeys: selectedRowKeys,
+              onChange: onSelectChange,
+            }}
+            setPagesObj={setPagesObj}
+          />
         ),
       },
     ];

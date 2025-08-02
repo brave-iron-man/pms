@@ -15,7 +15,7 @@ const TAB_DATAMAP: ObjType = {
     icon: "icon-contract_return",
     label: "委外订单质检审核",
     color: "#FF762E",
-    task_name: "reverseWriteOffApply",
+    task_name: "outSourceQualityReview",
   },
 };
 

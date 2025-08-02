@@ -152,13 +152,13 @@ const Index = () => {
               buttonIcon={"icon-statement_submit"}
               modalTitleIcon={"icon-statement_submit"}
               modalTitle={"提交操作"}
-              modalText={"确定要把单据提交到下一个页面吗？"}
+              modalText={"确定对单据进行终止并结算吗？"}
               requestUrl={apiMap.submitFromList}
               is_remark={true}
               inputField={"remark"}
               refreshList={getSubmitList}
               selectedKeys={selectedRowKeys}
-              operateText={"提交"}
+              operateText={"终止结算"}
               resetKeys={() => setSelectedRowKeys([])}
             />
             <BaseModalButton
@@ -188,14 +188,14 @@ const Index = () => {
               buttonName={"退回"}
               buttonIcon={"icon-del1"}
               modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
+              modalTitle={"退回操作"}
+              modalText={"确定要把订单退回到项目订单页面吗？"}
               requestUrl={apiMap.writeOffApplyDelete}
               is_remark={true}
               inputField={"remark"}
               refreshList={getSubmitList}
               selectedKeys={selectedRowKeys}
-              operateText={"删除"}
+              operateText={"退回"}
               resetKeys={() => setSelectedRowKeys([])}
             />
           </Table>
