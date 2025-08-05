@@ -142,7 +142,7 @@ const Index = () => {
             is_precision: 1,
           },
           operate_type: {
-            value: 1210,
+            value: 1031,
             is_null: -1,
             is_precision: 1,
           },

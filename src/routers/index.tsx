@@ -11,8 +11,12 @@ const CreditManage = lazy(() => import("@/pages/creditManage"));
 const WriteOffManage = lazy(() => import("@/pages/writeOffManage"));
 const AdvanceManage = lazy(() => import("@/pages/advanceManage"));
 const ReceivableManage = lazy(() => import("@/pages/receivableManage"));
-const ProposalManage = lazy(() => import("@/pages/proposalManage"));
-const OutsourceManage = lazy(() => import("@/pages/outsourceManage"));
+const ProposalTask = lazy(() => import("@/pages/proposalTask"));
+const OutsourceOrder = lazy(() => import("@/pages/outsourceOrder"));
+const OutsourceProposalTask = lazy(
+  () => import("@/pages/outsourceProposalTask")
+);
+const OutsourceData = lazy(() => import("@/pages/outsourceData"));
 
 export const routers: IRouterModule[] = [
   {
@@ -77,13 +81,25 @@ export const routers: IRouterModule[] = [
             key: "openingTask",
             path: "openingTask",
             label: "开题任务",
-            element: <ProposalManage />,
+            element: <ProposalTask />,
           },
           {
-            key: "outsourceManage",
-            path: "outsourceManage",
-            label: "委外管理",
-            element: <OutsourceManage />,
+            key: "outsourceOrder",
+            path: "outsourceOrder",
+            label: "委外订单",
+            element: <OutsourceOrder />,
+          },
+          {
+            key: "outsourceProposalTask",
+            path: "outsourceProposalTask",
+            label: "委外开题任务",
+            element: <OutsourceProposalTask />,
+          },
+          {
+            key: "outsourceData",
+            path: "outsourceData",
+            label: "委外数据",
+            element: <OutsourceData />,
           },
         ],
       },

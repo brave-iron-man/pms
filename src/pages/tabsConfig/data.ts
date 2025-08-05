@@ -46,6 +46,11 @@ export const componentTabs: ObjType = {
   badDebtApplyDetail: "应收管理-坏账申请详情",
   badDebtReview: "应收管理-坏账审核",
   badDebtReviewDetail: "应收管理-坏账审核详情",
+  projectOrder: "开题任务-项目订单",
+  projectProposal: "开题任务-项目开题",
+  proposalAgency: "开题任务- 开题代办",
+  proposalSummary: "开题任务-开题汇总",
+  outSourceOrderReview: "委外订单-委外订单审核",
   projectProposalDetail: "项目管理-项目开题详情",
 };
 
@@ -59,5 +64,10 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/addedValueManage/*/index.tsx",
   "@/pages/creditManage/*/index.tsx",
   "@/pages/writeOffManage/*/index.tsx",
+  "@/pages/outsourceData/*/index.tsx",
+  "@/pages/outsourceProposalTask/*/index.tsx",
+  "@/pages/outsourceOrder/*/index.tsx",
+  "@/pages/proposalManage/*/index.tsx",
+  "@/pages/proposalTask/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);
