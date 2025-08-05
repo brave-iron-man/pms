@@ -1,5 +1,5 @@
 
-export const headerStyle: ObjType = { position: 'sticky', top: 0, zIndex: 1, boxShadow: '0 24px 0px #f5f5f5' };
+export const headerStyle: ObjType = { position: 'sticky', top: 0, zIndex: 9, boxShadow: '0 24px 0px #f5f5f5' };
 export const collapseStyle = { marginBottom: 24 };
 
 export const contractData: ObjType[] = [
@@ -147,3 +147,5 @@ export const subProjectData: ObjType[] = [
         }
     },
 ];
+
+export const taskTimeState = [0, 1, 2, 3];

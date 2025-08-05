@@ -1,29 +1,49 @@
-import React, { useRef, Fragment } from 'react';
-import { Form, Row, Col, Input, Select, InputNumber } from 'antd';
+import React, { Fragment, useEffect } from 'react';
+import { observer } from 'mobx-react-lite';
+import { Form, Row, Col, Input } from 'antd';
+import dayjs from 'dayjs';
 import Collapse from '@/components/collapse';
 import HeaderDetail from '@/components/headerDetail';
 import Button from './button';
 import SubProjectTable from './subProjectTable';
+import ProposalInfo from './proposalInfo';
+import AnalysisInfo from './analysisInfo';
+import SampleList from './sampleList';
 import { headerStyle, contractData, subProjectData, collapseStyle } from './data';
 
-const typeMap: ObjType = {
-    input: Input,
-    select: Select,
-    inputNumber: InputNumber,
-    textarea: Input.TextArea,
-};
-const Index = () => {
+interface Props {
+    disabled: boolean; // true-禁用、false-正常
+    type: string; //
+    subType?: string; //
+    state: number; // 0-高通量、1-蛋白代谢、2-基因工程、3-仅测序、4-仅分析、5-仅收费、6-重结算
+}
+const Index = ({ disabled = false, type, state = 1 }: Props) => {
     const [form] = Form.useForm();
-    const subProjectRef = useRef<ObjType>(null);
+
+    useEffect(() => {
+        if (!disabled) {
+            const now = dayjs();
+            if (state === 4) {
+                form.setFieldValue('analysis_start_time', now);
+                form.setFieldValue('task_time', now.format('YYYY-MM-DD HH:mm:ss'));
+            } else {
+                form.setFieldValue('task_time', now);
+                if (state === 5) {
+                    form.setFieldValue('project_cycle', '0');
+                    form.setFieldValue('deadline', now.format('YYYY-MM-DD HH:mm:ss'));
+                }
+            }
+        }
+    }, []);
 
     return (
         <div className="detail-container">
             <HeaderDetail title="开题单详情" containerStyle={headerStyle}>
-                <Button />
+                <Button state={state} />
             </HeaderDetail>
             <Form form={form} layout="vertical" wrapperCol={{ span: 23 }}>
                 <Collapse
-                    defaultActiveKey={['1', '2']}
+                    defaultActiveKey={['1', '2', '3', '4', '5']}
                     items={[
                         {
                             key: '1',
@@ -62,14 +82,36 @@ const Index = () => {
                                             );
                                         })}
                                     </Row>
-                                    <SubProjectTable ref={subProjectRef} />
+                                    <SubProjectTable disabled={disabled} form={form} />
                                 </Fragment>
                             ),
                         },
+                        {
+                            key: '3',
+                            label: '开题信息',
+                            style: collapseStyle,
+                            children: <ProposalInfo form={form} disabled={disabled} state={state} />,
+                        },
+                        ...(state === 5 || state === 6
+                            ? []
+                            : [
+                                  {
+                                      key: '4',
+                                      label: '分析信息',
+                                      style: collapseStyle,
+                                      children: <AnalysisInfo form={form} disabled={disabled} state={state} />,
+                                  },
+                                  {
+                                      key: '5',
+                                      label: '样本信息',
+                                      style: collapseStyle,
+                                      children: <SampleList disabled={disabled} state={state} />,
+                                  },
+                              ]),
                     ]}
                 />
             </Form>
         </div>
     );
 };
-export default Index;
+export default observer(Index);

@@ -59,7 +59,7 @@ const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
                 type="success"
                 text="无需返还"
                 title="确定合同无需返还"
-                icon="icon-no_return"
+                icon="icon-no_return-copy"
                 titleIcon="icon-green_no_return"
                 selectedRowKeys={selectedRowKeys}
                 list={contractNotReturn}

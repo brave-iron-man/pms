@@ -1,12 +1,18 @@
-import React, { useState, Fragment, useRef, forwardRef, useImperativeHandle } from 'react';
+import React, { useState, Fragment } from 'react';
 import { message, Table } from 'antd';
-import { BaseButton } from '@/uiComponents';
-import AddSubProjectTable from './../addSubProjectTable';
+import { BaseButton, BaseModal } from '@/uiComponents';
+import { EditableCell, EditableRowHook } from './../editableModule';
 import styles from './index.module.scss';
-import { columns } from './data';
-const Index = (props: ObjType, ref: any) => {
-    const addRef = useRef<any>(null);
-    const [open, setOpen] = useState(false);
+import { columns, addColumns, editFields } from './data';
+
+interface AddSubProjectTableProps {
+    open: boolean;
+    setOpen: (open: boolean) => void;
+    subProjectData: ObjType[];
+    setSubProjectData: (data: ObjType[]) => void;
+}
+
+const AddSubProjectTable = ({ open, setOpen, subProjectData, setSubProjectData }: AddSubProjectTableProps) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
@@ -18,20 +24,116 @@ const Index = (props: ObjType, ref: any) => {
     });
     const [requestParams, setRequestParams] = useState<ObjType>({});
 
-    useImperativeHandle(ref, () => ({
-        data: dataSource,
-    }));
+    // 复选框事件
+    const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
+        setSelectedRowKeys(selectedRowKeys);
+        setSelectedRows(selectedRows);
+    };
+
+    const handleOk = () => {
+        if (!selectedRowKeys.length) {
+            message.warning('请选择要操作的数据！');
+            return;
+        } else {
+            const arr = subProjectData.map((item) => selectedRowKeys.includes(item.id));
+            if (arr.length) {
+                message.warning(`子项目${arr.map((item: any) => item.id).join('、')}已存在，不能重复添加`);
+                return;
+            }
+        }
+        const arr = dataSource.filter((item: ObjType) => !selectedRowKeys.includes(item.id));
+        setOpen(false);
+        setDataSource(arr);
+        setSubProjectData([...selectedRows, ...subProjectData]);
+    };
+
+    return (
+        <BaseModal title="子项目列表" width={1000} open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
+            <Table
+                columns={addColumns}
+                dataSource={dataSource}
+                pagination={false}
+                rowSelection={{
+                    selectedRowKeys: selectedRowKeys,
+                    onChange: onSelectChange,
+                }}
+            />
+        </BaseModal>
+    );
+};
+
+const Index = ({ disabled, form }: ObjType, ref: any) => {
+    const [open, setOpen] = useState(false);
+    const [loading, setLoading] = useState<boolean>(false);
+    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+    const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
+    const [dataSource, setDataSource] = useState<any>([
+        {
+            contract_code: '',
+            sub_project_code: '',
+            sub_project_amount: 0,
+            proposed_amount: 0,
+            open_proposal_amount: 0,
+            credit_amount: 0,
+            actual_proposal_amount: 0,
+            proposal_amount: 0,
+            increment_amount: 0,
+        },
+    ]);
+    const [listData, setListData] = useState<TableListType>();
+    const [pagesObj, setPagesObj] = useState<any>({
+        page: 1,
+        size: 100,
+    });
+    const [requestParams, setRequestParams] = useState<ObjType>({});
+
+    const handleSave = (row: ObjType) => {
+        console.log(row);
+        const keys = Object.keys(row);
+        dataSource.forEach((item: ObjType, index: number) => {
+            editFields.forEach((k) => {
+                const key = k + '_' + index;
+                if (keys.includes(key)) {
+                    item[k] = row[key];
+                }
+            });
+        });
+        setDataSource([...dataSource]);
+    };
+
+    const newColumns = columns.map(({ editable, ...rest }: ObjType) => {
+        if (disabled || !editFields.includes(rest.dataIndex)) {
+            return rest;
+        }
+
+        return {
+            ...rest,
+            editable,
+            onCell: (record: ObjType, rowIndex: number) => {
+                return {
+                    record,
+                    editable,
+                    rowIndex,
+                    alias: rest.dataIndex,
+                    title: rest.title,
+                    rules: rest.rules,
+                    dataIndex: rest.dataIndex + '_' + rowIndex,
+                    handleSave,
+                };
+            },
+        };
+    });
 
     // 删除
     const deleteChange = () => {
-        if (!selectedRows.length) {
+        if (!selectedRowKeys.length) {
             message.warning('请选择要操作的数据！');
             return;
         }
         const data = dataSource.filter((item: ObjType) => !selectedRowKeys.includes(item.id));
         setDataSource(data);
-        addRef.current.setData([...selectedRows, ...addRef.current.data]);
     };
+
     // 复选框事件
     const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
         setSelectedRowKeys(selectedRowKeys);
@@ -42,16 +144,31 @@ const Index = (props: ObjType, ref: any) => {
         <Fragment>
             <div className={styles.title}>合并扣费子项目列表</div>
             <div className={styles.btn}>
-                <BaseButton type="cancel" className={styles.add} onClick={() => setOpen(true)}>
+                <BaseButton
+                    disabled={disabled}
+                    type="primary"
+                    icon="icon-table_addition"
+                    iconType="font"
+                    className={styles.add}
+                    onClick={() => setOpen(true)}
+                >
                     添加
                 </BaseButton>
-                <BaseButton type="danger" onClick={deleteChange}>
+                <BaseButton type="danger" icon="icon-table_del" disabled={disabled} onClick={deleteChange}>
                     删除
                 </BaseButton>
             </div>
             <Table
+                rowKey="contract_code"
                 loading={loading}
-                columns={columns}
+                rowClassName={() => 'editable-row'}
+                components={{
+                    body: {
+                        row: EditableRowHook(form),
+                        cell: EditableCell,
+                    },
+                }}
+                columns={newColumns}
                 dataSource={dataSource}
                 pagination={false}
                 scroll={{ x: 1500, y: 600 }}
@@ -61,13 +178,12 @@ const Index = (props: ObjType, ref: any) => {
                 }}
             />
             <AddSubProjectTable
-                ref={addRef}
                 open={open}
                 setOpen={setOpen}
-                listData={dataSource}
-                setListData={setDataSource}
+                subProjectData={dataSource}
+                setSubProjectData={setDataSource}
             />
         </Fragment>
     );
 };
-export default forwardRef(Index);
+export default Index;
