@@ -6,7 +6,7 @@ export const highThroughputColumns: ObjType[] = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -15,7 +15,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'psn_code',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -24,7 +24,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -33,43 +33,47 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'sample_source',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '质检结果',
         dataIndex: 'qc_result',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '质检完成时间',
         dataIndex: 'qc_finish_time',
         width: 180,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             time: true
         }
     },
     {
+        // TODO：待定
         title: '扩增区域',
         dataIndex: 'amp_area',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '扩增完成时间',
-        dataIndex: 'amp_finish_time',
+        dataIndex: 'amp_time',
         width: 180,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             time: true
         }
     },
@@ -78,16 +82,17 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'lib_name',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '片段长度',
         dataIndex: 'fragment_length',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true,
             searchTypeValue: 'number'
         }
@@ -97,7 +102,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'seq_type',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -105,9 +110,18 @@ export const highThroughputColumns: ObjType[] = [
         title: '是否风险建库',
         dataIndex: 'is_risk',
         width: 150,
+        render: (text: number) => text === 1 ? '是' : '否',
         props: {
-            tableName: 'm_proposal',
-            singleSearch: true
+            tableName: 'o_proposaldetail',
+            checkboxOptions: [
+                {
+                    label: "是",
+                    value: 1,
+                },
+                {
+                    label: "否",
+                    value: -1,
+                },]
         }
     },
     {
@@ -115,7 +129,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'require_data',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -124,7 +138,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'unit_data',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -133,7 +147,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'barcode',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -142,7 +156,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'board_code',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -151,7 +165,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'board_position',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -160,7 +174,7 @@ export const highThroughputColumns: ObjType[] = [
         dataIndex: 'remark',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -174,7 +188,7 @@ export const proteinMetabolismColumn: ObjType[] = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -183,7 +197,7 @@ export const proteinMetabolismColumn: ObjType[] = [
         dataIndex: 'psn_code',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -192,7 +206,7 @@ export const proteinMetabolismColumn: ObjType[] = [
         dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -201,43 +215,47 @@ export const proteinMetabolismColumn: ObjType[] = [
         dataIndex: 'sample_type',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '质检结果',
         dataIndex: 'qc_result',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '质检完成时间',
         dataIndex: 'qc_finish_time',
         width: 180,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             time: true
         }
     },
     {
+        // TODO：待定
         title: '项目类型',
-        dataIndex: 'project_type',
+        dataIndex: 'lib_name',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：与是否风险建库字段一样
         title: '是否风险上机',
         dataIndex: 'is_risk',
         width: 180,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             time: true
         }
     },
@@ -246,7 +264,7 @@ export const proteinMetabolismColumn: ObjType[] = [
         dataIndex: 'remark',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -260,7 +278,7 @@ export const onlySequencingColumns: ObjType[] = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -269,7 +287,7 @@ export const onlySequencingColumns: ObjType[] = [
         dataIndex: 'psn_code',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -278,25 +296,27 @@ export const onlySequencingColumns: ObjType[] = [
         dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '质检结果',
         dataIndex: 'qc_result',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
     {
+        // TODO：待定
         title: '质检完成时间',
         dataIndex: 'qc_finish_time',
         width: 180,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             time: true
         }
     },
@@ -305,7 +325,7 @@ export const onlySequencingColumns: ObjType[] = [
         dataIndex: 'lib_name',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -314,7 +334,7 @@ export const onlySequencingColumns: ObjType[] = [
         dataIndex: 'seq_type',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -322,9 +342,18 @@ export const onlySequencingColumns: ObjType[] = [
         title: '是否风险建库',
         dataIndex: 'is_risk',
         width: 150,
+        render: (text: number) => text === 1 ? '是' : '否',
         props: {
-            tableName: 'm_proposal',
-            singleSearch: true
+            tableName: 'o_proposaldetail',
+            checkboxOptions: [
+                {
+                    label: "是",
+                    value: 1,
+                },
+                {
+                    label: "否",
+                    value: -1,
+                },]
         }
     },
     {
@@ -332,7 +361,7 @@ export const onlySequencingColumns: ObjType[] = [
         dataIndex: 'require_data',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -341,7 +370,7 @@ export const onlySequencingColumns: ObjType[] = [
         dataIndex: 'unit_data',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -350,7 +379,7 @@ export const onlySequencingColumns: ObjType[] = [
         dataIndex: 'remark',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -364,7 +393,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -373,7 +402,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
         dataIndex: 'psn_code',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -382,7 +411,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
         dataIndex: 'name_cn',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -391,7 +420,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
         dataIndex: 'lib_name',
         width: 120,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },
@@ -400,7 +429,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
         dataIndex: 'remark',
         width: 150,
         props: {
-            tableName: 'm_proposal',
+            tableName: 'o_proposaldetail',
             singleSearch: true
         }
     },

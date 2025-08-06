@@ -134,4 +134,16 @@ export const apiMap: ApisMap = {
   getAdvanceApplyCheck: "/pms/advances/check", // 预收管理-审核垫款认领申请单
   getAdvanceApplyBack: "/pms/increment/back", // 预收管理-退回垫款认领申请单
   getAdvanceApplyDetail: "/pms/advances/detail/", // /pms/advances/detail/{id} 预收管理-获取保存的垫款认领申请单
+
+  genProposalInfo: "/pms/proposal/genProposalInfo", // 开题管理-生成开题单信息
+  getProposalInfo: '/pms/proposal/getProposalInfo', // 开题管理-获取开题单信息
+  getAllSubprojectList: "/pms/proposal/projectPage", // 开题管理-获取所有的子项列表
+  getProposalSampleList: "/pms/proposal/detailPage", // 开题管理-开题单样本信息列表
+  getDeleteProposalSampleList: "/pms/proposal/delDetailPage", // 开题管理-获取已经删除的开题样本信息
+  deleteProposalSample: "/pms/proposal/delDetail", // 开题管理-删除开题样本信息
+  addProposalSample: "/pms/proposal/addDetail", // 开题管理-添加已删除的开题样本
+  importProposalSample: "/pms/proposal/importDetail", // 开题管理-导入开题样本信息
+  mixProposalSample: "/pms/proposal/mixDetail", // 开题管理-混样
+  disMixProposalSample: "/pms/proposal/disMixDetail", // 开题管理-拆样
+  submitProposal: '/pms/proposal/submitProposal', // 开题管理-提交开题单
 };

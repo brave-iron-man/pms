@@ -4,7 +4,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import FilesUpload from '@/components/filesUpload';
 import AnalysisProject from './../analysisProject';
 import { cycleRe } from '@/utils/regular';
-import { taskTimeState } from '@/pages/proposalManage/projectProposalDetail/data';
+import { taskTimeState } from '@/pages/proposalTask/projectProposalDetail/data';
 import { stateMap, groupData, cloudData } from './data';
 
 const typeMap: ObjType = {

@@ -1,9 +1,10 @@
-import React, { useState, Fragment } from 'react';
+import React, { useState, Fragment, useEffect } from 'react';
 import { message, Table } from 'antd';
 import { BaseButton, BaseModal } from '@/uiComponents';
-import { EditableCell, EditableRowHook } from './../editableModule';
-import styles from './index.module.scss';
+import { EditableCell, EditableRowHook } from '../editableModule';
+import request, { apiMap } from '@/server';
 import { columns, addColumns, editFields } from './data';
+import styles from './index.module.scss';
 
 interface AddSubProjectTableProps {
     open: boolean;
@@ -23,6 +24,15 @@ const AddSubProjectTable = ({ open, setOpen, subProjectData, setSubProjectData }
         size: 100,
     });
     const [requestParams, setRequestParams] = useState<ObjType>({});
+
+    // 获取所有子项目列表
+    const getAllSubprojectList = async () => {
+        const { data, status, msg } = await request.post(apiMap.getAllSubprojectList, {});
+        if (status.value === 200) {
+        } else {
+            message.error(msg);
+        }
+    };
 
     // 复选框事件
     const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {

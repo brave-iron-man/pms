@@ -4,11 +4,13 @@ import { Form, Row, Col, Input } from 'antd';
 import dayjs from 'dayjs';
 import Collapse from '@/components/collapse';
 import HeaderDetail from '@/components/headerDetail';
+import ExcelModal from '@/components/baseUniver/excelModal';
 import Button from './button';
-import SubProjectTable from './subProjectTable';
+import SubprojectTable from './subprojectTable';
 import ProposalInfo from './proposalInfo';
 import AnalysisInfo from './analysisInfo';
 import SampleList from './sampleList';
+import request, { apiMap } from '@/server';
 import { headerStyle, contractData, subProjectData, collapseStyle } from './data';
 
 interface Props {
@@ -17,7 +19,7 @@ interface Props {
     subType?: string; //
     state: number; // 0-高通量、1-蛋白代谢、2-基因工程、3-仅测序、4-仅分析、5-仅收费、6-重结算
 }
-const Index = ({ disabled = false, type, state = 1 }: Props) => {
+const Index = ({ disabled = false, type, state = 0 }: Props) => {
     const [form] = Form.useForm();
 
     useEffect(() => {
@@ -36,8 +38,36 @@ const Index = ({ disabled = false, type, state = 1 }: Props) => {
         }
     }, []);
 
+    useEffect(() => {
+        // genProposalInfo();
+    }, []);
+
+    // 生成开题单信息
+    const genProposalInfo = async () => {
+        const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
+            ids: [],
+            project_code: '',
+        });
+        if (status.value === 200) {
+        } else {
+            console.log(msg);
+        }
+    };
+
+    // 获取开题单详情
+    const getProposalInfo = async () => {
+        const { data, status, msg } = await request.post(apiMap.getProposalInfo, {
+            id: '',
+        });
+        if (status.value === 200) {
+        } else {
+            console.log(msg);
+        }
+    };
+
     return (
         <div className="detail-container">
+            <ExcelModal />
             <HeaderDetail title="开题单详情" containerStyle={headerStyle}>
                 <Button state={state} />
             </HeaderDetail>
@@ -82,7 +112,7 @@ const Index = ({ disabled = false, type, state = 1 }: Props) => {
                                             );
                                         })}
                                     </Row>
-                                    <SubProjectTable disabled={disabled} form={form} />
+                                    <SubprojectTable disabled={disabled} form={form} />
                                 </Fragment>
                             ),
                         },

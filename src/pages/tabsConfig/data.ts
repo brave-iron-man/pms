@@ -55,7 +55,6 @@ export const componentTabs: ObjType = {
 };
 
 export const componentSet: ObjType = import.meta.glob([
-  "@/pages/proposalManage/*/index.tsx",
   "@/pages/outsourceManage/*/index.tsx",
   "@/pages/receivableManage/*/index.tsx",
   "@/pages/advanceManage/*/index.tsx",
@@ -67,7 +66,6 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/outsourceData/*/index.tsx",
   "@/pages/outsourceProposalTask/*/index.tsx",
   "@/pages/outsourceOrder/*/index.tsx",
-  "@/pages/proposalManage/*/index.tsx",
   "@/pages/proposalTask/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);

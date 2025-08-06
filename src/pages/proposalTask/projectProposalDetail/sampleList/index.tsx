@@ -1,11 +1,13 @@
-import React, { Fragment, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { Table, Input, Form, message } from 'antd';
 import dayjs from 'dayjs';
 import BaseTable from '@/components/table';
 import { BaseTabs, BaseModal, BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { sampleNameRe } from '@/utils/regular';
+import request, { apiMap } from '@/server';
 import { columnsMap, mixedColumns, marginStyle, mixedVerification } from './data';
+import { stat } from 'fs';
 
 interface MixedSampleTableProps {
     state: number;
@@ -18,6 +20,15 @@ interface MixedSampleTableProps {
 const MixedSampleTable = ({ state, selectedRows = [], disabled, list }: MixedSampleTableProps) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
+
+    // 混样
+    const mixProposalSample = async () => {
+        const { status, msg } = await request.post(apiMap.mixProposalSample, {});
+        if (status.value === 200) {
+        } else {
+            message.error(msg);
+        }
+    };
 
     const mixedChange = () => {
         if (selectedRows.length < 2) {
@@ -88,6 +99,7 @@ const MixedSampleTable = ({ state, selectedRows = [], disabled, list }: MixedSam
             obj.psn_code = '';
             obj.remark = '';
             obj.name_cn = value;
+            mixProposalSample();
         });
     };
 
@@ -142,22 +154,72 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
+    const [requestParams, setRequestParams] = useState<ObjType>({
+        o_proposaldetail: {
+            psn_code: {
+                order_type: 'ASC',
+            },
+        },
+    });
 
-    const addChange = () => {
-        //  if (!selectedRowKeys.length) {
-        //     message.warning('请选择要操作的数据！');
-        //     return;
-        // }
-        setOpen(true);
+    useEffect(() => {
+        open && getDeleteProposalSampleList();
+    }, [open, pagesObj, requestParams]);
+
+    // 获取已经删除的开题样本信息
+    const getDeleteProposalSampleList = async () => {
+        const { data, status, msg } = await request.post(apiMap.getDeleteProposalSampleList, {
+            page: pagesObj.page,
+            size: pagesObj.size,
+            data_params: requestParams,
+        });
+        const arr: ObjType[] = [];
+        if (status.value === 200) {
+            data.result.forEach((item: ObjType) => {
+                arr.push(item.o_proposaldetail);
+            });
+        } else {
+            message.error(msg);
+        }
+        setLoading(false);
+        setSelectedRowKeys([]);
+        setDataSource(arr);
+        setListData(data);
     };
 
-    const handleOk = () => {
-        setOpen(false);
+    // 添加样本
+    const addProposalSample = async () => {
+        if (!selectedRowKeys.length) {
+            message.warning('请选择要操作的数据！');
+            return;
+        }
+        const { status, msg } = await request.post(apiMap.addProposalSample, {
+            detailIds: selectedRowKeys,
+        });
+        if (status.value === 200) {
+            list();
+            handleCancel();
+        } else {
+            message.error(msg);
+        }
     };
+
     // 复选框事件
     const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
         setSelectedRowKeys(selectedRowKeys);
+    };
+
+    const handleCancel = () => {
+        setOpen(false);
+        setSelectedRowKeys([]);
+        setPagesObj({ page: 1, size: 100 });
+        setRequestParams({
+            o_proposaldetail: {
+                psn_code: {
+                    order_type: 'ASC',
+                },
+            },
+        });
     };
 
     return (
@@ -167,11 +229,11 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
                 icon="icon-add_samples"
                 style={marginStyle}
                 disabled={disabled}
-                onClick={addChange}
+                onClick={() => setOpen(true)}
             >
                 添加样本
             </BaseButton>
-            <BaseModal width={1200} title="添加样本操作" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
+            <BaseModal width={1200} title="添加样本操作" open={open} onCancel={handleCancel} onOk={addProposalSample}>
                 <BaseTable
                     columns={columnsMap[state]}
                     loading={loading}
@@ -186,14 +248,7 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
                     }}
-                    // onRefresh={applyPage}
-                    // onDownload={downloadChange({
-                    //     api: apiMap.applyPageExport,
-                    //     databaseTable: 'p_increment',
-                    //     ids: selectedRowKeys,
-                    //     pagination: pagesObj,
-                    //     requestParams: handleRequestParams(requestParams, fieldsMap),
-                    // })}
+                    onRefresh={getDeleteProposalSampleList}
                 />
             </BaseModal>
         </Fragment>
@@ -201,7 +256,31 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
 };
 
 const SampleButton = ({ state, disabled, selectedRows = [], selectedRowKeys, list }: MixedSampleTableProps) => {
-    // 拆样
+    // 删除
+    const deleteProposalSample = async () => {
+        const { status, msg } = await request.post(apiMap.deleteProposalSample, {
+            detailIds: selectedRowKeys,
+        });
+        if (status.value === 200) {
+            list();
+        } else {
+            message.error(msg);
+        }
+    };
+
+    // 拆样接口
+    const disMixProposalSample = async () => {
+        const { status, msg } = await request.post(apiMap.disMixProposalSample, {
+            detailIds: selectedRowKeys,
+        });
+        if (status.value === 200) {
+            list();
+        } else {
+            message.error(msg);
+        }
+    };
+
+    // 拆样事件
     const disassemblyChange = () => {
         if (!selectedRows.length) {
             message.warning('请至少选择一条数据!');
@@ -224,7 +303,7 @@ const SampleButton = ({ state, disabled, selectedRows = [], selectedRowKeys, lis
                 title="删除样本操作"
                 selectedRowKeys={selectedRowKeys}
                 disabled={disabled}
-                list={list}
+                list={deleteProposalSample}
             />
             <MixedSampleTable disabled={disabled} state={state} selectedRows={selectedRows} list={list} />
             <ButtonRemarkModal
@@ -235,7 +314,7 @@ const SampleButton = ({ state, disabled, selectedRows = [], selectedRowKeys, lis
                 title="拆样本操作"
                 content="确定要对选择的xx个样本进行拆样操作吗？"
                 isRemark={false}
-                list={list}
+                list={disMixProposalSample}
                 customValidator={disassemblyChange}
             />
         </Fragment>
@@ -280,7 +359,40 @@ const Index = ({ disabled, state }: Props) => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
+    const [requestParams, setRequestParams] = useState<ObjType>({
+        o_proposaldetail: {
+            psn_code: {
+                order_type: 'ASC',
+            },
+        },
+    });
+
+    useEffect(() => {
+        getProposalSampleList();
+    }, [pagesObj, requestParams]);
+
+    // 开题单样本信息列表
+    const getProposalSampleList = async () => {
+        setLoading(true);
+        const { data, status, msg } = await request.post(apiMap.getProposalSampleList, {
+            page: pagesObj.page,
+            page_size: pagesObj.size,
+            data_params: requestParams,
+        });
+        const arr: ObjType[] = [];
+        if (status.value === 200) {
+            data.result.forEach((item: ObjType) => {
+                arr.push(item.o_proposaldetail);
+            });
+        } else {
+            message.error(msg);
+        }
+        setLoading(false);
+        setSelectedRows([]);
+        setSelectedRowKeys([]);
+        setDataSource(arr);
+        setListData(data);
+    };
 
     // 复选框事件
     const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
@@ -312,21 +424,14 @@ const Index = ({ disabled, state }: Props) => {
                                     selectedRowKeys: selectedRowKeys,
                                     onChange: onSelectChange,
                                 }}
-                                // onRefresh={applyPage}
-                                // onDownload={downloadChange({
-                                //     api: apiMap.applyPageExport,
-                                //     databaseTable: 'p_increment',
-                                //     ids: selectedRowKeys,
-                                //     pagination: pagesObj,
-                                //     requestParams: handleRequestParams(requestParams, fieldsMap),
-                                // })}
+                                onRefresh={getProposalSampleList}
                             >
                                 <SampleButton
                                     state={state}
                                     disabled={disabled}
                                     selectedRowKeys={selectedRowKeys}
                                     selectedRows={selectedRows}
-                                    list={() => {}}
+                                    list={getProposalSampleList}
                                 />
                             </BaseTable>
                             <MixedSampleRelationTable />

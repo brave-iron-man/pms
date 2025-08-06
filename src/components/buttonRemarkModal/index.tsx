@@ -19,7 +19,7 @@ interface Props {
     buttonStyle?: React.CSSProperties;
     layout?: 'horizontal' | 'vertical' | 'inline';
     selectedRowKeys?: React.Key[];
-    customValidator?: () => undefined | boolean;
+    customValidator?: () => undefined | boolean; // 自定义校验方法
     list: (value?: string) => void;
 }
 const Index = ({

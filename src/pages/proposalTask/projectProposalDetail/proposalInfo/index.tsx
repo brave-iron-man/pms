@@ -4,7 +4,8 @@ import dayjs, { Dayjs } from 'dayjs';
 import { BaseIcon } from '@/uiComponents';
 import ProposalModal from './../proposalModal';
 import { cycleRe } from '@/utils/regular';
-import { taskTimeState } from '@/pages/proposalManage/projectProposalDetail/data';
+import { taskTimeState } from '@/pages/proposalTask/projectProposalDetail/data';
+
 import { stateMap } from './data';
 
 const typeMap: Record<string, React.FC> = {
