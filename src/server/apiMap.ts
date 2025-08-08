@@ -139,6 +139,7 @@ export const apiMap: ApisMap = {
   getProposalInfo: '/pms/proposal/getProposalInfo', // 开题管理-获取开题单信息
   getAllSubprojectList: "/pms/proposal/projectPage", // 开题管理-获取所有的子项列表
   getProposalSampleList: "/pms/proposal/detailPage", // 开题管理-开题单样本信息列表
+  getProposalSampleListExport: '/pms/proposal/detailPageExport/', // /pms/proposal/detailPageExport/{proposal_type} 开题管理-开题单样本信息列表--导出
   getDeleteProposalSampleList: "/pms/proposal/delDetailPage", // 开题管理-获取已经删除的开题样本信息
   deleteProposalSample: "/pms/proposal/delDetail", // 开题管理-删除开题样本信息
   addProposalSample: "/pms/proposal/addDetail", // 开题管理-添加已删除的开题样本

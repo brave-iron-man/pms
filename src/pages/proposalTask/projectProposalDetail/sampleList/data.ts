@@ -38,9 +38,8 @@ export const highThroughputColumns: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '质检结果',
-        dataIndex: 'qc_result',
+        dataIndex: 'detection_level',
         width: 120,
         props: {
             tableName: 'o_proposaldetail',
@@ -48,9 +47,8 @@ export const highThroughputColumns: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '质检完成时间',
-        dataIndex: 'qc_finish_time',
+        dataIndex: 'detection_time',
         width: 180,
         props: {
             tableName: 'o_proposaldetail',
@@ -68,7 +66,6 @@ export const highThroughputColumns: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '扩增完成时间',
         dataIndex: 'amp_time',
         width: 180,
@@ -87,9 +84,8 @@ export const highThroughputColumns: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '片段长度',
-        dataIndex: 'fragment_length',
+        dataIndex: 'fragment_size',
         width: 120,
         props: {
             tableName: 'o_proposaldetail',
@@ -220,9 +216,8 @@ export const proteinMetabolismColumn: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '质检结果',
-        dataIndex: 'qc_result',
+        dataIndex: 'detection_level',
         width: 120,
         props: {
             tableName: 'o_proposaldetail',
@@ -230,9 +225,8 @@ export const proteinMetabolismColumn: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '质检完成时间',
-        dataIndex: 'qc_finish_time',
+        dataIndex: 'detection_time',
         width: 180,
         props: {
             tableName: 'o_proposaldetail',
@@ -240,7 +234,6 @@ export const proteinMetabolismColumn: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '项目类型',
         dataIndex: 'lib_name',
         width: 120,
@@ -250,7 +243,6 @@ export const proteinMetabolismColumn: ObjType[] = [
         }
     },
     {
-        // TODO：与是否风险建库字段一样
         title: '是否风险上机',
         dataIndex: 'is_risk',
         width: 180,
@@ -301,9 +293,8 @@ export const onlySequencingColumns: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '质检结果',
-        dataIndex: 'qc_result',
+        dataIndex: 'detection_level',
         width: 120,
         props: {
             tableName: 'o_proposaldetail',
@@ -311,9 +302,8 @@ export const onlySequencingColumns: ObjType[] = [
         }
     },
     {
-        // TODO：待定
         title: '质检完成时间',
-        dataIndex: 'qc_finish_time',
+        dataIndex: 'detection_time',
         width: 180,
         props: {
             tableName: 'o_proposaldetail',

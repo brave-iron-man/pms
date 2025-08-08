@@ -6,8 +6,8 @@ import { BaseTabs, BaseModal, BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { sampleNameRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
+import { downloadChange } from '@/utils/request';
 import { columnsMap, mixedColumns, marginStyle, mixedVerification } from './data';
-import { stat } from 'fs';
 
 interface MixedSampleTableProps {
     state: number;
@@ -156,6 +156,11 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
         o_proposaldetail: {
+            task_id: {
+                value: 'bc75960f82b244158535ea61c9a6ce07',
+                is_null: -1,
+                is_precision: 1,
+            },
             psn_code: {
                 order_type: 'ASC',
             },
@@ -361,6 +366,11 @@ const Index = ({ disabled, state }: Props) => {
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
         o_proposaldetail: {
+            task_id: {
+                value: 'bc75960f82b244158535ea61c9a6ce07',
+                is_null: -1,
+                is_precision: 1,
+            },
             psn_code: {
                 order_type: 'ASC',
             },
@@ -425,6 +435,13 @@ const Index = ({ disabled, state }: Props) => {
                                     onChange: onSelectChange,
                                 }}
                                 onRefresh={getProposalSampleList}
+                                onDownload={downloadChange({
+                                    api: apiMap.getProposalSampleListExport,
+                                    databaseTable: 'o_proposaldetail',
+                                    ids: selectedRowKeys,
+                                    pagination: pagesObj,
+                                    requestParams,
+                                })}
                             >
                                 <SampleButton
                                     state={state}

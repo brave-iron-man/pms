@@ -1,10 +1,9 @@
-import React, { Fragment, useEffect } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Form, Row, Col, Input } from 'antd';
 import dayjs from 'dayjs';
 import Collapse from '@/components/collapse';
 import HeaderDetail from '@/components/headerDetail';
-import ExcelModal from '@/components/baseUniver/excelModal';
 import Button from './button';
 import SubprojectTable from './subprojectTable';
 import ProposalInfo from './proposalInfo';
@@ -15,12 +14,22 @@ import { headerStyle, contractData, subProjectData, collapseStyle } from './data
 
 interface Props {
     disabled: boolean; // true-禁用、false-正常
-    type: string; //
-    subType?: string; //
+    type: string; // 页面类型
     state: number; // 0-高通量、1-蛋白代谢、2-基因工程、3-仅测序、4-仅分析、5-仅收费、6-重结算
+    project_code?: string;
+    storageCodeIds?: string[];
+    proposalId?: string;
 }
-const Index = ({ disabled = false, type, state = 0 }: Props) => {
+const Index = ({
+    disabled = false,
+    type,
+    proposalId,
+    storageCodeIds = ['50d2bdd8ad1c4490a9ce98bc8cccbb18'],
+    project_code,
+    state = 0,
+}: Props) => {
     const [form] = Form.useForm();
+    const [id, setId] = useState<string>('');
 
     useEffect(() => {
         if (!disabled) {
@@ -39,16 +48,43 @@ const Index = ({ disabled = false, type, state = 0 }: Props) => {
     }, []);
 
     useEffect(() => {
-        // genProposalInfo();
-    }, []);
+        if (storageCodeIds.length) {
+            genProposalInfo();
+        }
+    }, [storageCodeIds]);
+
+    useEffect(() => {
+        getProposalList();
+        // getProposalInfo();
+    }, [id, proposalId]);
+
+    const getProposalList = async () => {
+        const res = await request.post('/pms/proposal/proposalPage', {
+            page: 1,
+            page_size: 100,
+            data_params: {
+                pl_operaterecord: {
+                    tab_status: {
+                        value: 100, //100 待开题；101 部分开题；102 已开题；103 已处理
+                        is_null: -1,
+                        is_precision: 1,
+                    },
+                    operate_time: {
+                        order_type: 'DESC',
+                    },
+                },
+            },
+        });
+    };
 
     // 生成开题单信息
     const genProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
-            ids: [],
-            project_code: '',
+            ids: storageCodeIds,
+            project_code,
         });
         if (status.value === 200) {
+            setId(data.id);
         } else {
             console.log(msg);
         }
@@ -57,7 +93,7 @@ const Index = ({ disabled = false, type, state = 0 }: Props) => {
     // 获取开题单详情
     const getProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.getProposalInfo, {
-            id: '',
+            id: proposalId || id,
         });
         if (status.value === 200) {
         } else {
@@ -67,7 +103,6 @@ const Index = ({ disabled = false, type, state = 0 }: Props) => {
 
     return (
         <div className="detail-container">
-            <ExcelModal />
             <HeaderDetail title="开题单详情" containerStyle={headerStyle}>
                 <Button state={state} />
             </HeaderDetail>

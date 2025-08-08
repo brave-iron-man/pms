@@ -1,5 +1,6 @@
 import React, { useState, Fragment, useEffect } from 'react';
 import { message, Table } from 'antd';
+import TableComponent from '@/components/table';
 import { BaseButton, BaseModal } from '@/uiComponents';
 import { EditableCell, EditableRowHook } from '../editableModule';
 import request, { apiMap } from '@/server';
@@ -23,7 +24,17 @@ const AddSubProjectTable = ({ open, setOpen, subProjectData, setSubProjectData }
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
+    const [requestParams, setRequestParams] = useState<ObjType>({
+        m_project: {
+            insert_time: {
+                order_type: 'DESC', //根据子项创建时间排序
+            },
+        },
+    });
+
+    useEffect(() => {
+        // getAllSubprojectList();
+    }, [pagesObj, requestParams]);
 
     // 获取所有子项目列表
     const getAllSubprojectList = async () => {
@@ -59,14 +70,30 @@ const AddSubProjectTable = ({ open, setOpen, subProjectData, setSubProjectData }
 
     return (
         <BaseModal title="子项目列表" width={1000} open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
-            <Table
+            <TableComponent
+                rowKey="contract_code"
                 columns={addColumns}
+                loading={loading}
+                listData={listData}
+                pageSize={pagesObj}
                 dataSource={dataSource}
-                pagination={false}
+                requestParams={requestParams}
+                setRequestParams={setRequestParams}
+                setPagesObj={setPagesObj}
+                scroll={{ x: 1000, y: 600 }}
                 rowSelection={{
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,
                 }}
+                // onRefresh={badDebtApplyAuditList}
+                // onDownload={downloadChange({
+                //     api: apiMap.badDebtApplyAuditListExport + activeKeyMap[type][activeKey],
+                //     databaseTable: 'p_baddebt',
+                //     ids: selectedRowKeys,
+                //     pagination: pagesObj,
+                //     requestParams,
+                //     //    requestParams: handleRequestParams(requestParams, fieldsMap),
+                // })}
             />
         </BaseModal>
     );
