@@ -58,6 +58,7 @@ export const componentTabs: ObjType = {
   outsourceDataReview: "委外数据-委外数据审核",
   projectProposalDetail: "项目管理-项目开题详情",
   terminateOrderSettle: "终止结算代办-终止订单结算",
+  terminateProposalSettle: "终止结算代办-终止开题单结算",
 };
 
 export const componentSet: ObjType = import.meta.glob([

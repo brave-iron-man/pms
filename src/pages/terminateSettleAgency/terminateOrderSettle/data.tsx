@@ -5,26 +5,6 @@ const { setReverseWriteOffApplyDetail } = writeOffManageStore;
 
 export const columns: ObjType[] = [
   {
-    title: "开题单号",
-    dataIndex: "task_code",
-    width: 120,
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
-    },
-    render: (text: string, record: ObjType) => {
-      return (
-        <a
-          onClick={(e) => {
-            e.preventDefault();
-          }}
-        >
-          {text}
-        </a>
-      );
-    },
-  },
-  {
     title: "入库单号",
     dataIndex: "storage_codes",
     width: 120,
@@ -34,7 +14,7 @@ export const columns: ObjType[] = [
     },
   },
   {
-    title: "合同编号",
+    title: "终止节点",
     dataIndex: "contract_num",
     width: 120,
     props: {
@@ -43,7 +23,7 @@ export const columns: ObjType[] = [
     },
   },
   {
-    title: "子项目编号",
+    title: "提交终止时间",
     dataIndex: "sub_project_code",
     props: {
       tableName: "o_proposaltask",
@@ -52,7 +32,7 @@ export const columns: ObjType[] = [
     width: 170,
   },
   {
-    title: "合同名称",
+    title: "终止备注",
     dataIndex: "name_cn",
     props: {
       tableName: "m_contract",
@@ -61,7 +41,7 @@ export const columns: ObjType[] = [
     width: 170,
   },
   {
-    title: "客户名称",
+    title: "合同编号",
     dataIndex: "customer_name",
     width: 150,
     props: {
@@ -70,7 +50,7 @@ export const columns: ObjType[] = [
     },
   },
   {
-    title: "销售名称",
+    title: "子项目编号",
     dataIndex: "sale_man",
     props: {
       tableName: "o_proposaltask",
@@ -79,7 +59,7 @@ export const columns: ObjType[] = [
     width: 170,
   },
   {
-    title: "开题样本数量",
+    title: "客户姓名",
     dataIndex: "sample_num",
     props: {
       tableName: "o_proposaltask",
@@ -88,7 +68,7 @@ export const columns: ObjType[] = [
     width: 160,
   },
   {
-    title: "是否极速项目",
+    title: "销售姓名",
     dataIndex: "is_topspeed",
     props: {
       tableName: "o_proposaltask",
@@ -97,7 +77,7 @@ export const columns: ObjType[] = [
     width: 150,
   },
   {
-    title: "项目状态",
+    title: "销售区域",
     dataIndex: "project_status",
     props: {
       tableName: "o_proposaltask",
@@ -106,7 +86,7 @@ export const columns: ObjType[] = [
     width: 150,
   },
   {
-    title: "产品名称",
+    title: "终止样本数量",
     dataIndex: "product_name", // name_cn
     props: {
       tableName: "m_project",
@@ -115,8 +95,8 @@ export const columns: ObjType[] = [
     width: 170,
   },
   {
-    title: "产品线",
-    dataIndex: "productline_name", // name_cn
+    title: "产品名称",
+    dataIndex: "productline_name",
     props: {
       tableName: "m_productline",
       singleSearch: true,
@@ -124,49 +104,13 @@ export const columns: ObjType[] = [
     width: 130,
   },
   {
-    title: "节点流向",
+    title: "产品线",
     dataIndex: "node_flow",
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
     },
     width: 160,
-  },
-  {
-    title: "测序策略",
-    dataIndex: "seq_type",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
-    },
-    width: 170,
-  },
-  {
-    title: "建库类型/项目类型",
-    dataIndex: "pms_proj_type",
-    props: {
-      tableName: "m_project",
-      singleSearch: true,
-    },
-    width: 170,
-  },
-  {
-    title: "任务单类型",
-    dataIndex: "task_type",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
-    },
-    width: 150,
-  },
-  {
-    title: "分析类型",
-    dataIndex: "analysis_type",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
-    },
-    width: 150,
   },
   {
     title: "操作人员",
