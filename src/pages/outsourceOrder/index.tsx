@@ -6,15 +6,15 @@ import request, { apiMap } from "@/server";
 
 const TAB_DATAMAP: ObjType = {
   outSourceOrderReview: {
-    icon: "icon-contract_data",
+    icon: "icon-outsourced_audit",
     label: "委外订单审核",
-    color: "#2BBA25",
+    color: "#FB8235",
     task_name: "outSourceOrderReview",
   },
   outSourceQualityReview: {
-    icon: "icon-contract_return",
+    icon: "icon-outsourced_check",
     label: "委外订单质检审核",
-    color: "#FF762E",
+    color: "#FF6666",
     task_name: "outSourceQualityReview",
   },
 };
@@ -36,39 +36,39 @@ const Index = () => {
   };
 
   const getDetectionCounts = async () => {
-    const res: any = await request.post("/lib/geneHome/getGeneCounts", {
-      page: 1,
-      page_size: 10,
-      data_params: {
-        vl_genecount: {
-          gene_platform: {
-            value: "鉴定",
-            is_null: -1,
-            is_precision: 1,
-          },
-        },
+    // const res: any = await request.post("/lib/geneHome/getGeneCounts", {
+    //   page: 1,
+    //   page_size: 10,
+    //   data_params: {
+    //     vl_genecount: {
+    //       gene_platform: {
+    //         value: "鉴定",
+    //         is_null: -1,
+    //         is_precision: 1,
+    //       },
+    //     },
+    //   },
+    // });
+    // const { data, status, msg } = res;
+    // if (status.value === 200) {
+    const dataset = [
+      {
+        task_name: "outSourceOrderReview",
       },
-    });
-    const { data, status, msg } = res;
-    if (status.value === 200) {
-      const dataset = [
-        {
-          task_name: "outSourceOrderReview",
-        },
-        {
-          task_name: "outSourceQualityReview",
-        },
-      ];
+      {
+        task_name: "outSourceQualityReview",
+      },
+    ];
 
-      const entryTabs = dataset.map((item) => ({
-        ...item,
-        num: 10,
-        ...TAB_DATAMAP[item.task_name],
-      }));
-      setList(entryTabs);
-    } else {
-      message.error(msg);
-    }
+    const entryTabs = dataset.map((item) => ({
+      ...item,
+      num: 10,
+      ...TAB_DATAMAP[item.task_name],
+    }));
+    setList(entryTabs);
+    // } else {
+    //   message.error(msg);
+    // }
   };
 
   useEffect(() => {

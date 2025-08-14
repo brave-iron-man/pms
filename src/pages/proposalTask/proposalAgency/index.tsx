@@ -3,13 +3,10 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { writeOffManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
 
 const Index = () => {
-  const { setReverseWriteOffApplyDetail } = writeOffManageStore;
-  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -71,6 +68,21 @@ const Index = () => {
     }
   }, [activeKey, pagesObj, requestParams]);
 
+  const downloadList = async () => {
+    try {
+      const { status, data } = await request.post(apiMap.excelProposalList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      if (status.value === 200) {
+        window.open(data.url, "_self");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const tabChange = useCallback((key: string) => {
     const TABVALUE_MAP: Record<string, number> = {
       "1": 110,
@@ -124,6 +136,7 @@ const Index = () => {
             listData={listData}
             pageSize={pagesObj}
             onRefresh={getSubmitList}
+            onDownload={downloadList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -136,33 +149,18 @@ const Index = () => {
             setPagesObj={setPagesObj}
           >
             <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"提交"}
-              buttonIcon={"icon-statement_submit"}
-              modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"提交操作"}
-              modalText={"确定要把单据提交到下一个页面吗？"}
-              requestUrl={apiMap.submitFromList}
-              is_remark={true}
-              inputField={"remark"}
-              refreshList={getSubmitList}
-              selectedKeys={selectedRowKeys}
-              operateText={"提交"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-            <BaseModalButton
-              buttonType={"cancel"}
+              buttonType={"danger"}
               buttonName={"终止并结算"}
-              buttonIcon={"icon-statement_submit"}
-              modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"提交操作"}
-              modalText={"确定要把单据提交到下一个页面吗？"}
-              requestUrl={apiMap.submitFromList}
+              buttonIcon={"icon-termination"}
+              modalTitleIcon={"icon-r_termination"}
+              modalTitle={"终止并结算"}
+              modalText={"确定对单据进行终止并结算吗？"}
+              requestUrl={apiMap.finishProposalTask}
               is_remark={true}
               inputField={"remark"}
               refreshList={getSubmitList}
               selectedKeys={selectedRowKeys}
-              operateText={"提交"}
+              operateText={"终止并结算"}
               resetKeys={() => setSelectedRowKeys([])}
             />
             <BaseModalButton
@@ -172,7 +170,7 @@ const Index = () => {
               modalTitleIcon={"icon-del1"}
               modalTitle={"删除操作"}
               modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffApplyDelete}
+              requestUrl={apiMap.delProposalTask}
               is_remark={true}
               inputField={"remark"}
               refreshList={getSubmitList}
@@ -194,6 +192,7 @@ const Index = () => {
             listData={listData}
             pageSize={pagesObj}
             onRefresh={getSubmitList}
+            onDownload={downloadList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -218,6 +217,7 @@ const Index = () => {
             listData={listData}
             pageSize={pagesObj}
             onRefresh={getSubmitList}
+            onDownload={downloadList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}

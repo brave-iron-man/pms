@@ -107,82 +107,71 @@ const Index = () => {
     }
   };
 
-  const tabItems = useMemo(() => {
-    return [
-      {
-        key: "1",
-        label: "项目订单",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getOrderList}
-            onDownload={downloadList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          >
-            <BaseModalButton
-              buttonType={"primary"}
-              buttonName={"复制订单"}
-              buttonIcon={"icon-approve"}
-              modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"复制操作"}
-              modalText={"列表会新增一条入库单号-01 的数据，确定要复制订单吗？"}
-              requestUrl={apiMap.copyOrderTask}
-              is_remark={true}
-              inputField={"remark"}
-              refreshList={getOrderList}
-              selectedKeys={selectedRowKeys}
-              operateText={"复制"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
+  const tabItems = [
+    {
+      key: "1",
+      label: "项目订单",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getOrderList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        >
+          <BaseModalButton
+            buttonType={"cancel"}
+            buttonName={"复制订单"}
+            buttonIcon={"icon-order_form1"}
+            modalTitleIcon={"icon-b_order_form"}
+            modalTitle={"复制操作"}
+            modalText={"列表会新增一条入库单号-01 的数据，确定要复制订单吗？"}
+            requestUrl={apiMap.copyOrderTask}
+            is_remark={true}
+            inputField={"remark"}
+            refreshList={getOrderList}
+            selectedKeys={selectedRowKeys}
+            operateText={"复制"}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
 
-            <ReceiveButtonModal
-              ids={selectedRowKeys}
-              refreshList={getOrderList}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
+          <ReceiveButtonModal
+            ids={selectedRowKeys}
+            refreshList={getOrderList}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
 
-            <BaseModalButton
-              buttonType={"danger"}
-              buttonName={"删除"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.delOrderTask}
-              is_remark={true}
-              inputField={"remark"}
-              refreshList={getOrderList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-          </Table>
-        ),
-      },
-    ];
-  }, [
-    dataSource,
-    columns,
-    loading,
-    setPagesObj,
-    getOrderList,
-    selectedRowKeys,
-    pagesObj,
-    listData,
-  ]);
+          <BaseModalButton
+            buttonType={"danger"}
+            buttonName={"删除"}
+            buttonIcon={"icon-del1"}
+            modalTitleIcon={"icon-del1"}
+            modalTitle={"删除操作"}
+            modalText={"确定要删除此单据吗？"}
+            requestUrl={apiMap.delOrderTask}
+            is_remark={true}
+            inputField={"remark"}
+            refreshList={getOrderList}
+            selectedKeys={selectedRowKeys}
+            operateText={"删除"}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
+        </Table>
+      ),
+    },
+  ];
 
   const getTableList = () => {
     withLoading(getOrderList());

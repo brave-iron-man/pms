@@ -3,13 +3,9 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { contractManageStore, tabsStore } from "@/stores";
-import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
 
 const Index = () => {
-  const { setBillApplicationDetail } = contractManageStore;
-  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -24,40 +20,21 @@ const Index = () => {
   // 待提交列表
   const getReviewList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "1",
-        "2": "0",
-      };
-
-      const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.outsourceProposalSumList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.p_cancelverification.id,
-            application_code: item.p_cancelverification.application_code,
-            sale_name: item.p_cancelverification.sale_name,
-            cancel_contract_code:
-              item.p_cancelverification.cancel_contract_code,
-            cancel_customer_name:
-              item.p_cancelverification.cancel_customer_name,
-            cancel_group_name: item.p_cancelverification.cancel_group_name,
-            cancel_contact_name: item.p_cancelverification.cancel_contact_name,
-            cancel_invoice_no: item.p_cancelverification.cancel_invoice_no,
-            cancel_amount: item.p_cancelverification.cancel_amount,
-            is_redo: item.p_cancelverification.is_redo,
-            redo_customer_name: item.p_cancelverification.redo_customer_name,
-            redo_invoice_no: item.p_cancelverification.redo_invoice_no,
-            redo_amount: item.p_cancelverification.redo_amount,
-            reason: item.p_cancelverification.reason,
+            id: item.o_proposaltask.id,
+            ...item.o_proposaltask,
+            name_cn: item.m_contract.name_cn,
+            product_name: item.m_project.name_cn,
+            productline_name: item.m_productline.productline_name,
+            outsource_unit: item.m_outsource.outsource_unit,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             remark: item.p_cancelverification.remark,
             operate_time: item.pl_operaterecord.operate_time,
@@ -70,6 +47,24 @@ const Index = () => {
       console.log(err);
     }
   }, [pagesObj, requestParams, activeKey]);
+
+  const downloadList = async () => {
+    try {
+      const { status, data } = await request.post(
+        apiMap.exportOutsourceProposalSumList,
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: requestParams,
+        }
+      );
+      if (status.value === 200) {
+        window.open(data.url, "_self");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const tabChange = useCallback((key: string) => {
     setActiveKey(key);
@@ -85,106 +80,36 @@ const Index = () => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
 
-  const tabItems = useMemo(() => {
-    return [
-      {
-        key: "1",
-        label: "委外开题代办",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getReviewList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          >
-            <BaseModalButton
-              buttonType={"primary"}
-              buttonName={"提交"}
-              buttonIcon={"icon-approve"}
-              modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"审核操作"}
-              modalText={"确定要通过审核吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: 0 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"审核"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"终止并结算"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: -1 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-
-            <BaseModalButton
-              buttonType={"danger"}
-              buttonName={"删除"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: -1 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-          </Table>
-        ),
-      },
-    ];
-  }, [
-    dataSource,
-    columns,
-    loading,
-    setPagesObj,
-    getReviewList,
-    selectedRowKeys,
-    pagesObj,
-    listData,
-  ]);
-
-  const getTableList = () => {
-    const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getReviewList,
-      "2": getReviewList,
-    };
-    if (DATA_MAP[activeKey]) {
-      withLoading(DATA_MAP[activeKey]());
-    }
-  };
+  const tabItems = [
+    {
+      key: "1",
+      label: "委外开题汇总",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getReviewList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        />
+      ),
+    },
+  ];
 
   useEffect(() => {
-    getTableList();
+    withLoading(getReviewList());
   }, [pagesObj, requestParams]);
 
   return (

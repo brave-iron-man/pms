@@ -140,5 +140,42 @@ export const apiMap: ApisMap = {
   acceptOrderTask: "/pms/proposal/acceptOrderTask", // 项目订单-接收开题任务
   excelOrderList: "/pms/proposal/excelOrderList", // 项目订单-导出
   // 开题任务-开题代办
-  getProposalList: "/pms/proposal/getProposalList", // 项目开题-获取列表
+  getProposalList: "/pms/proposal/getProposalList", // 开题代办-获取列表
+  excelProposalList: "/pms/proposal/excelProposalList", // 开题代办
+  finishProposalTask: "/pms/proposal/finishProposalTask", // 终止并结算开题单
+  delProposalTask: "/pms/proposal/delProposalTask", // 删除开题单
+  // 开题任务-开题汇总 同上
+  copyToAnalysis: "/pms/proposal/copyToAnalysis", // 复制到分析代办
+  // 委外订单
+  outsourceOrderReviewList: "/pms/outsource/order/list/", // {tag} 获取委外订单审核列表
+  exportOutsourceOrderReviewList: "/pms/outsource/order/export/", // {tag} 导出
+  reviewOutsourceOrder: "/pms/outsource/order/audit", // 审核-委外订单
+  outsourceUnitList: "/pms/maindata/outsource/list", // 获取外包单位列表
+  deleteOutsourceOrder: "/pms/outsource/order/delete", // 删除-委外订单
+  backOutsourceOrder: "/pms/outsource/order/back", // 退回-委外订单
+  qualityList: "/pms/outsource/quality/list/", // {tag} 获取委外订单质检审核列表
+  qualitySettle: "/pms/outsource/quality/complete", // 终止并结算委外订单
+  qualityExamine: "/pms/outsource/quality/audit", // 审核-委外订单质检
+  qualityExport: "/pms/outsource/quality/export/", //{tag} 导出-委外订单质检
+  // 委外项目开题
+  outsourceProjectProposalList: "/pms/outsource/proposal/list/", // {tag} 获取委外项目开题列表
+  copyOutsourceOrder: "/pms/outsource/proposal/copy", // 复制-委外项目开题
+  outsourceTerminateSettle: "/pms/outsource/proposal/complete", // 终止并结算-委外项目开题
+  outsourceProjectBack: "/pms/outsource/proposal/back", // 退回-委外项目开题
+  exportOutsourceProjectProposalList: "/pms/outsource/proposal/export/", // {tag} 导出-委外项目开题
+  // 项目开题
+  proposalPage: "/pms/proposal/proposalPage", // 项目开题列表
+  proposalPageExport: "/pms/proposal/proposalPageExport", // 项目开题列表--导出
+  finishOrderTask: "/pms/proposal/finishOrderTask", // 项目开题-完成任务
+  back2OrderTask: "/pms/proposal/back2OrderTask", // 从项目开题退回到项目订单
+  projectPage: "/pms/proposal/projectPage", // 获取所有的子项列表
+  changeProject: "/pms/proposal/changeProject", // 更改挂链项目
+  // 委外开题汇总
+  outsourceProposalSumList: "/pms/outsource/proposal/listSum", // 获取委外开题汇总列表
+  exportOutsourceProposalSumList: "/pms/outsource/proposal/exportSum", // 委外开题汇总列表--导出
+  // 委外数据
+  outsourceDataReturnList: "/pms/outsource/data/list/", // {tag} 委外数据返回列表
+  exportOutsourceDataReturnList: "/pms/outsource/data/export/", // {tag} 导出委外数据返回列表
+  finishOutsourceDataReturn: "/pms/outsource/data/complete", // 终止并结算-委外数据
+  outsourceDataBack: "/pms/outsource/data/back", // 退回-委外数据
 };

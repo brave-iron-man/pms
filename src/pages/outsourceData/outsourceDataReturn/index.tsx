@@ -24,13 +24,8 @@ const Index = () => {
   // 待提交列表
   const getReviewList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "1",
-        "2": "0",
-      };
-
       const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
+        apiMap.outsourceDataReturnList + activeKey,
         {
           page: pagesObj.page,
           page_size: pagesObj.size,
@@ -39,27 +34,23 @@ const Index = () => {
       );
       const { status, data } = res;
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.p_cancelverification.id,
-            application_code: item.p_cancelverification.application_code,
-            sale_name: item.p_cancelverification.sale_name,
-            cancel_contract_code:
-              item.p_cancelverification.cancel_contract_code,
-            cancel_customer_name:
-              item.p_cancelverification.cancel_customer_name,
-            cancel_group_name: item.p_cancelverification.cancel_group_name,
-            cancel_contact_name: item.p_cancelverification.cancel_contact_name,
-            cancel_invoice_no: item.p_cancelverification.cancel_invoice_no,
-            cancel_amount: item.p_cancelverification.cancel_amount,
-            is_redo: item.p_cancelverification.is_redo,
-            redo_customer_name: item.p_cancelverification.redo_customer_name,
-            redo_invoice_no: item.p_cancelverification.redo_invoice_no,
-            redo_amount: item.p_cancelverification.redo_amount,
-            reason: item.p_cancelverification.reason,
+            id: item.o_proposaltask.id,
+            task_code: item.o_proposaltask.task_code,
+            out_code: item.o_proposaltask.out_code,
+            storage_codes: item.o_proposaltask.storage_codes,
+            contract_num: item.o_proposaltask.contract_num,
+            sub_project_code: item.o_proposaltask.sub_project_code,
+            customer_name: item.o_proposaltask.customer_name,
+            sale_man: item.o_proposaltask.sale_man,
+            sample_num: item.o_proposaltask.sample_num,
+            name_cn: item.m_project.name_cn,
+            task_level: item.o_proposaltask.task_level,
+            outsource_unit: item.o_proposaltask.name_cn,
+            proposal_time: item.o_proposaltask.proposal_time,
             operate_user_name: item.pl_operaterecord.operate_user_name,
-            remark: item.p_cancelverification.remark,
+            operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
           };
         });
@@ -70,6 +61,24 @@ const Index = () => {
       console.log(err);
     }
   }, [pagesObj, requestParams, activeKey]);
+
+  const downloadList = async () => {
+    try {
+      const { status, data } = await request.post(
+        apiMap.exportOutsourceDataReturnList,
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: requestParams,
+        }
+      );
+      if (status.value === 200) {
+        window.open(data.url, "_self");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const tabChange = useCallback((key: string) => {
     setActiveKey(key);
@@ -85,121 +94,100 @@ const Index = () => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
 
-  const tabItems = useMemo(() => {
-    return [
-      {
-        key: "1",
-        label: "待处理",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getReviewList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          >
-            <BaseModalButton
-              buttonType={"primary"}
-              buttonName={"终止并结算"}
-              buttonIcon={"icon-approve"}
-              modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"审核操作"}
-              modalText={"确定要通过审核吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: 0 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"审核"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-          </Table>
-        ),
-      },
-      {
-        key: "2",
-        label: "已处理",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getReviewList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
+  const tabItems = [
+    {
+      key: "1",
+      label: "待处理",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getReviewList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        >
+          <BaseModalButton
+            buttonType={"danger"}
+            buttonName={"终止并结算"}
+            buttonIcon={"icon-del_samples"}
+            modalTitleIcon={"icon-r_termination"}
+            modalTitle={"终止并结算"}
+            modalText={"确定要终止并结算此单据吗？"}
+            requestUrl={apiMap.finishOutsourceDataReturn}
+            is_remark={true}
+            inputField={"remark"}
+            refreshList={getReviewList}
+            selectedKeys={selectedRowKeys}
+            operateText={"终止并结算"}
+            resetKeys={() => setSelectedRowKeys([])}
           />
-        ),
-      },
-      {
-        key: "3",
-        label: "已终止",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getReviewList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          />
-        ),
-      },
-    ];
-  }, [
-    dataSource,
-    columns,
-    loading,
-    setPagesObj,
-    getReviewList,
-    selectedRowKeys,
-    pagesObj,
-    listData,
-  ]);
-
-  const getTableList = () => {
-    const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getReviewList,
-      "2": getReviewList,
-    };
-    if (DATA_MAP[activeKey]) {
-      withLoading(DATA_MAP[activeKey]());
-    }
-  };
+        </Table>
+      ),
+    },
+    {
+      key: "2",
+      label: "已处理",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getReviewList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        />
+      ),
+    },
+    {
+      key: "3",
+      label: "已终止",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getReviewList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        />
+      ),
+    },
+  ];
 
   useEffect(() => {
-    getTableList();
+    withLoading(getReviewList());
   }, [pagesObj, requestParams]);
 
   return (

@@ -2,14 +2,12 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
-import { useLoading } from "@/hooks";
-import { writeOffManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
+import { useLoading } from "@/hooks";
+import { tabsStore } from "@/stores";
 import { columns } from "./data";
 
 const Index = () => {
-  const { setReverseWriteOffApplyDetail } = writeOffManageStore;
-  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -20,78 +18,35 @@ const Index = () => {
     size: 100,
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
-    p_cancelverification: {},
+    o_proposaltask: {
+      data_status: {
+        value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
   });
 
-  const getSubmitList = useCallback(async () => {
+  const getSummaryList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "-1",
-        "2": "1",
-      };
-
-      const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.getProposalList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
-          if (activeKey === "1") {
-            return {
-              id: item.p_cancelverification.id,
-              application_code: item.p_cancelverification.application_code,
-              sale_name: item.p_cancelverification.sale_name,
-              dept_name: item.p_cancelverification.dept_name,
-              contract_code: item.m_contract.contract_code,
-              customer_unit: item.m_customer.name_cn,
-              project_group: item.m_group.name_cn,
-              name_cn: item.m_contact.name_cn,
-              invoice_no: item.m_invoice.invoice_no,
-              cancel_amount: item.p_cancelverification.cancel_amount,
-              is_redo: item.p_cancelverification.is_redo,
-              redo_contract_code: item.contract2.contract_code,
-              redo_customer_name: item.customer2.name_cn,
-              redo_customer_group: item.group2.name_cn,
-              redo_invoice_no: item.invoice2.invoice_no,
-              redo_amount: item.p_cancelverification.redo_amount,
-              reason: item.p_cancelverification.reason,
-              operate_user_name: item.pl_operaterecord.operate_user_name,
-              remark: item.p_cancelverification.remark,
-              operate_time: item.pl_operaterecord.operate_time,
-            };
-          } else {
-            return {
-              id: item.p_cancelverification.id,
-              application_code: item.p_cancelverification.application_code,
-              sale_name: item.p_cancelverification.sale_name,
-              dept_name: item.p_cancelverification.dept_name,
-              cancel_contract_code:
-                item.p_cancelverification.cancel_contract_code,
-              cancel_customer_name:
-                item.p_cancelverification.cancel_customer_name,
-              cancel_group_name: item.p_cancelverification.cancel_group_name,
-              cancel_contact_name:
-                item.p_cancelverification.cancel_contact_name,
-              cancel_invoice_no: item.p_cancelverification.cancel_invoice_no,
-              cancel_amount: item.p_cancelverification.cancel_amount,
-              is_redo: item.p_cancelverification.is_redo,
-              redo_contract_code: item.p_cancelverification.redo_contract_code,
-              redo_customer_name: item.p_cancelverification.redo_customer_name,
-              redo_group_name: item.p_cancelverification.redo_group_name,
-              redo_contact_name: item.p_cancelverification.redo_contact_name,
-              redo_invoice_no: item.p_cancelverification.redo_invoice_no,
-              redo_amount: item.p_cancelverification.redo_amount,
-              reason: item.p_cancelverification.reason,
-              operate_user_name: item.pl_operaterecord.operate_user_name,
-              remark: item.p_cancelverification.remark,
-              operate_time: item.pl_operaterecord.operate_time,
-            };
-          }
+          return {
+            ...item.o_proposaltask,
+            name_cn: item.m_contract.name_cn,
+            product_name: item.m_project.name_cn,
+            pms_proj_type: item.m_project.pms_proj_type,
+            productline_name: item.m_productline.name_cn,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+            operate_remark: item.pl_operaterecord.operate_remark,
+            operate_time: item.pl_operaterecord.operate_time,
+          };
         });
         setDataSource(dataArr);
         setListData(data);
@@ -100,6 +55,21 @@ const Index = () => {
       console.log(err);
     }
   }, [activeKey, pagesObj, requestParams]);
+
+  const downloadList = async () => {
+    try {
+      const { status, data } = await request.post(apiMap.excelProposalList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      if (status.value === 200) {
+        window.open(data.url, "_self");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   const tabChange = useCallback((key: string) => {
     setActiveKey(key);
@@ -115,58 +85,52 @@ const Index = () => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
 
-  const tabItems = useMemo(() => {
-    return [
-      {
-        key: "1",
-        label: "开题汇总",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns("1")}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getSubmitList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          >
-            <BaseButton
-              type="primary"
-              icon={"icon-counter_write_off_apply_for"}
-              style={{ marginRight: "10px" }}
-            >
-              复制到分析代办
-            </BaseButton>
-          </Table>
-        ),
-      },
-    ];
-  }, [
-    dataSource,
-    columns,
-    loading,
-    setPagesObj,
-    getSubmitList,
-    selectedRowKeys,
-    pagesObj,
-    listData,
-  ]);
-
-  const getTableList = () => {
-    withLoading(getSubmitList());
-  };
+  const tabItems = [
+    {
+      key: "1",
+      label: "开题汇总",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getSummaryList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        >
+          <BaseModalButton
+            buttonType={"cancel"}
+            buttonName={"复制到分析代办"}
+            buttonIcon={"icon-statement_submit"}
+            modalTitleIcon={"icon-statement_submit"}
+            modalTitle={"复制操作"}
+            modalText={"确定要把单据复制到分析代办吗？"}
+            requestUrl={apiMap.copyToAnalysis}
+            is_remark={true}
+            inputField={"remark"}
+            refreshList={getSummaryList}
+            selectedKeys={selectedRowKeys}
+            operateText={"复制"}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
+        </Table>
+      ),
+    },
+  ];
 
   useEffect(() => {
-    getTableList();
+    withLoading(getSummaryList());
   }, [pagesObj, requestParams]);
 
   return (

@@ -6,27 +6,27 @@ import request, { apiMap } from "@/server";
 
 const TAB_DATAMAP: ObjType = {
   projectOrder: {
-    icon: "icon-contract_data",
+    icon: "icon-project_gather",
     label: "项目订单",
-    color: "#2BBA25",
+    color: "#00bdff",
     task_name: "projectOrder",
   },
   projectProposal: {
-    icon: "icon-contract_return",
+    icon: "icon-bill_application",
     label: "项目开题",
-    color: "#FF762E",
+    color: "#4099FF",
     task_name: "projectProposal",
   },
   proposalAgency: {
-    icon: "icon-collection_list",
+    icon: "icon-copy_order",
     label: "开题代办",
-    color: "#C578F6",
+    color: "#2BBA25",
     task_name: "proposalAgency",
   },
   proposalSummary: {
-    icon: "icon-collection_list",
+    icon: "icon-project_backlog",
     label: "开题汇总",
-    color: "#C578F6",
+    color: "#FFAA0B",
     task_name: "proposalSummary",
   },
 };

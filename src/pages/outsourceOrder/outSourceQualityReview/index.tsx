@@ -5,6 +5,7 @@ import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import { contractManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
+import ApprovedModalButton from "./approvedModalButton";
 import { columns } from "./data";
 
 const Index = () => {
@@ -24,43 +25,31 @@ const Index = () => {
   // 待提交列表
   const getReviewList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "1",
-        "2": "0",
-      };
-
-      const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.qualityList + activeKey, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
       if (status.value === 200) {
         console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.p_cancelverification.id,
-            application_code: item.p_cancelverification.application_code,
-            sale_name: item.p_cancelverification.sale_name,
-            cancel_contract_code:
-              item.p_cancelverification.cancel_contract_code,
-            cancel_customer_name:
-              item.p_cancelverification.cancel_customer_name,
-            cancel_group_name: item.p_cancelverification.cancel_group_name,
-            cancel_contact_name: item.p_cancelverification.cancel_contact_name,
-            cancel_invoice_no: item.p_cancelverification.cancel_invoice_no,
-            cancel_amount: item.p_cancelverification.cancel_amount,
-            is_redo: item.p_cancelverification.is_redo,
-            redo_customer_name: item.p_cancelverification.redo_customer_name,
-            redo_invoice_no: item.p_cancelverification.redo_invoice_no,
-            redo_amount: item.p_cancelverification.redo_amount,
-            reason: item.p_cancelverification.reason,
+            id: item.o_ordertask.id,
+            storage_code: item.o_ordertask.storage_code,
+            project_code: item.o_ordertask.project_code,
+            customer_name: item.l_sampleorder.customer_name,
+            sale_name: item.l_sampleorder.sale_name,
+            total_num: item.l_sampleorder.total_num,
+            name_cn: item.m_product.name_cn,
+            outsource_unit: item.m_outsource.outsource_unit,
+            contact_name: item.m_outsource.contact_name,
             operate_user_name: item.pl_operaterecord.operate_user_name,
-            remark: item.p_cancelverification.remark,
+            remark: item.pl_operaterecord.remark,
             operate_time: item.pl_operaterecord.operate_time,
+            is_send: item.o_ordertask.is_send,
+            detection_level: item.o_ordertask.detection_level,
+            detection_time: item.o_ordertask.detection_time,
           };
         });
         setDataSource(dataArr);
@@ -85,6 +74,21 @@ const Index = () => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
 
+  const downloadList = async () => {
+    try {
+      const { status, data } = await request.post(apiMap.qualityExport, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      if (status.value === 200) {
+        window.open(data.url, "_self");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   const tabItems = useMemo(() => {
     return [
       {
@@ -93,11 +97,12 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={columns}
+            columns={columns("1")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
             onRefresh={getReviewList}
+            onDownload={downloadList}
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             paginationPosition={"bottom"}
@@ -109,11 +114,17 @@ const Index = () => {
             }}
             setPagesObj={setPagesObj}
           >
+            <ApprovedModalButton
+              ids={selectedRowKeys}
+              refreshList={getReviewList}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+
             <BaseModalButton
-              buttonType={"primary"}
-              buttonName={"审核"}
-              buttonIcon={"icon-approve"}
-              modalTitleIcon={"icon-statement_submit"}
+              buttonType={"cancel"}
+              buttonName={"审核并发送"}
+              buttonIcon={"icon-zengzhishenhe"}
+              modalTitleIcon={"icon-c_zengzhishenhe"}
               modalTitle={"审核操作"}
               modalText={"确定要通过审核吗？"}
               requestUrl={apiMap.writeOffReview}
@@ -128,35 +139,17 @@ const Index = () => {
 
             <BaseModalButton
               buttonType={"danger"}
-              buttonName={"删除"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffReview}
+              buttonName={"终止并结算"}
+              buttonIcon={"icon-delete"}
+              modalTitleIcon={"icon-r_termination"}
+              modalTitle={"终止并结算操作"}
+              modalText={"确定要终止并结算该单据吗？"}
+              requestUrl={apiMap.qualitySettle}
               is_remark={true}
               inputField={"remark"}
-              otherParams={{ tab_status: -1 }}
               refreshList={getReviewList}
               selectedKeys={selectedRowKeys}
-              operateText={"删除"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"转自产"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"转自产操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: -1 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
+              operateText={"终止并结算"}
               resetKeys={() => setSelectedRowKeys([])}
             />
           </Table>
@@ -168,31 +161,7 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={columns}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getReviewList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          />
-        ),
-      },
-      {
-        key: "3",
-        label: "已发送",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns}
+            columns={columns("2")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
@@ -213,12 +182,12 @@ const Index = () => {
         ),
       },
       {
-        key: "4",
+        key: "3",
         label: "已终止",
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={columns}
+            columns={columns("2")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
@@ -248,18 +217,8 @@ const Index = () => {
     listData,
   ]);
 
-  const getTableList = () => {
-    const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getReviewList,
-      "2": getReviewList,
-    };
-    if (DATA_MAP[activeKey]) {
-      withLoading(DATA_MAP[activeKey]());
-    }
-  };
-
   useEffect(() => {
-    getTableList();
+    withLoading(getReviewList());
   }, [pagesObj, requestParams]);
 
   return (

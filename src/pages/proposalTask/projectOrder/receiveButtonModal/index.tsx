@@ -84,6 +84,7 @@ const Index: React.FC<IProps> = (props) => {
     <>
       <BaseModal
         title={"接收操作"}
+        titleIcon={"icon-g_reception"}
         open={open}
         onOk={handleOK}
         onCancel={() => setOpen(false)}
@@ -104,8 +105,8 @@ const Index: React.FC<IProps> = (props) => {
         </Form>
       </BaseModal>
       <BaseButton
-        type={"cancel"}
-        icon={"icon-del1"}
+        type={"success"}
+        icon={"icon-reception"}
         style={{ marginRight: "10px" }}
         onClick={openModal}
       >

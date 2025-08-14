@@ -57,6 +57,7 @@ export const componentTabs: ObjType = {
   outsourceDataReturn: "委外数据-委外数据返回",
   outsourceDataReview: "委外数据-委外数据审核",
   projectProposalDetail: "项目管理-项目开题详情",
+  terminateOrderSettle: "终止结算代办-终止订单结算",
 };
 
 export const componentSet: ObjType = import.meta.glob([
@@ -74,5 +75,6 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/outsourceOrder/*/index.tsx",
   "@/pages/proposalManage/*/index.tsx",
   "@/pages/proposalTask/*/index.tsx",
+  "@/pages/terminateSettleAgency/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);

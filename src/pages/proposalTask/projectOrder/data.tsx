@@ -47,6 +47,13 @@ export const columns = [
       singleSearch: true,
     },
     width: 150,
+    render: (num: number) => {
+      const NAME_MAP: ObjType = {
+        "-1": "否",
+        "1": "是",
+      };
+      return NAME_MAP[num];
+    },
   },
   {
     title: "接收方式",
@@ -191,6 +198,13 @@ export const columns = [
       showTime: true,
     },
     width: 150,
+    render: (num: number) => {
+      const NAME_MAP: ObjType = {
+        "-1": "否",
+        "1": "是",
+      };
+      return NAME_MAP[num];
+    },
   },
   {
     title: "产品名称",
