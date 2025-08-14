@@ -3,6 +3,7 @@ type ApisMap = Record<string, string>;
 // 接口地址
 export const apiMap: ApisMap = {
   // ==========================================公共接口==============================================
+  logout: "/auth/apiAuth/logout/", // 登出接口 {id}
   // ==========================================合同管理==============================
   // =================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表
@@ -178,4 +179,17 @@ export const apiMap: ApisMap = {
   exportOutsourceDataReturnList: "/pms/outsource/data/export/", // {tag} 导出委外数据返回列表
   finishOutsourceDataReturn: "/pms/outsource/data/complete", // 终止并结算-委外数据
   outsourceDataBack: "/pms/outsource/data/back", // 退回-委外数据
+
+  genProposalInfo: "/pms/proposal/genProposalInfo", // 开题管理-生成开题单信息
+  getProposalInfo: "/pms/proposal/getProposalInfo", // 开题管理-获取开题单信息
+  getAllSubprojectList: "/pms/proposal/projectPage", // 开题管理-获取所有的子项列表
+  getProposalSampleList: "/pms/proposal/detailPage", // 开题管理-开题单样本信息列表
+  getProposalSampleListExport: "/pms/proposal/detailPageExport/", // /pms/proposal/detailPageExport/{proposal_type} 开题管理-开题单样本信息列表--导出
+  getDeleteProposalSampleList: "/pms/proposal/delDetailPage", // 开题管理-获取已经删除的开题样本信息
+  deleteProposalSample: "/pms/proposal/delDetail", // 开题管理-删除开题样本信息
+  addProposalSample: "/pms/proposal/addDetail", // 开题管理-添加已删除的开题样本
+  importProposalSample: "/pms/proposal/importDetail", // 开题管理-导入开题样本信息
+  mixProposalSample: "/pms/proposal/mixDetail", // 开题管理-混样
+  disMixProposalSample: "/pms/proposal/disMixDetail", // 开题管理-拆样
+  submitProposal: "/pms/proposal/submitProposal", // 开题管理-提交开题单
 };

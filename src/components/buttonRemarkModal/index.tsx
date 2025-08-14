@@ -19,6 +19,7 @@ interface Props {
     buttonStyle?: React.CSSProperties;
     layout?: 'horizontal' | 'vertical' | 'inline';
     selectedRowKeys?: React.Key[];
+    customValidator?: () => undefined | boolean; // 自定义校验方法
     list: (value?: string) => void;
 }
 const Index = ({
@@ -36,18 +37,24 @@ const Index = ({
     required = false,
     isRemark = true,
     selectedRowKeys,
+    customValidator,
     list,
 }: Props) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
     const onChnage = () => {
-        if (!selectedRowKeys?.length) {
-            message.warning('请选择操作内容！');
+        if (customValidator?.()) {
             return;
-        } else if (exclusive && selectedRowKeys.length > 1) {
-            message.warning('请选择单条操作内容！');
-            return;
+        } else if (selectedRowKeys) {
+            if (!selectedRowKeys?.length) {
+                message.warning('请选择操作内容！');
+                return;
+            } else if (exclusive && selectedRowKeys.length > 1) {
+                message.warning('请选择单条操作内容！');
+                return;
+            }
         }
+
         setOpen(true);
     };
 

@@ -50,3 +50,6 @@ interface PageSizeType {
   page?: number;
   size?: number;
 }
+
+
+declare module '@univerjs/*';
