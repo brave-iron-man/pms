@@ -1,4 +1,4 @@
-// 高通量
+// 项目开题-高通量；开题待办-高通量、蛋白代谢、基因工程
 export const highThroughputColumns: ObjType[] = [
     {
         title: '入库单号',
@@ -176,7 +176,7 @@ export const highThroughputColumns: ObjType[] = [
     },
 ];
 
-// 蛋白代谢和基因工程
+// 项目开题-蛋白代谢和基因工程
 export const proteinMetabolismColumn: ObjType[] = [
     {
         title: '入库单号',
@@ -246,9 +246,18 @@ export const proteinMetabolismColumn: ObjType[] = [
         title: '是否风险上机',
         dataIndex: 'is_risk',
         width: 180,
+        render: (text: number) => text === 1 ? '是' : '否',
         props: {
             tableName: 'o_proposaldetail',
-            time: true
+            checkboxOptions: [
+                {
+                    label: "是",
+                    value: 1,
+                },
+                {
+                    label: "否",
+                    value: -1,
+                },]
         }
     },
     {
@@ -260,9 +269,9 @@ export const proteinMetabolismColumn: ObjType[] = [
             singleSearch: true
         }
     },
-];;
+];
 
-// 仅测序
+// 项目开题-仅测序
 export const onlySequencingColumns: ObjType[] = [
     {
         title: '入库单号',
@@ -375,7 +384,7 @@ export const onlySequencingColumns: ObjType[] = [
     },
 ];
 
-// 仅分析
+// 项目开题-仅分析
 export const onlyAnalyzeColumns: ObjType[] = [
     {
         title: '入库单号',
@@ -425,68 +434,263 @@ export const onlyAnalyzeColumns: ObjType[] = [
     },
 ];
 
-export const columnsMap: ObjType = {
-    0: highThroughputColumns,
-    1: proteinMetabolismColumn,
-    2: proteinMetabolismColumn,
-    3: onlySequencingColumns,
-    4: onlyAnalyzeColumns
-};
+// 委外项目开题-委外测序/全委外
+export const projectProposalSequencingColumn: ObjType[] = [
+    {
+        title: '入库单号',
+        dataIndex: 'storage_code',
+        fixed: 'left',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: "派森诺编号",
+        dataIndex: 'psn_code',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '样本名称',
+        dataIndex: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '质检结果',
+        dataIndex: 'detection_level',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '建库类型',
+        dataIndex: 'lib_name',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: ' 测序策略',
+        dataIndex: 'seq_type',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '数据量要求',
+        dataIndex: 'require_data',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '数据量单位',
+        dataIndex: 'unit_data',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '备注',
+        dataIndex: 'remark',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+];
 
+// 委外项目开题-委外仅分析
+export const projectProposalOnlyAnalyzeColumn: ObjType[] = [
+    {
+        title: '入库单号',
+        dataIndex: 'storage_code',
+        fixed: 'left',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: "派森诺编号",
+        dataIndex: 'psn_code',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '样本名称',
+        dataIndex: 'name_cn',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '质检结果',
+        dataIndex: 'detection_level',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '建库类型',
+        dataIndex: 'lib_name',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: ' 测序策略',
+        dataIndex: 'seq_type',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+    {
+        title: '备注',
+        dataIndex: 'remark',
+        width: 150,
+        props: {
+            tableName: 'o_proposaldetail',
+            singleSearch: true
+        }
+    },
+];
+
+// 混样表头
 export const mixedColumns: ObjType[] = [
     {
         title: '混样派森诺编号',
-        dataIndex: 'mixed_psn_code',
-        width: 150,
+        dataIndex: 'psn_code',
         align: 'center',
     },
     {
         title: '派森诺编号',
-        dataIndex: 'psn_code',
-        width: 150,
+        dataIndex: 'parent_psn_code',
         align: 'center',
     },
 ];
 
+
+// 获取混样时提示语
+export const getMixedVerificate = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal') {
+        const verificateData: ObjType = {
+            2: {
+                fields: ['amp_area', 'lib_name', 'fragment_length', 'seq_type', 'require_data', 'unit_data'],
+                tooltips: {
+                    amp_area: '样本的扩增区域不一致，不允许混样',
+                    lib_name: '样本的建库类型不一致，不允许混样',
+                    fragment_length: '样本的片段长度不一致，不允许混样',
+                    seq_type: '样本的序策略不一致，不允许混样',
+                    require_data: '样本的数据量要求不一致，不允许混样',
+                    unit_data: '样本的数据量单位不一致，不允许混样',
+                }
+            },
+            1: {
+                fields: ['lib_name'],
+                tooltips: {
+                    project_type: '样本的项目类型不一致，不允许混样'
+                }
+            },
+            6: {
+                fields: ['lib_name'],
+                tooltips: {
+                    project_type: '样本的项目类型不一致，不允许混样'
+                }
+            },
+            5: {
+                fields: ['lib_name', 'seq_type', 'require_data', 'unit_data'],
+                tooltips: {
+                    lib_name: '样本的建库类型不一致，不允许混样',
+                    seq_type: '样本的序策略不一致，不允许混样',
+                    require_data: '样本的数据量要求不一致，不允许混样',
+                    unit_data: '样本的数据量单位不一致，不允许混样',
+                }
+            },
+            4: {
+                fields: ['lib_name'],
+                tooltips: {
+                    lib_name: '样本的建库类型不一致，不允许混样',
+                }
+            },
+        };
+        return verificateData[proposal_type]
+    } else if (type === 'proposalAgency') {
+        return {
+            fields: ['amp_area', 'lib_name', 'fragment_length', 'seq_type', 'require_data', 'unit_data'],
+            tooltips: {
+                amp_area: '样本的扩增区域不一致，不允许混样',
+                lib_name: '样本的建库类型不一致，不允许混样',
+                fragment_length: '样本的片段长度不一致，不允许混样',
+                seq_type: '样本的序策略不一致，不允许混样',
+                require_data: '样本的数据量要求不一致，不允许混样',
+                unit_data: '样本的数据量单位不一致，不允许混样',
+            }
+        }
+    }
+};
+
+// 获取样本表头
+export const getColumns = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal') {
+        const columnsMap: ObjType = {
+            2: highThroughputColumns,
+            1: proteinMetabolismColumn,
+            6: proteinMetabolismColumn,
+            5: onlySequencingColumns,
+            4: onlyAnalyzeColumns
+        };
+        return columnsMap[proposal_type]
+    } else if (type === 'proposalAgency') {
+        return highThroughputColumns;
+    } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        const columnsMap: ObjType = {
+            11: projectProposalSequencingColumn,
+            12: projectProposalSequencingColumn,
+            13: projectProposalOnlyAnalyzeColumn
+        };
+        return columnsMap[proposal_type]
+    }
+    return []
+}
+
 export const marginStyle = { marginRight: 16 };
 
-export const mixedVerification: ObjType = {
-    0: {
-        fields: ['amp_area', 'lib_name', 'fragment_length', 'seq_type', 'require_data', 'unit_data'],
-        tooltips: {
-            amp_area: '样本的扩增区域不一致，不允许混样',
-            lib_name: '样本的建库类型不一致，不允许混样',
-            fragment_length: '样本的片段长度不一致，不允许混样',
-            seq_type: '样本的序策略不一致，不允许混样',
-            require_data: '样本的数据量要求不一致，不允许混样',
-            unit_data: '样本的数据量单位不一致，不允许混样',
-        }
-    },
-    1: {
-        fields: ['project_type'],
-        tooltips: {
-            project_type: '样本的项目类型不一致，不允许混样'
-        }
-    },
-    2: {
-        fields: ['project_type'],
-        tooltips: {
-            project_type: '样本的项目类型不一致，不允许混样'
-        }
-    },
-    3: {
-        fields: ['lib_name', 'seq_type', 'require_data', 'unit_data'],
-        tooltips: {
-            lib_name: '样本的建库类型不一致，不允许混样',
-            seq_type: '样本的序策略不一致，不允许混样',
-            require_data: '样本的数据量要求不一致，不允许混样',
-            unit_data: '样本的数据量单位不一致，不允许混样',
-        }
-    },
-    4: {
-        fields: ['lib_name'],
-        tooltips: {
-            lib_name: '样本的建库类型不一致，不允许混样',
-        }
-    },
+export const fieldsMap: ObjType = {
+    is_risk: {
+        1: '是',
+        '-1': '否'
+    }
 };

@@ -13,11 +13,11 @@ export const columns: ObjType[] = [
     },
     {
         title: '子项目编号',
-        dataIndex: 'sub_project_code',
+        dataIndex: 'project_code',
     },
     {
         title: '子项目金额',
-        dataIndex: 'sub_project_amount',
+        dataIndex: 'project_price',
     },
     {
         title: '已开题金额',
@@ -51,37 +51,65 @@ export const columns: ObjType[] = [
 
 export const addColumns: ObjType[] = [
     {
-        title: '序号',
-        dataIndex: 'sort_num',
-        width: 60,
-        fixed: 'left',
-        render: (text: any, record: ObjType, index: number) => index + 1,
-    },
-    {
         title: '合同编号',
         dataIndex: 'contract_code',
         fixed: 'left',
+        props: {
+            tableName: 'm_project',
+            singleSearch: true,
+        },
     },
     {
         title: '子项目编号',
-        dataIndex: 'sub_project_code',
+        dataIndex: 'project_code',
+        props: {
+            tableName: 'm_project',
+            singleSearch: true,
+        },
     },
     {
         title: '子项目名称',
-        dataIndex: 'sub_project_name',
+        dataIndex: 'project_name',
+        alias: 'name_cn',
+        props: {
+            tableName: 'm_project',
+            singleSearch: true,
+        },
     },
     {
         title: '客户名称',
-        dataIndex: 'customer_name',
+        dataIndex: 'contact_name',
+        alias: 'name_cn',
+        props: {
+            tableName: 'm_contact',
+            singleSearch: true,
+
+        },
     },
     {
         title: '客户单位',
-        dataIndex: 'customer_unit',
+        dataIndex: 'customer_name',
+        alias: 'name_cn',
+        props: {
+            tableName: 'm_customer',
+            singleSearch: true,
+        },
     },
     {
         title: '子项目金额',
-        dataIndex: 'sub_project_amount',
+        dataIndex: 'project_price',
+        props: {
+            tableName: 'm_project',
+            singleSearch: true,
+            serachValueType: 'number',
+        },
     },
 ];
 
 export const editFields = ['proposal_amount', 'increment_amount'];
+
+export const fieldsMap: Record<string, string> = {
+    customer_name: 'name_cn',
+    contact_nname: 'name_cn',
+    project_name: 'name_cn',
+};

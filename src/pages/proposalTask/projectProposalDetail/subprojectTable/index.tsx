@@ -4,23 +4,30 @@ import TableComponent from '@/components/table';
 import { BaseButton, BaseModal } from '@/uiComponents';
 import { EditableCell, EditableRowHook } from '../editableModule';
 import request, { apiMap } from '@/server';
-import { columns, addColumns, editFields } from './data';
+import { handleRequestParams } from '@/utils/tools';
+import { getSubprojectBtn } from './../data';
+import { columns, addColumns, editFields, fieldsMap } from './data';
 import styles from './index.module.scss';
 
-interface AddSubProjectTableProps {
-    open: boolean;
-    setOpen: (open: boolean) => void;
-    subProjectData: ObjType[];
-    setSubProjectData: (data: ObjType[]) => void;
+interface ButtonTableProps {
+    disabled: boolean;
+    proposalProjectInfoRowKeys: React.Key[];
+    proposalProjectInfo: ObjType[];
+    setProposalProjectInfo: (data: ObjType[]) => void;
 }
-
-const AddSubProjectTable = ({ open, setOpen, subProjectData, setSubProjectData }: AddSubProjectTableProps) => {
+const ButtonTable = ({
+    disabled,
+    proposalProjectInfoRowKeys,
+    proposalProjectInfo,
+    setProposalProjectInfo,
+}: ButtonTableProps) => {
+    const [open, setOpen] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
-    const [pagesObj, setPagesObj] = useState<any>({
+    const [pagesObj, setPagesObj] = useState<PageSizeType>({
         page: 1,
         size: 100,
     });
@@ -33,16 +40,41 @@ const AddSubProjectTable = ({ open, setOpen, subProjectData, setSubProjectData }
     });
 
     useEffect(() => {
-        // getAllSubprojectList();
-    }, [pagesObj, requestParams]);
+        open && getAllSubprojectList();
+    }, [open, pagesObj, requestParams]);
 
     // 获取所有子项目列表
     const getAllSubprojectList = async () => {
-        const { data, status, msg } = await request.post(apiMap.getAllSubprojectList, {});
+        setLoading(true);
+        const { data, status, msg } = await request.post(apiMap.getAllSubprojectList, {
+            page: pagesObj.page,
+            page_size: pagesObj.size,
+            data_params: handleRequestParams(requestParams, fieldsMap),
+        });
+        const arr: ObjType[] = [];
         if (status.value === 200) {
+            data.result.forEach((item: ObjType) => {
+                const obj: ObjType = {
+                    // proposed_amount: item.m_contract.proposed_amount,
+                    // open_proposal_amount: item.m_contract.open_proposal_amount,
+                    // credit_amount: item.m_contract.credit_amount,
+                    // actual_proposal_amount: item.m_contract.actual_proposal_amount,
+                    proposal_amount: item.m_contract.proposal_amount,
+                    increment_amount: item.m_contract.increment_amount,
+                };
+                addColumns.forEach((subItem) => {
+                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+                });
+                arr.push(obj);
+            });
         } else {
             message.error(msg);
         }
+        setLoading(false);
+        setDataSource(arr);
+        setSelectedRows([]);
+        setSelectedRowKeys([]);
+        setListData(data);
     };
 
     // 复选框事件
@@ -55,79 +87,92 @@ const AddSubProjectTable = ({ open, setOpen, subProjectData, setSubProjectData }
         if (!selectedRowKeys.length) {
             message.warning('请选择要操作的数据！');
             return;
-        } else {
-            const arr = subProjectData.map((item) => selectedRowKeys.includes(item.id));
+        } else if (proposalProjectInfo.length) {
+            const arr = proposalProjectInfo.filter((item) => selectedRowKeys.includes(item.project_code));
             if (arr.length) {
-                message.warning(`子项目${arr.map((item: any) => item.id).join('、')}已存在，不能重复添加`);
+                message.warning('存在已经添加过的子项目编号，请重新选择！');
                 return;
             }
         }
-        const arr = dataSource.filter((item: ObjType) => !selectedRowKeys.includes(item.id));
+
+        const arr: ObjType[] = [...proposalProjectInfo];
+        selectedRows.forEach(({ project_name, contact_name, customer_name, ...rest }) => {
+            arr.unshift(rest);
+        });
+
+        setProposalProjectInfo(arr);
+        handleCancel();
+    };
+
+    // 删除
+    const deleteChange = () => {
+        if (!proposalProjectInfoRowKeys.length) {
+            message.warning('请选择要操作的数据！');
+            return;
+        }
+        const data = proposalProjectInfo.filter((item: ObjType) => !proposalProjectInfoRowKeys.includes(item.id));
+        setProposalProjectInfo(data);
+    };
+
+    const handleCancel = () => {
         setOpen(false);
-        setDataSource(arr);
-        setSubProjectData([...selectedRows, ...subProjectData]);
+        setSelectedRows([]);
+        setSelectedRowKeys([]);
+        setRequestParams({
+            m_project: {
+                insert_time: {
+                    order_type: 'DESC', //根据子项创建时间排序
+                },
+            },
+        });
     };
 
     return (
-        <BaseModal title="子项目列表" width={1000} open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
-            <TableComponent
-                rowKey="contract_code"
-                columns={addColumns}
-                loading={loading}
-                listData={listData}
-                pageSize={pagesObj}
-                dataSource={dataSource}
-                requestParams={requestParams}
-                setRequestParams={setRequestParams}
-                setPagesObj={setPagesObj}
-                scroll={{ x: 1000, y: 600 }}
-                rowSelection={{
-                    selectedRowKeys: selectedRowKeys,
-                    onChange: onSelectChange,
-                }}
-                // onRefresh={badDebtApplyAuditList}
-                // onDownload={downloadChange({
-                //     api: apiMap.badDebtApplyAuditListExport + activeKeyMap[type][activeKey],
-                //     databaseTable: 'p_baddebt',
-                //     ids: selectedRowKeys,
-                //     pagination: pagesObj,
-                //     requestParams,
-                //     //    requestParams: handleRequestParams(requestParams, fieldsMap),
-                // })}
-            />
-        </BaseModal>
+        <Fragment>
+            <div className={styles.btn}>
+                <BaseButton
+                    disabled={disabled}
+                    type="primary"
+                    icon="icon-table_addition"
+                    iconType="font"
+                    className={styles.add}
+                    onClick={() => setOpen(true)}
+                >
+                    添加
+                </BaseButton>
+                <BaseButton type="danger" icon="icon-table_del" disabled={disabled} onClick={deleteChange}>
+                    删除
+                </BaseButton>
+            </div>
+            <BaseModal title="子项目列表" width={1000} open={open} onCancel={handleCancel} onOk={handleOk}>
+                <TableComponent
+                    rowKey="project_code"
+                    columns={addColumns}
+                    loading={loading}
+                    listData={listData}
+                    pageSize={pagesObj}
+                    dataSource={dataSource}
+                    requestParams={requestParams}
+                    setRequestParams={setRequestParams}
+                    setPagesObj={setPagesObj}
+                    scroll={{ x: 1000, y: 500 }}
+                    rowSelection={{
+                        selectedRowKeys: selectedRowKeys,
+                        onChange: onSelectChange,
+                    }}
+                    onRefresh={getAllSubprojectList}
+                />
+            </BaseModal>
+        </Fragment>
     );
 };
-
-const Index = ({ disabled, form }: ObjType, ref: any) => {
-    const [open, setOpen] = useState(false);
-    const [loading, setLoading] = useState<boolean>(false);
+const Index = ({ disabled, form, type, proposal_type, proposalProjectInfo, setProposalProjectInfo }: ObjType) => {
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-    const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
-    const [dataSource, setDataSource] = useState<any>([
-        {
-            contract_code: '',
-            sub_project_code: '',
-            sub_project_amount: 0,
-            proposed_amount: 0,
-            open_proposal_amount: 0,
-            credit_amount: 0,
-            actual_proposal_amount: 0,
-            proposal_amount: 0,
-            increment_amount: 0,
-        },
-    ]);
-    const [listData, setListData] = useState<TableListType>();
-    const [pagesObj, setPagesObj] = useState<any>({
-        page: 1,
-        size: 100,
-    });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
 
     const handleSave = (row: ObjType) => {
         console.log(row);
         const keys = Object.keys(row);
-        dataSource.forEach((item: ObjType, index: number) => {
+        proposalProjectInfo.forEach((item: ObjType, index: number) => {
             editFields.forEach((k) => {
                 const key = k + '_' + index;
                 if (keys.includes(key)) {
@@ -135,7 +180,7 @@ const Index = ({ disabled, form }: ObjType, ref: any) => {
                 }
             });
         });
-        setDataSource([...dataSource]);
+        setProposalProjectInfo([...proposalProjectInfo]);
     };
 
     const newColumns = columns.map(({ editable, ...rest }: ObjType) => {
@@ -161,43 +206,25 @@ const Index = ({ disabled, form }: ObjType, ref: any) => {
         };
     });
 
-    // 删除
-    const deleteChange = () => {
-        if (!selectedRowKeys.length) {
-            message.warning('请选择要操作的数据！');
-            return;
-        }
-        const data = dataSource.filter((item: ObjType) => !selectedRowKeys.includes(item.id));
-        setDataSource(data);
-    };
-
     // 复选框事件
-    const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
+    const onSelectChange = (selectedRowKeys: React.Key[]) => {
         setSelectedRowKeys(selectedRowKeys);
-        setSelectedRows(selectedRows);
     };
 
     return (
         <Fragment>
             <div className={styles.title}>合并扣费子项目列表</div>
-            <div className={styles.btn}>
-                <BaseButton
+            {getSubprojectBtn({ type, proposal_type }) && (
+                <ButtonTable
                     disabled={disabled}
-                    type="primary"
-                    icon="icon-table_addition"
-                    iconType="font"
-                    className={styles.add}
-                    onClick={() => setOpen(true)}
-                >
-                    添加
-                </BaseButton>
-                <BaseButton type="danger" icon="icon-table_del" disabled={disabled} onClick={deleteChange}>
-                    删除
-                </BaseButton>
-            </div>
+                    proposalProjectInfoRowKeys={selectedRowKeys}
+                    proposalProjectInfo={proposalProjectInfo}
+                    setProposalProjectInfo={setProposalProjectInfo}
+                />
+            )}
+
             <Table
-                rowKey="contract_code"
-                loading={loading}
+                rowKey="project_code"
                 rowClassName={() => 'editable-row'}
                 components={{
                     body: {
@@ -206,19 +233,13 @@ const Index = ({ disabled, form }: ObjType, ref: any) => {
                     },
                 }}
                 columns={newColumns}
-                dataSource={dataSource}
+                dataSource={proposalProjectInfo}
                 pagination={false}
                 scroll={{ x: 1500, y: 600 }}
                 rowSelection={{
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,
                 }}
-            />
-            <AddSubProjectTable
-                open={open}
-                setOpen={setOpen}
-                subProjectData={dataSource}
-                setSubProjectData={setDataSource}
             />
         </Fragment>
     );

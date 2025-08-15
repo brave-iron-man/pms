@@ -13,11 +13,13 @@ interface Props {
     text?: string;
     title?: string;
     okText?: string;
+    disabled?: boolean;
     buttonStyle?: React.CSSProperties;
     selectedRowKeys: React.Key[];
     biz_src: '';
 }
 const Index = ({
+    disabled,
     icon = 'icon-mailing',
     type = 'cancel',
     text = '发送邮件',
@@ -35,7 +37,7 @@ const Index = ({
     };
     return (
         <Fragment>
-            <BaseButton type={type} icon={icon} style={buttonStyle} onClick={onChange}>
+            <BaseButton type={type} icon={icon} style={buttonStyle} disabled={disabled} onClick={onChange}>
                 {text}
             </BaseButton>
             <Drawer

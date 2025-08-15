@@ -17,12 +17,14 @@ const cycleChange = (title: string) => {
         }
     ]
 };
-// 高通量
+
+// 项目开题-高通量、蛋白代谢、基因工程、仅测序；委外项目开题-委外测试/全委外、委外仅分析
 export const highThroughputData: ObjType[] = [
     {
         label: '分析截止时间',
-        name: 'analysis_deadline',
-        type: 'input',
+        name: 'analysis_finish_time',
+        component: 'input',
+        isSubmit: true,
         props: {
             disabled: true,
             placeholder: '请输入分析截止时间'
@@ -31,7 +33,7 @@ export const highThroughputData: ObjType[] = [
     {
         label: '分析周期',
         name: 'analysis_cycle',
-        type: 'input',
+        component: 'input',
         rules: cycleChange('分析周期'),
         props: {
             addonAfter: '天',
@@ -40,8 +42,9 @@ export const highThroughputData: ObjType[] = [
     },
     {
         label: '审核截止时间',
-        name: 'audit_deadline',
-        type: 'input',
+        name: 'analysis_check_finish_time',
+        component: 'input',
+        isSubmit: true,
         props: {
             disabled: true,
             placeholder: '请输入审核截止时间'
@@ -50,7 +53,7 @@ export const highThroughputData: ObjType[] = [
     {
         label: '审核周期',
         name: 'audit_cycle',
-        type: 'input',
+        component: 'input',
         // rules: cycleChange('审核周期'),
         props: {
             disabled: true,
@@ -61,7 +64,7 @@ export const highThroughputData: ObjType[] = [
     {
         label: '项目整体周期',
         name: 'project_cycle',
-        type: 'input',
+        component: 'input',
         props: {
             disabled: true,
             addonAfter: '天',
@@ -70,8 +73,8 @@ export const highThroughputData: ObjType[] = [
     },
     {
         label: '产品线',
-        name: 'product_line',
-        type: 'input',
+        name: 'productline_name',
+        component: 'input',
         props: {
             disabled: true,
             placeholder: '请输入产品线'
@@ -80,7 +83,8 @@ export const highThroughputData: ObjType[] = [
     {
         label: '分析类型',
         name: 'analysis_type',
-        type: 'select',
+        component: 'select',
+        isSubmit: true,
         rules: [
             {
                 required: true,
@@ -95,7 +99,7 @@ export const highThroughputData: ObjType[] = [
     {
         label: '分析金额',
         name: 'analysis_amount',
-        type: 'number',
+        component: 'number',
         rules: [
             {
                 required: true,
@@ -122,7 +126,7 @@ export const groupData = [
     {
         label: '分组信息是否审核',
         name: 'is_group_audit',
-        type: 'input',
+        component: 'input',
         props: {
             disabled: true,
             placeholder: '请选择分组信息是否审核',
@@ -131,7 +135,7 @@ export const groupData = [
     {
         label: '分组信息',
         name: 'group_info',
-        type: 'input',
+        component: 'input',
         props: {
             disabled: true,
             placeholder: '请输入分组信息'
@@ -142,8 +146,8 @@ export const groupData = [
 export const cloudData = [
     {
         label: '云平台账号',
-        name: 'cloud_account',
-        type: 'input',
+        name: 'cloud_auth',
+        component: 'input',
         rules: [
             {
                 required: true,
@@ -174,7 +178,7 @@ export const cloudData = [
     {
         label: '云平台系统',
         name: 'cloud_system',
-        type: 'select',
+        component: 'select',
         rules: [
             {
                 required: true,
@@ -188,12 +192,13 @@ export const cloudData = [
     },
 ];
 
-// 仅分析
+// 项目开题-仅分析
 export const onlyAnalyzeData: ObjType[] = [
     {
         label: '分析开始时间',
         name: 'analysis_start_time',
-        type: 'time',
+        component: 'time',
+        isSubmit: true,
         rules: [
             {
                 required: true,
@@ -210,8 +215,9 @@ export const onlyAnalyzeData: ObjType[] = [
     },
     {
         label: '分析截止时间',
-        name: 'analysis_deadline',
-        type: 'input',
+        name: 'analysis_finish_time',
+        component: 'input',
+        isSubmit: true,
         props: {
             disabled: true,
             placeholder: '请输入分析截止时间'
@@ -220,7 +226,7 @@ export const onlyAnalyzeData: ObjType[] = [
     {
         label: '分析周期',
         name: 'analysis_cycle',
-        type: 'input',
+        component: 'input',
         rules: cycleChange('分析周期'),
         props: {
             addonAfter: '天',
@@ -229,8 +235,9 @@ export const onlyAnalyzeData: ObjType[] = [
     },
     {
         label: '审核截止时间',
-        name: 'audit_deadline',
-        type: 'input',
+        name: 'analysis_check_finish_time',
+        component: 'input',
+        isSubmit: true,
         props: {
             disabled: true,
             placeholder: '请输入审核截止时间'
@@ -239,7 +246,7 @@ export const onlyAnalyzeData: ObjType[] = [
     {
         label: '审核周期',
         name: 'audit_cycle',
-        type: 'input',
+        component: 'input',
         rules: cycleChange('审核周期'),
         props: {
             disabled: true,
@@ -250,7 +257,7 @@ export const onlyAnalyzeData: ObjType[] = [
     {
         label: '项目整体周期',
         name: 'project_cycle',
-        type: 'input',
+        component: 'input',
         props: {
             disabled: true,
             addonAfter: '天',
@@ -259,8 +266,8 @@ export const onlyAnalyzeData: ObjType[] = [
     },
     {
         label: '产品线',
-        name: 'product_line',
-        type: 'input',
+        name: 'productline_name',
+        component: 'input',
         props: {
             disabled: true,
             placeholder: '请输入产品线'
@@ -269,7 +276,8 @@ export const onlyAnalyzeData: ObjType[] = [
     {
         label: '分析类型',
         name: 'analysis_type',
-        type: 'select',
+        component: 'select',
+        isSubmit: true,
         rules: [
             {
                 required: true,
@@ -283,10 +291,244 @@ export const onlyAnalyzeData: ObjType[] = [
     },
 ];
 
-export const stateMap: ObjType = {
-    0: highThroughputData,
-    1: highThroughputData,
-    2: highThroughputData,
-    3: highThroughputData,
-    4: onlyAnalyzeData,
+// 开题待办-高通量、蛋白代谢、基因工程
+export const proposalTodoData: ObjType[] = [
+    {
+        label: '分析截止时间',
+        name: 'analysis_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入分析截止时间'
+        },
+    },
+    {
+        label: '分析周期',
+        name: 'analysis_cycle',
+        component: 'input',
+        rules: cycleChange('分析周期'),
+        props: {
+            addonAfter: '天',
+            placeholder: '请输入分析周期'
+        },
+    },
+    {
+        label: '审核截止时间',
+        name: 'analysis_check_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入审核截止时间'
+        },
+    },
+    {
+        label: '审核周期',
+        name: 'audit_cycle',
+        component: 'input',
+        // rules: cycleChange('审核周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入审核周期'
+        },
+    },
+    {
+        label: '项目整体周期',
+        name: 'project_cycle',
+        component: 'input',
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入项目整体周期'
+        },
+    },
+    {
+        label: '产品线',
+        name: 'productline_name',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入产品线'
+        },
+    },
+    {
+        label: '分析类型',
+        name: 'analysis_type',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择分析类型',
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择分析类型'
+        },
+    },
+    {
+        label: '分析金额',
+        name: 'analysis_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => {
+                    if (!value && value !== 0) {
+                        return Promise.reject('请输入分析金额');
+                    } else if (!decimalNumRe.test(value.toString())) {
+                        return Promise.reject('请输入正确的分析金额');
+                    }
+                    return Promise.resolve();
+                }
+            }
+        ],
+        props: {
+            min: 0,
+            step: 0.01,
+            disabled: true,
+            style: { width: '100%' },
+            placeholder: '请输入分析金额'
+        },
+    },
+];
+
+// 委外数据返回、委外数据审核
+export const outsourceDataReturn: ObjType[] = [
+    {
+        label: '分析截止时间',
+        name: 'analysis_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入分析截止时间'
+        },
+    },
+    {
+        label: '分析周期',
+        name: 'analysis_cycle',
+        component: 'input',
+        rules: cycleChange('分析周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入分析周期'
+        },
+    },
+    {
+        label: '审核截止时间',
+        name: 'analysis_check_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入审核截止时间'
+        },
+    },
+    {
+        label: '审核周期',
+        name: 'audit_cycle',
+        component: 'input',
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入审核周期'
+        },
+    },
+    {
+        label: '项目整体周期',
+        name: 'project_cycle',
+        component: 'input',
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入项目整体周期'
+        },
+    },
+    {
+        label: '产品线',
+        name: 'productline_name',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入产品线'
+        },
+    },
+    {
+        label: '分析类型',
+        name: 'analysis_type',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择分析类型',
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择分析类型'
+        },
+    },
+    {
+        label: '分析金额',
+        name: 'analysis_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => {
+                    if (!value && value !== 0) {
+                        return Promise.reject('请输入分析金额');
+                    } else if (!decimalNumRe.test(value.toString())) {
+                        return Promise.reject('请输入正确的分析金额');
+                    }
+                    return Promise.resolve();
+                }
+            }
+        ],
+        props: {
+            min: 0,
+            step: 0.01,
+            disabled: true,
+            style: { width: '100%' },
+            placeholder: '请输入分析金额'
+        },
+    },
+];
+
+
+export const getAnalysisData = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal') {
+        const dataMap: ObjType = {
+            1: highThroughputData,
+            2: highThroughputData,
+            4: onlyAnalyzeData,
+            5: highThroughputData,
+            6: highThroughputData,
+        };
+        return dataMap[proposal_type];
+    } else if (type === 'proposalAgency') {
+        return proposalTodoData;
+    } else if (type === 'outsourceProjectProposal') {
+        return highThroughputData
+    } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        return outsourceDataReturn
+    }
+    return []
 };
+
+export const getGroupCloudFile = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal') {
+        if (proposal_type !== 5) return true
+    } else if (type === 'proposalAgency') {
+        return true
+    } else if (type === 'proposalAgency' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        return true
+    }
+};
+
+export const excludeAnalysisFields = ['analysis_cycle', 'audit_cycle', 'project_cycle', 'analysis_start_time', 'analysis_remark'];

@@ -5,33 +5,47 @@ import ProposalModal from './../proposalModal';
 import styles from './index.module.scss';
 
 interface Props {
+    type: string;
     disabled: boolean;
-    merge_project?: string;
+    pooled_analysis_codes?: string;
+    pooled_analysis_ids: string;
+    setPooledAnalysisIds: (value: string) => void;
     onChange?: (value: string) => void;
 }
-const Index = ({ disabled, merge_project, onChange }: Props) => {
+const Index = ({
+    type,
+    disabled,
+    pooled_analysis_codes,
+    pooled_analysis_ids,
+    setPooledAnalysisIds,
+    onChange,
+}: Props) => {
     const [open, setOpen] = useState<boolean>(false);
     const [dataSource, setDataSource] = useState<string[]>([]);
 
     useEffect(() => {
-        if (merge_project) {
-            const arr = merge_project.split(';');
+        if (pooled_analysis_codes) {
+            const arr = pooled_analysis_codes.split(';');
             setDataSource(arr);
         } else {
             setDataSource([]);
         }
-    }, [merge_project]);
+    }, [pooled_analysis_codes]);
 
-    const addProposalChange = (value: string) => {
+    const addProposalChange = (value: string, task_id: string = '') => {
         const arr = [...dataSource, value];
         setDataSource(arr);
+        setPooledAnalysisIds(pooled_analysis_ids + `;${task_id}`);
         onChange?.(arr.join(';'));
     };
 
     const deleteProposalChange = (index: number) => {
         if (disabled) return;
+        const ids = pooled_analysis_ids.split(';');
+        ids.splice(index, 1);
         dataSource.splice(index, 1);
         setDataSource([...dataSource]);
+        setPooledAnalysisIds(ids.join(';'));
         onChange?.(dataSource.join(';'));
     };
     return (
@@ -56,7 +70,7 @@ const Index = ({ disabled, merge_project, onChange }: Props) => {
                     </div>
                 ))}
             </div>
-            <ProposalModal open={open} setOpen={setOpen} onChange={addProposalChange} />
+            <ProposalModal isTaskCode={false} type={type} open={open} setOpen={setOpen} onChange={addProposalChange} />
         </Fragment>
     );
 };

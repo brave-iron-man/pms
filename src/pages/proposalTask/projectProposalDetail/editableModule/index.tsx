@@ -79,9 +79,9 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
 
     const save = async () => {
         try {
-            // const values = await form.validateFields();
+            const values = await form.validateFields();
             // const values = await form.validateFields([`proposal_amount${rowIndex}`, `increment_amount${rowIndex}`]);
-            const values = await form.validateFields([dataIndex]);
+            // const values = await form.validateFields([dataIndex]);
             handleSave({ ...record, ...values });
         } catch (errInfo) {
             console.log('Save failed:', errInfo);

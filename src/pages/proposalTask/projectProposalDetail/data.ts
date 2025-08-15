@@ -19,14 +19,14 @@ export const contractData: ObjType[] = [
     },
     {
         label: '客户单位',
-        name: 'customer_unit',
+        name: 'customer_name',
         props: {
             placeholder: '请输入客户单位'
         }
     },
     {
         label: '客户姓名',
-        name: 'customer_name',
+        name: 'contact_name',
         props: {
             placeholder: '请输入客户姓名'
         }
@@ -99,7 +99,7 @@ export const subProjectData: ObjType[] = [
     },
     {
         label: '实验平台',
-        name: 'platform',
+        name: 'task_platform',
         props: {
             placeholder: '请输入实验平台'
         }
@@ -148,4 +148,54 @@ export const subProjectData: ObjType[] = [
     },
 ];
 
-export const taskTimeState = [0, 1, 2, 3];
+
+// 子项目列表
+export const getSubprojectTable = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal') { // 开题任务-项目开题
+        return true;
+    } else if (type === 'proposalAgency') {
+        if (proposal_type === 7) {
+            return true
+        }
+    } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {// 委外管理-委外项目开题、委外数据返回、委外数据审核
+        return true;
+    }
+};
+
+// 子项目列表按钮
+export const getSubprojectBtn = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal') { // 开题任务-项目开题
+        const proposalTypeList = [1, 2, 4, 5, 6, 7];
+        if (proposalTypeList.includes(proposal_type)) {
+            return true;
+        }
+    } else if (type === 'proposalAgency') {
+        if (proposal_type === 7) {
+            return true
+        }
+    } else if (type === 'outsourceProjectProposal') {// 委外管理-委外项目开题
+        return true;
+    }
+}
+
+// 分析信息
+export const getAnalysisInfo = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal' || type === 'proposalAgency') {
+        if (proposal_type !== 7) {
+            return true;
+        }
+    } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        return true;
+    }
+}
+
+// 样本列表
+export const getSampleList = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal' || type === 'proposalAgency') {
+        if (proposal_type !== 7) {
+            return true;
+        }
+    } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        return true;
+    }
+}

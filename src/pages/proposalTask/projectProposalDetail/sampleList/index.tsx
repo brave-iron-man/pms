@@ -4,27 +4,65 @@ import dayjs from 'dayjs';
 import BaseTable from '@/components/table';
 import { BaseTabs, BaseModal, BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
+import ExcelModal from '@/components/baseUniver/excelModal';
 import { sampleNameRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
-import { columnsMap, mixedColumns, marginStyle, mixedVerification } from './data';
+import { getColumns, getMixedVerificate, mixedColumns, marginStyle, fieldsMap } from './data';
 
 interface MixedSampleTableProps {
-    state: number;
+    id: string;
+    type: string;
+    proposal_type: number;
     disabled: boolean;
     selectedRowKeys?: React.Key[];
     selectedRows?: ObjType[];
+    requestParams?: ObjType;
+    setMixInfo?: (value: ObjType[]) => void;
     list: () => void;
 }
 // 混样
-const MixedSampleTable = ({ state, selectedRows = [], disabled, list }: MixedSampleTableProps) => {
+const MixedSampleTable = ({
+    id,
+    type,
+    proposal_type,
+    selectedRows = [],
+    disabled,
+    setMixInfo,
+    list,
+}: MixedSampleTableProps) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
 
-    // 混样
-    const mixProposalSample = async () => {
-        const { status, msg } = await request.post(apiMap.mixProposalSample, {});
+    const getProposalInfo = async () => {
+        const { data, status, msg } = await request.post(apiMap.getProposalInfo, {
+            id,
+        });
         if (status.value === 200) {
+            setMixInfo?.(data.mixInfo);
+        } else {
+            message.error(msg);
+        }
+    };
+
+    // 混样
+    const mixProposalSample = async (value: ObjType) => {
+        const detail: ObjType = { task_id: id };
+        const data = getColumns({ type, proposal_type });
+        console.log(data);
+        console.log(value);
+        data.forEach((item: ObjType) => {
+            detail[item.dataIndex] = value[item.dataIndex];
+        });
+        const mixList = selectedRows.map((item) => ({ parent_id: item.id }));
+        const { status, msg } = await request.post(apiMap.mixProposalSample, {
+            mixList,
+            detail,
+        });
+        if (status.value === 200) {
+            list();
+            getProposalInfo();
+            setOpen(false);
         } else {
             message.error(msg);
         }
@@ -40,7 +78,7 @@ const MixedSampleTable = ({ state, selectedRows = [], disabled, list }: MixedSam
         } else {
             const obj = selectedRows[0];
             const arr = selectedRows.slice(1);
-            const data = mixedVerification[state];
+            const data = getMixedVerificate({ type, proposal_type });
             for (let i = 0; i < arr.length; i++) {
                 for (let j = 0; j < data.fields.length; j++) {
                     if (obj[data.fields[j]] !== arr[i][data.fields[j]]) {
@@ -55,51 +93,77 @@ const MixedSampleTable = ({ state, selectedRows = [], disabled, list }: MixedSam
 
     const generateMixed = () => {
         form.validateFields().then((value) => {
-            const obj = selectedRows[0];
-            const arr = selectedRows.slice(1);
-            arr.forEach((item) => {
-                if (obj.storage_code !== item.storage_code) {
-                    obj.storage_code = '';
-                }
-                if (state === 0) {
+            let obj = selectedRows[0];
+            if (type === 'projectProposal') {
+                selectedRows.slice(1).forEach((item) => {
+                    if (obj.storage_code !== item.storage_code) {
+                        obj.storage_code = '';
+                    }
+
+                    // 项目开题-高通量
+                    if (proposal_type === 2) {
+                        if (obj.sample_source !== item.sample_source) {
+                            obj.sample_source = '';
+                        }
+                    }
+
+                    // 项目开题-蛋白代谢、基因工程
+                    if (proposal_type === 1 || proposal_type === 6) {
+                        if (obj.sample_type !== item.sample_type) {
+                            obj.sample_type = '';
+                        }
+                    }
+
+                    // 项目开题-高通量、蛋白代谢、基因工程、仅测序
+                    if (proposal_type !== 4) {
+                        if (
+                            obj.is_risk === -1 ||
+                            obj.detection_level === '不合格' ||
+                            item.detection_level === '不合格'
+                        ) {
+                            obj.is_risk = -1;
+                        } else {
+                            obj.is_risk = 1;
+                        }
+
+                        if (item.detection_level === '不合格' || obj.detection_level === '不合格') {
+                            obj.detection_level = '不合格';
+                        }
+                    }
+                });
+            } else {
+                selectedRows.slice(1).forEach((item) => {
+                    if (obj.storage_code !== item.storage_code) {
+                        obj.storage_code = '';
+                    }
+
                     if (obj.sample_source !== item.sample_source) {
                         obj.sample_source = '';
                     }
-                }
 
-                if (state === 1 || state === 2) {
-                    if (obj.sample_type !== item.sample_type) {
-                        obj.sample_type = '';
+                    if (item.detection_level === '不合格' || obj.detection_level === '不合格') {
+                        obj.detection_level = '不合格';
                     }
-                }
-
-                if (state === 3) {
-                    obj.is_risk = item.qc_result === '合格' ? '否' : '是';
-                }
-
-                if (state !== 4) {
-                    if (item.qc_result === '不合格' || obj.qc_result === '不合格') {
-                        obj.qc_result = '不合格';
-                    }
-                }
-            });
-
-            if (state === 0) {
+                });
+            }
+            // 项目开题-高通量；开题待办-高通量、蛋白代谢、基因工程
+            if ((type === 'projectProposal' && proposal_type === 2) || type === 'proposalAgency') {
                 obj.barcode = '';
                 obj.board_code = '';
                 obj.board_position = '';
-                obj.amp_finish_time = '';
+                obj.amp_time = '';
             }
 
-            if (state !== 4) {
+            // 项目开题-高通量、蛋白代谢、基因工程、仅测序；开题待办-高通量、蛋白代谢、基因工程
+            if ((type === 'projectProposal' && proposal_type !== 4) || type === 'proposalAgency') {
                 const time = dayjs().format('YYYY-MM-DD HH:mm:ss');
-                obj.qc_finish_time = time;
+                obj.detection_time = time;
             }
-
             obj.psn_code = '';
             obj.remark = '';
-            obj.name_cn = value;
-            mixProposalSample();
+            obj.name_cn = value.name_cn;
+
+            mixProposalSample(obj);
         });
     };
 
@@ -144,7 +208,7 @@ const MixedSampleTable = ({ state, selectedRows = [], disabled, list }: MixedSam
 };
 
 // 添加样本
-const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
+const AddSampleTable = ({ id, type, proposal_type, disabled, list }: MixedSampleTableProps) => {
     const [open, setOpen] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -154,18 +218,22 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({
-        o_proposaldetail: {
-            task_id: {
-                value: 'bc75960f82b244158535ea61c9a6ce07',
-                is_null: -1,
-                is_precision: 1,
+    const [requestParams, setRequestParams] = useState<ObjType>({});
+
+    useEffect(() => {
+        setRequestParams({
+            o_proposaldetail: {
+                task_id: {
+                    value: id,
+                    is_null: -1,
+                    is_precision: 1,
+                },
+                psn_code: {
+                    order_type: 'ASC',
+                },
             },
-            psn_code: {
-                order_type: 'ASC',
-            },
-        },
-    });
+        });
+    }, [id]);
 
     useEffect(() => {
         open && getDeleteProposalSampleList();
@@ -240,7 +308,7 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
             </BaseButton>
             <BaseModal width={1200} title="添加样本操作" open={open} onCancel={handleCancel} onOk={addProposalSample}>
                 <BaseTable
-                    columns={columnsMap[state]}
+                    columns={getColumns({ type, proposal_type })}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -260,7 +328,29 @@ const AddSampleTable = ({ state, disabled, list }: MixedSampleTableProps) => {
     );
 };
 
-const SampleButton = ({ state, disabled, selectedRows = [], selectedRowKeys, list }: MixedSampleTableProps) => {
+const SampleButton = ({
+    id,
+    type,
+    proposal_type,
+    disabled,
+    selectedRows = [],
+    selectedRowKeys,
+    requestParams,
+    setMixInfo,
+    list,
+}: MixedSampleTableProps) => {
+    // 批量导入
+    const importProposalSample = async (detailList: ObjType[]) => {
+        const { status, msg } = await request.post(apiMap.importProposalSample, {
+            id,
+            detailList,
+        });
+        if (status.value === 200) {
+            list();
+        } else {
+            message.error(msg);
+        }
+    };
     // 删除
     const deleteProposalSample = async () => {
         const { status, msg } = await request.post(apiMap.deleteProposalSample, {
@@ -297,10 +387,15 @@ const SampleButton = ({ state, disabled, selectedRows = [], selectedRowKeys, lis
     };
     return (
         <Fragment>
-            <BaseButton type="cancel" icon="icon-bulk_import" style={marginStyle} disabled={disabled}>
-                批量导出
-            </BaseButton>
-            <AddSampleTable disabled={disabled} list={list} state={state} />
+            <ExcelModal
+                columns={getColumns({ type, proposal_type })}
+                disabled={disabled}
+                fieldsMap={fieldsMap}
+                requestParams={{ data_params: requestParams }}
+                url={apiMap.getProposalSampleList}
+                list={importProposalSample}
+            />
+            <AddSampleTable id={id} type={type} proposal_type={proposal_type} disabled={disabled} list={list} />
             <ButtonRemarkModal
                 text="删除样本"
                 type="danger"
@@ -310,23 +405,36 @@ const SampleButton = ({ state, disabled, selectedRows = [], selectedRowKeys, lis
                 disabled={disabled}
                 list={deleteProposalSample}
             />
-            <MixedSampleTable disabled={disabled} state={state} selectedRows={selectedRows} list={list} />
-            <ButtonRemarkModal
-                disabled={disabled}
-                text="拆样"
-                type="warning"
-                icon="icon-divider_style"
-                title="拆样本操作"
-                content="确定要对选择的xx个样本进行拆样操作吗？"
-                isRemark={false}
-                list={disMixProposalSample}
-                customValidator={disassemblyChange}
-            />
+            {/* 项目开题、开题待办才有混样和拆样 */}
+            {(type === 'projectProposal' || type === 'proposalAgency') && (
+                <Fragment>
+                    <MixedSampleTable
+                        id={id}
+                        type={type}
+                        proposal_type={proposal_type}
+                        disabled={disabled}
+                        selectedRows={selectedRows}
+                        setMixInfo={setMixInfo}
+                        list={list}
+                    />
+                    <ButtonRemarkModal
+                        disabled={disabled}
+                        text="拆样"
+                        type="warning"
+                        icon="icon-divider_style"
+                        title="拆样本操作"
+                        content={`确定要对选择的${selectedRowKeys?.length}个样本进行拆样操作吗？`}
+                        isRemark={false}
+                        list={disMixProposalSample}
+                        customValidator={disassemblyChange}
+                    />
+                </Fragment>
+            )}
         </Fragment>
     );
 };
 // 混样关系表
-const MixedSampleRelationTable = () => {
+const MixedSampleRelationTable = ({ mixInfo }: ObjType) => {
     return (
         <Fragment>
             <div
@@ -339,22 +447,20 @@ const MixedSampleRelationTable = () => {
             >
                 混样关系表
             </div>
-            <Table
-                bordered
-                style={{ width: 500, background: '#fff' }}
-                columns={mixedColumns}
-                dataSource={[]}
-                pagination={false}
-            />
+            <Table bordered columns={mixedColumns} dataSource={mixInfo} pagination={false} />
         </Fragment>
     );
 };
 
 interface Props {
+    id: string;
+    type: string;
     disabled: boolean;
-    state: number;
+    mixInfo: ObjType[];
+    proposal_type: number;
+    setMixInfo: (value: ObjType[]) => void;
 }
-const Index = ({ disabled, state }: Props) => {
+const Index = ({ id, type, disabled, mixInfo, proposal_type, setMixInfo }: Props) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
@@ -364,21 +470,27 @@ const Index = ({ disabled, state }: Props) => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>({
-        o_proposaldetail: {
-            task_id: {
-                value: 'bc75960f82b244158535ea61c9a6ce07',
-                is_null: -1,
-                is_precision: 1,
-            },
-            psn_code: {
-                order_type: 'ASC',
-            },
-        },
-    });
+    const [requestParams, setRequestParams] = useState<ObjType>({});
 
     useEffect(() => {
-        getProposalSampleList();
+        setRequestParams({
+            o_proposaldetail: {
+                task_id: {
+                    value: id,
+                    is_null: -1,
+                    is_precision: 1,
+                },
+                psn_code: {
+                    order_type: 'ASC',
+                },
+            },
+        });
+    }, [id]);
+
+    useEffect(() => {
+        if (id && id === requestParams.o_proposaldetail.task_id.value) {
+            getProposalSampleList();
+        }
     }, [pagesObj, requestParams]);
 
     // 开题单样本信息列表
@@ -424,7 +536,7 @@ const Index = ({ disabled, state }: Props) => {
                                 loading={loading}
                                 listData={listData}
                                 pageSize={pagesObj}
-                                columns={columnsMap[state]}
+                                columns={getColumns({ type, proposal_type })}
                                 dataSource={dataSource}
                                 requestParams={requestParams}
                                 setRequestParams={setRequestParams}
@@ -444,14 +556,18 @@ const Index = ({ disabled, state }: Props) => {
                                 })}
                             >
                                 <SampleButton
-                                    state={state}
+                                    id={id}
+                                    type={type}
+                                    setMixInfo={setMixInfo}
+                                    requestParams={requestParams}
                                     disabled={disabled}
+                                    proposal_type={proposal_type}
                                     selectedRowKeys={selectedRowKeys}
                                     selectedRows={selectedRows}
                                     list={getProposalSampleList}
                                 />
                             </BaseTable>
-                            <MixedSampleRelationTable />
+                            <MixedSampleRelationTable mixInfo={mixInfo} />
                         </Fragment>
                     ),
                 },
