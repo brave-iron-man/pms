@@ -6,11 +6,11 @@ const { setReverseWriteOffApplyDetail } = writeOffManageStore;
 export const columns = (tab: string): any => {
   const waitSubmitColumn = [
     {
-      title: "申请单号",
-      dataIndex: "application_code",
+      title: "开题单号",
+      dataIndex: "task_code",
       width: 120,
       props: {
-        tableName: "p_cancelverification",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       render: (text: string, record: ObjType) => {
@@ -31,174 +31,193 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "所属销售",
-      dataIndex: "sale_name",
+      title: "入库单号",
+      dataIndex: "storage_codes",
       width: 120,
       props: {
-        tableName: "p_cancelverification",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
     },
     {
-      title: "所属部门",
+      title: "重开类型",
       dataIndex: "dept_name",
       width: 120,
+      // props: {
+      //   tableName: "p_cancelverification",
+      //   singleSearch: true,
+      // },
+    },
+    {
+      title: "合同编号",
+      dataIndex: "contract_num",
       props: {
-        tableName: "p_cancelverification",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
+      width: 170,
     },
     {
-      title: "所属大区",
-      width: 120,
+      title: "子项目编号",
+      dataIndex: "sub_project_code",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 170,
     },
     {
-      title: "所属区域",
-      width: 120,
-    },
-    {
-      title: "反核销合同编号",
-      dataIndex: "contract_code",
+      title: "合同名称",
+      dataIndex: "name_cn",
+      width: 150,
       props: {
         tableName: "m_contract",
         singleSearch: true,
       },
-      width: 170,
     },
     {
-      title: "反核销客户单位",
-      dataIndex: "customer_unit", // name_cn
+      title: "客户姓名",
+      dataIndex: "customer_name",
       props: {
-        tableName: "m_customer",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 170,
     },
     {
-      title: "反核销课题组",
-      dataIndex: "project_group", // name_cn
-      width: 150,
+      title: "销售姓名",
+      dataIndex: "sale_man",
       props: {
-        tableName: "m_group",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "反核销客户姓名",
-      dataIndex: "name_cn",
-      props: {
-        tableName: "m_contact",
-        singleSearch: true,
-      },
-      width: 170,
-    },
-    {
-      title: "反核销发票号",
-      dataIndex: "invoice_no",
-      props: {
-        tableName: "m_invoice",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 160,
     },
     {
-      title: "反核销金额",
-      dataIndex: "cancel_amount",
+      title: "销售区域",
+      // dataIndex: "cancel_amount",
+      // props: {
+      //   tableName: "p_cancelverification",
+      //   singleSearch: true,
+      // },
+      width: 150,
+    },
+    {
+      title: "开题样本数量",
+      dataIndex: "sample_num",
       props: {
-        tableName: "p_cancelverification",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 150,
     },
     {
-      title: "是否再次核销",
-      dataIndex: "is_redo",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 150,
+      title: "是否VIP客户",
+      // dataIndex: "is_topspeed",
+      // props: {
+      //   tableName: "o_proposaltask",
+      //   singleSearch: true,
+      // },
+      width: 170,
     },
     {
-      title: "再核销合同编号",
-      dataIndex: "redo_contract_code", // contract_code
+      title: "是否极速项目",
+      dataIndex: "is_topspeed",
       props: {
-        tableName: "m_contract2",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 170,
     },
     {
-      title: "再核销客户单位",
-      dataIndex: "redo_customer_name", // name_cn
+      title: "项目状态",
+      dataIndex: "project_status",
       props: {
-        tableName: "m_customer2",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 170,
     },
     {
-      title: "再核销客题组",
-      dataIndex: "redo_customer_group", // name_cn
+      title: "产品名称",
+      dataIndex: "product_name", // name_cn
       props: {
-        tableName: "m_group2",
+        tableName: "m_project",
         singleSearch: true,
       },
       width: 160,
     },
     {
-      title: "再核销客户姓名",
-      dataIndex: "redo_customer_name", // name_cn
+      title: "产品线",
+      dataIndex: "productline_name", // name_cn
       props: {
-        tableName: "m_contact2",
+        tableName: "m_productline",
         singleSearch: true,
       },
       width: 170,
     },
     {
-      title: "再核销发票号",
-      dataIndex: "redo_invoice_no",
+      title: "节点流向",
+      dataIndex: "node_flow",
       props: {
-        tableName: "m_invoice2",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 150,
     },
     {
-      title: "再核销金额",
-      dataIndex: "redo_amount",
+      title: "测序策略",
+      dataIndex: "seq_type",
       props: {
-        tableName: "p_cancelverification",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 150,
     },
     {
-      title: "申请原因",
-      dataIndex: "reason",
+      title: "建库类型/项目类型",
+      dataIndex: "pms_proj_type",
       props: {
-        tableName: "p_cancelverification",
+        tableName: "m_project",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "任务单类型",
+      dataIndex: "task_type",
+      props: {
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 150,
+    },
+    {
+      title: "分析类型",
+      dataIndex: "analysis_type",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
     },
     {
       title: "操作人员",
       dataIndex: "operate_user_name",
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true,
+        showTime: true,
       },
       width: 150,
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "operate_remark",
       props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
+        tableName: "pl_operaterecord",
+        showTime: true,
       },
-      width: 120,
+      width: 150,
     },
     {
       title: "操作时间",
@@ -210,226 +229,6 @@ export const columns = (tab: string): any => {
       width: 150,
     },
   ];
-
-  const submitColumn = [
-    {
-      title: "申请单号",
-      dataIndex: "application_code",
-      width: 120,
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      render: (text: string, record: ObjType) => {
-        return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setReverseWriteOffApplyDetail({
-                ids: [record.id],
-                type: tab === "1" ? "edit" : "view",
-              });
-              setTimeout(() => addTabKeys("reverseWriteOffApplyDetail"));
-            }}
-          >
-            {text}
-          </a>
-        );
-      },
-    },
-    {
-      title: "审核状态",
-      width: 120,
-    },
-    {
-      title: "所属销售",
-      dataIndex: "sale_name",
-      width: 120,
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "所属部门",
-      dataIndex: "dept_name",
-      width: 120,
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "所属大区",
-      width: 120,
-    },
-    {
-      title: "所属区域",
-      width: 120,
-    },
-    {
-      title: "反核销合同编号",
-      dataIndex: "cancel_contract_code",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 170,
-    },
-    {
-      title: "反核销客户单位",
-      dataIndex: "cancel_customer_name",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 170,
-    },
-    {
-      title: "反核销课题组",
-      dataIndex: "cancel_group_name",
-      width: 150,
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-    },
-    {
-      title: "反核销客户姓名",
-      dataIndex: "cancel_contact_name",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 170,
-    },
-    {
-      title: "反核销发票号",
-      dataIndex: "cancel_invoice_no",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 160,
-    },
-    {
-      title: "反核销金额",
-      dataIndex: "cancel_amount",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "是否再次核销",
-      dataIndex: "is_redo",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "再核销合同编号",
-      dataIndex: "redo_contract_code",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 170,
-    },
-    {
-      title: "再核销客户单位",
-      dataIndex: "redo_customer_name",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 170,
-    },
-    {
-      title: "再核销客题组",
-      dataIndex: "redo_group_name",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 160,
-    },
-    {
-      title: "再核销客户姓名",
-      dataIndex: "redo_contact_name",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 170,
-    },
-    {
-      title: "再核销发票号",
-      dataIndex: "redo_invoice_no",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "再核销金额",
-      dataIndex: "redo_amount",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "申请原因",
-      dataIndex: "reason",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "操作人员",
-      dataIndex: "operate_user_name",
-      props: {
-        tableName: "pl_operaterecord",
-        singleSearch: true,
-      },
-      width: 150,
-    },
-    {
-      title: "备注",
-      dataIndex: "remark",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 120,
-    },
-    {
-      title: "操作时间",
-      dataIndex: "operate_time",
-      props: {
-        tableName: "pl_operaterecord",
-        showTime: true,
-      },
-      width: 150,
-    },
-  ];
-
-  const COLUMN_MAP: Record<string, any> = {
-    "1": waitSubmitColumn,
-    "2": submitColumn,
-  };
-
-  if (COLUMN_MAP[tab]) {
-    return COLUMN_MAP[tab];
-  }
 
   return waitSubmitColumn;
 };

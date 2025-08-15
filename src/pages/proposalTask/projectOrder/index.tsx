@@ -5,10 +5,10 @@ import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import { contractManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
+import ReceiveButtonModal from "./receiveButtonModal";
 import { columns } from "./data";
 
 const Index = () => {
-  const { setBillApplicationDetail } = contractManageStore;
   const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
@@ -19,48 +19,55 @@ const Index = () => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    o_ordertask: {
+      data_status: {
+        value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+  });
 
   // 待提交列表
-  const getReviewList = useCallback(async () => {
+  const getOrderList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "1",
-        "2": "0",
-      };
-
-      const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.getOrderList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.p_cancelverification.id,
-            application_code: item.p_cancelverification.application_code,
-            sale_name: item.p_cancelverification.sale_name,
-            cancel_contract_code:
-              item.p_cancelverification.cancel_contract_code,
-            cancel_customer_name:
-              item.p_cancelverification.cancel_customer_name,
-            cancel_group_name: item.p_cancelverification.cancel_group_name,
-            cancel_contact_name: item.p_cancelverification.cancel_contact_name,
-            cancel_invoice_no: item.p_cancelverification.cancel_invoice_no,
-            cancel_amount: item.p_cancelverification.cancel_amount,
-            is_redo: item.p_cancelverification.is_redo,
-            redo_customer_name: item.p_cancelverification.redo_customer_name,
-            redo_invoice_no: item.p_cancelverification.redo_invoice_no,
-            redo_amount: item.p_cancelverification.redo_amount,
-            reason: item.p_cancelverification.reason,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            remark: item.p_cancelverification.remark,
-            operate_time: item.pl_operaterecord.operate_time,
+            id: item.o_ordertask.id,
+            storage_code: item.l_sampleorder.storage_code,
+            refer_receive_username: item?.p_credittask?.refer_receive_username,
+            is_receive: item.o_ordertask.is_receive,
+            receive_type: item.o_ordertask.receive_type,
+            receive_username: item.o_ordertask.receive_username,
+            proposal_status: item.o_ordertask.proposal_status,
+            contract_code: item.m_contract.contract_code,
+            name_cn: item.m_contract.name_cn,
+            project_code: item.m_project.project_code,
+            customer_name: item.l_sampleorder.customer_name,
+            sale_name: item.l_sampleorder.sale_name,
+            total_num: item.l_sampleorder.total_num,
+            sample_num: item.o_ordertask.sample_num,
+            result: item.o_ordertask.result,
+            insert_time: item.o_ordertask.insert_time,
+            is_topspeed: item.l_sampleorder.is_topspeed,
+            product_name: item.m_product.product_name,
+            productline_name: item.m_productline.productline_name,
+            order_type: item.l_sampleorder.order_type,
+            task_platform: item.o_ordertask.task_platform,
+            seq_type: item.m_product.seq_type,
+            pms_proj_type: item.m_product.pms_proj_type,
+            analysis_type: item.m_product.analysis_type,
+            update_username: item.o_ordertask.update_username,
+            remark: item.o_ordertask.remark,
+            update_time: item.o_ordertask.update_time,
           };
         });
         setDataSource(dataArr);
@@ -85,102 +92,89 @@ const Index = () => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
 
-  const tabItems = useMemo(() => {
-    return [
-      {
-        key: "1",
-        label: "项目订单",
-        children: (
-          <Table
-            style={{ marginTop: "20px" }}
-            columns={columns}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getReviewList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          >
-            <BaseModalButton
-              buttonType={"primary"}
-              buttonName={"复制订单"}
-              buttonIcon={"icon-approve"}
-              modalTitleIcon={"icon-statement_submit"}
-              modalTitle={"审核操作"}
-              modalText={"确定要通过审核吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: 0 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"审核"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"接收"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: -1 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
+  const downloadList = async () => {
+    try {
+      const { status, data } = await request.post(apiMap.excelOrderList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      if (status.value === 200) {
+        window.open(data.url, "_self");
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
-            <BaseModalButton
-              buttonType={"danger"}
-              buttonName={"删除"}
-              buttonIcon={"icon-del1"}
-              modalTitleIcon={"icon-del1"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              otherParams={{ tab_status: -1 }}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-          </Table>
-        ),
-      },
-    ];
-  }, [
-    dataSource,
-    columns,
-    loading,
-    setPagesObj,
-    getReviewList,
-    selectedRowKeys,
-    pagesObj,
-    listData,
-  ]);
+  const tabItems = [
+    {
+      key: "1",
+      label: "项目订单",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getOrderList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        >
+          <BaseModalButton
+            buttonType={"cancel"}
+            buttonName={"复制订单"}
+            buttonIcon={"icon-order_form1"}
+            modalTitleIcon={"icon-b_order_form"}
+            modalTitle={"复制操作"}
+            modalText={"列表会新增一条入库单号-01 的数据，确定要复制订单吗？"}
+            requestUrl={apiMap.copyOrderTask}
+            is_remark={true}
+            inputField={"remark"}
+            refreshList={getOrderList}
+            selectedKeys={selectedRowKeys}
+            operateText={"复制"}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
+
+          <ReceiveButtonModal
+            ids={selectedRowKeys}
+            refreshList={getOrderList}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
+
+          <BaseModalButton
+            buttonType={"danger"}
+            buttonName={"删除"}
+            buttonIcon={"icon-del1"}
+            modalTitleIcon={"icon-del1"}
+            modalTitle={"删除操作"}
+            modalText={"确定要删除此单据吗？"}
+            requestUrl={apiMap.delOrderTask}
+            is_remark={true}
+            inputField={"remark"}
+            refreshList={getOrderList}
+            selectedKeys={selectedRowKeys}
+            operateText={"删除"}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
+        </Table>
+      ),
+    },
+  ];
 
   const getTableList = () => {
-    const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getReviewList,
-      "2": getReviewList,
-    };
-    if (DATA_MAP[activeKey]) {
-      withLoading(DATA_MAP[activeKey]());
-    }
+    withLoading(getOrderList());
   };
 
   useEffect(() => {

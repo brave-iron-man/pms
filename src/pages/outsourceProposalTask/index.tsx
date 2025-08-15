@@ -5,17 +5,17 @@ import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 
 const TAB_DATAMAP: ObjType = {
-  projectOrder: {
+  outsourceProjectProposal: {
     icon: "icon-contract_data",
-    label: "分析异常审核",
+    label: "委外项目开题",
     color: "#2BBA25",
-    task_name: "writeOffLedger",
+    task_name: "outsourceProjectProposal",
   },
-  projectProposal: {
+  outsourceProposalSummary: {
     icon: "icon-contract_return",
-    label: "项目开题",
+    label: "委外开题汇总",
     color: "#FF762E",
-    task_name: "reverseWriteOffApply",
+    task_name: "outsourceProposalSummary",
   },
 };
 
@@ -53,16 +53,10 @@ const Index = () => {
     if (status.value === 200) {
       const dataset = [
         {
-          task_name: "projectOrder",
+          task_name: "outsourceProjectProposal",
         },
         {
-          task_name: "projectProposal",
-        },
-        {
-          task_name: "proposalAgency",
-        },
-        {
-          task_name: "proposalSummary",
+          task_name: "outsourceProposalSummary",
         },
       ];
 
