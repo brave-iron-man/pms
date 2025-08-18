@@ -25,19 +25,19 @@ const TAB_DATAMAP: ObjType = {
   },
   creditAmountShare: {
     icon: "icon-bill_application",
-    label: "信用金额额度分配",
+    label: "信用金额分配",
     color: "#00BEF8",
     task_name: "creditAmountShare",
   },
   creditAmountUseLedger: {
     icon: "icon-bill_review",
-    label: "信用金额使用台账",
+    label: "信用金额台账",
     color: "#FF9500",
     task_name: "creditAmountUseLedger",
   },
   groupCreditAmountLedger: {
     icon: "icon-bill_review",
-    label: "课题组信用金额使用台账",
+    label: "课题组信用台账",
     color: "#FF9500",
     task_name: "groupCreditAmountLedger",
   },

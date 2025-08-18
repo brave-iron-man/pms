@@ -34,7 +34,6 @@
       margin-right: 8px;
     }
 
-
     .nums {
       font-size: "Roboto";
     }
@@ -45,16 +44,14 @@
       line-height: 20px;
       font-weight: bold;
     }
-
   }
 
   .wraperNoNum {
     @extend .commonWraper;
     flex-direction: column;
-    width: 122px;
+    width: 132px;
     height: 94px;
   }
-
 
   // 共同样式
   .icon {
@@ -70,7 +67,6 @@
     line-height: 14px;
   }
 
-
   .tag {
     margin-left: 6px;
     margin-bottom: 2px;
@@ -78,5 +74,4 @@
     font-family: "SourceHanSansCN";
     color: rgba(0, 0, 0, 0.4);
   }
-
 }

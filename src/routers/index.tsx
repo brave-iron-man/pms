@@ -17,7 +17,8 @@ const OutsourceProposalTask = lazy(
   () => import("@/pages/outsourceProposalTask")
 );
 const OutsourceData = lazy(() => import("@/pages/outsourceData"));
-const AnalyzeTodoList = lazy(() => import("@/pages/analyzeTodoList"));
+const AnalyzeTodo = lazy(() => import("@/pages/analyzeTodo"));
+const ExceptHanding = lazy(() => import("@/pages/exceptHanding"));
 const TerminateSettleAgency = lazy(
   () => import("@/pages/terminateSettleAgency")
 );
@@ -88,6 +89,12 @@ export const routers: IRouterModule[] = [
             element: <ProposalTask />,
           },
           {
+            key: "exceptHanding",
+            path: "exceptHanding",
+            label: "异常处理",
+            element: <ExceptHanding />,
+          },
+          {
             key: "outsourceOrder",
             path: "outsourceOrder",
             label: "委外订单",
@@ -106,10 +113,10 @@ export const routers: IRouterModule[] = [
             element: <OutsourceData />,
           },
           {
-            key: "analyzeTodoList",
-            path: "analyzeTodoList",
+            key: "analyzeTodo",
+            path: "analyzeTodo",
             label: "分析待办",
-            element: <AnalyzeTodoList />,
+            element: <AnalyzeTodo />,
           },
           {
             key: "terminateSettleAgency",

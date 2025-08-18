@@ -6,15 +6,15 @@ import request, { apiMap } from "@/server";
 
 const TAB_DATAMAP: ObjType = {
   terminateOrderSettle: {
-    icon: "icon-contract_data",
+    icon: "icon-terminate_order-copy",
     label: "终止订单结算",
-    color: "#2BBA25",
+    color: "#FB8235",
     task_name: "terminateOrderSettle",
   },
   terminateProposalSettle: {
-    icon: "icon-contract_return",
+    icon: "icon-terminate_proposal",
     label: "终止开题单结算",
-    color: "#FF762E",
+    color: "#FF6666",
     task_name: "terminateProposalSettle",
   },
 };
@@ -62,6 +62,7 @@ const Index = () => {
 
       const entryTabs = dataset.map((item) => ({
         ...item,
+        num: 100,
         ...TAB_DATAMAP[item.task_name],
       }));
       setList(entryTabs);

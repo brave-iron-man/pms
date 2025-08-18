@@ -6,15 +6,15 @@ import request, { apiMap } from "@/server";
 
 const TAB_DATAMAP: ObjType = {
   outsourceProjectProposal: {
-    icon: "icon-contract_data",
+    icon: "icon-outsourced_back",
     label: "委外项目开题",
-    color: "#2BBA25",
+    color: "#4099FF",
     task_name: "outsourceProjectProposal",
   },
   outsourceProposalSummary: {
-    icon: "icon-contract_return",
+    icon: "icon-quality_inspection_audit",
     label: "委外开题汇总",
-    color: "#FF762E",
+    color: "#FF6666",
     task_name: "outsourceProposalSummary",
   },
 };
@@ -62,6 +62,7 @@ const Index = () => {
 
       const entryTabs = dataset.map((item) => ({
         ...item,
+        num: 1000,
         ...TAB_DATAMAP[item.task_name],
       }));
       setList(entryTabs);

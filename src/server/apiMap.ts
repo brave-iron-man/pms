@@ -192,4 +192,10 @@ export const apiMap: ApisMap = {
   mixProposalSample: "/pms/proposal/mixDetail", // 开题管理-混样
   disMixProposalSample: "/pms/proposal/disMixDetail", // 开题管理-拆样
   submitProposal: "/pms/proposal/submitProposal", // 开题管理-提交开题单
+
+  // 开题管理-异常处理
+  exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表
+  analysisExceptionReview: "/pms/exception/analysis/audit", // 异常处理-分析异常审核
+  exportAnalysisExceptionReviewList: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
+  analysisExceptionTerminate: "/pms/exception/analysis/complete", // 终止并结算-分析异常
 };

@@ -152,9 +152,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "外包单位",
-      dataIndex: "order_type",
+      dataIndex: "outsource_unit", // name_cn
       props: {
-        tableName: "l_sampleorder",
+        tableName: "m_outsource",
         singleSearch: true,
       },
       width: 200,

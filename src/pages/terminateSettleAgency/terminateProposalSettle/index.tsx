@@ -88,7 +88,7 @@ const Index = () => {
   const tabItems = [
     {
       key: "1",
-      label: "开题汇总",
+      label: "待提交",
       children: (
         <Table
           style={{ marginTop: "20px" }}
@@ -108,23 +108,32 @@ const Index = () => {
             onChange: onSelectChange,
           }}
           setPagesObj={setPagesObj}
-        >
-          <BaseModalButton
-            buttonType={"cancel"}
-            buttonName={"复制到分析代办"}
-            buttonIcon={"icon-statement_submit"}
-            modalTitleIcon={"icon-statement_submit"}
-            modalTitle={"复制操作"}
-            modalText={"确定要把单据复制到分析代办吗？"}
-            requestUrl={apiMap.copyToAnalysis}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getSummaryList}
-            selectedKeys={selectedRowKeys}
-            operateText={"复制"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
-        </Table>
+        />
+      ),
+    },
+    {
+      key: "2",
+      label: "已提交",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getSummaryList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        />
       ),
     },
   ];
