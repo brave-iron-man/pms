@@ -195,4 +195,5 @@ export const apiMap: ApisMap = {
   getDictList: "/pms/maindata/dict/list",  // 获取字典数据列表
   getDelTaskCodeList: "/pms/proposal/delTaskCodeList/", // /pms/proposal/delTaskCodeList/{type} // 开题管理和委外项目开题-获取已经删除的开题单号信息
   getAllTaskCodeList: "/pms/proposal/allTaskCodeList/", // /pms/proposal/allTaskCodeList/{type} 项目开题、开题待办、委外项目开题-获取所有的开题单号信息
+  checkOrderTask: "/pms/proposal/checkOrderTask", // 开题管理-项目开题-检查订单是否未全部勾选
 };

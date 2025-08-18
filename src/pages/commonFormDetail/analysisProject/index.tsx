@@ -1,7 +1,7 @@
 import React, { useState, Fragment, useEffect } from 'react';
 import { CloseOutlined } from '@ant-design/icons';
 import { BaseButton } from '@/uiComponents';
-import ProposalModal from './../proposalModal';
+import ProposalModal from '../proposalModal';
 import styles from './index.module.scss';
 
 interface Props {

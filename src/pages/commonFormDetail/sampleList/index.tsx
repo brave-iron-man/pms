@@ -267,6 +267,7 @@ const AddSampleTable = ({ id, type, proposal_type, disabled, list }: MixedSample
             return;
         }
         const { status, msg } = await request.post(apiMap.addProposalSample, {
+            id,
             detailIds: selectedRowKeys,
         });
         if (status.value === 200) {
@@ -354,6 +355,7 @@ const SampleButton = ({
     // 删除
     const deleteProposalSample = async () => {
         const { status, msg } = await request.post(apiMap.deleteProposalSample, {
+            id,
             detailIds: selectedRowKeys,
         });
         if (status.value === 200) {

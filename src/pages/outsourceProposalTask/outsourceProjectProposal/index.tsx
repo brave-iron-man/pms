@@ -1,294 +1,288 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { BaseButton, BaseTabs } from "@/uiComponents";
-import request, { apiMap } from "@/server";
-import Table from "@/components/table";
-import { useLoading } from "@/hooks";
-import { contractManageStore, tabsStore } from "@/stores";
-import BaseModalButton from "@/components/baseModalButton";
-import CopyOrderModalButton from "./copyOrderModalButton";
-import ProposalButton from "./proposalButton";
-import ChainProjectButton from "./chaingProjectButton";
-import { columns } from "./data";
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { BaseButton, BaseTabs } from '@/uiComponents';
+import request, { apiMap } from '@/server';
+import Table from '@/components/table';
+import { useLoading } from '@/hooks';
+import { contractManageStore, tabsStore } from '@/stores';
+import BaseModalButton from '@/components/baseModalButton';
+import CopyOrderModalButton from './copyOrderModalButton';
+import ProposalButton from './proposalButton';
+import ChainProjectButton from './chaingProjectButton';
+import { columns } from './data';
 
 const Index = () => {
-  const { setBillApplicationDetail } = contractManageStore;
-  const { addTabKeys } = tabsStore;
-  const [activeKey, setActiveKey] = useState<string>("1");
-  const [loading, withLoading] = useLoading();
-  const [dataSource, setDataSource] = useState<ObjType[]>([]);
-  const [listData, setListData] = useState<TableListType>();
-  const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
-  const [pagesObj, setPagesObj] = useState<PageSizeType>({
-    page: 1,
-    size: 100,
-  });
-  const [requestParams, setRequestParams] = useState<ObjType>({
-    o_ordertask: {},
-  });
-
-  // 待提交列表
-  const getReviewList = useCallback(async () => {
-    try {
-      const res = await request.post(
-        apiMap.outsourceProjectProposalList + activeKey,
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
-      const { status, data } = res;
-      if (status.value === 200) {
-        console.log(data);
-        const dataArr = data.result.map((item: ObjType) => {
-          return {
-            id: item.o_ordertask.id,
-            storage_code: item.l_sampleorder.storage_code,
-            ei_proposal_codes: item.o_ordertask.ei_proposal_codes,
-            contract_code: item.m_contract.contract_code,
-            name_cn: item.m_contract.name_cn,
-            project_code: item.l_sampleorder.project_code,
-            customer_name: item.l_sampleorder.customer_name,
-            sale_name: item.l_sampleorder.sale_name,
-            total_num: item.l_sampleorder.total_num,
-            un_proposal_num: item.o_ordertask.un_proposal_num,
-            result: item.o_ordertask.result,
-            detection_time: item.o_ordertask.detection_time,
-            is_topspeed: item.l_sampleorder.is_topspeed,
-            product_name: item.m_product.name_cn,
-            productline_name: item.m_productline.name_cn,
-            order_type: item.l_sampleorder.order_type,
-            outsource_unit: item.m_outsource.name_cn,
-            update_username: item.pl_operaterecord.update_username,
-            remark: item.pl_operaterecord.remark,
-            update_time: item.pl_operaterecord.update_time,
-          };
-        });
-        setDataSource(dataArr);
-        setListData(data);
-      }
-    } catch (err) {
-      console.log(err);
-    }
-  }, [pagesObj, requestParams, activeKey]);
-
-  const tabChange = useCallback((key: string) => {
-    setActiveKey(key);
-    setRequestParams({});
-    setSelectedRowKeys([]);
-    setPagesObj({
-      page: 1,
-      size: 100,
+    const { setBillApplicationDetail } = contractManageStore;
+    const { addTabKeys } = tabsStore;
+    const [activeKey, setActiveKey] = useState<string>('1');
+    const [loading, withLoading] = useLoading();
+    const [dataSource, setDataSource] = useState<ObjType[]>([]);
+    const [listData, setListData] = useState<TableListType>();
+    const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+    const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
+    const [pagesObj, setPagesObj] = useState<PageSizeType>({
+        page: 1,
+        size: 100,
     });
-  }, []);
+    const [requestParams, setRequestParams] = useState<ObjType>({
+        o_ordertask: {},
+    });
 
-  const downloadList = async () => {
-    try {
-      const { status, data } = await request.post(
-        apiMap.exportOutsourceProjectProposalList + activeKey,
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
+    // 待提交列表
+    const getReviewList = useCallback(async () => {
+        try {
+            const res = await request.post(apiMap.outsourceProjectProposalList + activeKey, {
+                page: pagesObj.page,
+                page_size: pagesObj.size,
+                data_params: requestParams,
+            });
+            const { status, data } = res;
+            if (status.value === 200) {
+                console.log(data);
+                const dataArr = data.result.map((item: ObjType) => {
+                    return {
+                        id: item.o_ordertask.id,
+                        storage_code: item.l_sampleorder.storage_code,
+                        ei_proposal_codes: item.o_ordertask.ei_proposal_codes,
+                        contract_code: item.m_contract.contract_code,
+                        name_cn: item.m_contract.name_cn,
+                        project_code: item.l_sampleorder.project_code,
+                        customer_name: item.l_sampleorder.customer_name,
+                        sale_name: item.l_sampleorder.sale_name,
+                        total_num: item.l_sampleorder.total_num,
+                        un_proposal_num: item.o_ordertask.un_proposal_num,
+                        result: item.o_ordertask.result,
+                        detection_time: item.o_ordertask.detection_time,
+                        is_topspeed: item.l_sampleorder.is_topspeed,
+                        product_name: item.m_product.name_cn,
+                        productline_name: item.m_productline.name_cn,
+                        order_type: item.l_sampleorder.order_type,
+                        outsource_unit: item.m_outsource.name_cn,
+                        update_username: item.pl_operaterecord.update_username,
+                        remark: item.pl_operaterecord.remark,
+                        update_time: item.pl_operaterecord.update_time,
+                    };
+                });
+                setDataSource(dataArr);
+                setListData(data);
+            }
+        } catch (err) {
+            console.log(err);
         }
-      );
-      if (status.value === 200) {
-        window.open(data.url, "_self");
-      }
-    } catch (err) {
-      console.log(err);
-    }
-  };
+    }, [pagesObj, requestParams, activeKey]);
 
-  const onSelectChange = useCallback((selectedRowKeys: any) => {
-    setSelectedRowKeys(selectedRowKeys);
-  }, []);
+    const tabChange = useCallback((key: string) => {
+        setActiveKey(key);
+        setRequestParams({});
+        setSelectedRowKeys([]);
+        setPagesObj({
+            page: 1,
+            size: 100,
+        });
+    }, []);
 
-  const tabItems = [
-    {
-      key: "1",
-      label: "待开题",
-      children: (
-        <Table
-          style={{ marginTop: "20px" }}
-          columns={columns("1")}
-          loading={loading}
-          listData={listData}
-          pageSize={pagesObj}
-          onRefresh={getReviewList}
-          onDownload={downloadList}
-          requestParams={requestParams}
-          setRequestParams={setRequestParams}
-          paginationPosition={"bottom"}
-          dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          rowSelection={{
-            selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
-          }}
-          setPagesObj={setPagesObj}
-        >
-          <ProposalButton
-            ids={selectedRowKeys}
-            refreshList={getReviewList}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+    const downloadList = async () => {
+        try {
+            const { status, data } = await request.post(apiMap.exportOutsourceProjectProposalList + activeKey, {
+                page: pagesObj.page,
+                page_size: pagesObj.size,
+                data_params: requestParams,
+            });
+            if (status.value === 200) {
+                window.open(data.url, '_self');
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    };
 
-          <CopyOrderModalButton
-            ids={selectedRowKeys}
-            refreshList={getReviewList}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+    const onSelectChange = useCallback((selectedRowKeys: any, selectedRows: any) => {
+        setSelectedRows(selectedRows);
+        setSelectedRowKeys(selectedRowKeys);
+    }, []);
 
-          <BaseModalButton
-            buttonType={"danger"}
-            buttonName={"终止并结算"}
-            buttonIcon={"icon-del_samples"}
-            modalTitleIcon={"icon-r_termination"}
-            modalTitle={"终止并结算"}
-            modalText={"确定要终止并结算此单据吗？"}
-            requestUrl={apiMap.outsourceTerminateSettle}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getReviewList}
-            selectedKeys={selectedRowKeys}
-            operateText={"终止并结算"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+    const tabItems = [
+        {
+            key: '1',
+            label: '待开题',
+            children: (
+                <Table
+                    style={{ marginTop: '20px' }}
+                    columns={columns('1')}
+                    loading={loading}
+                    listData={listData}
+                    pageSize={pagesObj}
+                    onRefresh={getReviewList}
+                    onDownload={downloadList}
+                    requestParams={requestParams}
+                    setRequestParams={setRequestParams}
+                    paginationPosition={'bottom'}
+                    dataSource={dataSource}
+                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    rowSelection={{
+                        selectedRowKeys: selectedRowKeys,
+                        onChange: onSelectChange,
+                    }}
+                    setPagesObj={setPagesObj}
+                >
+                    <ProposalButton
+                        ids={selectedRowKeys}
+                        selectedRows={selectedRows}
+                        refreshList={getReviewList}
+                        resetKeys={() => setSelectedRowKeys([])}
+                    />
 
-          <ChainProjectButton
-            ids={selectedRowKeys}
-            refreshList={getReviewList}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+                    <CopyOrderModalButton
+                        ids={selectedRowKeys}
+                        refreshList={getReviewList}
+                        resetKeys={() => setSelectedRowKeys([])}
+                    />
 
-          <BaseModalButton
-            buttonType={"danger"}
-            buttonName={"退回"}
-            buttonIcon={"icon-r_back"}
-            modalTitleIcon={"icon-r_back"}
-            modalTitle={"退回操作"}
-            modalText={"确定要退回此单据吗？"}
-            requestUrl={apiMap.outsourceProjectBack}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getReviewList}
-            selectedKeys={selectedRowKeys}
-            operateText={"退回"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
-        </Table>
-      ),
-    },
-    {
-      key: "2",
-      label: "部分开题",
-      children: (
-        <Table
-          style={{ marginTop: "20px" }}
-          columns={columns("2")}
-          loading={loading}
-          listData={listData}
-          pageSize={pagesObj}
-          onRefresh={getReviewList}
-          requestParams={requestParams}
-          setRequestParams={setRequestParams}
-          paginationPosition={"bottom"}
-          dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          rowSelection={{
-            selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
-          }}
-          setPagesObj={setPagesObj}
-        >
-          <ProposalButton
-            ids={selectedRowKeys}
-            refreshList={getReviewList}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+                    <BaseModalButton
+                        buttonType={'danger'}
+                        buttonName={'终止并结算'}
+                        buttonIcon={'icon-del_samples'}
+                        modalTitleIcon={'icon-r_termination'}
+                        modalTitle={'终止并结算'}
+                        modalText={'确定要终止并结算此单据吗？'}
+                        requestUrl={apiMap.outsourceTerminateSettle}
+                        is_remark={true}
+                        inputField={'remark'}
+                        refreshList={getReviewList}
+                        selectedKeys={selectedRowKeys}
+                        operateText={'终止并结算'}
+                        resetKeys={() => setSelectedRowKeys([])}
+                    />
 
-          <BaseModalButton
-            buttonType={"danger"}
-            buttonName={"终止并结算"}
-            buttonIcon={"icon-del_samples"}
-            modalTitleIcon={"icon-r_termination"}
-            modalTitle={"终止并结算"}
-            modalText={"确定要终止并结算此单据吗？"}
-            requestUrl={apiMap.outsourceTerminateSettle}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getReviewList}
-            selectedKeys={selectedRowKeys}
-            operateText={"终止并结算"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
-        </Table>
-      ),
-    },
-    {
-      key: "3",
-      label: "已开题",
-      children: (
-        <Table
-          style={{ marginTop: "20px" }}
-          columns={columns("2")}
-          loading={loading}
-          listData={listData}
-          pageSize={pagesObj}
-          onRefresh={getReviewList}
-          requestParams={requestParams}
-          setRequestParams={setRequestParams}
-          paginationPosition={"bottom"}
-          dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          rowSelection={{
-            selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
-          }}
-          setPagesObj={setPagesObj}
-        />
-      ),
-    },
-    {
-      key: "4",
-      label: "已终止",
-      children: (
-        <Table
-          style={{ marginTop: "20px" }}
-          columns={columns("1")}
-          loading={loading}
-          listData={listData}
-          pageSize={pagesObj}
-          onRefresh={getReviewList}
-          requestParams={requestParams}
-          setRequestParams={setRequestParams}
-          paginationPosition={"bottom"}
-          dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          rowSelection={{
-            selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
-          }}
-          setPagesObj={setPagesObj}
-        />
-      ),
-    },
-  ];
+                    <ChainProjectButton
+                        ids={selectedRowKeys}
+                        refreshList={getReviewList}
+                        resetKeys={() => setSelectedRowKeys([])}
+                    />
 
-  useEffect(() => {
-    withLoading(getReviewList());
-  }, [pagesObj, requestParams]);
+                    <BaseModalButton
+                        buttonType={'danger'}
+                        buttonName={'退回'}
+                        buttonIcon={'icon-r_back'}
+                        modalTitleIcon={'icon-r_back'}
+                        modalTitle={'退回操作'}
+                        modalText={'确定要退回此单据吗？'}
+                        requestUrl={apiMap.outsourceProjectBack}
+                        is_remark={true}
+                        inputField={'remark'}
+                        refreshList={getReviewList}
+                        selectedKeys={selectedRowKeys}
+                        operateText={'退回'}
+                        resetKeys={() => setSelectedRowKeys([])}
+                    />
+                </Table>
+            ),
+        },
+        {
+            key: '2',
+            label: '部分开题',
+            children: (
+                <Table
+                    style={{ marginTop: '20px' }}
+                    columns={columns('2')}
+                    loading={loading}
+                    listData={listData}
+                    pageSize={pagesObj}
+                    onRefresh={getReviewList}
+                    requestParams={requestParams}
+                    setRequestParams={setRequestParams}
+                    paginationPosition={'bottom'}
+                    dataSource={dataSource}
+                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    rowSelection={{
+                        selectedRowKeys: selectedRowKeys,
+                        onChange: onSelectChange,
+                    }}
+                    setPagesObj={setPagesObj}
+                >
+                    <ProposalButton
+                        ids={selectedRowKeys}
+                        selectedRows={selectedRows}
+                        refreshList={getReviewList}
+                        resetKeys={() => setSelectedRowKeys([])}
+                    />
 
-  return (
-    <div className="global-container">
-      <BaseTabs
-        activeKey={activeKey}
-        onChange={tabChange}
-        items={tabItems}
-      />
-    </div>
-  );
+                    <BaseModalButton
+                        buttonType={'danger'}
+                        buttonName={'终止并结算'}
+                        buttonIcon={'icon-del_samples'}
+                        modalTitleIcon={'icon-r_termination'}
+                        modalTitle={'终止并结算'}
+                        modalText={'确定要终止并结算此单据吗？'}
+                        requestUrl={apiMap.outsourceTerminateSettle}
+                        is_remark={true}
+                        inputField={'remark'}
+                        refreshList={getReviewList}
+                        selectedKeys={selectedRowKeys}
+                        operateText={'终止并结算'}
+                        resetKeys={() => setSelectedRowKeys([])}
+                    />
+                </Table>
+            ),
+        },
+        {
+            key: '3',
+            label: '已开题',
+            children: (
+                <Table
+                    style={{ marginTop: '20px' }}
+                    columns={columns('2')}
+                    loading={loading}
+                    listData={listData}
+                    pageSize={pagesObj}
+                    onRefresh={getReviewList}
+                    requestParams={requestParams}
+                    setRequestParams={setRequestParams}
+                    paginationPosition={'bottom'}
+                    dataSource={dataSource}
+                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    rowSelection={{
+                        selectedRowKeys: selectedRowKeys,
+                        onChange: onSelectChange,
+                    }}
+                    setPagesObj={setPagesObj}
+                />
+            ),
+        },
+        {
+            key: '4',
+            label: '已终止',
+            children: (
+                <Table
+                    style={{ marginTop: '20px' }}
+                    columns={columns('1')}
+                    loading={loading}
+                    listData={listData}
+                    pageSize={pagesObj}
+                    onRefresh={getReviewList}
+                    requestParams={requestParams}
+                    setRequestParams={setRequestParams}
+                    paginationPosition={'bottom'}
+                    dataSource={dataSource}
+                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    rowSelection={{
+                        selectedRowKeys: selectedRowKeys,
+                        onChange: onSelectChange,
+                    }}
+                    setPagesObj={setPagesObj}
+                />
+            ),
+        },
+    ];
+
+    useEffect(() => {
+        withLoading(getReviewList());
+    }, [pagesObj, requestParams]);
+
+    return (
+        <div className="global-container">
+            <BaseTabs activeKey={activeKey} onChange={tabChange} items={tabItems} />
+        </div>
+    );
 };
 
 export default Index;

@@ -2,7 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, SelectProps, message } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import { BaseIcon } from '@/uiComponents';
-import ProposalModal from './../proposalModal';
+import ProposalModal from '../proposalModal';
 import { cycleRe } from '@/utils/regular';
 import { getProposalData, getReProductType } from './data';
 import request, { apiMap } from '@/server';
@@ -182,9 +182,9 @@ const Index = ({ type, proposal_type, disabled, form }: Props) => {
 
     return (
         <Fragment>
-            <Row>
-                {type === 'proposalAgency' && proposal_type !== 7 && (
-                    <Col span={23}>
+            {type === 'proposalAgency' && proposal_type !== 7 && (
+                <Row>
+                    <Col span={6}>
                         <Form.Item
                             label="重生产类型"
                             name="re_product_type"
@@ -197,7 +197,9 @@ const Index = ({ type, proposal_type, disabled, form }: Props) => {
                             />
                         </Form.Item>
                     </Col>
-                )}
+                </Row>
+            )}
+            <Row>
                 {getProposalData({ type, proposal_type }).map((item: ObjType) => {
                     const { component, props, span, isSubmit, ...rest } = item;
                     const { enterButton } = props;

@@ -150,7 +150,7 @@ export const subProjectData: ObjType[] = [
 
 
 // 子项目列表
-export const getSubprojectTable = ({ type, proposal_type }: ObjType) => {
+export const getSubprojectTable = ({ type, proposal_type, isCopy }: ObjType) => {
     if (type === 'projectProposal') { // 开题任务-项目开题
         return true;
     } else if (type === 'proposalAgency') {
@@ -159,6 +159,13 @@ export const getSubprojectTable = ({ type, proposal_type }: ObjType) => {
         }
     } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {// 委外管理-委外项目开题、委外数据返回、委外数据审核
         return true;
+    } else if (type === 'analyzeTodoList') {
+        // 分析管理复制的开题单没有子项目
+        if (!isCopy) {
+            return true;
+        }
+    } else if (type === 'terminateOrderSettle' || type === 'terminateProposalSettle') {
+        return true
     }
 };
 
@@ -175,6 +182,8 @@ export const getSubprojectBtn = ({ type, proposal_type }: ObjType) => {
         }
     } else if (type === 'outsourceProjectProposal') {// 委外管理-委外项目开题
         return true;
+    } else if (type === 'terminateOrderSettle') {
+        return true;
     }
 }
 
@@ -186,16 +195,31 @@ export const getAnalysisInfo = ({ type, proposal_type }: ObjType) => {
         }
     } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
         return true;
+    } else if (type === 'analyzeTodoList') {
+        if (proposal_type !== 7) {
+            return true;
+        }
+    } else if (type === 'terminateProposalSettle') {
+        if (proposal_type !== 7) {
+            return true;
+        }
     }
 }
 
 // 样本列表
-export const getSampleList = ({ type, proposal_type }: ObjType) => {
+export const getSampleList = ({ type, proposal_type, isCopy }: ObjType) => {
+
     if (type === 'projectProposal' || type === 'proposalAgency') {
         if (proposal_type !== 7) {
             return true;
         }
     } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        return true;
+    } else if (type === 'analyzeTodoList') {
+        if (!isCopy) {
+            return true;
+        }
+    } else if (type === 'terminateOrderSettle') {
         return true;
     }
 }

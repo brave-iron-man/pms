@@ -2,7 +2,7 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, SelectProps, message } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import FilesUpload from '@/components/filesUpload';
-import AnalysisProject from './../analysisProject';
+import AnalysisProject from '../analysisProject';
 import { cycleRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
 import { groupData, cloudData, getAnalysisData, getGroupCloudFile } from './data';

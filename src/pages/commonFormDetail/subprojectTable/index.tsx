@@ -5,7 +5,7 @@ import { BaseButton, BaseModal } from '@/uiComponents';
 import { EditableCell, EditableRowHook } from '../editableModule';
 import request, { apiMap } from '@/server';
 import { handleRequestParams } from '@/utils/tools';
-import { getSubprojectBtn } from './../data';
+import { getSubprojectBtn } from '../data';
 import { columns, addColumns, editFields, fieldsMap } from './data';
 import styles from './index.module.scss';
 

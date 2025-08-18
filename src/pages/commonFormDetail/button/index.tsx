@@ -1,14 +1,22 @@
 import React, { Fragment, useState } from 'react';
 import { message, FormInstance } from 'antd';
 import { BaseButton } from '@/uiComponents';
-import Email from './../email';
+import Email from '../email';
 import { tabsStore } from '@/stores';
 import request, { apiMap } from '@/server';
-import SubmitModal from './../submitModal';
-import { getProposalData } from './../proposalInfo/data';
-import { getAnalysisData } from './../analysisInfo/data';
+import SubmitModal from '../submitModal';
+import { getProposalData } from '../proposalInfo/data';
+import { getAnalysisData } from '../analysisInfo/data';
 
 const emailTypeList = ['projectProposal', 'outsourceProjectProposal'];
+const getEmailButton = ({ type, proposal_type }: ObjType) => {
+    if (type === 'projectProposal' && proposal_type !== 7) {
+        return;
+    } else if (type === 'outsourceProjectProposal') {
+        return true;
+    }
+};
+
 interface Props {
     id: string;
     type: string;
@@ -27,7 +35,7 @@ const Index = ({ form, id, type, disabled, proposalProjectInfo, proposal_type, p
     // 提交
     const submitProposal = async (remark: string) => {
         const obj: ObjType = {};
-        const proposalTask: ObjType = { id };
+        const proposalTask: ObjType = { id, proposal_type };
         const proposalAnalysis: ObjType = {};
         const value = form.getFieldsValue();
         if (type === 'projectProposal' || type === 'proposalAgency' || type === 'outsourceProjectProposal') {
@@ -45,6 +53,9 @@ const Index = ({ form, id, type, disabled, proposalProjectInfo, proposal_type, p
             });
             if (proposal_type !== 7) {
                 proposalAnalysis.remark = value.analysis_remark;
+            }
+            if (type === 'proposalAgency' && proposal_type !== 7) {
+                proposalTask.re_product_type = value.re_product_type;
             }
             if (type !== 'proposalAgency' && proposalAnalysis.is_cloud === 1) {
                 proposalAnalysis.cloud_auth = value.cloud_auth;
@@ -116,7 +127,7 @@ const Index = ({ form, id, type, disabled, proposalProjectInfo, proposal_type, p
             >
                 提交
             </BaseButton>
-            {emailTypeList.includes(type) && (
+            {getEmailButton({ type, proposal_type }) && (
                 <Email
                     type="cancel"
                     text="提交并发送"
