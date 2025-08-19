@@ -191,11 +191,15 @@ export const apiMap: ApisMap = {
   importProposalSample: "/pms/proposal/importDetail", // 开题管理-导入开题样本信息
   mixProposalSample: "/pms/proposal/mixDetail", // 开题管理-混样
   disMixProposalSample: "/pms/proposal/disMixDetail", // 开题管理-拆样
-  submitProposal: "/pms/proposal/submitProposal", // 开题管理-提交开题单
 
   // 开题管理-异常处理
   exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表
   analysisExceptionReview: "/pms/exception/analysis/audit", // 异常处理-分析异常审核
   exportAnalysisExceptionReviewList: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
   analysisExceptionTerminate: "/pms/exception/analysis/complete", // 终止并结算-分析异常
+  submitProposal: "/pms/proposal/submitProposal", // 开题管理-提交开题单
+  getDictList: "/pms/maindata/dict/list", // 获取字典数据列表
+  getDelTaskCodeList: "/pms/proposal/delTaskCodeList/", // /pms/proposal/delTaskCodeList/{type} // 开题管理和委外项目开题-获取已经删除的开题单号信息
+  getAllTaskCodeList: "/pms/proposal/allTaskCodeList/", // /pms/proposal/allTaskCodeList/{type} 项目开题、开题待办、委外项目开题-获取所有的开题单号信息
+  checkOrderTask: "/pms/proposal/checkOrderTask", // 开题管理-项目开题-检查订单是否未全部勾选
 };

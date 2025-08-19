@@ -6,3 +6,7 @@ export { default as addValueManageStore } from "./addValueManageStore";
 export { default as writeOffManageStore } from "./writeOffManageStore";
 export { default as receivableManageStore } from "./receivableManageStore";
 export { default as advanceManageStore } from "./advanceManageStore";
+export { default as proposalManageStore } from "./proposalManageStore";
+export { default as outsourceManageStore } from "./outsourceManageStore";
+export { default as analyzeManageStore } from "./analyzeManageStore";
+export { default as settlementManageStore } from "./settlementManageStore";

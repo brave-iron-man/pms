@@ -1,0 +1,259 @@
+import React, { Fragment, useState, useEffect } from 'react';
+import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, SelectProps, message } from 'antd';
+import dayjs, { Dayjs } from 'dayjs';
+import { BaseIcon } from '@/uiComponents';
+import ProposalModal from '../proposalModal';
+import { cycleRe } from '@/utils/regular';
+import { getProposalData, getReProductType } from './data';
+import request, { apiMap } from '@/server';
+
+const typeMap: Record<string, React.FC> = {
+    input: Input,
+    number: InputNumber,
+    select: Select,
+    search: Input.Search,
+    textarea: Input.TextArea,
+    time: DatePicker,
+};
+
+interface Props {
+    type: string;
+    proposal_type: number;
+    disabled: boolean;
+    form: FormInstance;
+}
+
+const Index = ({ type, proposal_type, disabled, form }: Props) => {
+    const [open, setOpen] = useState<boolean>(false);
+    const [taskType, setTaskType] = useState<SelectProps['options']>([]);
+    const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
+    const [chargeType, setChargeType] = useState<SelectProps['options']>([]);
+
+    useEffect(() => {
+        if ((type === 'projectProposal' || type === 'proposalAgency') && proposal_type === 7) {
+            getDictList('setChargeType', setChargeType);
+        }
+        getDictList('proposal_task_type', setTaskType);
+        getDictList('proposal_task_level', setTaskLevel);
+    }, []);
+
+    // 基础数据
+    const getDictList = async (value: string, setData: (value: SelectProps['options']) => void) => {
+        const { data, msg, status } = await request.post(apiMap.getDictList + `?random=${Math.random()}`, {
+            datas: {
+                type: value,
+            },
+        });
+        if (status.value === 200) {
+            const arr: ObjType[] = [];
+            data.s_dict.forEach((item: ObjType) => {
+                arr.push({
+                    label: item.label,
+                    value: item.label,
+                });
+            });
+            setData(arr);
+        } else {
+            message.error(msg);
+        }
+    };
+
+    // 项目开题和委外项目开题-开题单号
+    const addProposalChange = (value: string, setState?: (value: boolean) => void) => {
+        if (setState) {
+            setState(true);
+        } else {
+            form.setFieldValue('task_code', value);
+        }
+    };
+
+    // 项目开题：高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
+    // 开题待办-高通量、蛋白代谢、基因工程-开题时间事件；
+    // 委外项目开题-开题时间事件；
+    const taskTimeChange = (value: Dayjs) => {
+        const obj: ObjType = {};
+        const now = dayjs(value);
+        const taskCycle = form.getFieldValue('task_cycle');
+        const analysisCycle = form.getFieldValue('analysis_cycle');
+        const proposalTime = form.getFieldValue('proposal_time');
+        const isTaskCycle = cycleRe.test(taskCycle);
+        const isAnalysisCycle = cycleRe.test(analysisCycle);
+
+        // 测序截止时间
+        if (isTaskCycle && proposalTime) {
+            const daysLater = now.add(Number(taskCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
+            obj.proposal_finish_time = daysLater;
+        }
+
+        // 分析截止时间和审核截止时间
+        if (isTaskCycle && isAnalysisCycle) {
+            const daysLater = now.add(Number(taskCycle) + Number(analysisCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
+            obj.analysis_deadline = daysLater;
+            obj.audit_deadline = daysLater;
+        }
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            ...obj,
+            proposal_time: value,
+        });
+    };
+
+    // 项目开题：高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
+    // 开题待办-高通量、蛋白代谢、基因工程-测序周期事件
+    // 委外项目开题-测序周期事件
+    const taskCycleChange = (value: string) => {
+        if (cycleRe.test(value)) {
+            const taskTime = form.getFieldValue('proposal_time');
+            const now = dayjs(taskTime);
+            const daysLater = now.add(Number(value), 'day').format('YYYY-MM-DD HH:mm:ss');
+            if (taskTime) {
+                form.setFieldsValue({
+                    ...form.getFieldsValue(),
+                    proposal_finish_time: daysLater,
+                });
+            }
+            cycleChange(value);
+        } else {
+            form.setFieldsValue({
+                ...form.getFieldsValue(),
+                proposal_finish_time: '',
+            });
+            cycleChange('');
+        }
+    };
+
+    // 项目开题：高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
+    // 开题待办-高通量、蛋白代谢、基因工程-分析周期、审核周期和项目整体周期
+    // 委外项目开题-分析周期、审核周期和项目整体周期
+    const cycleChange = (value: string) => {
+        let obj = {
+            project_cycle: '',
+            analysis_finish_time: '',
+            analysis_check_finish_time: '',
+        };
+        const analysisSycle = form.getFieldValue('analysis_cycle');
+        if (value && cycleRe.test(analysisSycle)) {
+            const projectCycle = Number(value) + Number(analysisSycle);
+            const taskTime = form.getFieldValue('proposal_time');
+            const now = dayjs(taskTime);
+            const daysLater = now.add(projectCycle, 'day').format('YYYY-MM-DD HH:mm:ss');
+            obj = {
+                project_cycle: projectCycle.toString(),
+                analysis_finish_time: daysLater,
+                analysis_check_finish_time: daysLater,
+            };
+        }
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            ...obj,
+        });
+    };
+
+    // 项目开题-仅收费、开题待办重结算-开题时间
+    const onlyChargedChange = (value: Dayjs) => {
+        const now = dayjs(value);
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            proposal_time: value,
+            proposal_finish_time: now.format('YYYY-MM-DD HH:mm:ss'),
+        });
+    };
+
+    // 项目开题、开题待办-仅收费、重结算-开题时间
+    const onlyChargeTaskTime = (name: string, obj: ObjType) => {
+        if (name === 'proposal_time') {
+            obj.onChange = onlyChargedChange;
+        }
+    };
+
+    // 项目开题、开题待办、委外数据返回-开题时间和测序周期
+    const taskTimeTaskCycle = (name: string, obj: ObjType) => {
+        if (name === 'proposal_time') {
+            obj.onChange = taskTimeChange;
+        } else if (name === 'task_cycle') {
+            obj.onChange = (e: any) => taskCycleChange(e.target.value);
+        }
+    };
+
+    // 额外的禁止
+    const getExtraDisabled = () => {
+        return type === 'outsourceDataReturn' || type === 'outsourceDataReview';
+    };
+
+    return (
+        <Fragment>
+            {type === 'proposalAgency' && proposal_type !== 7 && (
+                <Row>
+                    <Col span={6}>
+                        <Form.Item
+                            label="重生产类型"
+                            name="re_product_type"
+                            rules={[{ required: true, message: '请选择重生产类型' }]}
+                        >
+                            <Select
+                                placeholder="请输入任务名称"
+                                disabled={disabled}
+                                options={getReProductType(proposal_type)}
+                            />
+                        </Form.Item>
+                    </Col>
+                </Row>
+            )}
+            <Row>
+                {getProposalData({ type, proposal_type }).map((item: ObjType) => {
+                    const { component, props, span, isSubmit, ...rest } = item;
+                    const { enterButton } = props;
+                    const Com = typeMap[component];
+                    const obj: ObjType = {};
+                    const customDisabled = getExtraDisabled() || disabled || props.disabled;
+                    if (rest.name === 'task_code') {
+                        if (enterButton) {
+                            obj.enterButton = (
+                                <Fragment>
+                                    <BaseIcon icon="icon-replace" type="font" />
+                                    {enterButton}
+                                </Fragment>
+                            );
+                            obj.onSearch = (value: string) => addProposalChange(value, setOpen);
+                        }
+                    } else if (rest.name === 'task_type') {
+                        obj.options = taskType;
+                    } else if (rest.name === 'task_level') {
+                        obj.options = taskLevel;
+                    } else if (rest.name === 'charge_type') {
+                        obj.options = chargeType;
+                    }
+
+                    if (type === 'projectProposal') {
+                        // 项目开题
+                        if (proposal_type === 7) {
+                            onlyChargeTaskTime(rest.name, obj);
+                        } else {
+                            taskTimeTaskCycle(rest.name, obj);
+                        }
+                    } else if (type === 'proposalAgency') {
+                        // 开题待办
+                        if (proposal_type === 7) {
+                            onlyChargeTaskTime(rest.name, obj);
+                        } else {
+                            taskTimeTaskCycle(rest.name, obj);
+                        }
+                    } else if (type === 'outsourceProjectProposal') {
+                        // 委外项目开题
+                        taskTimeTaskCycle(rest.name, obj);
+                    }
+
+                    return (
+                        <Col span={span || 6} key={item.name}>
+                            <Form.Item label={item.label} {...rest}>
+                                <Com {...props} {...obj} disabled={customDisabled} />
+                            </Form.Item>
+                        </Col>
+                    );
+                })}
+            </Row>
+            <ProposalModal type={type} open={open} setOpen={setOpen} onChange={(value) => addProposalChange(value)} />
+        </Fragment>
+    );
+};
+export default Index;

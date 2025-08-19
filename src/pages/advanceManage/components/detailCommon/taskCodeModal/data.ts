@@ -14,7 +14,7 @@ export const columns: ObjType[] = [
     },
     {
         title: '开题金额',
-        dataIndex: 'task_money',
+        dataIndex: 'proposal_amount',
         width: 150,
     },
     {

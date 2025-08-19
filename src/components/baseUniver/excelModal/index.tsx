@@ -1,11 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { Upload, Tooltip } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import type { RcFile } from 'antd/es/upload';
 import * as XLSX from 'xlsx';
 import { BaseModal, BaseButton } from '@/uiComponents';
+import { ButtonType } from '@/uiComponents/button';
 import request, { apiMap } from '@/server';
+import { negativeDecimalNumRe } from '@/utils/regular';
 
 import { createUniver, LocaleType, mergeLocales } from '@univerjs/presets';
 import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core';
@@ -23,17 +25,47 @@ import '@univerjs/preset-sheets-find-replace/lib/index.css';
 import { message } from 'antd';
 
 const filesType = ['xls', 'xlsx'];
+const stringToNumber = (value: string) => {
+    if (typeof value === 'string' && negativeDecimalNumRe.test(value)) {
+        return Number(value);
+    }
+    return value;
+};
 interface Props {
-    open?: boolean;
-    setOpen?: (open: boolean) => void;
-    columns?: ObjType[];
+    disabled?: boolean;
+    buttonText?: string;
+    buttonIcon?: string;
+    buttonType?: ButtonType;
+    buttonIconType?: 'antd' | 'font' | 'symbol';
+    buttonStyle?: React.CSSProperties;
+    title?: string;
+    columns: ObjType[];
     requestParams?: ObjType;
+    url?: string; // 请求接口地址
     partialFields?: string[]; // 部分字段-有时接口可能不需要保存所有字段
-    list?: () => void;
+    fieldsMap?: ObjType;
+    list?: (value: ObjType[]) => void;
 }
-const Index = ({ open = false, setOpen, columns = [], requestParams = {}, partialFields = [], list }: Props) => {
+const Index = ({
+    disabled,
+    buttonType = 'cancel',
+    buttonText = '批量导入',
+    buttonIcon = 'icon-bulk_import',
+    buttonIconType = 'symbol',
+    title = '批量导入导出',
+    columns = [],
+    partialFields = [],
+    requestParams = {},
+    fieldsMap = {},
+    buttonStyle = { marginRight: 16 },
+    url,
+    list,
+}: Props) => {
+    const [open, setOpen] = useState<boolean>(false);
     const univerRef = useRef<any>();
+
     useEffect(() => {
+        if (!open || univerRef.current) return;
         const { univer, univerAPI } = createUniver({
             locale: LocaleType.ZH_CN,
             locales: {
@@ -59,47 +91,49 @@ const Index = ({ open = false, setOpen, columns = [], requestParams = {}, partia
         });
         univerAPI.createWorkbook({});
         univerRef.current = univerAPI;
-    }, []);
-
-    useEffect(() => {
-        open && getExcelData();
     }, [open]);
 
-    const getExcelData = async () => {};
+    useEffect(() => {
+        open && columns.length && url && getExcelData();
+    }, [open]);
 
-    const initData = () => {
-        const fWorkbook = univerRef.current.getActiveWorkbook();
-        const fWorksheet = fWorkbook.getActiveSheet();
-        console.log(fWorkbook);
-        console.log(fWorksheet);
-        console.log(fWorksheet.getLastColumn());
-        console.log(fWorksheet.getLastColumns());
-        console.log(fWorksheet.getMaxColumns());
-        // if (fWorksheet.getMaxColumns() < 21) {
-        //     fWorksheet.setColumnCount(21);
-        // }
-
-        // if (fWorksheet.getMaxRows() < 2) {
-        //     fWorksheet.setRowCount(2);
-        // }
-        // 获取 A1 单元格的范围：
-        const fRange = fWorksheet.getRange(0, 0, 20, 20);
-
-        fRange.setValues({
-            0: {
-                0: 1,
-                1: 2,
-                2: 3,
-            },
-            1: {
-                0: 1,
-                1: 2,
-                2: 3,
-            },
+    // 获取数据
+    const getExcelData = async () => {
+        const { data, msg, status } = await request.post(url!, {
+            page: 1,
+            page_size: 100000,
+            ...requestParams,
         });
+        if (status.value === 200) {
+            if (columns.length) {
+                const obj: ObjType = { 0: {} };
+                const arr = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
+                const fWorkbook = univerRef.current.getActiveWorkbook();
+                const fWorksheet = fWorkbook.getActiveSheet();
+                const fRange = fWorksheet.getRange(0, 0, arr.length, data.result.length);
+                fWorksheet.setRowCount(data.result.length);
+                fWorksheet.setColumnCount(arr.length);
+                arr.forEach((item: ObjType, i: number) => {
+                    obj[0][i] = item.title;
+                });
+                data.result.forEach((item: ObjType, i: number) => {
+                    obj[i + 1] = {};
+                    arr.forEach((subItem: ObjType, j: number) => {
+                        const tableName = subItem?.props?.tableName;
+                        const k = subItem.alias || subItem.dataIndex;
+                        const fieldMapObj = fieldsMap[k] || {};
+                        const value = (tableName ? item[tableName] : item)[k];
+                        obj[i + 1][j] = fieldMapObj[value] ?? value;
+                    });
+                });
+                fRange.setValues(obj);
+            }
+        } else {
+            message.error(msg);
+        }
     };
 
-    // 图片上传前
+    // 文件上传前
     const beforeUpload = (file: RcFile, FileList: RcFile[]) => {
         const arr = file.name.split('.');
         if (!(arr.length === 2 && filesType.includes(arr[1]))) {
@@ -109,7 +143,7 @@ const Index = ({ open = false, setOpen, columns = [], requestParams = {}, partia
         return true;
     };
 
-    // 自定义antd图片上传
+    // 自定义antd文件上传
     const customRequest = ({ file }: ObjType) => {
         const reader = new FileReader();
 
@@ -121,7 +155,6 @@ const Index = ({ open = false, setOpen, columns = [], requestParams = {}, partia
             const data = XLSX.utils.sheet_to_json(ws, { header: 1 }); // 转换为JSON数组，header: 1 表示第一行是标题行
             const fWorkbook = univerRef.current.getActiveWorkbook();
             const fWorksheet = fWorkbook.getActiveSheet();
-            console.log(data);
             if (data.length > 0) {
                 const rowCount = data.length;
                 const columnCount = Math.max(...data.map((item: any) => item.length));
@@ -147,9 +180,6 @@ const Index = ({ open = false, setOpen, columns = [], requestParams = {}, partia
         await fWorkbook.endEditingAsync(true);
         const fWorksheet = fWorkbook.getActiveSheet();
         const { cellData } = fWorksheet.getSheet().getSnapshot();
-        console.log(cellData);
-        console.log(fWorkbook);
-        console.log(fWorksheet);
         if (!Object.keys(cellData).length) {
             message.warning('暂无数据！');
             return;
@@ -158,7 +188,7 @@ const Index = ({ open = false, setOpen, columns = [], requestParams = {}, partia
         Object.values(cellData).forEach((item: any, i: number) => {
             data[i] = [];
             for (let k in item) {
-                data[i].push(item[k].v || item[k]?.p?.body?.dataStream || '');
+                data[i].push(item[k].v || item[k]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
             }
         });
         const workbook = XLSX.utils.book_new();
@@ -172,74 +202,114 @@ const Index = ({ open = false, setOpen, columns = [], requestParams = {}, partia
         XLSX.writeFile(workbook, `${dayjs().format('YYYYMMDDHHmmssSSS')}.xlsx`);
     };
 
+    // 取消弹框
     const handleCancel = () => {
         const fWorkbook = univerRef.current.getActiveWorkbook();
         const fWorksheet = fWorkbook.getActiveSheet();
         const fRange = fWorksheet.getRange(0, 0, 1000, 21);
-        // const fRange = fWorksheet.getRange(0, 0, fWorksheet.getMaxRows(), fWorksheet.getMaxColumns());
         fWorksheet.setRowCount(1000);
         fWorksheet.setColumnCount(21);
         fRange.clear();
+        setOpen(false);
+    };
+
+    const showChange = () => {
+        if (!columns.length) {
+            message.warning('必须配置列信息');
+            return;
+        }
+        setOpen(true);
     };
 
     return (
-        <BaseModal
-            open={open}
-            style={{ minWidth: 1200 }}
-            title="批量导入导出"
-            onCancel={handleCancel}
-            onOk={async () => {
-                const fWorkbook = univerRef.current.getActiveWorkbook();
-                await fWorkbook.endEditingAsync(true);
-                const fWorksheet = fWorkbook.getActiveSheet();
-                const { cellData } = fWorksheet.getSheet().getSnapshot();
-                console.log(cellData);
-                if (!Object.keys(cellData).length) {
-                    message.warning('暂无数据！');
-                    return;
-                }
-                const data: ObjType[] = [];
-                const header = partialFields.length
-                    ? columns.filter((item) => partialFields.includes(item.dataIndex))
-                    : columns;
+        <Fragment>
+            <BaseButton
+                type={buttonType}
+                icon={buttonIcon}
+                iconType={buttonIconType}
+                disabled={disabled}
+                style={buttonStyle}
+                onClick={showChange}
+            >
+                {buttonText}
+            </BaseButton>
+            <BaseModal
+                open={open}
+                title={title}
+                style={{ minWidth: 1200 }}
+                destroyOnHidden={false}
+                onCancel={handleCancel}
+                onOk={async () => {
+                    const fWorkbook = univerRef.current.getActiveWorkbook();
+                    await fWorkbook.endEditingAsync(true);
+                    const fWorksheet = fWorkbook.getActiveSheet();
+                    const { cellData } = fWorksheet.getSheet().getSnapshot();
+                    console.log(cellData);
+                    if (!Object.keys(cellData).length) {
+                        message.warning('暂无数据！');
+                        return;
+                    }
+                    const data: ObjType[] = [];
+                    let header: ObjType[] = partialFields.length
+                        ? columns.filter((item) => partialFields.includes(item.dataIndex))
+                        : columns;
 
-                for (let j in cellData) {
-                    const obj: ObjType = {};
-                    header.forEach((item: ObjType, index: number) => {
-                        obj[item.dataIndex] = cellData[j][index].v;
-                    });
-                    data.push(obj);
-                }
-            }}
-        >
-            <div style={{ display: 'flex', marginBottom: 12 }}>
-                <Tooltip placement="top" title="只能导入xls和xlsx文件">
-                    <Upload
-                        accept=".xls,.xlsx"
-                        beforeUpload={beforeUpload}
-                        customRequest={customRequest}
-                        showUploadList={false}
+                    // 排除索引列
+                    if (header[0].dataIndex === 'sort_num') {
+                        header = header.slice(1);
+                    }
+
+                    for (let j in cellData) {
+                        const obj: ObjType = {};
+                        header.forEach((item: ObjType, index: number) => {
+                            let fieldMapObj: ObjType = {};
+                            if (fieldsMap[item.dataIndex]) {
+                                fieldMapObj = Object.fromEntries(
+                                    Object.entries(fieldsMap[item.dataIndex]).map(([key, value]) => [
+                                        value,
+                                        stringToNumber(key),
+                                    ])
+                                );
+                            }
+                            // 如何有换行就会出现第二种
+                            const value = cellData[j][index]?.v ?? cellData[j][index]?.p?.body?.dataStream;
+                            obj[item.dataIndex] = fieldMapObj[value] ?? value;
+                        });
+                        data.push(obj);
+                    }
+                    list?.(data.slice(1));
+                    handleCancel();
+                }}
+            >
+                <div style={{ display: 'flex', marginBottom: 12 }}>
+                    <Tooltip placement="top" title="只能导入xls和xlsx文件">
+                        <Upload
+                            accept=".xls,.xlsx"
+                            beforeUpload={beforeUpload}
+                            customRequest={customRequest}
+                            showUploadList={false}
+                        >
+                            <BaseButton type="cancel" icon="icon-Upload" iconType="font">
+                                导入数据
+                            </BaseButton>
+                        </Upload>
+                    </Tooltip>
+                    <BaseButton
+                        type="success"
+                        icon="icon-down1"
+                        iconType="font"
+                        style={{ marginLeft: 16, marginRight: 16 }}
+                        onClick={exportChange}
                     >
-                        <BaseButton type="cancel" icon="icon-Upload" iconType="font">
-                            导入数据
-                        </BaseButton>
-                    </Upload>
-                </Tooltip>
-                <BaseButton
-                    type="success"
-                    icon="icon-down1"
-                    iconType="font"
-                    style={{ marginLeft: 16, marginRight: 16 }}
-                    onClick={exportChange}
-                >
-                    导出数据
-                </BaseButton>
-                <BaseButton type="cancel" icon={<SyncOutlined />} iconType="antd" onClick={handleCancel}>
-                    重置表格
-                </BaseButton>
-            </div>
-            <div id="univer-excel" style={{ height: 600 }}></div>
-        </BaseModal>
+                        导出数据
+                    </BaseButton>
+                    <BaseButton type="cancel" icon={<SyncOutlined />} iconType="antd" onClick={handleCancel}>
+                        重置表格
+                    </BaseButton>
+                </div>
+                <div id="univer-excel" style={{ height: 600 }}></div>
+            </BaseModal>
+        </Fragment>
     );
 };
 export default Index;
