@@ -22,6 +22,10 @@ const ExceptHanding = lazy(() => import("@/pages/exceptHanding"));
 const TerminateSettleAgency = lazy(
   () => import("@/pages/terminateSettleAgency")
 );
+const SettlementTodo = lazy(() => import("@/pages/settlementTodo"));
+const SettlementOrderSummary = lazy(
+  () => import("@/pages/settlementOrderSummary")
+);
 
 export const routers: IRouterModule[] = [
   {
@@ -121,8 +125,20 @@ export const routers: IRouterModule[] = [
           {
             key: "terminateSettleAgency",
             path: "terminateSettleAgency",
-            label: "终止结算代办",
+            label: "终止结算待办",
             element: <TerminateSettleAgency />,
+          },
+          {
+            key: "settlementTodo",
+            path: "settlementTodo",
+            label: "结算待办",
+            element: <SettlementTodo />,
+          },
+          {
+            key: "settlementOrderSummary",
+            path: "settlementOrderSummary",
+            label: "结算单汇总",
+            element: <SettlementOrderSummary />,
           },
         ],
       },

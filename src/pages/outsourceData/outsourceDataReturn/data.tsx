@@ -9,9 +9,6 @@ export const columns = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    render: (text: string, record: ObjType) => {
-      return <a>{text}</a>;
-    },
   },
   {
     title: "外包单号",

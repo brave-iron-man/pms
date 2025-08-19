@@ -12,23 +12,6 @@ export const columns = [
       tableName: "l_sampleorder",
       singleSearch: true,
     },
-    render: (text: string, record: ObjType) => {
-      return (
-        <a
-          onClick={(e) => {
-            e.preventDefault();
-            setReverseWriteOffReviewDetail({
-              ids: [record.id],
-            });
-            setTimeout(() => {
-              addTabKeys("reverseWriteOffReviewDetail");
-            });
-          }}
-        >
-          {text}
-        </a>
-      );
-    },
   },
   {
     title: "参考接收人",

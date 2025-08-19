@@ -1,8 +1,3 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
-
-const { addTabKeys } = tabsStore;
-const { setReverseWriteOffApplyDetail } = writeOffManageStore;
-
 export const columns: ObjType[] = [
   {
     title: "开题单号",
@@ -11,17 +6,6 @@ export const columns: ObjType[] = [
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
-    },
-    render: (text: string, record: ObjType) => {
-      return (
-        <a
-          onClick={(e) => {
-            e.preventDefault();
-          }}
-        >
-          {text}
-        </a>
-      );
     },
   },
   {

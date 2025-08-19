@@ -13,23 +13,6 @@ export const columns = (tab: string) => {
         tableName: "o_ordertask",
         singleSearch: true,
       },
-      render: (text: string, record: ObjType) => {
-        return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setReverseWriteOffReviewDetail({
-                ids: [record.id],
-              });
-              setTimeout(() => {
-                addTabKeys("reverseWriteOffReviewDetail");
-              });
-            }}
-          >
-            {text}
-          </a>
-        );
-      },
     },
     {
       title: "合同编号",

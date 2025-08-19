@@ -1,8 +1,4 @@
 import { tabsStore, writeOffManageStore } from "@/stores";
-
-const { addTabKeys } = tabsStore;
-const { setReverseWriteOffReviewDetail } = writeOffManageStore;
-
 export const columns = (tab: string) => {
   const waitReviewColumn = [
     {
@@ -12,23 +8,6 @@ export const columns = (tab: string) => {
       props: {
         tableName: "o_ordertask",
         singleSearch: true,
-      },
-      render: (text: string, record: ObjType) => {
-        return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setReverseWriteOffReviewDetail({
-                ids: [record.id],
-              });
-              setTimeout(() => {
-                addTabKeys("reverseWriteOffReviewDetail");
-              });
-            }}
-          >
-            {text}
-          </a>
-        );
       },
     },
     {
@@ -150,23 +129,6 @@ export const columns = (tab: string) => {
         tableName: "o_ordertask",
         singleSearch: true,
       },
-      render: (text: string, record: ObjType) => {
-        return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setReverseWriteOffReviewDetail({
-                ids: [record.id],
-              });
-              setTimeout(() => {
-                addTabKeys("reverseWriteOffReviewDetail");
-              });
-            }}
-          >
-            {text}
-          </a>
-        );
-      },
     },
     {
       title: "是否发送邮件",
@@ -175,13 +137,6 @@ export const columns = (tab: string) => {
       props: {
         tableName: "o_ordertask",
         showTime: true,
-      },
-      render: (num: string) => {
-        const NUM_MAP: ObjType = {
-          "1": "是",
-          "-1": "否",
-        };
-        return NUM_MAP[num];
       },
     },
     {

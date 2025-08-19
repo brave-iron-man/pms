@@ -13,9 +13,6 @@ export const columns = (tab: string): any => {
         tableName: "l_sampleorder",
         singleSearch: true,
       },
-      render: (text: string, record: ObjType) => {
-        return <a>{text}</a>;
-      },
     },
     {
       title: "合同编号",

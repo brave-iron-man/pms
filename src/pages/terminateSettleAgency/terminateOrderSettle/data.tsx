@@ -1,8 +1,5 @@
 import { tabsStore, writeOffManageStore } from "@/stores";
 
-const { addTabKeys } = tabsStore;
-const { setReverseWriteOffApplyDetail } = writeOffManageStore;
-
 export const columns: ObjType[] = [
   {
     title: "入库单号",

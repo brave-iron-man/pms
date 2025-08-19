@@ -14,27 +14,11 @@ export const columns = (tab: string): any => {
         tableName: "l_sampleorder",
         singleSearch: true,
       },
-      render: (text: string, record: ObjType) => {
-        return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setReverseWriteOffApplyDetail({
-                ids: [record.id],
-                type: tab === "1" ? "edit" : "view",
-              });
-              setTimeout(() => addTabKeys("reverseWriteOffApplyDetail"));
-            }}
-          >
-            {text}
-          </a>
-        );
-      },
     },
     {
       title: "合同编号",
       dataIndex: "contract_code",
-      width: 120,
+      width: 140,
       props: {
         tableName: "m_contract",
         singleSearch: true,
