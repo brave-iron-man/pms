@@ -5,38 +5,6 @@ import { BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 
 const TAB_DATAMAP: ObjType = {
-<<<<<<< HEAD
-  projectOrder: {
-    icon: "icon-project_order",
-    label: "项目订单",
-    color: "#4099FF",
-    task_name: "projectOrder",
-  },
-  projectProposal: {
-    icon: "icon-copy_order",
-    label: "项目开题",
-    color: "#2BBA25",
-    task_name: "projectProposal",
-  },
-  proposalAgency: {
-    icon: "icon-project_backlog",
-    label: "开题代办",
-    color: "#FFAA0B",
-    task_name: "proposalAgency",
-  },
-  proposalSummary: {
-    icon: "icon-project_gather",
-    label: "开题汇总",
-    color: "#00BDFF",
-    task_name: "proposalSummary",
-  },
-  projectProposalDetail: {
-    icon: "icon-collection_list",
-    label: "开题详情",
-    color: "#C578F6",
-    task_name: "projectProposalDetail",
-  },
-=======
     projectOrder: {
         icon: 'icon-contract_data',
         label: '项目订单',
@@ -61,7 +29,6 @@ const TAB_DATAMAP: ObjType = {
         color: '#C578F6',
         task_name: 'proposalSummary',
     },
->>>>>>> 582b15779bbac6479b5d1804a36415a6df565a2d
 };
 
 const Index = () => {
