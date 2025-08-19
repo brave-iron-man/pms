@@ -22,6 +22,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
                                 list: refreshList,
                                 proposalId: record.id,
                                 disabled: tab !== '1',
+                                isRedo: record.task_code.includes('-'),
                             });
                             setTimeout(() => addTabKeys('proposalAgencyDetail'));
                         }}

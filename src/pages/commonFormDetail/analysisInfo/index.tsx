@@ -22,6 +22,7 @@ interface Props {
     id: string;
     type: string;
     disabled: boolean;
+    isRedo: boolean;
     form: FormInstance;
     proposal_type: number;
     isNeedGroup: boolean;
@@ -35,6 +36,7 @@ interface Props {
 const Index = ({
     id,
     disabled,
+    isRedo,
     form,
     type,
     proposal_type,
@@ -74,12 +76,18 @@ const Index = ({
         }
     };
 
-    // 项目开题：高通量、蛋白代谢、基因工程、仅分析；开题待办：高通量、蛋白代谢、基因工程；委外项目开题-是否需要分组表与是否上云
+    // 项目开题-高通量、蛋白代谢、基因工程、仅分析；
+    // 开题待办-重生产-高通量、蛋白代谢、基因工程；
+    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅分析；
+    // 委外项目开题-是否需要分组表与是否上云
     const onChange = (value: number, setState: (value: boolean) => void) => {
         setState(value === 1);
     };
 
-    // 项目开题：高通量、蛋白代谢、基因工程、仅测序；开题待办：高通量、蛋白代谢、基因工程；委外项目开题--分析周期事件
+    // 项目开题-高通量、蛋白代谢、基因工程、仅测序；
+    // 开题待办-重结算-高通量、蛋白代谢、基因工程；
+    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序；
+    // 委外项目开题-分析周期事件
     const analysisCycleChange = (value: string) => {
         if (cycleRe.test(value)) {
             const taskCycle = form.getFieldValue('task_cycle');
@@ -111,7 +119,10 @@ const Index = ({
         }
     };
 
-    // 项目开题：高通量、蛋白代谢、基因工程、仅测序；开题待办：高通量、蛋白代谢、基因工程；委外项目开题-项目整体周期
+    // 项目开题-高通量、蛋白代谢、基因工程、仅测序；
+    // 开题待办-重结算-高通量、蛋白代谢、基因工程；
+    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序；
+    // 委外项目开题-项目整体周期
     const projectCycleChange = (value: string) => {
         const obj = { project_cycle: '' };
         const taskCycle = form.getFieldValue('task_cycle');
@@ -125,6 +136,7 @@ const Index = ({
     };
 
     // 项目开题-仅分析-分析开始时间
+    // 开题待办-新建-仅分析-分析开始时间
     const analysisStartTimeChange = (value: Dayjs) => {
         let obj = {};
         const now = dayjs(value);
@@ -149,7 +161,8 @@ const Index = ({
         });
     };
 
-    // 项目开题-仅分析-分析分析周期
+    // 项目开题-仅分析-分析周期
+    // 开题待办-新建-仅分析-分析周期
     const onlyAnalysisCycleChange = (value: string) => {
         let obj = {
             analysis_cycle: '',
@@ -185,7 +198,7 @@ const Index = ({
     return (
         <Fragment>
             <Row>
-                {getAnalysisData({ type, proposal_type }).map((item: ObjType) => {
+                {getAnalysisData({ type, proposal_type, isRedo }).map((item: ObjType) => {
                     const { component, props, span, isSubmit, ...rest } = item;
                     const Com = typeMap[component];
                     let obj: ObjType = {};
@@ -207,8 +220,22 @@ const Index = ({
                             }
                         }
                     } else if (type === 'proposalAgency') {
-                        if (rest.name === 'analysis_cycle') {
-                            obj.onChange = (e: any) => analysisCycleChange(e.target.value);
+                        if (isRedo) {
+                            if (rest.name === 'analysis_cycle') {
+                                obj.onChange = (e: any) => analysisCycleChange(e.target.value);
+                            }
+                        } else {
+                            if (proposal_type === 4) {
+                                if (rest.name === 'analysis_start_time') {
+                                    obj.onChange = analysisStartTimeChange;
+                                } else if (rest.name === 'analysis_cycle') {
+                                    obj.onChange = (e: any) => onlyAnalysisCycleChange(e.target.value);
+                                }
+                            } else {
+                                if (rest.name === 'analysis_cycle') {
+                                    obj.onChange = (e: any) => analysisCycleChange(e.target.value);
+                                }
+                            }
                         }
                     } else if (type === 'outsourceProjectProposal') {
                         if (rest.name === 'analysis_cycle') {
@@ -224,7 +251,7 @@ const Index = ({
                         </Col>
                     );
                 })}
-                {getGroupCloudFile({ type, proposal_type }) && (
+                {getGroupCloudFile({ type, proposal_type, isRedo }) && (
                     <Fragment>
                         <Col span={6}>
                             <Form.Item label="是否需要分组表示" name="need_group">

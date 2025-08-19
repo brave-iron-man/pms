@@ -1500,7 +1500,7 @@ export const outsourceDataReturn: ObjType[] = [
     },
 ];
 
-export const getProposalData = ({ type, proposal_type }: ObjType) => {
+export const getProposalData = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         // 项目开题
         const dataMap: ObjType = {
@@ -1513,12 +1513,24 @@ export const getProposalData = ({ type, proposal_type }: ObjType) => {
         };
         return dataMap[proposal_type];
     } else if (type === 'proposalAgency') {
-        // 开题待办-重结算
-        if (proposal_type === 7) {
-            return resettlementData;
+        if (isRedo) {
+            // 开题待办-重结算
+            if (proposal_type === 7) {
+                return resettlementData;
+            }
+            // 开题待办-高通量、蛋白代谢、基因工程
+            return proposalAgencyHighThroughputData;
+        } else {
+            const dataMap: ObjType = {
+                1: highThroughputData,
+                2: highThroughputData,
+                5: highThroughputData,
+                6: highThroughputData,
+                4: onlyAnalyzeData,
+            };
+            return dataMap[proposal_type];
         }
-        // 开题待办-高通量、蛋白代谢、基因工程
-        return proposalAgencyHighThroughputData;
+
     } else if (type === 'outsourceProjectProposal') {
         return outsourceProjectProposalData
     } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {

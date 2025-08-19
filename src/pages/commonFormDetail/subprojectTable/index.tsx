@@ -166,7 +166,15 @@ const ButtonTable = ({
         </Fragment>
     );
 };
-const Index = ({ disabled, form, type, proposal_type, proposalProjectInfo, setProposalProjectInfo }: ObjType) => {
+const Index = ({
+    isRedo,
+    disabled,
+    form,
+    type,
+    proposal_type,
+    proposalProjectInfo,
+    setProposalProjectInfo,
+}: ObjType) => {
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
     const handleSave = (row: ObjType) => {
@@ -214,7 +222,7 @@ const Index = ({ disabled, form, type, proposal_type, proposalProjectInfo, setPr
     return (
         <Fragment>
             <div className={styles.title}>合并扣费子项目列表</div>
-            {getSubprojectBtn({ type, proposal_type }) && (
+            {getSubprojectBtn({ type, proposal_type, isRedo }) && (
                 <ButtonTable
                     disabled={disabled}
                     proposalProjectInfoRowKeys={selectedRowKeys}

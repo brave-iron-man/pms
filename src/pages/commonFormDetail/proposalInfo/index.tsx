@@ -18,12 +18,13 @@ const typeMap: Record<string, React.FC> = {
 
 interface Props {
     type: string;
+    form: FormInstance;
     proposal_type: number;
     disabled: boolean;
-    form: FormInstance;
+    isRedo: boolean;
 }
 
-const Index = ({ type, proposal_type, disabled, form }: Props) => {
+const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
     const [open, setOpen] = useState<boolean>(false);
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
     const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
@@ -68,7 +69,8 @@ const Index = ({ type, proposal_type, disabled, form }: Props) => {
     };
 
     // 项目开题：高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
-    // 开题待办-高通量、蛋白代谢、基因工程-开题时间事件；
+    // 开题待办-重生产-高通量、蛋白代谢、基因工程-开题时间事件；
+    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
     // 委外项目开题-开题时间事件；
     const taskTimeChange = (value: Dayjs) => {
         const obj: ObjType = {};
@@ -98,8 +100,9 @@ const Index = ({ type, proposal_type, disabled, form }: Props) => {
         });
     };
 
-    // 项目开题：高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
-    // 开题待办-高通量、蛋白代谢、基因工程-测序周期事件
+    // 项目开题-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
+    // 开题待办-重生产-高通量、蛋白代谢、基因工程-测序周期事件
+    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
     // 委外项目开题-测序周期事件
     const taskCycleChange = (value: string) => {
         if (cycleRe.test(value)) {
@@ -122,8 +125,9 @@ const Index = ({ type, proposal_type, disabled, form }: Props) => {
         }
     };
 
-    // 项目开题：高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
-    // 开题待办-高通量、蛋白代谢、基因工程-分析周期、审核周期和项目整体周期
+    // 项目开题-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
+    // 开题待办-重生产-高通量、蛋白代谢、基因工程-分析周期、审核周期和项目整体周期
+    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
     // 委外项目开题-分析周期、审核周期和项目整体周期
     const cycleChange = (value: string) => {
         let obj = {
@@ -200,7 +204,7 @@ const Index = ({ type, proposal_type, disabled, form }: Props) => {
                 </Row>
             )}
             <Row>
-                {getProposalData({ type, proposal_type }).map((item: ObjType) => {
+                {getProposalData({ type, proposal_type, isRedo }).map((item: ObjType) => {
                     const { component, props, span, isSubmit, ...rest } = item;
                     const { enterButton } = props;
                     const Com = typeMap[component];
