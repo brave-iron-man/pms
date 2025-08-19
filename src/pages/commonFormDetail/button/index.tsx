@@ -8,7 +8,6 @@ import SubmitModal from '../submitModal';
 import { getProposalData } from '../proposalInfo/data';
 import { getAnalysisData } from '../analysisInfo/data';
 
-const emailTypeList = ['projectProposal', 'outsourceProjectProposal'];
 const getEmailButton = ({ type, proposal_type }: ObjType) => {
     if (type === 'projectProposal' && proposal_type !== 7) {
         return;

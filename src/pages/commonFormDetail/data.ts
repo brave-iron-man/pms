@@ -150,11 +150,11 @@ export const subProjectData: ObjType[] = [
 
 
 // 子项目列表
-export const getSubprojectTable = ({ type, proposal_type, isCopy }: ObjType) => {
+export const getSubprojectTable = ({ type, proposal_type, isRedo, isCopy }: ObjType) => {
     if (type === 'projectProposal') { // 开题任务-项目开题
         return true;
     } else if (type === 'proposalAgency') {
-        if (proposal_type === 7) {
+        if (proposal_type === 7 || !isRedo) {
             return true
         }
     } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {// 委外管理-委外项目开题、委外数据返回、委外数据审核
@@ -170,14 +170,11 @@ export const getSubprojectTable = ({ type, proposal_type, isCopy }: ObjType) => 
 };
 
 // 子项目列表按钮
-export const getSubprojectBtn = ({ type, proposal_type }: ObjType) => {
+export const getSubprojectBtn = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') { // 开题任务-项目开题
-        const proposalTypeList = [1, 2, 4, 5, 6, 7];
-        if (proposalTypeList.includes(proposal_type)) {
-            return true;
-        }
+        return true;
     } else if (type === 'proposalAgency') {
-        if (proposal_type === 7) {
+        if (proposal_type === 7 || !isRedo) {
             return true
         }
     } else if (type === 'outsourceProjectProposal') {// 委外管理-委外项目开题

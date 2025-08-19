@@ -6,6 +6,7 @@ import { makePersistable } from "mobx-persist-store";
 interface ProjectProposal {
     disabled?: boolean
     isCharge?: boolean;
+    isRedo?: boolean;
     project_code?: string;
     ordertaskIds?: string[]
     proposalId?: string;

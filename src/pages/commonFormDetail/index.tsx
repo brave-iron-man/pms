@@ -23,8 +23,10 @@ import { getProposalData, excludeProposalFields } from './proposalInfo/data';
 import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
 
 /**
+ * 页面开题单类型
  * 开题单类型：1-蛋白代谢、2-高通量、3-委外、4-仅分析、5-仅测序、6-基因工程、7-仅收费/重结算、11-外包测序、12-全外包、13-外包仅分析
- * 重生产类型
+ * 开题待办-新建开题单（高通量、蛋白代谢、基因工程、仅测序、仅分析）、重结算、重生产
+ * 重生产类型：
  * 高通量：1-重提重测、2-重扩重测、3-重建库重测、4-只补测
  * 蛋白代谢：5-重质谱上机搜库、6-重新搜库、7-重上机
  * 基因工程：1-重提重测、2-重扩重测、3-重建库重测、4-只补测、8-重定量、9-重提
@@ -41,27 +43,28 @@ import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
  * terminateProposalSettle-终止开题结算
  */
 interface Props {
-    disabled?: boolean; // true-禁用、false-正常
-    type: string;
-    isBack?: boolean;
+    type: string; // 页面类型
+    project_code?: string; // 项目编号
+    disabled?: boolean; // true-已提交、false-待提交
+    isCharge?: boolean; // 项目开题-仅收费
+    ordertaskIds?: string[]; // 订单任务id（入库单）
+    isRedo?: boolean; // 开题待办-重结算和重生产
     isCopy?: boolean;
-    isCharge?: boolean;
-    project_code?: string;
-    ordertaskIds?: string[];
     proposalId?: string;
     proposalType?: number;
     list?: () => void;
 }
 
 const Index = ({
-    proposalId,
-    isCopy = false,
+    type = 'projectProposal',
+    project_code,
+    ordertaskIds = [],
     disabled = false,
     isCharge = false,
-    project_code,
+    isRedo = false,
+    isCopy = false,
+    proposalId,
     proposalType,
-    ordertaskIds = [],
-    type = 'projectProposal',
     // project_code = 'TP202005013-01',
     // ordertaskIds = ['e7612ee4-7429-11f0-86c0-000c29c80609'],
     list,
@@ -76,7 +79,7 @@ const Index = ({
     const [isCloud, setIsCloud] = useState<boolean>(false);
 
     useEffect(() => {
-        if (ordertaskIds.length || isCharge) {
+        if (type === 'projectProposal' && (ordertaskIds.length || isCharge)) {
             genProposalInfo();
         }
     }, [...ordertaskIds]);
@@ -144,7 +147,21 @@ const Index = ({
                         timeCycle();
                     }
                 } else if (type === 'proposalAgency') {
-                    timeCycle();
+                    if (isRedo) {
+                        timeCycle();
+                    } else {
+                        if (data.proposalTask.proposal_type === 4) {
+                            // 开题时间与分析开始时间相同
+                            const proposal_time = dayjs(data.proposalTask.proposal_time);
+                            const analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
+                            const analysis_cycle = analysis_finish_time.diff(proposal_time, 'day');
+                            form.setFieldValue('audit_cycle', analysis_cycle);
+                            form.setFieldValue('project_cycle', analysis_cycle);
+                            form.setFieldValue('analysis_start_time', dayjs(proposal_time));
+                        } else {
+                            timeCycle();
+                        }
+                    }
                 } else if (type === 'outsourceProjectProposal') {
                     timeCycle();
                 }
@@ -163,16 +180,28 @@ const Index = ({
                     } else {
                         form.setFieldValue('proposal_time', now);
                     }
+                    setProposalType(data.proposalTask.proposal_type);
                 } else if (type === 'proposalAgency') {
                     // 开题待办
-                    data.proposalTask.proposal_type = data.proposalTask.proposal_type ?? 2;
-                    data.proposalTask.re_product_type = data.proposalTask.re_product_type ?? 1;
-                    if (data.proposalTask.proposal_type === 7) {
-                        form.setFieldValue('proposal_time', now);
-                        form.setFieldValue('project_cycle', '0');
-                        form.setFieldValue('proposal_finish_time', now.format('YYYY-MM-DD HH:mm:ss'));
+                    // 重结算和重生产
+                    if (isRedo) {
+                        data.proposalTask.proposal_type = data.proposalTask.proposal_type ?? 2;
+                        data.proposalTask.re_product_type = data.proposalTask.re_product_type ?? 1;
+                        if (data.proposalTask.proposal_type === 7) {
+                            form.setFieldValue('proposal_time', now);
+                            form.setFieldValue('project_cycle', '0');
+                            form.setFieldValue('proposal_finish_time', now.format('YYYY-MM-DD HH:mm:ss'));
+                        } else {
+                            form.setFieldValue('proposal_time', now);
+                        }
                     } else {
-                        form.setFieldValue('proposal_time', now);
+                        data.proposalTask.proposal_type = data.proposalTask.proposal_type ?? 2;
+                        if (data.proposalTask.proposal_type === 4) {
+                            form.setFieldValue('analysis_start_time', now);
+                            form.setFieldValue('proposal_time', now.format('YYYY-MM-DD HH:mm:ss'));
+                        } else {
+                            form.setFieldValue('proposal_time', now);
+                        }
                     }
                     setProposalType(data.proposalTask.proposal_type);
                 } else if (type === 'outsourceProjectProposal') {
@@ -183,12 +212,13 @@ const Index = ({
                     setProposalType(data.proposalTask.proposal_type);
                 }
             }
+
             const obj: ObjType = {};
             setMixInfo(data.mixInfo);
             setProposalProjectInfo(data.proposalProjectInfo);
             setPooledAnalysisIds(data.proposalAnalysis?.pooled_analysis_ids || '');
-            const propsData = getProposalData({ type, proposal_type: data.proposalTask.proposal_type });
-            const analysisData = getAnalysisData({ type, proposal_type: data.proposalTask.proposal_type });
+            const propsData = getProposalData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
+            const analysisData = getAnalysisData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             propsData.forEach((item: ObjType) => {
                 if (!excludeProposalFields.includes(item.name)) {
                     obj[item.name] = data.proposalTask[item.name];
@@ -228,8 +258,8 @@ const Index = ({
                     type={type}
                     form={form}
                     disabled={disabled}
-                    proposalProjectInfo={proposalProjectInfo}
                     proposal_type={proposal_type}
+                    proposalProjectInfo={proposalProjectInfo}
                     pooled_analysis_ids={pooled_analysis_ids}
                     list={list}
                 />
@@ -278,11 +308,13 @@ const Index = ({
                                     {getSubprojectTable({
                                         type,
                                         proposal_type,
+                                        isRedo,
                                         isCopy,
                                     }) && (
                                         <SubprojectTable
                                             form={form}
                                             type={type}
+                                            isRedo={isRedo}
                                             disabled={disabled}
                                             proposal_type={proposal_type}
                                             proposalProjectInfo={proposalProjectInfo}
@@ -309,8 +341,9 @@ const Index = ({
                             children: (
                                 <ProposalInfo
                                     form={form}
-                                    disabled={disabled}
                                     type={type}
+                                    isRedo={isRedo}
+                                    disabled={disabled}
                                     proposal_type={proposal_type}
                                 />
                             ),
@@ -323,10 +356,11 @@ const Index = ({
                                       style: collapseStyle,
                                       children: (
                                           <AnalysisInfo
-                                              form={form}
                                               id={id}
-                                              disabled={disabled}
+                                              form={form}
                                               type={type}
+                                              isRedo={isRedo}
+                                              disabled={disabled}
                                               proposal_type={proposal_type}
                                               isNeedGroup={isNeedGroup}
                                               isCloud={isCloud}
@@ -339,7 +373,7 @@ const Index = ({
                                   },
                               ]
                             : []),
-                        ...(getSampleList({ type, proposal_type, isCopy })
+                        ...(getSampleList({ type, proposal_type, isRedo, isCopy })
                             ? [
                                   {
                                       key: '6',

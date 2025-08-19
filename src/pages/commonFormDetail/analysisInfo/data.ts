@@ -501,7 +501,7 @@ export const outsourceDataReturn: ObjType[] = [
 ];
 
 
-export const getAnalysisData = ({ type, proposal_type }: ObjType) => {
+export const getAnalysisData = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         const dataMap: ObjType = {
             1: highThroughputData,
@@ -512,7 +512,18 @@ export const getAnalysisData = ({ type, proposal_type }: ObjType) => {
         };
         return dataMap[proposal_type];
     } else if (type === 'proposalAgency') {
-        return proposalTodoData;
+        if (isRedo) {
+            return proposalTodoData;
+        } else {
+            const dataMap: ObjType = {
+                1: highThroughputData,
+                2: highThroughputData,
+                4: onlyAnalyzeData,
+                5: highThroughputData,
+                6: highThroughputData,
+            };
+            return dataMap[proposal_type];
+        }
     } else if (type === 'outsourceProjectProposal') {
         return highThroughputData
     } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
@@ -521,11 +532,15 @@ export const getAnalysisData = ({ type, proposal_type }: ObjType) => {
     return []
 };
 
-export const getGroupCloudFile = ({ type, proposal_type }: ObjType) => {
+export const getGroupCloudFile = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         if (proposal_type !== 5) return true
     } else if (type === 'proposalAgency') {
-        return true
+        if (isRedo) {
+            return true;
+        } else {
+            if (proposal_type !== 5) return true
+        }
     } else if (type === 'proposalAgency' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
         return true
     }
