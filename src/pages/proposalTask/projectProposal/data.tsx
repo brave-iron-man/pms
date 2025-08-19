@@ -195,27 +195,27 @@ export const columns = (tab: string): any => {
     },
     {
       title: "操作人员",
-      dataIndex: "update_username",
+      dataIndex: "operate_user_name",
       props: {
-        tableName: "o_ordertask",
+        tableName: "pl_operaterecord",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "operate_remark",
       props: {
-        tableName: "o_ordertask",
+        tableName: "pl_operaterecord",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "操作时间",
-      dataIndex: "update_time",
+      dataIndex: "operate_time",
       props: {
-        tableName: "o_ordertask",
+        tableName: "pl_operaterecord",
         singleSearch: true,
       },
       width: 120,
