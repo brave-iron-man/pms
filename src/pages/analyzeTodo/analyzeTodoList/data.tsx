@@ -1,4 +1,5 @@
 import { tabsStore, writeOffManageStore } from "@/stores";
+import { render } from "react-dom";
 export const columns = (tab: string) => {
   const waitReviewColumn = [
     {
@@ -137,6 +138,10 @@ export const columns = (tab: string) => {
       props: {
         tableName: "o_ordertask",
         showTime: true,
+      },
+      render: (num: string) => {
+        const NUM_MAP: ObjType = { "-1": "否", "1": "是" };
+        return NUM_MAP[num];
       },
     },
     {

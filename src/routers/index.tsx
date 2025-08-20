@@ -26,6 +26,7 @@ const SettlementTodo = lazy(() => import("@/pages/settlementTodo"));
 const SettlementOrderSummary = lazy(
   () => import("@/pages/settlementOrderSummary")
 );
+const SettleOrderUpdate = lazy(() => import("@/pages/settleOrderUpdate"));
 
 export const routers: IRouterModule[] = [
   {
@@ -139,6 +140,12 @@ export const routers: IRouterModule[] = [
             path: "settlementOrderSummary",
             label: "结算单汇总",
             element: <SettlementOrderSummary />,
+          },
+          {
+            key: "settleOrderUpdate",
+            path: "settleOrderUpdate",
+            label: "结算单变更",
+            element: <SettleOrderUpdate />,
           },
         ],
       },
