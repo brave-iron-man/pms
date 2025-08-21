@@ -34,7 +34,15 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
         if ((type === 'projectProposal' || type === 'proposalAgency') && proposal_type === 7) {
             getDictList('setChargeType', setChargeType);
         }
-        getDictList('proposal_task_type', setTaskType);
+        if (type === 'projectProposal' || type === 'proposalAgency') {
+            getDictList('proposal_task_type', setTaskType);
+        } else if (
+            type === 'outsourceProjectProposal' ||
+            type === 'outsourceDataReturn' ||
+            type === 'outsourceDataReview'
+        ) {
+            getDictList('proposal_outsource_task_type', setTaskType);
+        }
         getDictList('proposal_task_level', setTaskLevel);
     }, []);
 
@@ -186,7 +194,7 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
 
     return (
         <Fragment>
-            {type === 'proposalAgency' && proposal_type !== 7 && (
+            {type === 'proposalAgency' && proposal_type !== 7 && isRedo && (
                 <Row>
                     <Col span={6}>
                         <Form.Item

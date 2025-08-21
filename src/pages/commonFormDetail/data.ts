@@ -85,7 +85,7 @@ export const contractData: ObjType[] = [
 export const subProjectData: ObjType[] = [
     {
         label: '子项目编号',
-        name: 'sub_project_code',
+        name: 'project_code',
         props: {
             placeholder: '请输入子项目编号'
         }
@@ -99,7 +99,7 @@ export const subProjectData: ObjType[] = [
     },
     {
         label: '实验平台',
-        name: 'task_platform',
+        name: 'seq_machine',
         props: {
             placeholder: '请输入实验平台'
         }
@@ -120,14 +120,14 @@ export const subProjectData: ObjType[] = [
     },
     {
         label: '样本单价',
-        name: 'sample_price',
+        name: 'price',
         props: {
             placeholder: '请输入样本单价'
         }
     },
     {
         label: '子项目金额',
-        name: 'sub_project_amount',
+        name: 'project_price',
         props: {
             placeholder: '请输入子项目金额'
         }
@@ -205,7 +205,6 @@ export const getAnalysisInfo = ({ type, proposal_type }: ObjType) => {
 
 // 样本列表
 export const getSampleList = ({ type, proposal_type, isCopy }: ObjType) => {
-
     if (type === 'projectProposal' || type === 'proposalAgency') {
         if (proposal_type !== 7) {
             return true;
@@ -220,3 +219,25 @@ export const getSampleList = ({ type, proposal_type, isCopy }: ObjType) => {
         return true;
     }
 }
+
+
+export const getEmailButton = ({ type, proposal_type, isRedo }: ObjType) => {
+    if (type === 'projectProposal' && proposal_type !== 7) {
+        return true;
+    } else if (type === 'proposalAgency' && !isRedo) {
+        return true;
+    } else if (type === 'outsourceProjectProposal') {
+        return true;
+    }
+};
+
+export const submitTypeMap: Record<string, number> = {
+    projectProposal: 0,
+    proposalAgency: 0,
+    outsourceProjectProposal: 1,
+    outsourceDataReturn: 1,
+    outsourceDataReview: 1,
+    analyzeTodoList: 3,
+    terminateOrderSettle: 2,
+    terminateProposalSettle: 2,
+};

@@ -12,12 +12,14 @@ import styles from './index.module.scss';
 interface ButtonTableProps {
     disabled: boolean;
     proposalProjectInfoRowKeys: React.Key[];
+    setProposalProjectInfoRowKeys: (data: React.Key[]) => void;
     proposalProjectInfo: ObjType[];
     setProposalProjectInfo: (data: ObjType[]) => void;
 }
 const ButtonTable = ({
     disabled,
     proposalProjectInfoRowKeys,
+    setProposalProjectInfoRowKeys,
     proposalProjectInfo,
     setProposalProjectInfo,
 }: ButtonTableProps) => {
@@ -110,8 +112,12 @@ const ButtonTable = ({
             message.warning('请选择要操作的数据！');
             return;
         }
-        const data = proposalProjectInfo.filter((item: ObjType) => !proposalProjectInfoRowKeys.includes(item.id));
+        const data = proposalProjectInfo.filter(
+            (item: ObjType) => !proposalProjectInfoRowKeys.includes(item.project_code)
+        );
+        const keys = data.map((item: ObjType) => item.project_code);
         setProposalProjectInfo(data);
+        setProposalProjectInfoRowKeys(keys);
     };
 
     const handleCancel = () => {
@@ -192,7 +198,12 @@ const Index = ({
     };
 
     const newColumns = columns.map(({ editable, ...rest }: ObjType) => {
-        if (disabled || !editFields.includes(rest.dataIndex)) {
+        if (
+            disabled ||
+            !editFields.includes(rest.dataIndex) ||
+            type === 'outsourceDataReturn' ||
+            type === 'outsourceDataReview'
+        ) {
             return rest;
         }
 
@@ -207,6 +218,7 @@ const Index = ({
                     alias: rest.dataIndex,
                     title: rest.title,
                     rules: rest.rules,
+                    dataSource: proposalProjectInfo,
                     dataIndex: rest.dataIndex + '_' + rowIndex,
                     handleSave,
                 };
@@ -226,6 +238,7 @@ const Index = ({
                 <ButtonTable
                     disabled={disabled}
                     proposalProjectInfoRowKeys={selectedRowKeys}
+                    setProposalProjectInfoRowKeys={setSelectedRowKeys}
                     proposalProjectInfo={proposalProjectInfo}
                     setProposalProjectInfo={setProposalProjectInfo}
                 />

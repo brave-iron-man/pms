@@ -1159,12 +1159,12 @@ export const outsourceProjectProposalData: ObjType[] = [
         name: 'task_type',
         component: 'select',
         isSubmit: true,
-        rules: [
-            {
-                required: true,
-                message: '请选择任务单类型',
-            }
-        ],
+        // rules: [
+        //     {
+        //         required: true,
+        //         message: '请选择任务单类型',
+        //     }
+        // ],
         props: {
             disabled: true,
             showSearch: true,
@@ -1361,12 +1361,12 @@ export const outsourceDataReturn: ObjType[] = [
         label: '任务单类型',
         name: 'task_type',
         component: 'select',
-        rules: [
-            {
-                required: true,
-                message: '请选择任务单类型',
-            }
-        ],
+        // rules: [
+        //     {
+        //         required: true,
+        //         message: '请选择任务单类型',
+        //     }
+        // ],
         props: {
             disabled: true,
             showSearch: true,
@@ -1511,7 +1511,7 @@ export const getProposalData = ({ type, proposal_type, isRedo }: ObjType) => {
             4: onlyAnalyzeData,
             7: onlyChargedData
         };
-        return dataMap[proposal_type];
+        return dataMap[proposal_type] || [];
     } else if (type === 'proposalAgency') {
         if (isRedo) {
             // 开题待办-重结算
@@ -1528,7 +1528,7 @@ export const getProposalData = ({ type, proposal_type, isRedo }: ObjType) => {
                 6: highThroughputData,
                 4: onlyAnalyzeData,
             };
-            return dataMap[proposal_type];
+            return dataMap[proposal_type] || [];
         }
 
     } else if (type === 'outsourceProjectProposal') {
@@ -1536,6 +1536,7 @@ export const getProposalData = ({ type, proposal_type, isRedo }: ObjType) => {
     } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
         return outsourceDataReturn;
     }
+    return [];
 }
 
 // 排除自动赋值字段

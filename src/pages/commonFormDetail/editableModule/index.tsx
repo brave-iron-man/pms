@@ -27,6 +27,7 @@ interface EditableCellProps<T extends Record<string, any> = {}> {
     alias: keyof T;
     dataIndex: keyof T;
     record: T;
+    dataSource: ObjType[];
     rules?: Record<string, any>[];
     handleSave: (record: T) => void;
 }
@@ -72,6 +73,7 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
     alias,
     record,
     rules,
+    dataSource,
     handleSave,
     ...restProps
 }) => {
@@ -79,9 +81,13 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
 
     const save = async () => {
         try {
-            const values = await form.validateFields();
-            // const values = await form.validateFields([`proposal_amount${rowIndex}`, `increment_amount${rowIndex}`]);
+            const validateFields: string[] = [];
+            dataSource.forEach((item, i) => {
+                validateFields.push(`proposal_amount_${i}`, `increment_amount_${i}`);
+            });
+            // const values = await form.validateFields();
             // const values = await form.validateFields([dataIndex]);
+            const values = await form.validateFields(validateFields);
             handleSave({ ...record, ...values });
         } catch (errInfo) {
             console.log('Save failed:', errInfo);
@@ -97,6 +103,7 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                 name={dataIndex}
                 rules={rules || amountChange(title as string)}
                 initialValue={record[alias]}
+                preserve={false}
             >
                 <InputNumber style={{ width: '100%' }} min={0} step={0.01} onPressEnter={save} onBlur={save} />
             </Form.Item>

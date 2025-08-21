@@ -4,6 +4,7 @@ import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import BaseModalButton from '@/components/baseModalButton';
+import SendButton from './sendButton';
 import { columns } from './data';
 
 const Index = () => {
@@ -203,7 +204,9 @@ const Index = () => {
                         }}
                         setPagesObj={setPagesObj}
                         scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
-                    />
+                    >
+                        <SendButton selectedRowKeys={selectedRowKeys} list={getSubmitList} />
+                    </Table>
                 ),
             },
             {

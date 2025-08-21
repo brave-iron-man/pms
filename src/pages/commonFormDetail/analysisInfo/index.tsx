@@ -51,7 +51,15 @@ const Index = ({
     const [cloudSystem, setCloudSystem] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
-        getDictList('proposal_analysis_type', setAnalysisType);
+        if (type === 'projectProposal' || type === 'proposalAgency') {
+            getDictList('proposal_analysis_type', setAnalysisType);
+        } else if (
+            type === 'outsourceProjectProposal' ||
+            type === 'outsourceDataReturn' ||
+            type === 'outsourceDataReview'
+        ) {
+            getDictList('proposal_outsource_analysis_type', setAnalysisType);
+        }
         getDictList('proposal_cloud_system', setCloudSystem);
     }, []);
 

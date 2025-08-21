@@ -191,6 +191,8 @@ export const apiMap: ApisMap = {
   importProposalSample: "/pms/proposal/importDetail", // 开题管理-导入开题样本信息
   mixProposalSample: "/pms/proposal/mixDetail", // 开题管理-混样
   disMixProposalSample: "/pms/proposal/disMixDetail", // 开题管理-拆样
+  getProposalEmailInfo: "/pms/proposal/getProposalEmailInfo", // 开题管理-获取开题单邮件信息
+  sendProposal: "/pms/proposal/sendProposal", // 开题管理-发送开题单
 
   // 开题管理-异常处理
   exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表

@@ -46,8 +46,8 @@ interface Props {
     type: string; // 页面类型
     project_code?: string; // 项目编号
     disabled?: boolean; // true-已提交、false-待提交
-    isCharge?: boolean; // 项目开题-仅收费
     ordertaskIds?: string[]; // 订单任务id（入库单）
+    storageCodes?: string[]; // 入库单编号
     isRedo?: boolean; // 开题待办-重结算和重生产
     isCopy?: boolean;
     proposalId?: string;
@@ -59,9 +59,9 @@ const Index = ({
     type = 'projectProposal',
     project_code,
     ordertaskIds = [],
+    storageCodes = [],
     disabled = false,
-    isCharge = false,
-    isRedo = false,
+    isRedo = true,
     isCopy = false,
     proposalId,
     proposalType,
@@ -72,24 +72,29 @@ const Index = ({
     const [form] = Form.useForm();
     const [id, setId] = useState<string>(''); // 开题单id
     const [mixInfo, setMixInfo] = useState<ObjType[]>([]); // 混样关系表
+    const [sampleData, setSampleData] = useState<ObjType>({ data: [], total: 0 });
     const [proposalProjectInfo, setProposalProjectInfo] = useState<ObjType[]>([]); // 子项目列表
     const [proposal_type, setProposalType] = useState<number>(2);
     const [pooled_analysis_ids, setPooledAnalysisIds] = useState<string>('');
     const [isNeedGroup, setIsNeedGroup] = useState<boolean>(false);
     const [isCloud, setIsCloud] = useState<boolean>(false);
+    const [proposalAnalysisId, setProposalAnalysisId] = useState<string>('');
 
     useEffect(() => {
-        if (type === 'projectProposal' && (ordertaskIds.length || isCharge)) {
+        if (
+            (type === 'projectProposal' || type === 'outsourceProjectProposal') &&
+            (ordertaskIds.length || proposalType)
+        ) {
             genProposalInfo();
         }
-    }, [...ordertaskIds]);
+    }, [...ordertaskIds, list]);
 
     useEffect(() => {
         if (proposalId) {
             setId(proposalId);
             getProposalInfo(proposalId);
         }
-    }, [proposalId]);
+    }, [proposalId, list]);
 
     // 生成开题单信息
     const genProposalInfo = async () => {
@@ -134,6 +139,7 @@ const Index = ({
             }
 
             if (disabled) {
+                data.proposalTask.proposal_type = data.proposalTask.proposal_type.value;
                 if (type === 'projectProposal') {
                     if (data.proposalTask.proposal_type === 4) {
                         // 开题时间与分析开始时间相同
@@ -169,7 +175,7 @@ const Index = ({
                 const now = dayjs();
                 if (type === 'projectProposal') {
                     // 项目开题
-                    data.proposalTask.proposal_type = isCharge ? 7 : data.proposalTask.proposal_type ?? 2;
+                    data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value ?? 2;
                     if (data.proposalTask.proposal_type === 7) {
                         form.setFieldValue('project_cycle', '0');
                         form.setFieldValue('proposal_finish_time', now.format('YYYY-MM-DD HH:mm:ss'));
@@ -180,13 +186,10 @@ const Index = ({
                     } else {
                         form.setFieldValue('proposal_time', now);
                     }
-                    setProposalType(data.proposalTask.proposal_type);
                 } else if (type === 'proposalAgency') {
                     // 开题待办
-                    // 重结算和重生产
                     if (isRedo) {
-                        data.proposalTask.proposal_type = data.proposalTask.proposal_type ?? 2;
-                        data.proposalTask.re_product_type = data.proposalTask.re_product_type ?? 1;
+                        data.proposalTask.proposal_type = data.proposalTask.proposal_type?.value ?? 2;
                         if (data.proposalTask.proposal_type === 7) {
                             form.setFieldValue('proposal_time', now);
                             form.setFieldValue('project_cycle', '0');
@@ -203,32 +206,36 @@ const Index = ({
                             form.setFieldValue('proposal_time', now);
                         }
                     }
-                    setProposalType(data.proposalTask.proposal_type);
                 } else if (type === 'outsourceProjectProposal') {
                     // 委外项目开题
+                    data.proposalTask.proposal_type = proposalType || 12;
                     form.setFieldValue('proposal_time', now);
-                    setProposalType(proposalType || 12);
                 } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
-                    setProposalType(data.proposalTask.proposal_type);
+                    data.proposalTask.proposal_type = data.proposalTask.proposal_type.value;
+                    form.setFieldValue('proposal_time', dayjs(data.proposalTask.proposal_time));
                 }
             }
 
             const obj: ObjType = {};
             setMixInfo(data.mixInfo);
+            setProposalAnalysisId(data.proposalAnalysis?.id);
             setProposalProjectInfo(data.proposalProjectInfo);
+            setProposalType(data.proposalTask.proposal_type);
             setPooledAnalysisIds(data.proposalAnalysis?.pooled_analysis_ids || '');
             const propsData = getProposalData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             const analysisData = getAnalysisData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             propsData.forEach((item: ObjType) => {
                 if (!excludeProposalFields.includes(item.name)) {
-                    obj[item.name] = data.proposalTask[item.name];
+                    const value = data.proposalTask[item.name];
+                    obj[item.name] = item.name === 'node_flow' ? value?.label : value;
                 }
             });
             analysisData.forEach((item: ObjType) => {
                 if (!excludeAnalysisFields.includes(item.name)) {
-                    obj[item.name] = data.proposalTask[item.name];
+                    obj[item.name] = data.proposalAnalysis[item.name];
                 }
             });
+            console.log(obj);
             form.setFieldsValue({
                 ...obj,
                 ...data.contractInfo,
@@ -244,6 +251,11 @@ const Index = ({
                 outsource_auth: data.proposalAnalysis?.outsource_auth,
                 outsource_allocation_path: data.proposalAnalysis?.outsource_allocation_path,
                 analysis_remark: data.proposalAnalysis?.remark,
+                outsource_amount: data.proposalTask?.outsource_amount,
+                outsource_contract_code: data.proposalTask?.outsource_contract_code,
+                outsource_unit: data.outsourceInfo?.outsource_unit,
+                outsource_contact: data.outsourceInfo?.outsource_contact,
+                outsource_address: data.outsourceInfo?.outsource_address,
             });
         } else {
             message.error(msg);
@@ -257,8 +269,12 @@ const Index = ({
                     id={id}
                     type={type}
                     form={form}
+                    isRedo={isRedo}
                     disabled={disabled}
+                    sampleData={sampleData}
+                    storageCodes={storageCodes}
                     proposal_type={proposal_type}
+                    proposalAnalysisId={proposalAnalysisId}
                     proposalProjectInfo={proposalProjectInfo}
                     pooled_analysis_ids={pooled_analysis_ids}
                     list={list}
@@ -383,10 +399,12 @@ const Index = ({
                                           <SampleList
                                               id={id}
                                               type={type}
+                                              isRedo={isRedo}
                                               disabled={disabled}
                                               proposal_type={proposal_type}
                                               mixInfo={mixInfo}
                                               setMixInfo={setMixInfo}
+                                              setSampleData={setSampleData}
                                           />
                                       ),
                                   },

@@ -18,6 +18,22 @@ const cycleChange = (title: string) => {
     ]
 };
 
+const amountChange = (title: string) => {
+    return [
+        {
+            required: true,
+            validator: (rule: any, value: number) => {
+                if (!value && value !== 0) {
+                    return Promise.reject(`请输入${title}`);
+                } else if (!decimalNumRe.test(value.toString())) {
+                    return Promise.reject(`请输入正确的${title}`);
+                }
+                return Promise.resolve();
+            }
+        }
+    ]
+};
+
 // 项目开题-高通量、蛋白代谢、基因工程、仅测序；委外项目开题-委外测试/全委外、委外仅分析
 export const highThroughputData: ObjType[] = [
     {
@@ -100,19 +116,8 @@ export const highThroughputData: ObjType[] = [
         label: '分析金额',
         name: 'analysis_amount',
         component: 'number',
-        rules: [
-            {
-                required: true,
-                validator: (rule: any, value: number) => {
-                    if (!value && value !== 0) {
-                        return Promise.reject('请输入分析金额');
-                    } else if (!decimalNumRe.test(value.toString())) {
-                        return Promise.reject('请输入正确的分析金额');
-                    }
-                    return Promise.resolve();
-                }
-            }
-        ],
+        isSubmit: true,
+        rules: amountChange('分析金额'),
         props: {
             min: 0,
             step: 0.01,
@@ -374,19 +379,8 @@ export const proposalTodoData: ObjType[] = [
         label: '分析金额',
         name: 'analysis_amount',
         component: 'number',
-        rules: [
-            {
-                required: true,
-                validator: (rule: any, value: number) => {
-                    if (!value && value !== 0) {
-                        return Promise.reject('请输入分析金额');
-                    } else if (!decimalNumRe.test(value.toString())) {
-                        return Promise.reject('请输入正确的分析金额');
-                    }
-                    return Promise.resolve();
-                }
-            }
-        ],
+        isSubmit: true,
+        rules: amountChange('分析金额'),
         props: {
             min: 0,
             step: 0.01,
@@ -477,19 +471,8 @@ export const outsourceDataReturn: ObjType[] = [
         label: '分析金额',
         name: 'analysis_amount',
         component: 'number',
-        rules: [
-            {
-                required: true,
-                validator: (rule: any, value: number) => {
-                    if (!value && value !== 0) {
-                        return Promise.reject('请输入分析金额');
-                    } else if (!decimalNumRe.test(value.toString())) {
-                        return Promise.reject('请输入正确的分析金额');
-                    }
-                    return Promise.resolve();
-                }
-            }
-        ],
+        isSubmit: true,
+        rules: amountChange('分析金额'),
         props: {
             min: 0,
             step: 0.01,
@@ -510,7 +493,7 @@ export const getAnalysisData = ({ type, proposal_type, isRedo }: ObjType) => {
             5: highThroughputData,
             6: highThroughputData,
         };
-        return dataMap[proposal_type];
+        return dataMap[proposal_type] || [];
     } else if (type === 'proposalAgency') {
         if (isRedo) {
             return proposalTodoData;
@@ -522,7 +505,7 @@ export const getAnalysisData = ({ type, proposal_type, isRedo }: ObjType) => {
                 5: highThroughputData,
                 6: highThroughputData,
             };
-            return dataMap[proposal_type];
+            return dataMap[proposal_type] || [];
         }
     } else if (type === 'outsourceProjectProposal') {
         return highThroughputData
@@ -541,8 +524,10 @@ export const getGroupCloudFile = ({ type, proposal_type, isRedo }: ObjType) => {
         } else {
             if (proposal_type !== 5) return true
         }
-    } else if (type === 'proposalAgency' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+    } else if (type === 'proposalAgency') {
         return true
+    } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        return true;
     }
 };
 

@@ -604,7 +604,7 @@ export const mixedColumns: ObjType[] = [
 
 
 // 获取混样时提示语
-export const getMixedVerificate = ({ type, proposal_type }: ObjType) => {
+export const getMixedVerificate = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         const verificateData: ObjType = {
             2: {
@@ -648,22 +648,67 @@ export const getMixedVerificate = ({ type, proposal_type }: ObjType) => {
         };
         return verificateData[proposal_type]
     } else if (type === 'proposalAgency') {
-        return {
-            fields: ['amp_area', 'lib_name', 'fragment_length', 'seq_type', 'require_data', 'unit_data'],
-            tooltips: {
-                amp_area: '样本的扩增区域不一致，不允许混样',
-                lib_name: '样本的建库类型不一致，不允许混样',
-                fragment_length: '样本的片段长度不一致，不允许混样',
-                seq_type: '样本的序策略不一致，不允许混样',
-                require_data: '样本的数据量要求不一致，不允许混样',
-                unit_data: '样本的数据量单位不一致，不允许混样',
+        if (isRedo) {
+            return {
+                fields: ['amp_area', 'lib_name', 'fragment_length', 'seq_type', 'require_data', 'unit_data'],
+                tooltips: {
+                    amp_area: '样本的扩增区域不一致，不允许混样',
+                    lib_name: '样本的建库类型不一致，不允许混样',
+                    fragment_length: '样本的片段长度不一致，不允许混样',
+                    seq_type: '样本的序策略不一致，不允许混样',
+                    require_data: '样本的数据量要求不一致，不允许混样',
+                    unit_data: '样本的数据量单位不一致，不允许混样',
+                }
             }
+        } else {
+            const verificateData: ObjType = {
+                2: {
+                    fields: ['amp_area', 'lib_name', 'fragment_length', 'seq_type', 'require_data', 'unit_data'],
+                    tooltips: {
+                        amp_area: '样本的扩增区域不一致，不允许混样',
+                        lib_name: '样本的建库类型不一致，不允许混样',
+                        fragment_length: '样本的片段长度不一致，不允许混样',
+                        seq_type: '样本的序策略不一致，不允许混样',
+                        require_data: '样本的数据量要求不一致，不允许混样',
+                        unit_data: '样本的数据量单位不一致，不允许混样',
+                    }
+                },
+                1: {
+                    fields: ['lib_name'],
+                    tooltips: {
+                        project_type: '样本的项目类型不一致，不允许混样'
+                    }
+                },
+                6: {
+                    fields: ['lib_name'],
+                    tooltips: {
+                        project_type: '样本的项目类型不一致，不允许混样'
+                    }
+                },
+                5: {
+                    fields: ['lib_name', 'seq_type', 'require_data', 'unit_data'],
+                    tooltips: {
+                        lib_name: '样本的建库类型不一致，不允许混样',
+                        seq_type: '样本的序策略不一致，不允许混样',
+                        require_data: '样本的数据量要求不一致，不允许混样',
+                        unit_data: '样本的数据量单位不一致，不允许混样',
+                    }
+                },
+                4: {
+                    fields: ['lib_name'],
+                    tooltips: {
+                        lib_name: '样本的建库类型不一致，不允许混样',
+                    }
+                },
+            };
+            return verificateData[proposal_type]
         }
+
     }
 };
 
 // 获取样本表头
-export const getColumns = ({ type, proposal_type }: ObjType) => {
+export const getColumns = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         const columnsMap: ObjType = {
             2: highThroughputColumns,
@@ -672,18 +717,36 @@ export const getColumns = ({ type, proposal_type }: ObjType) => {
             5: onlySequencingColumns,
             4: onlyAnalyzeColumns
         };
-        return columnsMap[proposal_type]
+        return columnsMap[proposal_type] || [];
     } else if (type === 'proposalAgency') {
-        return highThroughputColumns;
+        if (isRedo) {
+            return highThroughputColumns;
+        } else {
+            const columnsMap: ObjType = {
+                2: highThroughputColumns,
+                1: proteinMetabolismColumn,
+                6: proteinMetabolismColumn,
+                5: onlySequencingColumns,
+                4: onlyAnalyzeColumns
+            };
+            return columnsMap[proposal_type] || []
+        }
     } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
         const columnsMap: ObjType = {
             11: projectProposalSequencingColumn,
             12: projectProposalSequencingColumn,
             13: projectProposalOnlyAnalyzeColumn
         };
-        return columnsMap[proposal_type]
+        return columnsMap[proposal_type] || []
     }
-    return []
+    return [];
+}
+export const getMixedTable = ({ type, proposal_type, isRedo }: ObjType) => {
+    if (type === 'projectProposal') {
+        if (proposal_type !== 7) return true;
+    } else if (type === 'proposalAgency') {
+        if (!isRedo) return true;
+    }
 }
 
 export const marginStyle = { marginRight: 16 };
@@ -694,3 +757,74 @@ export const fieldsMap: ObjType = {
         '-1': '否'
     }
 };
+
+export const getValidatorFields = ({ type, proposal_type, isRedo }: ObjType) => {
+    if (type === 'projectProposal') {
+        if (proposal_type === 7) {
+            return []
+        } else {
+            const proposalTypeMap: ObjType = {
+                2: ['lib_name', 'seq_type',],
+                1: ['lib_name'],
+                6: ['lib_name'],
+                5: ['lib_name', 'seq_type',],
+                4: ['lib_name']
+            };
+            return proposalTypeMap[proposal_type];
+        }
+    } else if (type === 'proposalAgency') {
+        if (isRedo) {
+            if (proposal_type === 7) {
+                return [];
+            }
+            return ['lib_name', 'seq_type',]
+        } else {
+            const proposalTypeMap: ObjType = {
+                2: ['lib_name', 'seq_type',],
+                1: ['lib_name'],
+                6: ['lib_name'],
+                5: ['lib_name', 'seq_type',],
+                4: ['lib_name']
+            };
+            return proposalTypeMap[proposal_type];
+        }
+    } else if (type === 'outsourceProjectProposal') {
+        return ['lib_name', 'seq_type',]
+    }
+    return [];
+};
+
+export const ValidatorFieldTooltips: Record<string, string> = {
+    lib_name: '样本列表中建库类型不一致，不允许开题',
+    seq_type: '样本列表中测序策略不一致，不允许开题'
+};
+
+
+export const getExportButton = (type: string) => {
+    if (type === 'projectProposal') {
+        return true;
+    } else if (type === 'proposalAgency') {
+        return true;
+    } else if (type === 'outsourceProjectProposal') {
+        return true;
+    }
+};
+
+export const getAddDeleteButton = (type: string) => {
+    if (type === 'projectProposal') {
+        return true;
+    } else if (type === 'proposalAgency') {
+        return true;
+    } else if (type === 'outsourceProjectProposal') {
+        return true;
+    }
+};
+
+export const getMixedDisassemblyButton = (type: string) => {
+    if (type === 'projectProposal') {
+        return true;
+    } else if (type === 'proposalAgency') {
+        return true;
+    }
+};
+

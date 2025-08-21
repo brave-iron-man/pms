@@ -22,7 +22,6 @@ const Index: React.FC<IProps> = (props) => {
             message.warning(`请至少选择一条数据！`);
             return;
         } else if (ids.length > 1) {
-            // TODO：委外单位字段待定
             const project_code = selectedRows[0].project_code;
             const outsource_unit = selectedRows[0].outsource_unit;
             const arr = selectedRows.slice(1);

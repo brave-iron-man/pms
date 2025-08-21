@@ -3,6 +3,7 @@ import { CloseOutlined } from '@ant-design/icons';
 import { BaseButton } from '@/uiComponents';
 import ProposalModal from '../proposalModal';
 import styles from './index.module.scss';
+import { message } from 'antd';
 
 interface Props {
     type: string;
@@ -33,6 +34,10 @@ const Index = ({
     }, [pooled_analysis_codes]);
 
     const addProposalChange = (value: string, task_id: string = '') => {
+        if (dataSource.includes(value)) {
+            message.warning('该开题单号已存在，请重新选择！');
+            return;
+        }
         const arr = [...dataSource, value];
         setDataSource(arr);
         setPooledAnalysisIds(pooled_analysis_ids + `;${task_id}`);
@@ -70,7 +75,13 @@ const Index = ({
                     </div>
                 ))}
             </div>
-            <ProposalModal isTaskCode={false} type={type} open={open} setOpen={setOpen} onChange={addProposalChange} />
+            <ProposalModal
+                type={type}
+                open={open}
+                setOpen={setOpen}
+                isMergeAnalysis={true}
+                onChange={addProposalChange}
+            />
         </Fragment>
     );
 };

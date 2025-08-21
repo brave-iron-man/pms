@@ -6,7 +6,6 @@ import { columns } from './data';
 import { useLoading } from '@/hooks';
 import request, { apiMap } from '@/server';
 import { proposalManageStore, tabsStore } from '@/stores';
-import { set } from 'mobx';
 
 interface IProps {
     ids: string[];
@@ -98,9 +97,9 @@ const Index: React.FC<IProps> = (props) => {
         setOpen(false);
         setProjectProposal({
             list: refreshList,
-            isCharge: true,
-            project_code: selectedRows[0].project_code,
             ordertaskIds: [],
+            proposalType: 7,
+            project_code: selectedRows[0].project_code,
         });
         addTabKeys('projectProposalDetail');
     };
