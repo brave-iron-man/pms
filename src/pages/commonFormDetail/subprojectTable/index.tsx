@@ -5,19 +5,21 @@ import { BaseButton, BaseModal } from '@/uiComponents';
 import { EditableCell, EditableRowHook } from '../editableModule';
 import request, { apiMap } from '@/server';
 import { handleRequestParams } from '@/utils/tools';
-import { getSubprojectBtn } from '../data';
+import { getSubprojectBtn } from './data';
 import { columns, addColumns, editFields, fieldsMap } from './data';
 import styles from './index.module.scss';
 
 interface ButtonTableProps {
     disabled: boolean;
     proposalProjectInfoRowKeys: React.Key[];
+    setProposalProjectInfoRowKeys: (data: React.Key[]) => void;
     proposalProjectInfo: ObjType[];
     setProposalProjectInfo: (data: ObjType[]) => void;
 }
 const ButtonTable = ({
     disabled,
     proposalProjectInfoRowKeys,
+    setProposalProjectInfoRowKeys,
     proposalProjectInfo,
     setProposalProjectInfo,
 }: ButtonTableProps) => {
@@ -55,12 +57,12 @@ const ButtonTable = ({
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 const obj: ObjType = {
-                    // proposed_amount: item.m_contract.proposed_amount,
-                    // open_proposal_amount: item.m_contract.open_proposal_amount,
-                    // credit_amount: item.m_contract.credit_amount,
-                    // actual_proposal_amount: item.m_contract.actual_proposal_amount,
-                    proposal_amount: item.m_contract.proposal_amount,
-                    increment_amount: item.m_contract.increment_amount,
+                    proposed_amount: item.m_contract.proposed_amount || 0,
+                    open_proposal_amount: item.m_contract.open_proposal_amount || 0,
+                    credit_amount: item.m_contract.credit_amount || 0,
+                    actual_proposal_amount: item.m_contract.actual_proposal_amount || 0,
+                    proposal_amount: item.m_contract.proposal_amount || 0,
+                    increment_amount: item.m_contract.increment_amount || 0,
                 };
                 addColumns.forEach((subItem) => {
                     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
@@ -110,8 +112,12 @@ const ButtonTable = ({
             message.warning('请选择要操作的数据！');
             return;
         }
-        const data = proposalProjectInfo.filter((item: ObjType) => !proposalProjectInfoRowKeys.includes(item.id));
+        const data = proposalProjectInfo.filter(
+            (item: ObjType) => !proposalProjectInfoRowKeys.includes(item.project_code)
+        );
+        const keys = data.map((item: ObjType) => item.project_code);
         setProposalProjectInfo(data);
+        setProposalProjectInfoRowKeys(keys);
     };
 
     const handleCancel = () => {
@@ -192,7 +198,13 @@ const Index = ({
     };
 
     const newColumns = columns.map(({ editable, ...rest }: ObjType) => {
-        if (disabled || !editFields.includes(rest.dataIndex)) {
+        if (
+            disabled ||
+            !editFields.includes(rest.dataIndex) ||
+            type === 'outsourceDataReturn' ||
+            type === 'outsourceDataReview' ||
+            type === 'analyzeTodoList'
+        ) {
             return rest;
         }
 
@@ -207,6 +219,7 @@ const Index = ({
                     alias: rest.dataIndex,
                     title: rest.title,
                     rules: rest.rules,
+                    dataSource: proposalProjectInfo,
                     dataIndex: rest.dataIndex + '_' + rowIndex,
                     handleSave,
                 };
@@ -226,6 +239,7 @@ const Index = ({
                 <ButtonTable
                     disabled={disabled}
                     proposalProjectInfoRowKeys={selectedRowKeys}
+                    setProposalProjectInfoRowKeys={setSelectedRowKeys}
                     proposalProjectInfo={proposalProjectInfo}
                     setProposalProjectInfo={setProposalProjectInfo}
                 />

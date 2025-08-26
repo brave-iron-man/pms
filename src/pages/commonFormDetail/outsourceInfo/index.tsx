@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, SelectProps } from 'antd';
-import { getOutsourceInfo } from './data';
+import { getOutsourceData } from './data';
 
 const typeMap: Record<string, React.FC> = {
     input: Input,
@@ -19,8 +19,8 @@ interface Props {
 const Index = ({ type, disabled }: Props) => {
     return (
         <Row>
-            {getOutsourceInfo(type)?.map((item: ObjType) => {
-                const { type, props, span, ...rest } = item;
+            {getOutsourceData(type)?.map((item: ObjType) => {
+                const { type, props, span, isSubmit, ...rest } = item;
                 const Com = typeMap[type];
                 const customDisabled = disabled || props.disabled;
                 return (

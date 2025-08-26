@@ -3,10 +3,13 @@ import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, S
 import dayjs, { Dayjs } from 'dayjs';
 import FilesUpload from '@/components/filesUpload';
 import AnalysisProject from '../analysisProject';
+import GroupTablePath from '../groupTablePath';
 import { cycleRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
-import { groupData, cloudData, getAnalysisData, getGroupCloudFile } from './data';
+import { getExtraDisabled } from './../data';
+import { groupData, cloudData, getAnalysisData, getGroupCloudFile, getOutsourceAllocationPath } from './data';
 
+const outsourceProposalTypes = [11, 12, 13];
 const typeMap: ObjType = {
     input: Input,
     number: InputNumber,
@@ -27,6 +30,8 @@ interface Props {
     proposal_type: number;
     isNeedGroup: boolean;
     isCloud: boolean;
+    analyzeTodoType: number;
+    isOrderOutsource: boolean;
     pooled_analysis_ids: string;
     setPooledAnalysisIds: (value: string) => void;
     setIsNeedGroup: (value: boolean) => void;
@@ -44,6 +49,8 @@ const Index = ({
     setIsNeedGroup,
     isCloud,
     setIsCloud,
+    isOrderOutsource,
+    analyzeTodoType,
     pooled_analysis_ids,
     setPooledAnalysisIds,
 }: Props) => {
@@ -51,7 +58,24 @@ const Index = ({
     const [cloudSystem, setCloudSystem] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
-        getDictList('proposal_analysis_type', setAnalysisType);
+        if (
+            type === 'projectProposal' ||
+            type === 'proposalAgency' ||
+            (type === 'analyzeTodoList' && analyzeTodoType !== 2) ||
+            (type === 'terminateOrderSettle' && !isOrderOutsource) ||
+            (type === 'terminateProposalSettle' && !outsourceProposalTypes.includes(proposal_type))
+        ) {
+            getDictList('proposal_analysis_type', setAnalysisType);
+        } else if (
+            type === 'outsourceProjectProposal' ||
+            type === 'outsourceDataReturn' ||
+            type === 'outsourceDataReview' ||
+            (type === 'analyzeTodoList' && analyzeTodoType === 2) ||
+            (type === 'terminateOrderSettle' && isOrderOutsource) ||
+            (type === 'terminateProposalSettle' && outsourceProposalTypes.includes(proposal_type))
+        ) {
+            getDictList('proposal_outsource_analysis_type', setAnalysisType);
+        }
         getDictList('proposal_cloud_system', setCloudSystem);
     }, []);
 
@@ -190,9 +214,39 @@ const Index = ({
         });
     };
 
-    // 额外的禁止
-    const getExtraDisabled = () => {
-        return type === 'outsourceDataReturn' || type === 'outsourceDataReview';
+    // 分析待办-分析开始时间
+    const analysisStartTime = (value: Dayjs) => {
+        let obj: ObjType = {};
+        const analysis_cycle = form.getFieldValue('analysis_cycle');
+        if (analysis_cycle) {
+            const now = dayjs(value).add(Number(analysis_cycle), 'day').format('YYYY-MM-DD');
+            obj = {
+                analysis_finish_time: now,
+                analysis_check_finish_time: now,
+            };
+        }
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            ...obj,
+            analysis_start_time: value,
+        });
+    };
+
+    // 分析待办-分析周期
+    const analysisTodoCycleOnchange = (value: string) => {
+        let obj: ObjType = {};
+        const analysis_start_time = form.getFieldValue('analysis_start_time');
+        if (cycleRe.test(value)) {
+            const cycle = Number(value);
+            const now = dayjs(analysis_start_time);
+            const time = now.add(cycle, 'day').format('YYYY-MM-DD HH:mm:ss');
+            obj.analysis_cycle = cycle;
+            obj.audit_cycle = cycle;
+            if (analysis_start_time) {
+                obj.analysis_finish_time = time;
+                obj.analysis_check_finish_time = time;
+            }
+        }
     };
 
     return (
@@ -202,7 +256,7 @@ const Index = ({
                     const { component, props, span, isSubmit, ...rest } = item;
                     const Com = typeMap[component];
                     let obj: ObjType = {};
-                    const customDisabled = getExtraDisabled() || disabled || props.disabled;
+                    const customDisabled = getExtraDisabled(type) || disabled || props.disabled;
                     if (rest.name === 'analysis_type') {
                         obj.options = analysisType;
                     }
@@ -241,6 +295,12 @@ const Index = ({
                         if (rest.name === 'analysis_cycle') {
                             obj.onChange = (e: any) => analysisCycleChange(e.target.value);
                         }
+                    } else if (type === 'analyzeTodoList') {
+                        if (rest.name === 'analysis_start_time') {
+                            obj.onChange = analysisStartTime;
+                        } else if (rest.name === 'analysis_cycle') {
+                            obj.onChange = (e: any) => analysisTodoCycleOnchange(e.target.value);
+                        }
                     }
 
                     return (
@@ -254,37 +314,6 @@ const Index = ({
                 {getGroupCloudFile({ type, proposal_type, isRedo }) && (
                     <Fragment>
                         <Col span={6}>
-                            <Form.Item label="是否需要分组表示" name="need_group">
-                                <Select
-                                    options={[
-                                        {
-                                            label: '是',
-                                            value: 1,
-                                        },
-                                        {
-                                            label: '否',
-                                            value: -1,
-                                        },
-                                    ]}
-                                    disabled={getExtraDisabled() || disabled}
-                                    placeholder="请选择是否需要分组表示"
-                                    onChange={(value) => onChange(value, setIsNeedGroup)}
-                                />
-                            </Form.Item>
-                        </Col>
-                        {isNeedGroup &&
-                            groupData.map((item) => {
-                                const { component, props, ...rest } = item;
-                                const Com = typeMap[component];
-                                return (
-                                    <Col span={6} key={item.name}>
-                                        <Form.Item {...rest}>
-                                            <Com {...props} disabled={getExtraDisabled() || disabled} />
-                                        </Form.Item>
-                                    </Col>
-                                );
-                            })}
-                        <Col span={6}>
                             <Form.Item label="是否上云" name="is_cloud">
                                 <Select
                                     options={[
@@ -297,7 +326,7 @@ const Index = ({
                                             value: -1,
                                         },
                                     ]}
-                                    disabled={getExtraDisabled() || disabled}
+                                    disabled={getExtraDisabled(type) || disabled}
                                     placeholder="请选择是否上云"
                                     onChange={(value) => onChange(value, setIsCloud)}
                                 />
@@ -314,16 +343,55 @@ const Index = ({
                                 return (
                                     <Col span={6} key={item.name}>
                                         <Form.Item {...rest}>
-                                            <Com {...props} {...obj} disabled={getExtraDisabled() || disabled} />
+                                            <Com {...props} {...obj} disabled={getExtraDisabled(type) || disabled} />
                                         </Form.Item>
                                     </Col>
                                 );
                             })}
+                        <Col span={6}>
+                            <Form.Item label="是否需要分组审核" name="need_group">
+                                <Select
+                                    options={[
+                                        {
+                                            label: '是',
+                                            value: 1,
+                                        },
+                                        {
+                                            label: '否',
+                                            value: -1,
+                                        },
+                                    ]}
+                                    disabled={getExtraDisabled(type) || disabled}
+                                    placeholder="请选择是否需要分组审核"
+                                    onChange={(value) => onChange(value, setIsNeedGroup)}
+                                />
+                            </Form.Item>
+                        </Col>
+                        {isNeedGroup && (
+                            <Fragment>
+                                {groupData.map((item) => {
+                                    const { component, props, ...rest } = item;
+                                    const Com = typeMap[component];
+                                    return (
+                                        <Col span={6} key={item.name}>
+                                            <Form.Item {...rest}>
+                                                <Com {...props} disabled={getExtraDisabled(type) || disabled} />
+                                            </Form.Item>
+                                        </Col>
+                                    );
+                                })}
+                                <Col span={23}>
+                                    <Form.Item label="分组信息" name="group_info" valuePropName="group_info">
+                                        <GroupTablePath />
+                                    </Form.Item>
+                                </Col>
+                            </Fragment>
+                        )}
                         <Col span={23}>
                             <Form.Item label="附件" name="fileInfo" valuePropName="fileInfo">
                                 <FilesUpload
                                     id={id}
-                                    disabled={getExtraDisabled() || disabled}
+                                    disabled={getExtraDisabled(type) || disabled}
                                     path="pms.proposal.analysis"
                                 />
                             </Form.Item>
@@ -336,7 +404,8 @@ const Index = ({
                             >
                                 <AnalysisProject
                                     type={type}
-                                    disabled={getExtraDisabled() || disabled}
+                                    analyzeTodoType={analyzeTodoType}
+                                    disabled={getExtraDisabled(type) || disabled}
                                     pooled_analysis_ids={pooled_analysis_ids}
                                     setPooledAnalysisIds={setPooledAnalysisIds}
                                 />
@@ -376,7 +445,7 @@ const Index = ({
                         </Col>
                     </Fragment>
                 )}
-                {type === 'outsourceDataReview' && (
+                {getOutsourceAllocationPath({ type, analyzeTodoType }) && (
                     <Col span={23}>
                         <Form.Item
                             label=" 委外数据分配路径"
@@ -394,7 +463,7 @@ const Index = ({
                 )}
                 <Col span={23}>
                     <Form.Item label="分析备注" name="analysis_remark">
-                        <Input.TextArea disabled={getExtraDisabled() || disabled} placeholder="请输入分析备注" />
+                        <Input.TextArea disabled={getExtraDisabled(type) || disabled} placeholder="请输入分析备注" />
                     </Form.Item>
                 </Col>
             </Row>

@@ -14,6 +14,7 @@ export const outsourceProjectProposal = [
         label: '委外金额',
         name: 'outsource_amount',
         type: 'number',
+        isSubmit: true,
         rules: [
             {
                 required: true,
@@ -31,6 +32,7 @@ export const outsourceProjectProposal = [
         label: '委外合同号',
         name: 'outsource_contract_code',
         type: 'input',
+        isSubmit: true,
         props: {
             placeholder: '请输入委外合同号'
         }
@@ -124,10 +126,19 @@ export const outsourceDataReturn = [
     },
 ];
 
-export const getOutsourceInfo = (type: string) => {
+
+
+export const getOutsourceData = (type: string) => {
     if (type === 'outsourceProjectProposal') {
         return outsourceProjectProposal
     } else if (type === 'outsourceDataReturn') {
         return outsourceDataReturn
+    } else if (type === 'analyzeTodoList') {
+        return outsourceDataReturn
+    } else if (type === 'terminateOrderSettle') {
+        return outsourceProjectProposal;
+    } else if (type === 'terminateProposalSettle') {
+        return outsourceDataReturn;
     }
+    return [];
 };
