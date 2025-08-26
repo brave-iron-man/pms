@@ -3,13 +3,10 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { contractManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
 
 const Index = () => {
-  const { setBillApplicationDetail } = contractManageStore;
-  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);

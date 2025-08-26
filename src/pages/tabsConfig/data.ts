@@ -49,8 +49,8 @@ export const componentTabs: ObjType = {
   projectOrder: "开题任务-项目订单",
   projectProposal: "开题任务-项目开题",
   projectProposalDetail: "开题任务-项目开题详情",
-  proposalAgency: "开题任务- 开题代办",
-  proposalAgencyDetail: "开题任务- 开题代办详情",
+  proposalAgency: "开题任务- 开题待办",
+  proposalAgencyDetail: "开题任务- 开题待办详情",
   proposalSummary: "开题任务-开题汇总",
   outSourceOrderReview: "委外订单-委外订单审核",
   outSourceQualityReview: "委外订单-委外订单质检审核",
@@ -61,14 +61,15 @@ export const componentTabs: ObjType = {
   outsourceDataReturnDetail: "委外数据-委外数据返回详情",
   outsourceDataReview: "委外数据-委外数据审核",
   outsourceDataReviewDetail: "委外数据-委外数据审核详情",
-  terminateOrderSettle: "终止结算代办-终止订单结算",
-  terminateOrderSettleDetail: "终止结算代办-终止订单结算详情",
-  terminateProposalSettle: "终止结算代办-终止开题单结算",
+  terminateOrderSettle: "终止结算待办-终止订单结算",
+  terminateOrderSettleDetail: "终止结算待办-终止订单结算详情",
+  terminateProposalSettle: "终止结算待办-终止开题单结算",
   analyzeAbnormalExamine: "异常处理-分析异常审核",
   experimentAbnormalExamine: "异常处理-实验异常审核",
-  analyzeTodoList: "分析代办-分析代办列表",
-  terminateProposalSettleDetail: "终止结算代办-终止开题单结算详情",
+  analyzeTodoList: "分析待办-分析待办列表",
+  terminateProposalSettleDetail: "终止结算待办-终止开题单结算详情",
   analyzeTodoListDetail: "分析管理-分析待办详情",
+  deliveryReview: "交付管理-交付审核",
 };
 
 export const componentSet: ObjType = import.meta.glob([
@@ -87,5 +88,6 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/terminateSettleAgency/*/index.tsx",
   "@/pages/exceptHanding/*/index.tsx",
   "@/pages/analyzeTodo/*/index.tsx",
+  "@/pages/deliveryMangement/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);

@@ -7,7 +7,7 @@ import request, { apiMap } from "@/server";
 const TAB_DATAMAP: ObjType = {
   analyzeTodoList: {
     icon: "icon-analysis_agency",
-    label: "分析代办",
+    label: "分析待办",
     color: "#FB8235",
     task_name: "analyzeTodoList",
   },
@@ -26,7 +26,7 @@ const Index = () => {
   const items: TabsProps["items"] = [
     {
       key: "a",
-      label: "分析代办",
+      label: "分析待办",
       children: <EntryTabsNum listData={list} />,
     },
   ];

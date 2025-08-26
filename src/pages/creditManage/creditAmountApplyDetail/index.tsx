@@ -13,7 +13,7 @@ import SubmitButtonModal from "./submitButtonModal";
 import { observer } from "mobx-react-lite";
 
 const CREDIT_DETAIL_NAME = {
-  0: "开题信用金额申请明细",
+  0: "开题信用金额明细",
   1: "分析结果释放信用金额明细",
   2: "原始数据释放信用明细",
 };

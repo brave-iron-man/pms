@@ -6,6 +6,7 @@ import { observer, Observer } from "mobx-react-lite";
 import { tabsStore } from "@/stores";
 import { DoubleLeftOutlined } from "@ant-design/icons";
 import style from "./index.module.scss";
+import { set } from "mobx";
 
 type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
 
@@ -38,9 +39,17 @@ const Home = () => {
   const [tabs, setTabs] = useState([tabsValue[0]]);
 
   const onClick: MenuProps["onClick"] = ({ key }) => {
+    if (key === "2") {
+      setActiveKey(tabsValue[0].key);
+    }
     if (key === "3") {
+      const newTabs = tabsValue.filter((item) => item.key === activeKey);
+      setTabs([tabsValue[0], ...newTabs]);
     }
     if (key === "4") {
+      setTabs([tabsValue[0]]);
+      setActiveKey(tabsValue[0].key);
+      setTabKeys([tabsValue[0].key]);
     }
   };
 

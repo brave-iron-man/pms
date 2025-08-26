@@ -10,9 +10,9 @@ const Index: React.FC<IProps> = (props) => {
   const { groupCreditDetail, saleCreditDetail } = creditInfo;
 
   const TABLE_MAP = {
-    0: "销售使用中开题信用金额",
-    1: "销售使用中分析结果释放信用金额",
-    2: "销售使用中原始数据释放信用金额",
+    0: "使用中开题信用金额",
+    1: "使用中分析结果释放信用金额",
+    2: "使用中原始数据释放信用金额",
   };
 
   return (
