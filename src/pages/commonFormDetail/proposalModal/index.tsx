@@ -7,10 +7,11 @@ interface Props {
     type: string;
     open: boolean;
     isMergeAnalysis?: boolean;
+    analyzeTodoType?: number;
     setOpen: (open: boolean) => void;
     onChange: (code: string, id?: string) => void;
 }
-const Index = ({ type, open, setOpen, isMergeAnalysis, onChange }: Props) => {
+const Index = ({ analyzeTodoType, type, open, setOpen, isMergeAnalysis, onChange }: Props) => {
     const [list, setList] = useState<ObjType[]>([]);
     const [value, setValue] = useState<string>('');
 
@@ -38,7 +39,8 @@ const Index = ({ type, open, setOpen, isMergeAnalysis, onChange }: Props) => {
 
     const getUrl = () => {
         // 默认是项目开题和开题待办
-        let value = type === 'outsourceProjectProposal' ? 2 : 1;
+        let value =
+            type === 'outsourceProjectProposal' || (type === 'analyzeTodoList' && analyzeTodoType === 2) ? 2 : 1;
         let api = isMergeAnalysis ? apiMap.getAllTaskCodeList : apiMap.getDelTaskCodeList;
         return api + value;
     };

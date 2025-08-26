@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useRef } from 'react';
 import type { GetRef, InputRef } from 'antd';
 import { Form, Input, TableProps, SelectProps, Select, InputNumber } from 'antd';
 import { decimalNumRe } from '@/utils/regular';
+import { getNumThousandth } from '@/utils/tools';
 import './index.scss';
 
 const amountChange = (title: string) => {
@@ -105,7 +106,14 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                 initialValue={record[alias]}
                 preserve={false}
             >
-                <InputNumber style={{ width: '100%' }} min={0} step={0.01} onPressEnter={save} onBlur={save} />
+                <InputNumber
+                    formatter={getNumThousandth}
+                    style={{ width: '100%' }}
+                    min={0}
+                    step={0.01}
+                    onPressEnter={save}
+                    onBlur={save}
+                />
             </Form.Item>
         );
     }

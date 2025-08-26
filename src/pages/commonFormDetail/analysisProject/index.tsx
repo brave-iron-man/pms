@@ -8,6 +8,7 @@ import { message } from 'antd';
 interface Props {
     type: string;
     disabled: boolean;
+    analyzeTodoType?: number;
     pooled_analysis_codes?: string;
     pooled_analysis_ids: string;
     setPooledAnalysisIds: (value: string) => void;
@@ -16,6 +17,7 @@ interface Props {
 const Index = ({
     type,
     disabled,
+    analyzeTodoType,
     pooled_analysis_codes,
     pooled_analysis_ids,
     setPooledAnalysisIds,
@@ -80,6 +82,7 @@ const Index = ({
                 open={open}
                 setOpen={setOpen}
                 isMergeAnalysis={true}
+                analyzeTodoType={analyzeTodoType}
                 onChange={addProposalChange}
             />
         </Fragment>

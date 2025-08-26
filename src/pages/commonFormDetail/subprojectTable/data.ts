@@ -1,3 +1,4 @@
+import { getNumThousandth } from "@/utils/tools"
 export const columns: ObjType[] = [
     {
         title: '序号',
@@ -18,34 +19,46 @@ export const columns: ObjType[] = [
     {
         title: '子项目金额',
         dataIndex: 'project_price',
+        align: 'right',
+        render: (value: number) => getNumThousandth(value),
     },
     {
         title: '已开题金额',
         dataIndex: 'proposed_amount',
+        align: 'right',
+        render: (value: number) => getNumThousandth(value),
     },
     {
         title: '可开题金额',
         dataIndex: 'open_proposal_amount',
+        align: 'right',
+        render: (value: number) => getNumThousandth(value),
     },
     {
         title: '信用金额',
         dataIndex: 'credit_amount',
+        align: 'right',
+        render: (value: number) => getNumThousandth(value),
     },
     {
         title: '实际开题金额',
         dataIndex: 'actual_proposal_amount',
+        align: 'right',
+        render: (value: number) => getNumThousandth(value),
     },
     {
         title: '开题金额',
         dataIndex: 'proposal_amount',
         fixed: 'right',
         editable: true,
+        render: (value: number) => getNumThousandth(value),
     },
     {
         title: '增值金额',
         dataIndex: 'increment_amount',
         fixed: 'right',
         editable: true,
+        render: (value: number) => getNumThousandth(value),
     },
 ];
 
@@ -98,6 +111,8 @@ export const addColumns: ObjType[] = [
     {
         title: '子项目金额',
         dataIndex: 'project_price',
+        align: 'right',
+        render: (value: number) => getNumThousandth(value),
         props: {
             tableName: 'm_project',
             singleSearch: true,
@@ -105,6 +120,21 @@ export const addColumns: ObjType[] = [
         },
     },
 ];
+
+// 子项目列表按钮
+export const getSubprojectBtn = ({ type, proposal_type, isRedo }: ObjType) => {
+    if (type === 'projectProposal') { // 开题任务-项目开题
+        return true;
+    } else if (type === 'proposalAgency') {
+        if (proposal_type === 7 || !isRedo) {
+            return true
+        }
+    } else if (type === 'outsourceProjectProposal') {// 委外管理-委外项目开题
+        return true;
+    } else if (type === 'terminateOrderSettle') {
+        return true;
+    }
+}
 
 export const editFields = ['proposal_amount', 'increment_amount'];
 

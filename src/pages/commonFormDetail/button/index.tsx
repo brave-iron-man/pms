@@ -77,6 +77,9 @@ const Index = ({
         if (value.proposal_time) {
             proposalTask.proposal_time = dayjs(value.proposal_time).format('YYYY-MM-DD HH:mm:ss');
         }
+        if (value.analysis_start_time) {
+            proposalAnalysis.analysis_start_time = dayjs(value.analysis_start_time).format('YYYY-MM-DD HH:mm:ss');
+        }
         if (keys.includes('re_product_type')) {
             proposalTask.re_product_type = value.re_product_type;
         }
@@ -129,6 +132,7 @@ const Index = ({
         }
     };
 
+    // 多订单开题确认
     const multipleProposalConfirm = (setState: (value: boolean) => void) => {
         if (storageCodes.length > 1) {
             Modal.info({
@@ -143,6 +147,7 @@ const Index = ({
         }
     };
 
+    // 校验
     const submitChange = (setState: (value: boolean) => void) => {
         return () => {
             form.validateFields().then(() => {

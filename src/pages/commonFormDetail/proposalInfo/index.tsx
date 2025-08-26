@@ -4,6 +4,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { BaseIcon } from '@/uiComponents';
 import ProposalModal from '../proposalModal';
 import { cycleRe } from '@/utils/regular';
+import { getExtraDisabled } from './../data';
 import { getProposalData, getReProductType } from './data';
 import request, { apiMap } from '@/server';
 
@@ -16,15 +17,19 @@ const typeMap: Record<string, React.FC> = {
     time: DatePicker,
 };
 
+const outsourceProposalTypes = [11, 12, 13];
+
 interface Props {
     type: string;
     form: FormInstance;
     proposal_type: number;
     disabled: boolean;
     isRedo: boolean;
+    analyzeTodoType: number;
+    isOrderOutsource: boolean;
 }
 
-const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
+const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, isOrderOutsource }: Props) => {
     const [open, setOpen] = useState<boolean>(false);
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
     const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
@@ -34,12 +39,21 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
         if ((type === 'projectProposal' || type === 'proposalAgency') && proposal_type === 7) {
             getDictList('setChargeType', setChargeType);
         }
-        if (type === 'projectProposal' || type === 'proposalAgency') {
+        if (
+            type === 'projectProposal' ||
+            type === 'proposalAgency' ||
+            (type === 'analyzeTodoList' && analyzeTodoType !== 2) ||
+            (type === 'terminateOrderSettle' && !isOrderOutsource) ||
+            (type === 'terminateProposalSettle' && !outsourceProposalTypes.includes(proposal_type))
+        ) {
             getDictList('proposal_task_type', setTaskType);
         } else if (
             type === 'outsourceProjectProposal' ||
             type === 'outsourceDataReturn' ||
-            type === 'outsourceDataReview'
+            type === 'outsourceDataReview' ||
+            (type === 'analyzeTodoList' && analyzeTodoType === 2) ||
+            (type === 'terminateOrderSettle' && isOrderOutsource) ||
+            (type === 'terminateProposalSettle' && outsourceProposalTypes.includes(proposal_type))
         ) {
             getDictList('proposal_outsource_task_type', setTaskType);
         }
@@ -67,7 +81,9 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
         }
     };
 
-    // 项目开题和委外项目开题-开题单号
+    // 项目开题-开题单号
+    // 委外项目开题-开题单号
+    // 分析待办-自产复制-开题单号
     const addProposalChange = (value: string, setState?: (value: boolean) => void) => {
         if (setState) {
             setState(true);
@@ -79,6 +95,7 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
     // 项目开题：高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
     // 开题待办-重生产-高通量、蛋白代谢、基因工程-开题时间事件；
     // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
+    // 分析待办-自产复制-高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
     // 委外项目开题-开题时间事件；
     const taskTimeChange = (value: Dayjs) => {
         const obj: ObjType = {};
@@ -111,6 +128,7 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
     // 项目开题-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
     // 开题待办-重生产-高通量、蛋白代谢、基因工程-测序周期事件
     // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
+    // 分析待办-自产复制-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
     // 委外项目开题-测序周期事件
     const taskCycleChange = (value: string) => {
         if (cycleRe.test(value)) {
@@ -136,6 +154,7 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
     // 项目开题-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
     // 开题待办-重生产-高通量、蛋白代谢、基因工程-分析周期、审核周期和项目整体周期
     // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
+    // 分析待办-自产复制-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
     // 委外项目开题-分析周期、审核周期和项目整体周期
     const cycleChange = (value: string) => {
         let obj = {
@@ -178,7 +197,7 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
         }
     };
 
-    // 项目开题、开题待办、委外数据返回-开题时间和测序周期
+    // 项目开题、开题待办、委外数据返回、分析待办-自产复制-开题时间和测序周期
     const taskTimeTaskCycle = (name: string, obj: ObjType) => {
         if (name === 'proposal_time') {
             obj.onChange = taskTimeChange;
@@ -187,9 +206,13 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
         }
     };
 
-    // 额外的禁止
-    const getExtraDisabled = () => {
-        return type === 'outsourceDataReturn' || type === 'outsourceDataReview';
+    // 终止订单结算-开题时间
+    const terminateOrderProposalTimeChange = (value: Dayjs) => {
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            proposal_time: value,
+            proposal_finish_time: dayjs(value).format('YYYY-MM-DD HH:mm:ss'),
+        });
     };
 
     return (
@@ -212,59 +235,64 @@ const Index = ({ type, proposal_type, disabled, isRedo, form }: Props) => {
                 </Row>
             )}
             <Row>
-                {getProposalData({ type, proposal_type, isRedo }).map((item: ObjType) => {
-                    const { component, props, span, isSubmit, ...rest } = item;
-                    const { enterButton } = props;
-                    const Com = typeMap[component];
-                    const obj: ObjType = {};
-                    const customDisabled = getExtraDisabled() || disabled || props.disabled;
-                    if (rest.name === 'task_code') {
-                        if (enterButton) {
-                            obj.enterButton = (
-                                <Fragment>
-                                    <BaseIcon icon="icon-replace" type="font" />
-                                    {enterButton}
-                                </Fragment>
-                            );
-                            obj.onSearch = (value: string) => addProposalChange(value, setOpen);
+                {getProposalData({ type, proposal_type, isRedo, analyzeTodoType, isOrderOutsource }).map(
+                    (item: ObjType) => {
+                        const { component, props, span, isSubmit, ...rest } = item;
+                        const { enterButton } = props;
+                        const Com = typeMap[component];
+                        const obj: ObjType = {};
+                        const customDisabled = getExtraDisabled(type) || disabled || props.disabled;
+                        if (rest.name === 'task_code') {
+                            if (enterButton) {
+                                obj.enterButton = (
+                                    <Fragment>
+                                        <BaseIcon icon="icon-replace" type="font" />
+                                        {enterButton}
+                                    </Fragment>
+                                );
+                                obj.onSearch = (value: string) => addProposalChange(value, setOpen);
+                            }
+                        } else if (rest.name === 'task_type') {
+                            obj.options = taskType;
+                        } else if (rest.name === 'task_level') {
+                            obj.options = taskLevel;
+                        } else if (rest.name === 'charge_type') {
+                            obj.options = chargeType;
                         }
-                    } else if (rest.name === 'task_type') {
-                        obj.options = taskType;
-                    } else if (rest.name === 'task_level') {
-                        obj.options = taskLevel;
-                    } else if (rest.name === 'charge_type') {
-                        obj.options = chargeType;
-                    }
 
-                    if (type === 'projectProposal') {
-                        // 项目开题
-                        if (proposal_type === 7) {
-                            onlyChargeTaskTime(rest.name, obj);
-                        } else {
+                        if (type === 'projectProposal' || type === 'proposalAgency') {
+                            // 项目开题和开题待办
+                            if (proposal_type === 7) {
+                                onlyChargeTaskTime(rest.name, obj);
+                            } else {
+                                taskTimeTaskCycle(rest.name, obj);
+                            }
+                        } else if (type === 'outsourceProjectProposal') {
+                            // 委外项目开题
                             taskTimeTaskCycle(rest.name, obj);
-                        }
-                    } else if (type === 'proposalAgency') {
-                        // 开题待办
-                        if (proposal_type === 7) {
-                            onlyChargeTaskTime(rest.name, obj);
-                        } else {
+                        } else if (type === 'analyzeTodoList') {
                             taskTimeTaskCycle(rest.name, obj);
+                        } else if (type === 'terminateOrderSettle') {
+                            obj.onChange = terminateOrderProposalTimeChange;
                         }
-                    } else if (type === 'outsourceProjectProposal') {
-                        // 委外项目开题
-                        taskTimeTaskCycle(rest.name, obj);
-                    }
 
-                    return (
-                        <Col span={span || 6} key={item.name}>
-                            <Form.Item label={item.label} {...rest}>
-                                <Com {...props} {...obj} disabled={customDisabled} />
-                            </Form.Item>
-                        </Col>
-                    );
-                })}
+                        return (
+                            <Col span={span || 6} key={item.name}>
+                                <Form.Item label={item.label} {...rest}>
+                                    <Com {...props} {...obj} disabled={customDisabled} />
+                                </Form.Item>
+                            </Col>
+                        );
+                    }
+                )}
             </Row>
-            <ProposalModal type={type} open={open} setOpen={setOpen} onChange={(value) => addProposalChange(value)} />
+            <ProposalModal
+                type={type}
+                open={open}
+                setOpen={setOpen}
+                analyzeTodoType={analyzeTodoType}
+                onChange={(value) => addProposalChange(value)}
+            />
         </Fragment>
     );
 };

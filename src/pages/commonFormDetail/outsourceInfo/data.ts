@@ -126,11 +126,19 @@ export const outsourceDataReturn = [
     },
 ];
 
+
+
 export const getOutsourceData = (type: string) => {
     if (type === 'outsourceProjectProposal') {
         return outsourceProjectProposal
     } else if (type === 'outsourceDataReturn') {
         return outsourceDataReturn
+    } else if (type === 'analyzeTodoList') {
+        return outsourceDataReturn
+    } else if (type === 'terminateOrderSettle') {
+        return outsourceProjectProposal;
+    } else if (type === 'terminateProposalSettle') {
+        return outsourceDataReturn;
     }
     return [];
 };

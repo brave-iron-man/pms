@@ -1,4 +1,5 @@
-import { cycleRe, decimalNumRe } from '@/utils/regular';
+import { cycleRe, negativeDecimalNumRe } from '@/utils/regular';
+import { getNumThousandth } from "@/utils/tools";
 const cycleChange = (title: string) => {
     return [
         {
@@ -18,11 +19,22 @@ const cycleChange = (title: string) => {
 const amountValidator = (value: number, msg: string) => {
     if (!value && value !== 0) {
         return Promise.reject(`请输入${msg}`);
-    } else if (!decimalNumRe.test(value.toString())) {
+    } else if (!negativeDecimalNumRe.test(value.toString())) {
         return Promise.reject(`请输入正确的${msg}`);
     }
     return Promise.resolve();
 };
+
+const getNumberProps = (placeholder: string, disabled = true) => {
+    return {
+        min: 0,
+        step: 0.01,
+        formatter: getNumThousandth,
+        disabled,
+        style: { width: '100%' },
+        placeholder,
+    }
+}
 
 
 const nodeFlow = [
@@ -239,12 +251,7 @@ export const highThroughputData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入开题金额'
-        }
+        props: getNumberProps('请输入开题金额', false)
     },
     {
         label: '增值金额',
@@ -257,55 +264,37 @@ export const highThroughputData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入增值金额'
-        }
+        props: getNumberProps('请输入增值金额', false),
     },
     {
         label: '信用金额 ',
         name: 'credit_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入信用金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
     },
     {
         label: '开题总金额',
-        name: 'total_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入开题总金额'
-        }
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题金额'
-        }
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题总金额'
-        }
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
     },
     {
         label: '入库单号',
         name: 'storage_codes',
         component: 'input',
         props: {
-            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -337,10 +326,14 @@ export const onlyAnalyzeData: ObjType[] = [
     {
         label: '开题时间',
         name: 'proposal_time',
-        component: 'input',
+        component: 'time',
         isSubmit: true,
         props: {
             disabled: true,
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
     },
@@ -423,12 +416,7 @@ export const onlyAnalyzeData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入开题金额'
-        }
+        props: getNumberProps('请输入开题金额', false)
     },
     {
         label: '增值金额',
@@ -441,55 +429,37 @@ export const onlyAnalyzeData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入增值金额'
-        }
+        props: getNumberProps('请输入增值金额', false)
     },
     {
         label: '信用金额 ',
         name: 'credit_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入信用金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
     },
     {
         label: '开题总金额',
-        name: 'total_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入开题总金额'
-        }
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题金额'
-        }
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题总金额'
-        }
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
     },
     {
         label: '入库单号',
         name: 'storage_codes',
         component: 'input',
         props: {
-            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -625,12 +595,7 @@ export const onlyChargedData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入开题金额'
-        }
+        props: getNumberProps('请输入开题金额', false)
     },
     {
         label: '增值金额',
@@ -643,48 +608,31 @@ export const onlyChargedData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入增值金额'
-        }
+        props: getNumberProps('请输入增值金额', false)
     },
     {
         label: '信用金额 ',
         name: 'credit_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入信用金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
     },
     {
         label: '开题总金额',
-        name: 'total_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入开题总金额'
-        }
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题金额'
-        }
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题总金额'
-        }
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
     },
     {
         label: '关联单号',
@@ -802,58 +750,38 @@ export const resettlementData: ObjType[] = [
     {
         label: '开题金额',
         name: 'proposal_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            style: { width: '100%' },
-            placeholder: '请输入开题金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入开题金额', false)
     },
     {
         label: '增值金额',
         name: 'increment_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            style: { width: '100%' },
-            placeholder: '请输入增值金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入增值金额', false)
     },
     {
         label: '信用金额 ',
         name: 'credit_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入信用金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
     },
     {
         label: '开题总金额',
-        name: 'total_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入开题总金额'
-        }
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题金额'
-        }
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题总金额'
-        }
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
     },
     {
         label: '关联单号',
@@ -876,7 +804,7 @@ export const resettlementData: ObjType[] = [
     },
 ];
 
-// 开题待办-高通量、蛋白代谢、基因工程
+// 开题待办-重结算-高通量、蛋白代谢、基因工程
 export const proposalAgencyHighThroughputData: ObjType[] = [
     {
         label: '开题单号',
@@ -1008,13 +936,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            disabled: true,
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入开题金额'
-        }
+        props: getNumberProps('请输入开题金额')
     },
     {
         label: '增值金额',
@@ -1027,49 +949,31 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            disabled: true,
-            style: { width: '100%' },
-            placeholder: '请输入增值金额'
-        }
+        props: getNumberProps('请输入增值金额')
     },
     {
         label: '信用金额 ',
         name: 'credit_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入信用金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
     },
     {
         label: '开题总金额',
-        name: 'total_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入开题总金额'
-        }
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题金额'
-        }
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题总金额'
-        }
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
     },
     {
         label: '入库单号',
@@ -1217,12 +1121,7 @@ export const outsourceProjectProposalData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入开题金额'
-        }
+        props: getNumberProps('请输入开题金额', false)
     },
     {
         label: '增值金额',
@@ -1235,48 +1134,31 @@ export const outsourceProjectProposalData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入增值金额'
-        }
+        props: getNumberProps('请输入增值金额', false)
     },
     {
         label: '信用金额 ',
         name: 'credit_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入信用金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
     },
     {
         label: '开题总金额',
-        name: 'total_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入开题总金额'
-        }
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题金额'
-        }
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题总金额'
-        }
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
     },
     {
         label: '入库单号',
@@ -1291,6 +1173,7 @@ export const outsourceProjectProposalData: ObjType[] = [
         label: '开题备注',
         name: 'remark',
         component: 'textarea',
+        isSubmit: true,
         span: 23,
         props: {
             placeholder: '请输入开题备注'
@@ -1417,13 +1300,7 @@ export const outsourceDataReturn: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            disabled: true,
-            style: { width: '100%' },
-            placeholder: '请输入开题金额'
-        }
+        props: getNumberProps('请输入开题金额')
     },
     {
         label: '增值金额',
@@ -1435,49 +1312,31 @@ export const outsourceDataReturn: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '开题金额')
             }
         ],
-        props: {
-            min: 0,
-            step: 0.01,
-            disabled: true,
-            style: { width: '100%' },
-            placeholder: '请输入增值金额'
-        }
+        props: getNumberProps('请输入增值金额')
     },
     {
         label: '信用金额 ',
         name: 'credit_amount',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入信用金额'
-        }
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
     },
     {
         label: '开题总金额',
-        name: 'total_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入开题总金额'
-        }
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题金额'
-        }
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_money',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入实际开题总金额'
-        }
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
     },
     {
         label: '入库单号',
@@ -1500,7 +1359,1746 @@ export const outsourceDataReturn: ObjType[] = [
     },
 ];
 
-export const getProposalData = ({ type, proposal_type, isRedo }: ObjType) => {
+// 分析待办-高通量
+export const analysisSelfhighThroughputData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        rules: [
+            {
+                required: true,
+                message: '请选择开题时间',
+            }
+        ],
+        props: {
+            disabled: true,
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '测序截止时间',
+        name: 'proposal_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择测序截止时间'
+        }
+    },
+    {
+        label: '测序周期',
+        name: 'task_cycle',
+        component: 'input',
+        rules: cycleChange('测序周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入测序周期'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单类型',
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            disabled: true,
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            disabled: true,
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '节点流向',
+        name: 'node_flow',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择节点流向'
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择节点流向',
+            options: nodeFlow,
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额')
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额')
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        span: 23,
+        props: {
+            disabled: true,
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 分析待办-仅分析
+export const analysisSelfOnlyAnalyzeData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单类型',
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            disabled: true,
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            disabled: true,
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '节点流向',
+        name: 'node_flow',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择节点流向'
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择节点流向',
+            options: nodeFlow,
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额')
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额')
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        span: 23,
+        props: {
+            disabled: true,
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 分析待办-高通量-复制
+export const analysisCopyhighThroughputData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            readOnly: true,
+            enterButton: '选择',
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择开题时间',
+            }
+        ],
+        props: {
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '测序截止时间',
+        name: 'proposal_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请选择测序截止时间'
+        }
+    },
+    {
+        label: '测序周期',
+        name: 'task_cycle',
+        component: 'input',
+        rules: cycleChange('测序周期'),
+        props: {
+            addonAfter: '天',
+            placeholder: '请输入测序周期'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单类型',
+            }
+        ],
+        props: {
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        isSubmit: true,
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '节点流向',
+        name: 'node_flow',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择节点流向'
+            }
+        ],
+        props: {
+            showSearch: true,
+            placeholder: '请选择节点流向',
+            options: nodeFlow,
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额')
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额')
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        isSubmit: true,
+        span: 23,
+        props: {
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 分析待办-仅分析-复制
+export const analysisCopyOnlyAnalyzeData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            readOnly: true,
+            enterButton: '选择',
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单类型',
+            }
+        ],
+        props: {
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        isSubmit: true,
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '节点流向',
+        name: 'node_flow',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择节点流向'
+            }
+        ],
+        props: {
+            showSearch: true,
+            placeholder: '请选择节点流向',
+            options: nodeFlow,
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额')
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额')
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        isSubmit: true,
+        span: 23,
+        props: {
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 分析待办-委外测序/全委外、委外仅分析
+export const anlysisOutsourceProposalData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '委外单号',
+        name: 'outsource_code',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入委外单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        rules: [
+            {
+                required: true,
+                message: '请选择开题时间',
+            }
+        ],
+        props: {
+            disabled: true,
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '截止时间',
+        name: 'proposal_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择截止时间'
+        }
+    },
+    {
+        label: '项目周期',
+        name: 'task_cycle',
+        component: 'input',
+        rules: cycleChange('项目周期'),
+        props: {
+            addonAfter: '天',
+            placeholder: '请输入项目周期'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        isSubmit: true,
+        // rules: [
+        //     {
+        //         required: true,
+        //         message: '请选择任务单类型',
+        //     }
+        // ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            disabled: true,
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            disabled: true,
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额')
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额')
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        span: 23,
+        props: {
+            disabled: true,
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 终止订单结算-自产
+export const terminateOrderSettleSelfData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'search',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择开题时间',
+            }
+        ],
+        props: {
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '截止时间',
+        name: 'proposal_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请选择截止时间'
+        }
+    },
+    {
+        label: '项目整体周期',
+        name: 'project_cycle',
+        component: 'input',
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入项目整体周期'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入任务单类型',
+
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入任务单级别',
+        }
+    },
+    {
+        label: '仅收费类型',
+        name: 'charge_type',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择收费类型'
+            }
+        ],
+        props: {
+            showSearch: true,
+            placeholder: '请选择仅收费类型',
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额', false)
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额', false)
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '关联单号',
+        name: 'relation_number',
+        component: 'input',
+        props: {
+            placeholder: '请输入关联单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        span: 23,
+        isSubmit: true,
+        props: {
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 终止订单结算-委外
+export const terminateOrderSettleOutsourceData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '委外单号',
+        name: 'outsource_code',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            placeholder: '请输入委外单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择开题时间',
+            }
+        ],
+        props: {
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '截止时间',
+        name: 'proposal_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请选择截止时间'
+        }
+    },
+    {
+        label: '项目周期',
+        name: 'task_cycle',
+        component: 'input',
+        rules: cycleChange('项目周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入项目周期'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        isSubmit: true,
+        // rules: [
+        //     {
+        //         required: true,
+        //         message: '请选择任务单类型',
+        //     }
+        // ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            disabled: true,
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        label: '仅收费类型',
+        name: 'charge_type',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择收费类型'
+            }
+        ],
+        props: {
+            showSearch: true,
+            placeholder: '请选择仅收费类型',
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额', false)
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额', false)
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        isSubmit: true,
+        span: 23,
+        props: {
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 终止开题单结算-高通量
+export const terminateHighThroughputData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'search',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        rules: [
+            {
+                required: true,
+                message: '请选择开题时间',
+            }
+        ],
+        props: {
+            disabled: true,
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '测序截止时间',
+        name: 'proposal_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择测序截止时间'
+        }
+    },
+    {
+        label: '测序周期',
+        name: 'task_cycle',
+        component: 'input',
+        rules: cycleChange('测序周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入测序周期'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单类型',
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            disabled: true,
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            disabled: true,
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '节点流向',
+        name: 'node_flow',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择节点流向'
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择节点流向',
+            options: nodeFlow,
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额', false)
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额', false)
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        span: 23,
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 终止开题单结算-仅分析
+export const terminateOnlyAnalyzeData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'search',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单类型',
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            disabled: true,
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            disabled: true,
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '节点流向',
+        name: 'node_flow',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择节点流向'
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择节点流向',
+            options: nodeFlow,
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额', false)
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额', false)
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        span: 23,
+        props: {
+            disabled: true,
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+// 终止开题单结算-委外测序/全委外、委外仅分析
+export const terminateOutsourceProposalData: ObjType[] = [
+    {
+        label: '开题单号',
+        name: 'task_code',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择开题单号'
+        }
+    },
+    {
+        label: '委外单号',
+        name: 'outsource_code',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入委外单号'
+        }
+    },
+    {
+        label: '开题时间',
+        name: 'proposal_time',
+        component: 'time',
+        rules: [
+            {
+                required: true,
+                message: '请选择开题时间',
+            }
+        ],
+        props: {
+            disabled: true,
+            showNow: true,
+            showTime: true,
+            allowClear: false,
+            format: 'YYYY-MM-DD HH:mm:ss',
+            placeholder: '请选择开题时间'
+        }
+    },
+    {
+        label: '截止时间',
+        name: 'proposal_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请选择截止时间'
+        }
+    },
+    {
+        label: '项目周期',
+        name: 'task_cycle',
+        component: 'input',
+        rules: cycleChange('项目周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入项目周期'
+        }
+    },
+    {
+        label: '任务单类型',
+        name: 'task_type',
+        component: 'select',
+        isSubmit: true,
+        // rules: [
+        //     {
+        //         required: true,
+        //         message: '请选择任务单类型',
+        //     }
+        // ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择任务单类型',
+        }
+    },
+    {
+        label: '任务单级别',
+        name: 'task_level',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择任务单级别',
+            }
+        ],
+        props: {
+            disabled: true,
+            placeholder: '请选择任务单级别',
+        }
+    },
+    {
+        // TODO：目前没有人员架构接口
+        label: ' 技术支持',
+        name: 'support_man',
+        component: 'input',
+        // component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请输入技术支持'
+                // message: '请选择技术支持'
+            }
+        ],
+        props: {
+            disabled: true,
+            // showSearch: true,
+            placeholder: '请输入技术支持',
+            // placeholder: '请选择技术支持',
+        }
+    },
+    {
+        label: '开题金额',
+        name: 'proposal_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入开题金额', false)
+    },
+    {
+        label: '增值金额',
+        name: 'increment_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+            }
+        ],
+        props: getNumberProps('请输入增值金额', false)
+    },
+    {
+        label: '信用金额 ',
+        name: 'credit_amount',
+        component: 'number',
+        props: getNumberProps('请输入信用金额')
+    },
+    {
+        label: '开题总金额',
+        name: 'total_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入开题总金额')
+    },
+    {
+        label: '实际开题金额',
+        name: 'actual_opening_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题金额')
+    },
+    {
+        label: '实际开题总金额',
+        name: 'actual_opening_total_amount',
+        component: 'number',
+        props: getNumberProps('请输入实际开题总金额')
+    },
+    {
+        label: '入库单号',
+        name: 'storage_codes',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入入库单号'
+        }
+    },
+    {
+        label: '开题备注',
+        name: 'remark',
+        component: 'textarea',
+        span: 23,
+        props: {
+            disabled: true,
+            placeholder: '请输入开题备注'
+        }
+    },
+];
+
+export const getProposalData = ({ type, proposal_type, isRedo, analyzeTodoType, isOrderOutsource }: ObjType) => {
     if (type === 'projectProposal') {
         // 项目开题
         const dataMap: ObjType = {
@@ -1530,11 +3128,53 @@ export const getProposalData = ({ type, proposal_type, isRedo }: ObjType) => {
             };
             return dataMap[proposal_type] || [];
         }
-
     } else if (type === 'outsourceProjectProposal') {
         return outsourceProjectProposalData
     } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
         return outsourceDataReturn;
+    } else if (type === 'analyzeTodoList') {
+        if (analyzeTodoType === 1) {
+            const dataMap: ObjType = {
+                1: analysisCopyhighThroughputData,
+                2: analysisCopyhighThroughputData,
+                5: analysisCopyhighThroughputData,
+                6: analysisCopyhighThroughputData,
+                4: analysisCopyOnlyAnalyzeData,
+            };
+            return dataMap[proposal_type] || [];
+        } else if (analyzeTodoType === 2) {
+            return anlysisOutsourceProposalData;
+        } else {
+            const dataMap: ObjType = {
+                1: analysisSelfhighThroughputData,
+                2: analysisSelfhighThroughputData,
+                5: analysisSelfhighThroughputData,
+                6: analysisSelfhighThroughputData,
+                4: analysisSelfOnlyAnalyzeData,
+            };
+            return dataMap[proposal_type] || [];
+        }
+
+    } else if (type === 'terminateOrderSettle') {
+        if (isOrderOutsource) {
+            return terminateOrderSettleOutsourceData
+        }
+        return terminateOrderSettleSelfData
+    } else if (type === 'terminateProposalSettle') {
+        const outsourceProposalTypes = [11, 12, 13];
+        if (outsourceProposalTypes.includes(proposal_type)) {
+            return terminateOutsourceProposalData
+        } else {
+            const dataMap: ObjType = {
+                1: terminateHighThroughputData,
+                2: terminateHighThroughputData,
+                5: terminateHighThroughputData,
+                6: terminateHighThroughputData,
+                4: terminateOnlyAnalyzeData,
+            };
+            return dataMap[proposal_type] || []
+        }
+
     }
     return [];
 }
@@ -1542,6 +3182,7 @@ export const getProposalData = ({ type, proposal_type, isRedo }: ObjType) => {
 // 排除自动赋值字段
 export const excludeProposalFields = ['proposal_time', 'task_cycle'];
 
+// 获取重生产类型
 export const getReProductType = (proposal_type: number) => {
     if (proposal_type === 2) {
         return [

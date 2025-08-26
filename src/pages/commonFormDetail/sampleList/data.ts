@@ -738,6 +738,8 @@ export const getColumns = ({ type, proposal_type, isRedo }: ObjType) => {
             13: projectProposalOnlyAnalyzeColumn
         };
         return columnsMap[proposal_type] || []
+    } else if (type === 'terminateOrderSettle') {
+        return onlyAnalyzeColumns;
     }
     return [];
 }

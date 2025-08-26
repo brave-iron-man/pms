@@ -156,6 +156,7 @@ const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发�
         if (status.value === 200) {
             removeTabKeys('outsourceProjectProposalDetail');
             list?.();
+            setIsSubmit(false);
         } else {
             message.error(msg);
         }

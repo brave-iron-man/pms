@@ -110,10 +110,10 @@ const Index = ({
                 });
             }
             form.setFieldsValue({
-                send_to: send_to.replace('${customer_email}', customer_emails),
+                send_to: send_to.replace('${customer_emails}', customer_emails),
                 send_cc: send_cc
-                    .replace('${sale_email}', sale_emails)
-                    .replace('${public_email}', proposalData.public_email),
+                    .replace('${sale_emails}', sale_emails)
+                    .replace('${public_emails}', proposalData.public_email),
                 email_subject: email_subject
                     .replace('${contract_name}', customer_name)
                     .replace('${contract_num}', proposalData.contract_num)
@@ -174,6 +174,7 @@ const Index = ({
                 setOpen(false);
             }
             list?.();
+            setIsSubmit(false);
         } else {
             message.error(msg);
         }

@@ -10,12 +10,14 @@ import AnalysisInfo from './analysisInfo';
 import SampleList from './sampleList';
 import OutsourceInfo from './outsourceInfo';
 import request, { apiMap } from '@/server';
+import { getNumThousandth } from '@/utils/tools';
 import {
     headerStyle,
     contractData,
     subProjectData,
     collapseStyle,
     getSubprojectTable,
+    getOutsourceInfo,
     getAnalysisInfo,
     getSampleList,
 } from './data';
@@ -49,9 +51,9 @@ interface Props {
     ordertaskIds?: string[]; // 订单任务id（入库单）
     storageCodes?: string[]; // 入库单编号
     isRedo?: boolean; // 开题待办-重结算和重生产
-    isCopy?: boolean;
-    proposalId?: string;
-    proposalType?: number;
+    analyzeTodoType?: number; // 0-自产、1-自产复制、2-委外
+    proposalId?: string; // 开题单id
+    proposalType?: number; // 开题单类型
     list?: () => void;
 }
 
@@ -62,27 +64,26 @@ const Index = ({
     storageCodes = [],
     disabled = false,
     isRedo = true,
-    isCopy = false,
+    analyzeTodoType = 0,
     proposalId,
     proposalType,
-    // project_code = 'TP202005013-01',
-    // ordertaskIds = ['e7612ee4-7429-11f0-86c0-000c29c80609'],
     list,
 }: Props) => {
     const [form] = Form.useForm();
     const [id, setId] = useState<string>(''); // 开题单id
     const [mixInfo, setMixInfo] = useState<ObjType[]>([]); // 混样关系表
-    const [sampleData, setSampleData] = useState<ObjType>({ data: [], total: 0 });
+    const [sampleData, setSampleData] = useState<ObjType>({ data: [], total: 0 }); // 样本数据
     const [proposalProjectInfo, setProposalProjectInfo] = useState<ObjType[]>([]); // 子项目列表
-    const [proposal_type, setProposalType] = useState<number>(2);
-    const [pooled_analysis_ids, setPooledAnalysisIds] = useState<string>('');
-    const [isNeedGroup, setIsNeedGroup] = useState<boolean>(false);
-    const [isCloud, setIsCloud] = useState<boolean>(false);
-    const [proposalAnalysisId, setProposalAnalysisId] = useState<string>('');
+    const [proposal_type, setProposalType] = useState<number>(2); // 开题单类型
+    const [pooled_analysis_ids, setPooledAnalysisIds] = useState<string>(''); // 合并分析项目开题单id
+    const [isNeedGroup, setIsNeedGroup] = useState<boolean>(false); // 是否需要分组审核
+    const [isCloud, setIsCloud] = useState<boolean>(false); // 是否上云
+    const [proposalAnalysisId, setProposalAnalysisId] = useState<string>(''); // 开题分析id
+    const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-委外
 
     useEffect(() => {
         if (
-            (type === 'projectProposal' || type === 'outsourceProjectProposal') &&
+            (type === 'projectProposal' || type === 'outsourceProjectProposal' || type === 'terminateOrderSettle') &&
             (ordertaskIds.length || proposalType)
         ) {
             genProposalInfo();
@@ -116,118 +117,69 @@ const Index = ({
             id: value,
         });
         if (status.value === 200) {
-            const timeCycle = () => {
-                if (data.proposalTask.proposal_type === 7) {
-                    const proposal_time = dayjs(data.proposalTask.proposal_time);
-                    form.setFieldValue('proposal_time', proposal_time);
-                } else {
-                    const proposal_time = dayjs(data.proposalTask.proposal_time);
-                    const proposal_finish_time = dayjs(data.proposalTask.proposal_finish_time);
-                    const analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
-                    const task_cycle = proposal_finish_time.diff(proposal_time, 'day');
-                    const analysis_cycle = analysis_finish_time.diff(proposal_finish_time, 'day');
-                    form.setFieldValue('proposal_time', proposal_time);
-                    form.setFieldValue('task_cycle', task_cycle);
-                    form.setFieldValue('analysis_cycle', analysis_cycle);
-                    form.setFieldValue('audit_cycle', analysis_cycle);
-                    form.setFieldValue('project_cycle', task_cycle + analysis_cycle);
-                }
-            };
+            const {
+                total_amount,
+                total_collected_amount,
+                sample_num,
+                price,
+                project_price,
+                proposaled_amount,
+                open_proposal_amount,
+                ...rest
+            } = data.contractInfo;
 
-            if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
-                timeCycle();
+            // 分析待办和终止订单/开题不好给默认值-类型太多(分析待办-自产、自产复制、委外；终止-自产和委外)
+            if (type === 'projectProposal') {
+                data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value ?? 2;
+            } else if (type === 'proposalAgency') {
+                data.proposalTask.proposal_type = data.proposalTask.proposal_type?.value ?? 2;
+            } else if (type === 'outsourceProjectProposal') {
+                data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value ?? 12;
             }
 
-            if (disabled) {
-                data.proposalTask.proposal_type = data.proposalTask.proposal_type.value;
-                if (type === 'projectProposal') {
-                    if (data.proposalTask.proposal_type === 4) {
-                        // 开题时间与分析开始时间相同
-                        const proposal_time = dayjs(data.proposalTask.proposal_time);
-                        const analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
-                        const analysis_cycle = analysis_finish_time.diff(proposal_time, 'day');
-                        form.setFieldValue('audit_cycle', analysis_cycle);
-                        form.setFieldValue('project_cycle', analysis_cycle);
-                        form.setFieldValue('analysis_start_time', dayjs(proposal_time));
-                    } else {
-                        timeCycle();
-                    }
-                } else if (type === 'proposalAgency') {
-                    if (isRedo) {
-                        timeCycle();
-                    } else {
-                        if (data.proposalTask.proposal_type === 4) {
-                            // 开题时间与分析开始时间相同
-                            const proposal_time = dayjs(data.proposalTask.proposal_time);
-                            const analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
-                            const analysis_cycle = analysis_finish_time.diff(proposal_time, 'day');
-                            form.setFieldValue('audit_cycle', analysis_cycle);
-                            form.setFieldValue('project_cycle', analysis_cycle);
-                            form.setFieldValue('analysis_start_time', dayjs(proposal_time));
-                        } else {
-                            timeCycle();
-                        }
-                    }
-                } else if (type === 'outsourceProjectProposal') {
-                    timeCycle();
-                }
+            // 终止订单-委外
+            if (type === 'terminateOrderSettle' && data.proposalTask?.outsource_code) {
+                setIsOrderOutsource(true);
+            }
+
+            const now = dayjs();
+            const proposal_time = data.proposalTask.proposal_time ? dayjs(data.proposalTask.proposal_time) : now;
+            const analysis_start_time = data.proposalAnalysis.analysis_start_time
+                ? dayjs(data.proposalAnalysis.analysis_start_time)
+                : now;
+            form.setFieldValue('proposal_time', proposal_time);
+            form.setFieldValue('analysis_start_time', analysis_start_time);
+
+            if (data.proposalTask.proposal_type === 7 || data.proposalTask.proposal_type === 8) {
+                form.setFieldValue('project_cycle', '0');
+                form.setFieldValue('proposal_finish_time', proposal_time.format('YYYY-MM-DD HH:mm:ss'));
             } else {
-                const now = dayjs();
-                if (type === 'projectProposal') {
-                    // 项目开题
-                    data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value ?? 2;
-                    if (data.proposalTask.proposal_type === 7) {
-                        form.setFieldValue('project_cycle', '0');
-                        form.setFieldValue('proposal_finish_time', now.format('YYYY-MM-DD HH:mm:ss'));
+                const proposal_finish_time = dayjs(data.proposalTask.proposal_finish_time);
+                const analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
+                const task_cycle = proposal_finish_time.diff(proposal_time, 'day');
+                const analysis_cycle = analysis_finish_time.diff(proposal_finish_time, 'day');
+                if (data.proposalAnalysis.proposal_finish_time) {
+                    form.setFieldValue('task_cycle', task_cycle);
+                    if (data.proposalAnalysis.analysis_finish_time) {
+                        form.setFieldValue('analysis_cycle', analysis_cycle);
+                        form.setFieldValue('audit_cycle', analysis_cycle);
+                        form.setFieldValue('project_cycle', task_cycle + analysis_cycle);
                     }
-                    if (data.proposalTask.proposal_type === 4) {
-                        form.setFieldValue('analysis_start_time', now);
-                        form.setFieldValue('proposal_time', now.format('YYYY-MM-DD HH:mm:ss'));
-                    } else {
-                        form.setFieldValue('proposal_time', now);
-                    }
-                } else if (type === 'proposalAgency') {
-                    // 开题待办
-                    if (isRedo) {
-                        data.proposalTask.proposal_type = data.proposalTask.proposal_type?.value ?? 2;
-                        if (data.proposalTask.proposal_type === 7) {
-                            form.setFieldValue('proposal_time', now);
-                            form.setFieldValue('project_cycle', '0');
-                            form.setFieldValue('proposal_finish_time', now.format('YYYY-MM-DD HH:mm:ss'));
-                        } else {
-                            form.setFieldValue('proposal_time', now);
-                        }
-                    } else {
-                        data.proposalTask.proposal_type = data.proposalTask.proposal_type ?? 2;
-                        if (data.proposalTask.proposal_type === 4) {
-                            form.setFieldValue('analysis_start_time', now);
-                            form.setFieldValue('proposal_time', now.format('YYYY-MM-DD HH:mm:ss'));
-                        } else {
-                            form.setFieldValue('proposal_time', now);
-                        }
-                    }
-                } else if (type === 'outsourceProjectProposal') {
-                    // 委外项目开题
-                    data.proposalTask.proposal_type = proposalType || 12;
-                    form.setFieldValue('proposal_time', now);
-                } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
-                    data.proposalTask.proposal_type = data.proposalTask.proposal_type.value;
-                    form.setFieldValue('proposal_time', dayjs(data.proposalTask.proposal_time));
                 }
             }
 
             const obj: ObjType = {};
-            setMixInfo(data.mixInfo);
-            setProposalAnalysisId(data.proposalAnalysis?.id);
-            setProposalProjectInfo(data.proposalProjectInfo);
-            setProposalType(data.proposalTask.proposal_type);
-            setPooledAnalysisIds(data.proposalAnalysis?.pooled_analysis_ids || '');
             const propsData = getProposalData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             const analysisData = getAnalysisData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             propsData.forEach((item: ObjType) => {
                 if (!excludeProposalFields.includes(item.name)) {
-                    const value = data.proposalTask[item.name];
-                    obj[item.name] = item.name === 'node_flow' ? value?.label : value;
+                    let value = data.proposalTask[item.name];
+                    if (item.name === 'node_flow') {
+                        value = value?.label;
+                    } else if (item.name.includes('amount')) {
+                        value = value ?? 0;
+                    }
+                    obj[item.name] = value;
                 }
             });
             analysisData.forEach((item: ObjType) => {
@@ -235,10 +187,24 @@ const Index = ({
                     obj[item.name] = data.proposalAnalysis[item.name];
                 }
             });
-            console.log(obj);
+            setMixInfo(data.mixInfo);
+            setProposalAnalysisId(data.proposalAnalysis?.id);
+            setProposalProjectInfo(data.proposalProjectInfo);
+            setProposalType(data.proposalTask.proposal_type);
+            setPooledAnalysisIds(data.proposalAnalysis?.pooled_analysis_ids || '');
+            setIsNeedGroup(data.proposalAnalysis?.need_group === 1);
+            setIsCloud(data.proposalAnalysis?.is_cloud === 1);
+
             form.setFieldsValue({
                 ...obj,
-                ...data.contractInfo,
+                ...rest,
+                total_amount: getNumThousandth(total_amount || 0),
+                total_collected_amount: getNumThousandth(total_collected_amount || 0),
+                sample_num: getNumThousandth(sample_num || 0),
+                price: getNumThousandth(price || 0),
+                project_price: getNumThousandth(project_price || 0),
+                proposaled_amount: getNumThousandth(proposaled_amount || 0),
+                open_proposal_amount: getNumThousandth(open_proposal_amount || 0),
                 fileInfo: data.fileInfo,
                 need_group: data.proposalAnalysis?.need_group,
                 group_info: data.proposalAnalysis?.group_info,
@@ -251,7 +217,7 @@ const Index = ({
                 outsource_auth: data.proposalAnalysis?.outsource_auth,
                 outsource_allocation_path: data.proposalAnalysis?.outsource_allocation_path,
                 analysis_remark: data.proposalAnalysis?.remark,
-                outsource_amount: data.proposalTask?.outsource_amount,
+                outsource_amount: getNumThousandth(data.proposalTask?.outsource_amount),
                 outsource_contract_code: data.proposalTask?.outsource_contract_code,
                 outsource_unit: data.outsourceInfo?.outsource_unit,
                 outsource_contact: data.outsourceInfo?.outsource_contact,
@@ -325,7 +291,7 @@ const Index = ({
                                         type,
                                         proposal_type,
                                         isRedo,
-                                        isCopy,
+                                        analyzeTodoType,
                                     }) && (
                                         <SubprojectTable
                                             form={form}
@@ -340,7 +306,7 @@ const Index = ({
                                 </Fragment>
                             ),
                         },
-                        ...(type === 'outsourceProjectProposal' || type === 'outsourceDataReturn'
+                        ...(getOutsourceInfo({ type, proposal_type, analyzeTodoType, isOrderOutsource })
                             ? [
                                   {
                                       key: '3',
@@ -360,7 +326,9 @@ const Index = ({
                                     type={type}
                                     isRedo={isRedo}
                                     disabled={disabled}
+                                    isOrderOutsource={isOrderOutsource}
                                     proposal_type={proposal_type}
+                                    analyzeTodoType={analyzeTodoType}
                                 />
                             ),
                         },
@@ -380,6 +348,8 @@ const Index = ({
                                               proposal_type={proposal_type}
                                               isNeedGroup={isNeedGroup}
                                               isCloud={isCloud}
+                                              isOrderOutsource={isOrderOutsource}
+                                              analyzeTodoType={analyzeTodoType}
                                               setIsNeedGroup={setIsNeedGroup}
                                               setIsCloud={setIsCloud}
                                               pooled_analysis_ids={pooled_analysis_ids}
@@ -389,7 +359,7 @@ const Index = ({
                                   },
                               ]
                             : []),
-                        ...(getSampleList({ type, proposal_type, isRedo, isCopy })
+                        ...(getSampleList({ type, proposal_type, isRedo })
                             ? [
                                   {
                                       key: '6',

@@ -1,5 +1,6 @@
 import axios from "axios";
-import { cycleRe, decimalNumRe } from '@/utils/regular';
+import { cycleRe, negativeDecimalNumRe } from '@/utils/regular';
+import { getNumThousandth } from "@/utils/tools";
 
 
 const cycleChange = (title: string) => {
@@ -25,7 +26,7 @@ const amountChange = (title: string) => {
             validator: (rule: any, value: number) => {
                 if (!value && value !== 0) {
                     return Promise.reject(`请输入${title}`);
-                } else if (!decimalNumRe.test(value.toString())) {
+                } else if (!negativeDecimalNumRe.test(value.toString())) {
                     return Promise.reject(`请输入正确的${title}`);
                 }
                 return Promise.resolve();
@@ -33,6 +34,17 @@ const amountChange = (title: string) => {
         }
     ]
 };
+
+const getNumberProps = (placeholder: string, disabled = true) => {
+    return {
+        min: 0,
+        step: 0.01,
+        formatter: getNumThousandth,
+        disabled,
+        style: { width: '100%' },
+        placeholder,
+    }
+}
 
 // 项目开题-高通量、蛋白代谢、基因工程、仅测序；委外项目开题-委外测试/全委外、委外仅分析
 export const highThroughputData: ObjType[] = [
@@ -118,12 +130,7 @@ export const highThroughputData: ObjType[] = [
         component: 'number',
         isSubmit: true,
         rules: amountChange('分析金额'),
-        props: {
-            min: 0,
-            step: 0.01,
-            style: { width: '100%' },
-            placeholder: '请输入分析金额'
-        },
+        props: getNumberProps('请输入分析金额', false)
     },
 ];
 
@@ -137,15 +144,15 @@ export const groupData = [
             placeholder: '请选择分组信息是否审核',
         },
     },
-    {
-        label: '分组信息',
-        name: 'group_info',
-        component: 'input',
-        props: {
-            disabled: true,
-            placeholder: '请输入分组信息'
-        },
-    },
+    // {
+    //     label: '分组信息',
+    //     name: 'group_info',
+    //     component: 'groupTablePath',
+    //     props: {
+    //         disabled: true,
+    //         placeholder: '请输入分组信息'
+    //     },
+    // },
 ];
 
 export const cloudData = [
@@ -381,13 +388,7 @@ export const proposalTodoData: ObjType[] = [
         component: 'number',
         isSubmit: true,
         rules: amountChange('分析金额'),
-        props: {
-            min: 0,
-            step: 0.01,
-            disabled: true,
-            style: { width: '100%' },
-            placeholder: '请输入分析金额'
-        },
+        props: getNumberProps('请输入分析金额')
     },
 ];
 
@@ -473,17 +474,202 @@ export const outsourceDataReturn: ObjType[] = [
         component: 'number',
         isSubmit: true,
         rules: amountChange('分析金额'),
-        props: {
-            min: 0,
-            step: 0.01,
-            disabled: true,
-            style: { width: '100%' },
-            placeholder: '请输入分析金额'
-        },
+        props: getNumberProps('请输入分析金额')
     },
 ];
 
+// 分析待办-自产和自产复制-高通量、蛋白代谢、基因工程、仅测序、仅分析；委外-委外测试/全委外、委外仅分析
+export const analysisTodoData: ObjType[] = [
+    {
+        label: '分析开始时间',
+        name: 'analysis_start_time',
+        component: 'time',
+        isSubmit: true,
+        props: {
+            placeholder: '请输入分析开始时间'
+        },
+    },
+    {
+        label: '分析截止时间',
+        name: 'analysis_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入分析截止时间'
+        },
+    },
+    {
+        label: '分析周期',
+        name: 'analysis_cycle',
+        component: 'input',
+        rules: cycleChange('分析周期'),
+        props: {
+            addonAfter: '天',
+            placeholder: '请输入分析周期'
+        },
+    },
+    {
+        label: '审核截止时间',
+        name: 'analysis_check_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入审核截止时间'
+        },
+    },
+    {
+        label: '审核周期',
+        name: 'audit_cycle',
+        component: 'input',
+        // rules: cycleChange('审核周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入审核周期'
+        },
+    },
+    {
+        label: '项目到期时间',
+        name: 'project_finish_time',
+        component: 'input',
+        isSubmit: true,
+        props: {
+            disabled: true,
+            placeholder: '请输入项目到期时间'
+        },
+    },
+    {
+        label: '项目整体周期',
+        name: 'project_cycle',
+        component: 'input',
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入项目整体周期'
+        },
+    },
+    {
+        label: '产品线',
+        name: 'productline_name',
+        component: 'input',
+        isSbumit: true,
+        props: {
+            placeholder: '请输入产品线'
+        },
+    },
+    {
+        label: '分析类型',
+        name: 'analysis_type',
+        component: 'select',
+        isSubmit: true,
+        rules: [
+            {
+                required: true,
+                message: '请选择分析类型',
+            }
+        ],
+        props: {
+            showSearch: true,
+            placeholder: '请选择分析类型'
+        },
+    },
+    {
+        label: '分析金额',
+        name: 'analysis_amount',
+        component: 'number',
+        isSubmit: true,
+        rules: amountChange('分析金额'),
+        props: getNumberProps('请输入分析金额', false)
+    },
+];
 
+// 终止开题单-高通量、蛋白代谢、基因工程、仅测序、委外测试/全委外、委外仅分析
+export const terminateHighThroughputData: ObjType[] = [
+    {
+        label: '分析截止时间',
+        name: 'analysis_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入分析截止时间'
+        },
+    },
+    {
+        label: '分析周期',
+        name: 'analysis_cycle',
+        component: 'input',
+        rules: cycleChange('分析周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入分析周期'
+        },
+    },
+    {
+        label: '审核截止时间',
+        name: 'analysis_check_finish_time',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入审核截止时间'
+        },
+    },
+    {
+        label: '审核周期',
+        name: 'audit_cycle',
+        component: 'input',
+        // rules: cycleChange('审核周期'),
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入审核周期'
+        },
+    },
+    {
+        label: '项目整体周期',
+        name: 'project_cycle',
+        component: 'input',
+        props: {
+            disabled: true,
+            addonAfter: '天',
+            placeholder: '请输入项目整体周期'
+        },
+    },
+    {
+        label: '产品线',
+        name: 'productline_name',
+        component: 'input',
+        props: {
+            disabled: true,
+            placeholder: '请输入产品线'
+        },
+    },
+    {
+        label: '分析类型',
+        name: 'analysis_type',
+        component: 'select',
+        rules: [
+            {
+                required: true,
+                message: '请选择分析类型',
+            }
+        ],
+        props: {
+            disabled: true,
+            showSearch: true,
+            placeholder: '请选择分析类型'
+        },
+    },
+    {
+        label: '分析金额',
+        name: 'analysis_amount',
+        component: 'number',
+        rules: amountChange('分析金额'),
+        props: getNumberProps('请输入分析金额')
+    },
+];
 export const getAnalysisData = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         const dataMap: ObjType = {
@@ -511,6 +697,10 @@ export const getAnalysisData = ({ type, proposal_type, isRedo }: ObjType) => {
         return highThroughputData
     } else if (type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
         return outsourceDataReturn
+    } else if (type === 'analyzeTodoList') {
+        return analysisTodoData;
+    } else if (type === 'terminateProposalSettle') {
+        return terminateHighThroughputData;
     }
     return []
 };
@@ -528,7 +718,20 @@ export const getGroupCloudFile = ({ type, proposal_type, isRedo }: ObjType) => {
         return true
     } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
         return true;
+    } else if (type === 'analyzeTodoList') {
+        if (proposal_type !== 5) return true
+    } else if (type === 'terminateProposalSettle') {
+        if (proposal_type !== 5) return true
     }
 };
 
-export const excludeAnalysisFields = ['analysis_cycle', 'audit_cycle', 'project_cycle', 'analysis_start_time', 'analysis_remark'];
+
+export const getOutsourceAllocationPath = ({ type, analyzeTodoType }: ObjType) => {
+    if (type === 'outsourceDataReview') {
+        return true;
+    } else if (type == 'analyzeTodoList') {
+        if (analyzeTodoType === 2) return true;
+    }
+};
+
+export const excludeAnalysisFields = ['analysis_cycle', 'audit_cycle', 'project_cycle'];
