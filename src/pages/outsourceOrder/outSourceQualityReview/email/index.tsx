@@ -38,12 +38,12 @@ const Index = ({
         if (open) {
             setIsSubmit(false);
             listmodel();
-            // getProposalEmailInfo();
+            getEmailInfo();
         }
     }, [open]);
     // 获取开题单邮件信息
-    const getProposalEmailInfo = async () => {
-        const { data, status, msg } = await request.post(apiMap.getProposalEmailInfo, {
+    const getEmailInfo = async () => {
+        const { data, status, msg } = await request.post(apiMap.getEmailInfo, {
             id: selectedRowKeys[0],
         });
         if (status.value === 200) {
@@ -81,8 +81,8 @@ const Index = ({
         if (status.value === 200) {
             const { send_to, send_cc, email_subject, content, ...rest } = data;
             form.setFieldsValue({
-                send_to: send_to.replace('${customer_emails}', storageData.customer_emails),
-                send_cc: send_cc.replace('${sale_emails}', storageData.sale_emails),
+                send_to: send_to.replace('${customer_emails}', storageData.customer_email),
+                send_cc: send_cc.replace('${sale_emails}', storageData.sale_email),
                 email_subject: email_subject
                     .replace('${contract_name}', storageData.customer_name)
                     .replace('${contract_num}', storageData.contract_num)
@@ -91,7 +91,7 @@ const Index = ({
                 content: content
                     .replace('${customer_name}', storageData.customer_name)
                     .replace('${storage_code}', storageData.storage_code)
-                    .replace('${sample_num}', storageData.total_num)
+                    .replace('${sample_num}', storageData.sample_num)
                     .replace('${sample_names}', storageData.detailList.map((item: ObjType) => item.name_cn).join(';')),
             });
             setEmailRestValue(rest);
@@ -104,7 +104,7 @@ const Index = ({
     const qualityExamine = async (datas: Record<string, string>) => {
         const { status, msg } = await request.post(apiMap.qualityExamine, datas);
         if (status.value === 200) {
-            sendProposal();
+            getEmailInfoSend();
             setIsSubmit(true);
         } else {
             message.success(msg);
@@ -112,7 +112,7 @@ const Index = ({
     };
 
     // 发送邮件接口
-    const sendProposal = async () => {
+    const getEmailInfoSend = async () => {
         const { fileInfo, email_value, ...rest } = await form.validateFields();
         const formData: ObjType = new FormData();
         formData.append('id', selectedRowKeys[0]);
@@ -129,7 +129,7 @@ const Index = ({
             });
         }
         // 发送接口
-        const { status, msg } = await request.post(apiMap.sendProposal, formData, {
+        const { status, msg } = await request.post(apiMap.getEmailInfoSend, formData, {
             headers: { 'Content-Type': 'multipart/form-data' },
         });
         if (status.value === 200) {
@@ -145,12 +145,12 @@ const Index = ({
         form.validateFields().then(async () => {
             if (isNeedSubmitButton) {
                 if (isSubmit) {
-                    sendProposal();
+                    getEmailInfoSend();
                 } else {
                     setReviewOpen(true);
                 }
             } else {
-                sendProposal();
+                getEmailInfoSend();
             }
         });
     };

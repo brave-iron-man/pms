@@ -158,6 +158,8 @@ export const apiMap: ApisMap = {
   qualitySettle: "/pms/outsource/quality/complete", // 终止并结算委外订单
   qualityExamine: "/pms/outsource/quality/audit", // 审核-委外订单质检
   qualityExport: "/pms/outsource/quality/export/", //{tag} 导出-委外订单质检
+  getEmailInfo: "/pms/outsource/quality/getEmailInfo", // 获取邮件信息
+  getEmailInfoSend: "/pms/outsource/quality/send", // 发送邮件
   // 委外项目开题
   outsourceProjectProposalList: "/pms/outsource/proposal/list/", // {tag} 获取委外项目开题列表
   copyOutsourceOrder: "/pms/outsource/proposal/copy", // 复制-委外项目开题
