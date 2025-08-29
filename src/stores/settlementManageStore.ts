@@ -9,12 +9,21 @@ interface SettlementManageProps {
     list?: () => void;
 }
 
+interface SettlementTodoProps {
+    ids: string[];
+    disabled: boolean;
+}
+
 
 class SettlementManage {
     terminateOrderSettle: SettlementManageProps = {
         disabled: false,
     };
     terminateProposalSettle: SettlementManageProps = {
+        disabled: false,
+    };
+    settlementTodo: SettlementTodoProps = {
+        ids: [],
         disabled: false,
     };
 
@@ -26,6 +35,7 @@ class SettlementManage {
             properties: [
                 "terminateOrderSettle",
                 "terminateProposalSettle",
+                "settlementTodo",
             ],
             storage: window.sessionStorage,
             stringify: true,
@@ -37,6 +47,10 @@ class SettlementManage {
     };
     setTerminateProposalSettle = (data: SettlementManageProps) => {
         this.terminateProposalSettle = data;
+    };
+
+    setSettlementTodo = (data: SettlementTodoProps) => {
+        this.settlementTodo = data;
     };
 
 }

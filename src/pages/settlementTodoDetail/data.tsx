@@ -9,7 +9,7 @@ export const operationSettlementColumns: ObjType[] = [
     },
     {
         title: '合同编号',
-        dataIndex: 'contract_code',
+        dataIndex: 'contract_num',
         align: 'center',
     },
     {
@@ -29,22 +29,22 @@ export const operationSettlementColumns: ObjType[] = [
     },
     {
         title: '订单编号',
-        dataIndex: 'sotrder_code',
+        dataIndex: 'sample_baths',
         align: 'center',
     },
     {
         title: '产品名称',
-        dataIndex: 'contract_code',
+        dataIndex: 'product_name',
         align: 'center',
     },
     {
         title: '开题样本数量',
-        dataIndex: 'contract_code',
+        dataIndex: 'sample_num',
         align: 'right',
     },
     {
         title: '开题总金额',
-        dataIndex: 'contract_code',
+        dataIndex: 'total_proposal_amount',
         align: 'right',
     },
 ];
@@ -58,7 +58,7 @@ export const settlementBaseColumns: ObjType[] = [
     },
     {
         title: '结算单样本数量',
-        dataIndex: 'settlement_sample_num',
+        dataIndex: 'settle_num',
         align: 'center',
     },
     {
@@ -68,7 +68,7 @@ export const settlementBaseColumns: ObjType[] = [
     },
     {
         title: '结算金额',
-        dataIndex: 'settlement_amount',
+        dataIndex: 'settle_amount',
         align: 'right',
     },
 ];
@@ -84,7 +84,7 @@ export const customerSettlementColumns: ObjType[] = [
     },
     {
         title: '合同编号',
-        dataIndex: 'contract_code',
+        dataIndex: 'contract_num',
         align: 'center',
     },
     {
@@ -92,12 +92,14 @@ export const customerSettlementColumns: ObjType[] = [
         dataIndex: 'customer_unit',
         align: 'center',
         editable: true,
+        componentType: 'input',
     },
     {
         title: '客户姓名',
         dataIndex: 'customer_name',
         align: 'center',
         editable: true,
+        componentType: 'input',
     },
     {
         title: '开题单号',
@@ -106,7 +108,7 @@ export const customerSettlementColumns: ObjType[] = [
     },
     {
         title: '订单编号',
-        dataIndex: 'sotrder_code',
+        dataIndex: 'sample_baths',
         align: 'center',
     },
     {
@@ -114,18 +116,21 @@ export const customerSettlementColumns: ObjType[] = [
         dataIndex: 'product_name',
         align: 'center',
         editable: true,
+        componentType: 'input',
     },
     {
         title: '开题样本数量',
-        dataIndex: 'task_sample_num',
+        dataIndex: 'sample_num',
         align: 'center',
         editable: true,
+        componentType: 'number',
     },
     {
         title: '开题总金额',
-        dataIndex: 'task_sample_num',
+        dataIndex: 'total_proposal_amount',
         align: 'right',
         editable: true,
+        componentType: 'numberDecimal',
     },
 ];
 
@@ -140,12 +145,12 @@ export const emailColumns: ObjType[] = [
     },
     {
         title: '类型',
-        dataIndex: 'email_type',
+        dataIndex: 'type',
         align: 'center',
     },
     {
         title: '单号',
-        dataIndex: 'email_type',
+        dataIndex: 'task_code',
         align: 'center',
     },
     {
@@ -160,7 +165,14 @@ export const emailedColumns: ObjType[] = [
     ...emailColumns,
     {
         title: '发送次数',
-        dataIndex: 'send_num',
+        dataIndex: 'send_count',
         align: 'center',
     },
 ];
+
+export const editFields = ['customer_unit', 'customer_name', 'product_name', 'sample_num', 'total_proposal_amount'];
+export const marginTitleStyle = { marginBottom: 16 };
+export const marginTableStyle = { margin: 16 };
+export const iconStyle = { width: 16, height: 16, cursor: 'pointer' };
+export const sendStyle = { cursor: 'pointer', color: '#4099ff' };
+export const headerStyle: ObjType = { position: 'sticky', top: 0, zIndex: 9 };

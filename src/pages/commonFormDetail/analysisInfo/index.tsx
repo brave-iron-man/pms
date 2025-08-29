@@ -4,7 +4,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import FilesUpload from '@/components/filesUpload';
 import AnalysisProject from '../analysisProject';
 import GroupTablePath from '../groupTablePath';
-import { cycleRe } from '@/utils/regular';
+import { numRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
 import { getExtraDisabled } from './../data';
 import { groupData, cloudData, getAnalysisData, getGroupCloudFile, getOutsourceAllocationPath } from './data';
@@ -113,9 +113,9 @@ const Index = ({
     // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序；
     // 委外项目开题-分析周期事件
     const analysisCycleChange = (value: string) => {
-        if (cycleRe.test(value)) {
+        if (numRe.test(value)) {
             const taskCycle = form.getFieldValue('task_cycle');
-            if (cycleRe.test(taskCycle)) {
+            if (numRe.test(taskCycle)) {
                 const taskTime = form.getFieldValue('proposal_time');
                 const now = dayjs(taskTime);
                 const daysLater = now.add(Number(value) + Number(taskCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
@@ -150,7 +150,7 @@ const Index = ({
     const projectCycleChange = (value: string) => {
         const obj = { project_cycle: '' };
         const taskCycle = form.getFieldValue('task_cycle');
-        if (value && cycleRe.test(taskCycle)) {
+        if (value && numRe.test(taskCycle)) {
             obj.project_cycle = (Number(value) + Number(taskCycle)).toString();
         }
         form.setFieldsValue({
@@ -167,7 +167,7 @@ const Index = ({
         const daysLater = now.format('YYYY-MM-DD HH:mm:ss');
         const analysisCycle = form.getFieldValue('analysis_cycle');
 
-        if (cycleRe.test(analysisCycle)) {
+        if (numRe.test(analysisCycle)) {
             const daysLater2 = now.add(Number(analysisCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
             obj = {
                 analysis_finish_time: daysLater2,
@@ -195,7 +195,7 @@ const Index = ({
             audit_cycle: '',
             project_cycle: '',
         };
-        if (cycleRe.test(value)) {
+        if (numRe.test(value)) {
             const analysisStartTime = form.getFieldValue('analysis_start_time');
             const now = dayjs(analysisStartTime);
             const daysLater = analysisStartTime ? now.add(Number(value), 'day').format('YYYY-MM-DD HH:mm:ss') : '';
@@ -236,7 +236,7 @@ const Index = ({
     const analysisTodoCycleOnchange = (value: string) => {
         let obj: ObjType = {};
         const analysis_start_time = form.getFieldValue('analysis_start_time');
-        if (cycleRe.test(value)) {
+        if (numRe.test(value)) {
             const cycle = Number(value);
             const now = dayjs(analysis_start_time);
             const time = now.add(cycle, 'day').format('YYYY-MM-DD HH:mm:ss');

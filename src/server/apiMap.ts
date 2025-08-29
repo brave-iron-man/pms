@@ -214,4 +214,13 @@ export const apiMap: ApisMap = {
   deliveryBack: "/pms/delivery/back", //交付 退回
   deferDelivery: "/pms/delivery/defer", // 暂缓交付
   allDelivery: "/pms/delivery/all", // 全部交付
+
+  // 终止结算管理
+  generaSettlement: '/pms/settlement/generaSettlement', // 结算待办-生成结算单
+  settlementSubmit: "/pms/settlement/settlementSubmit", // 结算待办-提交
+  settlementEmailSend: "/pms/settlement/emailSend", // 结算待办-邮件发送
+  getSettlementEmailInfo: "/pms/settlement/getSettlementEmailInfo/", // /pms/settlement/getSettlementEmailInfo/{settlementCode} 结算待办-获取结算单邮件信息内容
+  getSettlementDetailInfo: "/pms/settlement/getSettlementDetailInfo", // 结算待办-获取结算单明细信息
+  getEmailSendRecord: "/pms/settlement/getEmailSendRecord", // 结算待办-邮件发送记录查询
+  emailCallBack: "pms/settlement/emailCallBack/", // pms/settlement/emailCallBack/{id}/{action} 结算待办-邮件回调接口
 };
