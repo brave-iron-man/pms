@@ -10,7 +10,7 @@ const Index = () => {
     const { id, action } = useParams();
     const [settlementStatus, setSettlementStatus] = useState(0);
     useEffect(() => {
-        // emailCallBack();
+        emailCallBack();
     }, []);
     const emailCallBack = async () => {
         const { data, status, msg } = await request.get(apiMap.emailCallBack + `/${id}/${action}`);
