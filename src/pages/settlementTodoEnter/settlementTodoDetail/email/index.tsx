@@ -45,28 +45,28 @@ const Index = ({
                     let settlement_info = `
                         <table border="1" cellspacing="0" cellpadding="0">
                         <tr>
-                        <th>结算单号</th>
-                        <th>结算单样本数量</th>
-                        <th>币种</th>
-                        <th>结算金额</th>
+                        <td style="text-align: center;">结算单号</td>
+                        <td style="text-align: center;">结算单样本数量</td>
+                        <td style="text-align: center;">币种</td>
+                        <td style="text-align: center;">结算金额</td>
                         </tr>
                         <tr>
-                        <td>${settlementBaseInfo[0].settlement_code}</td>
-                        <td>${settlementBaseInfo[0].settle_num}</td>
-                        <td>${settlementBaseInfo[0].currency}</td>
-                        <td>${settlementBaseInfo[0].settle_amount}</td>
+                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].settlement_code}</td>
+                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].settle_num}</td>
+                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].currency}</td>
+                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].settle_amount}</td>
                         </tr>
                         </table>
                     `;
                     let header = '';
                     let body = '';
                     customerSettlementColumns.forEach((item, i) => {
-                        header += `<th>${item.title}</th>`;
+                        header += `<td style="text-align: center;">${item.title}</td>`;
                     });
                     customerSettlement.forEach((item, i) => {
-                        body += `<tr><td>${i + 1}</td>`;
+                        body += `<tr><td style="text-align: center; padding: 0 10px;">${i + 1}</td>`;
                         customerSettlementColumns.slice(1).forEach((subItem, j) => {
-                            body += `<td>${item[subItem.dataIndex]}</td>`;
+                            body += `<td style="text-align: center; padding: 0 10px;">${item[subItem.dataIndex]}</td>`;
                         });
                         body += '</tr>';
                     });
@@ -159,13 +159,12 @@ const Index = ({
             let obj: ObjType = {};
             const { send_to, send_cc, email_subject, content, ...rest } = data;
             if (emailParams.type === '结算单') {
-                const refuse = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; margin-right: 50px; color: #555; border: 1px solid #555; border-radius: 4px;`;
+                const url = disabled
+                    ? import.meta.env.VITE_WEBSITE_BASE_URL + `/pms/settlementConfirmation/${id}`
+                    : '${url}';
+                const refuse = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; margin-right: 30px; color: #555; border: 1px solid #555; border-radius: 4px;`;
                 const ok = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; color: #fff; border-radius: 4px; background: #4099ff;`;
-                const button = `<a href="${
-                    import.meta.env.VITE_WEBSITE_BASE_URL
-                }/${id}/-1" style="${refuse}">拒绝</a>    <a href="${
-                    import.meta.env.VITE_WEBSITE_BASE_URL
-                }/${id}/action=1" style="${ok}">确认结算</a>`;
+                const button = `<a href="${url}/-1" style="${refuse}">拒绝</a>    <a href="${url}/1" style="${ok}">确认结算</a>`;
 
                 obj = {
                     send_to: send_to.replace('${customer_emails}', settlementData.customer_email),

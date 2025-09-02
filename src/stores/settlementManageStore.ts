@@ -10,9 +10,17 @@ interface SettlementManageProps {
 }
 
 interface SettlementTodoProps {
+    ids: string[];
+    disabled: boolean;
+    change_type: number;
+    list?: () => void;
+}
+
+interface SettlementTodoApplyProps {
     id: string;
     disabled: boolean;
     change_type: number;
+    list?: () => void;
 }
 
 
@@ -25,12 +33,18 @@ class SettlementManage {
         disabled: false,
     };
 
-    settlementTodoApply: SettlementTodoProps = {
+    settlementTodo: SettlementTodoProps = {
+        ids: [],
+        disabled: false,
+        change_type: 0,
+    };
+
+    settlementTodoApply: SettlementTodoApplyProps = {
         id: "",
         disabled: false,
         change_type: 0,
     };
-    settlementTodoReview: SettlementTodoProps = {
+    settlementTodoReview: SettlementTodoApplyProps = {
         id: "",
         disabled: false,
         change_type: 0,
@@ -44,6 +58,7 @@ class SettlementManage {
             properties: [
                 "terminateOrderSettle",
                 "terminateProposalSettle",
+                "settlementTodo",
                 "settlementTodoApply",
                 "settlementTodoReview",
             ],
@@ -59,11 +74,14 @@ class SettlementManage {
         this.terminateProposalSettle = data;
     };
 
-    setSettlementTodoApply = (data: SettlementTodoProps) => {
+    setSettlementTodo = (data: SettlementTodoProps) => {
+        this.settlementTodo = data;
+    };
+    setSettlementTodoApply = (data: SettlementTodoApplyProps) => {
         this.settlementTodoApply = data;
     };
 
-    setSettlementTodoReview = (data: SettlementTodoProps) => {
+    setSettlementTodoReview = (data: SettlementTodoApplyProps) => {
         this.settlementTodoReview = data;
     };
 

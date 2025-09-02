@@ -13,8 +13,10 @@ interface Props {
     customerSettlement: ObjType[];
     settlementBaseInfo: ObjType[];
     emailList: ObjType[];
+    list?: () => void;
 }
 const Index = ({
+    list,
     form,
     disabled,
     emailData,
@@ -40,10 +42,12 @@ const Index = ({
                 total_proposal_amount: Number(item.total_proposal_amount.replace(/,/g, '')),
             });
         });
-        emailList.forEach(({ operate, send_count, ...rest }) => {
+        emailList.forEach(({ operate, send_count, proposaltask_id, id, ...rest }) => {
             console.log(rest);
             arr.push({
                 ...rest,
+                id: id || null,
+                proposaltask_id: proposaltask_id || null,
                 send_num: typeof rest.send_num === 'string' ? Number(rest.send_num.replace(/,/g, '')) : rest.send_num,
             });
         });
@@ -92,6 +96,10 @@ const Index = ({
 
         if (status.value === 200) {
             emailList.forEach((item) => {
+                emailData[item.task_code].main.content = emailData[item.task_code].main.content.replaceAll(
+                    '${url}',
+                    import.meta.env.VITE_WEBSITE_BASE_URL + `/pms/settlementConfirmation/${data.settlement_id}`
+                );
                 settlementEmailSend({
                     type: item.type,
                     id: data.settlement_id,
@@ -141,6 +149,7 @@ const Index = ({
         sendCodeRef.current.push(code);
         if (sendCodeRef.current.length === emailList.length) {
             removeTabKeys('settlementTodoDetail');
+            list?.();
         }
     };
     const submitChange = () => {

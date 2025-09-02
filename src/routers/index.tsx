@@ -23,7 +23,7 @@ const SettlementOrderSummary = lazy(() => import('@/pages/settlementOrderSummary
 const SettleOrderUpdate = lazy(() => import('@/pages/settleOrderUpdate'));
 const DeliveryMangement = lazy(() => import('@/pages/deliveryMangement'));
 const DataManagement = lazy(() => import('@/pages/dataManagement'));
-const SettlementConfirmation = lazy(() => import('@/pages/settlementConfirmation'));
+const SettlementConfirmation = lazy(() => import('@/pages/settlementTodoEnter/settlementConfirmation'));
 
 export const routers: IRouterModule[] = [
     {

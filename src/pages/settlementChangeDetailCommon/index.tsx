@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Form, message } from 'antd';
+import { Form, message, Table } from 'antd';
 import HeaderDetail from '@/components/headerDetail';
-import Table from '@/components/table';
-import { BaseButton } from '@/uiComponents';
 import TableButton from './tableButton';
 import SubmitButton from './submitButton';
 import request, { apiMap } from '@/server';
@@ -14,54 +12,40 @@ interface Props {
     type: string;
     change_type: number;
     disabled: boolean;
+    list?: () => void;
 }
 
-const Index = ({ id, type = 'apply', change_type = 0, disabled }: Props) => {
+const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) => {
     const [form] = Form.useForm();
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
     const [dataSource, setDataSource] = useState<any>([]);
-    const [listData, setListData] = useState<TableListType>();
-    const [pagesObj, setPagesObj] = useState<any>({
-        page: 1,
-        size: 100000,
-    });
-    const [requestParams, setRequestParams] = useState<ObjType>({});
     const [productList, setProductList] = useState<ObjType[]>([]);
 
     useEffect(() => {
         if (type === 'apply' && !change_type) {
             getProductList();
         }
-    }, []);
-    useEffect(() => {
-        // 不需要分页
         getSettlementChangeDetailList();
-    }, [pagesObj, requestParams]);
+    }, []);
 
     const getSettlementChangeDetailList = async () => {
         setLoading(true);
-        const { data, status, msg } = await request.post(apiMap.getSettlementChangeDetailList, {
-            page: pagesObj.page,
-            page_size: pagesObj.size,
-            data_params: requestParams,
-        });
+        const { data, status, msg } = await request.get(apiMap.getSettlementChangeDetailList + id);
 
         const arr: ObjType[] = [];
         if (status.value === 200) {
+            const amountKeys = getAmountFields(change_type);
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.p_settlement.id };
-                getColumns({ type, change_type }).forEach((subItem: ObjType) => {
-                    if (getAmountFields(change_type)) {
-                        obj[subItem.dataIndex] = getNumThousandth(
-                            item.p_settlement[subItem.props.tableName][subItem.dataIndex]
-                        );
-                    } else {
-                        obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.dataIndex];
-                    }
+                if (change_type) {
+                    amountKeys.forEach((k) => {
+                        item.settlementChangeList[k] = getNumThousandth(item.settlementChangeList[k]);
+                    });
+                }
+                arr.push({
+                    ...item.settlementChangeList,
                 });
-                arr.push(obj);
             });
         } else {
             message.error(msg);
@@ -70,7 +54,6 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled }: Props) => {
         setDataSource(arr);
         setSelectedRowKeys([]);
         setSelectedRows([]);
-        setListData(data);
     };
     // 获取产品列表
     const getProductList = async () => {
@@ -110,7 +93,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled }: Props) => {
                     item[k] = row[key];
                     if (type === 'apply' && !change_type) {
                         const obj = productList.find((item) => item.code === row[key]) || {};
-                        item.product_name_changed = obj.name_cn;
+                        item.product_name_changed = obj.label;
                         item.product_id_changed = item.id;
                     }
                 }
@@ -160,37 +143,31 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled }: Props) => {
                     change_type={change_type}
                     disabled={disabled}
                     dataSource={dataSource}
+                    list={list}
                 />
             </HeaderDetail>
             <Form form={form}>
-                <Table
-                    style={{ marginTop: '20px' }}
+                <TableButton
                     columns={newColumns}
-                    loading={loading}
-                    listData={listData}
-                    pageSize={pagesObj}
                     dataSource={dataSource}
-                    requestParams={requestParams}
-                    setRequestParams={setRequestParams}
-                    setPagesObj={setPagesObj}
-                    paginationPosition={'bottom'}
+                    setDataSource={setDataSource}
+                    selectedRowKeys={selectedRowKeys}
+                    setSelectedRowKeys={setSelectedRowKeys}
+                    selectedRows={selectedRows}
+                    setSelectedRows={setSelectedRows}
+                />
+                <Table
+                    rowKey="detail_id"
+                    loading={loading}
+                    columns={newColumns}
+                    dataSource={dataSource}
+                    pagination={false}
                     scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
                     }}
-                    onRefresh={getSettlementChangeDetailList}
-                >
-                    <TableButton
-                        columns={newColumns}
-                        dataSource={dataSource}
-                        setDataSource={setDataSource}
-                        selectedRowKeys={selectedRowKeys}
-                        setSelectedRowKeys={setSelectedRowKeys}
-                        selectedRows={selectedRows}
-                        setSelectedRows={setSelectedRows}
-                    />
-                </Table>
+                />
             </Form>
         </div>
     );

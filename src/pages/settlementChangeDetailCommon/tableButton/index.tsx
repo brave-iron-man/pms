@@ -32,7 +32,7 @@ const Index = ({
     };
 
     const deleteChange = () => {
-        setDataSource([...dataSource.filter((item) => !addSelectedRowKeys.includes(item.id))]);
+        setDataSource([...dataSource.filter((item) => !selectedRowKeys.includes(item.detail_id))]);
         setAddDataSource([...selectedRows, ...addSelectedRows]);
         setSelectedRowKeys([]);
         setSelectedRows([]);
@@ -40,7 +40,7 @@ const Index = ({
 
     const handleOk = () => {
         setOpen(false);
-        setAddDataSource([...addDataSource.filter((item) => !addSelectedRowKeys.includes(item.id))]);
+        setAddDataSource([...addDataSource.filter((item) => !addSelectedRowKeys.includes(item.detail_id))]);
         setDataSource([...addSelectedRows, ...dataSource]);
         setAddSelectedRowKeys([]);
         setAddSelectedRows([]);
@@ -55,7 +55,7 @@ const Index = ({
             </BaseButton>
             <BaseModal title="开题单列表" width={1200} open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
                 <Table
-                    id="id"
+                    id="detail_id"
                     columns={columns}
                     dataSource={addDataSource}
                     pagination={false}

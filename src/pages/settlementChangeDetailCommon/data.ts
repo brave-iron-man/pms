@@ -5,7 +5,7 @@ export const applyAmountColumns = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'p_settlement',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -14,7 +14,7 @@ export const applyAmountColumns = [
         dataIndex: 'task_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -23,7 +23,7 @@ export const applyAmountColumns = [
         dataIndex: 'contract_num',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -32,7 +32,7 @@ export const applyAmountColumns = [
         dataIndex: 'sub_project_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -41,7 +41,7 @@ export const applyAmountColumns = [
         dataIndex: 'customer_name',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -50,7 +50,7 @@ export const applyAmountColumns = [
         dataIndex: 'sale_man',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -59,7 +59,7 @@ export const applyAmountColumns = [
         dataIndex: 'product_name',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -68,7 +68,7 @@ export const applyAmountColumns = [
         dataIndex: 'proposal_amount',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -77,7 +77,7 @@ export const applyAmountColumns = [
         dataIndex: 'increment_amount',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -86,7 +86,7 @@ export const applyAmountColumns = [
         dataIndex: 'proposal_amount_changed',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
         componentType: 'number',
@@ -97,7 +97,7 @@ export const applyAmountColumns = [
         dataIndex: 'increment_amount_changed',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
         componentType: 'number',
@@ -112,7 +112,7 @@ export const applyProductColumns = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'p_settlement',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -121,7 +121,7 @@ export const applyProductColumns = [
         dataIndex: 'task_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -130,7 +130,7 @@ export const applyProductColumns = [
         dataIndex: 'contract_num',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -139,7 +139,7 @@ export const applyProductColumns = [
         dataIndex: 'sub_project_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -148,7 +148,7 @@ export const applyProductColumns = [
         dataIndex: 'customer_name',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -157,7 +157,7 @@ export const applyProductColumns = [
         dataIndex: 'sale_man',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -166,7 +166,7 @@ export const applyProductColumns = [
         dataIndex: 'product_code',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -175,7 +175,7 @@ export const applyProductColumns = [
         dataIndex: 'product_code_changed',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
         editable: true,
@@ -186,7 +186,7 @@ export const applyProductColumns = [
         dataIndex: 'product_name',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -195,7 +195,7 @@ export const applyProductColumns = [
         dataIndex: 'product_name_changed',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -204,7 +204,7 @@ export const applyProductColumns = [
         dataIndex: 'proposal_amount',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -213,7 +213,7 @@ export const applyProductColumns = [
         dataIndex: 'comm_point_changed',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -222,7 +222,7 @@ export const applyProductColumns = [
         dataIndex: 'remark',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
         editable: true,
@@ -237,7 +237,7 @@ export const reviewAmountColumns = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'p_settlement',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -246,7 +246,7 @@ export const reviewAmountColumns = [
         dataIndex: 'task_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -255,7 +255,7 @@ export const reviewAmountColumns = [
         dataIndex: 'contract_num',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -264,7 +264,7 @@ export const reviewAmountColumns = [
         dataIndex: 'sub_project_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -273,7 +273,7 @@ export const reviewAmountColumns = [
         dataIndex: 'customer_name',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -282,7 +282,7 @@ export const reviewAmountColumns = [
         dataIndex: 'sale_man',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -291,7 +291,7 @@ export const reviewAmountColumns = [
         dataIndex: 'name_cn',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -300,7 +300,7 @@ export const reviewAmountColumns = [
         dataIndex: 'proposal_amount',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -309,7 +309,7 @@ export const reviewAmountColumns = [
         dataIndex: 'increment_amount',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -318,7 +318,7 @@ export const reviewAmountColumns = [
         dataIndex: 'proposal_amount_changed',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -327,7 +327,7 @@ export const reviewAmountColumns = [
         dataIndex: 'increment_amount_changed',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -340,7 +340,7 @@ export const reviewProductColumns = [
         fixed: 'left',
         width: 150,
         props: {
-            tableName: 'p_settlement',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -349,7 +349,7 @@ export const reviewProductColumns = [
         dataIndex: 'task_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -358,7 +358,7 @@ export const reviewProductColumns = [
         dataIndex: 'contract_num',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -367,7 +367,7 @@ export const reviewProductColumns = [
         dataIndex: 'sub_project_code',
         width: 150,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -376,7 +376,7 @@ export const reviewProductColumns = [
         dataIndex: 'customer_name',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -385,7 +385,7 @@ export const reviewProductColumns = [
         dataIndex: 'sale_man',
         width: 120,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -394,7 +394,7 @@ export const reviewProductColumns = [
         dataIndex: 'product_code',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -403,7 +403,7 @@ export const reviewProductColumns = [
         dataIndex: 'product_code_changed',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -412,7 +412,7 @@ export const reviewProductColumns = [
         dataIndex: 'product_name',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -421,7 +421,7 @@ export const reviewProductColumns = [
         dataIndex: 'product_name_changed',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -430,7 +430,7 @@ export const reviewProductColumns = [
         dataIndex: 'proposal_amount',
         width: 150,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },
@@ -439,7 +439,7 @@ export const reviewProductColumns = [
         dataIndex: 'comm_point_changed',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
         editable: true,
@@ -450,7 +450,7 @@ export const reviewProductColumns = [
         dataIndex: 'remark',
         width: 180,
         props: {
-            tableName: 'p_settlementchangetaskdetail',
+            tableName: 'settlementChangeList',
             singleSearch: true,
         },
     },

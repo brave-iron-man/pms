@@ -33,9 +33,10 @@ interface Props {
     change_type: number;
     disabled: boolean;
     dataSource: ObjType[];
+    list?: () => void;
 }
 
-const Index = ({ id, form, type, change_type, disabled, dataSource }: Props) => {
+const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Props) => {
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState<boolean>(false);
     const [checkResult, setCheckResult] = useState<boolean>(false);
@@ -45,16 +46,16 @@ const Index = ({ id, form, type, change_type, disabled, dataSource }: Props) => 
     const settleChangeSubmit = async () => {
         const detail: ObjType[] = [];
         const userInfo = getItem('userStore');
-        const amountKeys = getAmountFields(change_type);
-        dataSource.forEach((item) => {
-            const obj = { ...item };
-            amountKeys.forEach((k) => {
-                if (Object.keys(obj).includes(k) && typeof obj[k] === 'string') {
+        if (change_type) {
+            const amountKeys = getAmountFields(change_type);
+            dataSource.forEach((item) => {
+                const obj = { ...item };
+                amountKeys.forEach((k) => {
                     obj[k] = Number(obj[k].replace(/,/g, ''));
-                }
+                });
+                detail.push(obj);
             });
-            detail.push(obj);
-        });
+        }
         const { status, msg } = await request.post(apiMap.settleChangeSubmit, {
             datas: {
                 detail,
@@ -72,17 +73,26 @@ const Index = ({ id, form, type, change_type, disabled, dataSource }: Props) => 
     // 审核
     const checkSubmit = async () => {
         const obj: ObjType = {};
-        if (checkResult) {
-            dataSource.forEach((item) => {});
+        if (checkResult && !change_type) {
+            obj.detail = [];
+            dataSource.forEach(({ detail_id, comm_point_changed }) => {
+                obj.detail.push({
+                    id: detail_id,
+                    comm_point_changed,
+                });
+            });
         }
         const { status, msg } = await request.post(apiMap.checkSubmit, {
             ids: [id],
             datas: {
+                ...obj,
                 check_result: checkResult,
                 remark: inputValue || undefined,
             },
         });
         if (status.value === 200) {
+            removeTabKeys(type === 'apply' ? 'settlementChangeApplyDetail' : 'settlementChangeReviewDetail');
+            list?.();
         } else {
             message.error(msg);
         }

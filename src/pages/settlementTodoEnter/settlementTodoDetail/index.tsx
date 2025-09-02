@@ -30,7 +30,7 @@ import {
 const Index = () => {
     const [form] = Form.useForm();
     const { settlementTodo } = settlementManageStore;
-    const { ids = [], disabled } = settlementTodo;
+    const { ids = [], disabled, list } = settlementTodo;
     const [operationSettlement, setOperationSettlement] = useState<ObjType[]>([]);
     const [settlementBaseInfo, setSettlementBaseInfo] = useState<ObjType[]>([]);
     const [customerSettlement, setCustomerSettlement] = useState<ObjType[]>([]);
@@ -44,6 +44,7 @@ const Index = () => {
     const [emailOpen, setEmailOpen] = useState<boolean>(false);
     const [sendOpen, setSendOpen] = useState<boolean>(false);
     const [emailRecordId, setEmailRecordId] = useState<string>('');
+    const [settlementId, setSettlementId] = useState<string>('');
 
     useEffect(() => {
         disabled ? getSettlementDetailInfo() : generaSettlement();
@@ -52,6 +53,7 @@ const Index = () => {
     // 生成结算单并获取详情
     const generaSettlement = async () => {
         const { data, status, msg } = await request.post(apiMap.generaSettlement, {
+            // ids,
             ids: ['a9fbf5c1269141478c1420553d6ad5c8'],
         });
         if (status.value === 200) {
@@ -64,6 +66,7 @@ const Index = () => {
     // 获取结算单详情
     const getSettlementDetailInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.getSettlementDetailInfo, {
+            // ids,
             ids: ['a9fbf5c1269141478c1420553d6ad5c8'],
         });
         if (status.value === 200) {
@@ -100,6 +103,9 @@ const Index = () => {
                     </span>
                 ),
             });
+            if (item.type === '结算单') {
+                setSettlementId(item.id);
+            }
         });
         data.businessSettle.forEach((item: ObjType) => {
             businessArr.push({
@@ -187,6 +193,7 @@ const Index = () => {
         <div className="detail-container">
             <HeaderDetial title="结算单详情" containerStyle={headerStyle}>
                 <Button
+                    list={list}
                     form={form}
                     disabled={disabled}
                     emailData={emailData}
@@ -270,7 +277,7 @@ const Index = () => {
             </Form>
             <EmailRecordModal id={emailRecordId} open={sendOpen} setOpen={setSendOpen} />
             <Email
-                id={ids[0]}
+                id={settlementId}
                 disabled={disabled}
                 operationSettlement={operationSettlement}
                 settlementBaseInfo={settlementBaseInfo}
