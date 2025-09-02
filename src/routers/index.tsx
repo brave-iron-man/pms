@@ -18,7 +18,7 @@ const OutsourceData = lazy(() => import('@/pages/outsourceData'));
 const AnalyzeTodo = lazy(() => import('@/pages/analyzeTodo'));
 const ExceptHanding = lazy(() => import('@/pages/exceptHanding'));
 const TerminateSettleAgency = lazy(() => import('@/pages/terminateSettleAgency'));
-const SettlementTodo = lazy(() => import('@/pages/settlementTodo'));
+const SettlementTodo = lazy(() => import('@/pages/settlementTodoEnter/settlementTodo'));
 const SettlementOrderSummary = lazy(() => import('@/pages/settlementOrderSummary'));
 const SettleOrderUpdate = lazy(() => import('@/pages/settleOrderUpdate'));
 const DeliveryMangement = lazy(() => import('@/pages/deliveryMangement'));

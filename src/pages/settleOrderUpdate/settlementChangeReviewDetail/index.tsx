@@ -1,0 +1,8 @@
+import React, { Component } from 'react';
+import SettlementChangeDetailCommon from '@/pages/settlementChangeDetailCommon';
+import { settlementManageStore } from '@/stores';
+const Index = () => {
+    const { settlementTodoReview } = settlementManageStore;
+    return <SettlementChangeDetailCommon type="review" {...settlementTodoReview} />;
+};
+export default Index;

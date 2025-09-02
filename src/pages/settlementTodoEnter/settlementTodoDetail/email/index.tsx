@@ -5,7 +5,7 @@ import Editor from '@/components/editor';
 import MultiEmailInput from '@/components/multiEmailInput';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
-import { customerSettlementColumns } from './../data';
+import { customerSettlementColumns } from '../data';
 
 interface Props {
     id: string; // 结算单id
@@ -43,7 +43,7 @@ const Index = ({
                     form.setFieldsValue(emailData[emailParams.task_code].main);
                 } else {
                     let settlement_info = `
-                        <table style="border-collapse:collapse;">
+                        <table border="1" cellspacing="0" cellpadding="0">
                         <tr>
                         <th>结算单号</th>
                         <th>结算单样本数量</th>
@@ -107,7 +107,7 @@ const Index = ({
                     });
                     listmodel({
                         settlement_info,
-                        customer_settlement_info: `<table style="border-collapse:collapse;"><tr>${header}</tr>${body}</table>`,
+                        customer_settlement_info: `<table border="1" cellspacing="0" cellpadding="0"><tr>${header}</tr>${body}</table>`,
                         project_name: projectName.join(';'),
                         customer_unit: customerUnit.join(';'),
                         customer_email: customerEmail.join(';'),
@@ -122,15 +122,15 @@ const Index = ({
                 if (emailData[emailParams.task_code]) {
                     form.setFieldsValue(emailData[emailParams.task_code].main);
                 } else {
-                    getSettlementEmailInfo();
+                    getConclusionReportEmailInfo();
                 }
             }
         }
     }, [emailOpen]);
 
     // 获取结算单邮件信息内容
-    const getSettlementEmailInfo = async () => {
-        const { data, status, msg } = await request.get(apiMap.getSettlementEmailInfo + emailParams.task_code);
+    const getConclusionReportEmailInfo = async () => {
+        const { data, status, msg } = await request.get(apiMap.getConclusionReportEmailInfo + emailParams.id);
         if (status.value === 200) {
             listmodel(data);
         } else {
@@ -184,7 +184,48 @@ const Index = ({
                         .replace('${button}', button),
                 };
             } else {
-                obj = {};
+                let contractNum: string[] = [];
+                let header = `
+                    <tr>
+                        <th>合同编号</th>
+                        <th>产品名称</th>
+                        <th>开题单号</th>
+                        <th>样品个数</th>
+                        <th>售后邮箱</th>
+                    </tr>
+                `;
+                let body = '';
+                settlementData.proposalList.forEach((item: ObjType) => {
+                    if (!contractNum.includes(item.contract_num)) {
+                        contractNum.push(item.contract_num);
+                    }
+                    body += `
+                        <tr>
+                            <td>${item.contract_num}</td>
+                            <td>${item.product_name}</td>
+                            <td>${item.task_code}</td>
+                            <td>${item.sample_num}</td>
+                            <td>${item.public_email}</td>
+                        </tr>
+                    `;
+                });
+                obj = {
+                    send_to: send_to.replace('${customer_emails}', settlementData.customerEmail.join(';')),
+                    send_cc: send_cc.replace('${sale_emails}', settlementData.saleEmail.join(';')),
+                    email_subject: email_subject
+                        .replace('${project_name}', settlementData.projectName.join(';'))
+                        .replace('${contract_num}', contractNum.join(';'))
+                        .replace('${customer_name}', settlementData.customerName.join(';'))
+                        .replace('${customer_unit}', settlementData.customerUnit.join(';')),
+                    content: content
+                        .replace('${customer_name}', settlementData.customer_name)
+                        .replace(
+                            '${project_info}',
+                            `<table border="1" cellspacing="0" cellpadding="0">${header}${body}</table>`
+                        )
+                        .replace('${tos}', settlementData.TOSUrl)
+                        .replace('${technical_public_mail}', settlementData.publicEmail.join(';')),
+                };
             }
             form.setFieldsValue(obj);
             setEmailRestValue(rest);
@@ -227,7 +268,6 @@ const Index = ({
     // 校验
     const validatorChange = () => {
         form.validateFields().then(async (data) => {
-            console.log(data);
             const obj = {
                 [emailParams.task_code]: {
                     main: data,

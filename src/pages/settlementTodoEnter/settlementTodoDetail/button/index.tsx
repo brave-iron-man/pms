@@ -9,11 +9,20 @@ interface Props {
     form: FormInstance;
     disabled: boolean;
     emailData: ObjType;
+    operationSettlement: ObjType[];
     customerSettlement: ObjType[];
     settlementBaseInfo: ObjType[];
     emailList: ObjType[];
 }
-const Index = ({ form, disabled, emailData, customerSettlement, settlementBaseInfo, emailList }: Props) => {
+const Index = ({
+    form,
+    disabled,
+    emailData,
+    operationSettlement,
+    customerSettlement,
+    settlementBaseInfo,
+    emailList,
+}: Props) => {
     const { removeTabKeys } = tabsStore;
     const sendCodeRef = useRef<string[]>([]);
 
@@ -22,33 +31,62 @@ const Index = ({ form, disabled, emailData, customerSettlement, settlementBaseIn
         let sampleNumArr: string[] = [];
         let totalProposalAmountArr: string[] = [];
         const arr: ObjType[] = [];
+        const businessSettle: ObjType = [];
+        const customerSettle: ObjType = [];
+        operationSettlement.forEach((item) => {
+            businessSettle.push({
+                ...item,
+                sample_num: Number(item.sample_num.replace(/,/g, '')),
+                total_proposal_amount: Number(item.total_proposal_amount.replace(/,/g, '')),
+            });
+        });
         emailList.forEach(({ operate, send_count, ...rest }) => {
-            arr.push(rest);
+            console.log(rest);
+            arr.push({
+                ...rest,
+                send_num: typeof rest.send_num === 'string' ? Number(rest.send_num.replace(/,/g, '')) : rest.send_num,
+            });
         });
         customerSettlement.forEach((item) => {
+            customerSettle.push({
+                ...item,
+                sample_num:
+                    typeof item.sample_num === 'string' ? Number(item.sample_num.replace(/,/g, '')) : item.sample_num,
+                total_proposal_amount:
+                    typeof item.total_proposal_amount === 'string'
+                        ? Number(item.total_proposal_amount.replace(/,/g, ''))
+                        : item.total_proposal_amount,
+            });
             sampleNumArr.push(item.sample_num.toString());
             totalProposalAmountArr.push(item.total_proposal_amount.toString());
         });
         const sampleNum = sampleNumArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
         const totalProposalAmount = totalProposalAmountArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
-        if (settlementBaseInfo[0].sample_num !== sampleNum) {
+        if (Number(settlementBaseInfo[0].settle_num) !== Number(sampleNum)) {
             message.error('客户结算列表开题样本数量错误，请修正！');
             return;
-        } else if (settlementBaseInfo[0].total_proposal_amount !== totalProposalAmount) {
+        } else if (Number(settlementBaseInfo[0].settle_amount) !== Number(totalProposalAmount)) {
             message.error('客户结算列表开题金额错误，请修正！');
             return;
         } else {
             for (let i = 0; i < emailList.length; i++) {
                 if (!emailData[emailList[i].task_code]) {
-                    message.warning(`邮件列表下订单为${emailList[i].task_code}没有编辑邮件信息，请填写邮件信息！`);
+                    message.warning(`邮件列表下单号为${emailList[i].task_code}没有编辑邮件信息，请填写邮件信息！`);
                     return;
                 }
             }
         }
+
         const { data, status, msg } = await request.post(apiMap.settlementSubmit, {
             datas: {
                 emailList: arr,
-                customerSettle: customerSettlement,
+                customerSettle,
+                businessSettle,
+                baseInfoMap: {
+                    ...settlementBaseInfo[0],
+                    settle_num: Number(settlementBaseInfo[0].settle_num.replace(/,/g, '')),
+                    settle_amount: Number(settlementBaseInfo[0].settle_amount.replace(/,/g, '')),
+                },
             },
         });
 

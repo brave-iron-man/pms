@@ -71,6 +71,8 @@ export const componentTabs: ObjType = {
   analyzeTodoListDetail: "分析管理-分析待办详情",
   deliveryReview: "交付管理-交付审核",
   settlementTodoDetail: '结算待办-结算待办详情',
+  settlementChangeApplyDetail: '结算待办-结算变更申请详情',
+  settlementChangeReviewDetail: '结算待办-结算变更审核详情',
 };
 
 export const componentSet: ObjType = import.meta.glob([
@@ -90,6 +92,7 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/exceptHanding/*/index.tsx",
   "@/pages/analyzeTodo/*/index.tsx",
   "@/pages/deliveryMangement/*/index.tsx",
-  "@/pages/settlementTodoDetail/index.tsx",
+  "@/pages/settlementTodoEnter/*/index.tsx",
+  "@/pages/settleOrderUpdate/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);

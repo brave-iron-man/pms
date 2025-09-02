@@ -175,4 +175,4 @@ export const marginTitleStyle = { marginBottom: 16 };
 export const marginTableStyle = { margin: 16 };
 export const iconStyle = { width: 16, height: 16, cursor: 'pointer' };
 export const sendStyle = { cursor: 'pointer', color: '#4099ff' };
-export const headerStyle: ObjType = { position: 'sticky', top: 0, zIndex: 9 };
+export const headerStyle: React.CSSProperties = { position: 'sticky', top: 0, zIndex: 9 };

@@ -219,8 +219,14 @@ export const apiMap: ApisMap = {
   generaSettlement: '/pms/settlement/generaSettlement', // 结算待办-生成结算单
   settlementSubmit: "/pms/settlement/settlementSubmit", // 结算待办-提交
   settlementEmailSend: "/pms/settlement/emailSend", // 结算待办-邮件发送
-  getSettlementEmailInfo: "/pms/settlement/getSettlementEmailInfo/", // /pms/settlement/getSettlementEmailInfo/{settlementCode} 结算待办-获取结算单邮件信息内容
+  getSettlementEmailInfo: "/pms/settlement/getSettlementEmailInfo/", // /pms/settlement/getSettlementEmailInfo/{settlementCode} 获取结算单邮件信息内容
+  getConclusionReportEmailInfo: "/settlement/getConclusionReportEmailInfo/", // /settlement/getConclusionReportEmailInfo/{proposalTaskId} 获取结题报告邮件信息内容
   getSettlementDetailInfo: "/pms/settlement/getSettlementDetailInfo", // 结算待办-获取结算单明细信息
   getEmailSendRecord: "/pms/settlement/getEmailSendRecord", // 结算待办-邮件发送记录查询
-  emailCallBack: "pms/settlement/emailCallBack/", // pms/settlement/emailCallBack/{id}/{action} 结算待办-邮件回调接口
+  emailCallBack: "/pms/settlement/emailCallBack/", // pms/settlement/emailCallBack/{id}/{action} 结算待办-邮件回调接口,
+  getProductList: "/pms/maindata/product/list", // 获取产品列表
+  settleChangeSubmit: "/pms/settlement/settleChangeSubmit", // 结算单金额和产品变更提交
+  checkSubmit: "/pms/settlement/checkSubmit", // 结算单金额和产品审核
+  getSettlementChangeDetailList: '/pms/settlement/getSettlementChangeDetailList', // 变更产品和金额数据列查询
+
 };

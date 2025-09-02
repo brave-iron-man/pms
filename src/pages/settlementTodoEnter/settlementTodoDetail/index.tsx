@@ -43,7 +43,7 @@ const Index = () => {
     const [emailParams, setEmailParams] = useState<ObjType>({});
     const [emailOpen, setEmailOpen] = useState<boolean>(false);
     const [sendOpen, setSendOpen] = useState<boolean>(false);
-    const [emailRecord, setEmailRecord] = useState<ObjType>({});
+    const [emailRecordId, setEmailRecordId] = useState<string>('');
 
     useEffect(() => {
         disabled ? getSettlementDetailInfo() : generaSettlement();
@@ -87,6 +87,7 @@ const Index = () => {
                         icon={disabled ? 'icon-mailing' : 'icon-revamp-copy'}
                         onClick={() =>
                             emailChange({
+                                id: item.proposaltask_id,
                                 task_code: item.task_code,
                                 type: item.type,
                             })
@@ -94,7 +95,7 @@ const Index = () => {
                     />
                 ),
                 send_count: (
-                    <span style={sendStyle} onClick={() => recordChange()}>
+                    <span style={sendStyle} onClick={() => recordChange(item.id, item.send_num)}>
                         {getNumThousandth(item.send_num)}
                     </span>
                 ),
@@ -133,8 +134,13 @@ const Index = () => {
         setEmailParams(params);
     };
 
-    const recordChange = () => {
+    const recordChange = (id: string, send_num: number) => {
+        if (!send_num) {
+            message.error('无邮件记录！');
+            return;
+        }
         setSendOpen(true);
+        setEmailRecordId(id);
     };
 
     // 客户结算-保存
@@ -184,6 +190,7 @@ const Index = () => {
                     form={form}
                     disabled={disabled}
                     emailData={emailData}
+                    operationSettlement={operationSettlement}
                     customerSettlement={customerSettlement}
                     settlementBaseInfo={settlementBaseInfo}
                     emailList={emailList}
@@ -261,7 +268,7 @@ const Index = () => {
                     }}
                 />
             </Form>
-            <EmailRecordModal open={sendOpen} setOpen={setSendOpen} />
+            <EmailRecordModal id={emailRecordId} open={sendOpen} setOpen={setSendOpen} />
             <Email
                 id={ids[0]}
                 disabled={disabled}
