@@ -1,143 +1,470 @@
 import { tabsStore } from "@/stores";
 
-export const columns = [
-  {
-    title: "开题单号",
-    dataIndex: "task_code",
-    width: 120,
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
+export const columns = (tab: string) => {
+  const waitSettleColumn = [
+    {
+      title: "开题单号",
+      dataIndex: "task_code",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
     },
-  },
-  {
-    title: "外包单号",
-    dataIndex: "out_code",
-    width: 150,
-    props: {
-      tableName: "o_proposaltask",
-      showTime: true,
+    {
+      title: "开题样本数量",
+      dataIndex: "sample_num",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
     },
-  },
-  {
-    title: "入库单号",
-    dataIndex: "storage_codes",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
+    {
+      title: "开题总金额",
+      // dataIndex: "storage_codes",
+      // props: {
+      //   tableName: "o_proposaltask",
+      //   singleSearch: true,
+      // },
+      width: 120,
     },
-    width: 170,
-  },
-  {
-    title: "合同编号",
-    dataIndex: "contract_num",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
+    {
+      title: "总收款金额",
+      dataIndex: "total_collected_amount",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
     },
-    width: 170,
-  },
-  {
-    title: "子项目编号",
-    dataIndex: "sub_project_code",
-    width: 160,
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
+    {
+      title: "已开票金额",
+      dataIndex: "invoiced_amount",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
     },
-  },
-  {
-    title: "客户姓名",
-    dataIndex: "customer_name",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
+    {
+      title: "入库单号",
+      dataIndex: "storage_codes",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 120,
-  },
-  {
-    title: "销售姓名",
-    dataIndex: "sale_man",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
+    {
+      title: "合同编号",
+      dataIndex: "contract_num",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 150,
-  },
-  {
-    title: "销售区域",
-    width: 120,
-  },
-  {
-    title: "开题样本数量",
-    dataIndex: "sample_num",
-    props: {
-      tableName: "o_proposaltask",
-      singleSearch: true,
+    {
+      title: "子项目编号",
+      dataIndex: "sub_project_code",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
     },
-    width: 120,
-  },
-  {
-    title: "产品名称",
-    dataIndex: "name_cn",
-    props: {
-      tableName: "m_project",
-      singleSearch: true,
+    {
+      title: "客户姓名",
+      dataIndex: "name_cn",
+      props: {
+        tableName: "m_contact",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 120,
-  },
-  {
-    title: "任务单级别",
-    dataIndex: "task_level",
-    props: {
-      tableName: "o_proposaltask",
-      showTime: true,
+    {
+      title: "销售姓名",
+      dataIndex: "part_b_contact",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 150,
-  },
-  {
-    title: "外包单位",
-    dataIndex: "outsource_unit", // name_cn
-    props: {
-      tableName: "m_outsource",
-      showTime: true,
+    {
+      title: "销售区域",
+      // dataIndex: "outsource_unit", // name_cn
+      // props: {
+      //   tableName: "m_outsource",
+      //   showTime: true,
+      // },
+      width: 120,
     },
-    width: 170,
-  },
-  {
-    title: "委外开题时间",
-    dataIndex: "proposal_time",
-    props: {
-      tableName: "o_proposaltask",
-      showTime: true,
+    {
+      title: "产品名称",
+      dataIndex: "product_name", // name_cn
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 160,
-  },
-  {
-    title: "操作人员",
-    dataIndex: "operate_user_name",
-    props: {
-      tableName: "pl_operaterecord",
-      showTime: true,
+    {
+      title: "产品线",
+      dataIndex: "productline_name", // name_cn
+      props: {
+        tableName: "m_productline",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 150,
-  },
-  {
-    title: "备注",
-    dataIndex: "operate_remark",
-    props: {
-      tableName: "pl_operaterecord",
-      showTime: true,
+    {
+      title: "操作人员",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 120,
-  },
-  {
-    title: "操作时间",
-    dataIndex: "operate_time",
-    props: {
-      tableName: "pl_operaterecord",
-      showTime: true,
+    {
+      title: "备注",
+      dataIndex: "operate_remark",
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+      width: 120,
     },
-    width: 150,
-  },
-];
+    {
+      title: "操作时间",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+  ];
+
+  const preSettleColumn = [
+    {
+      title: "结算单号",
+      dataIndex: "settlement_code",
+      width: 120,
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "结算单状态",
+      dataIndex: "status",
+      width: 150,
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "开题单号",
+      dataIndex: "task_code",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "结算单样本数量",
+      dataIndex: "settle_num",
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    {
+      title: "结算金额",
+      dataIndex: "settle_amount",
+      width: 120,
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "入库单号",
+      dataIndex: "storage_codes",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "合同编号",
+      dataIndex: "contract_code",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "总收款金额",
+      dataIndex: "total_collected_amount",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "已开票金额",
+      dataIndex: "invoiced_amount",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "子项目编号",
+      dataIndex: "sub_project_code",
+      props: {
+        tableName: "p_settlement",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "客户姓名",
+      dataIndex: "name_cn", // name_cn
+      props: {
+        tableName: "m_outsource",
+        showTime: true,
+      },
+      width: 170,
+    },
+    {
+      title: "销售姓名",
+      dataIndex: "part_b_contact",
+      props: {
+        tableName: "m_contract",
+        showTime: true,
+      },
+      width: 120,
+    },
+    {
+      title: "销售区域",
+      // dataIndex: "proposal_time",
+      // props: {
+      //   tableName: "o_proposaltask",
+      //   showTime: true,
+      // },
+      width: 120,
+    },
+    {
+      title: "产品名称",
+      dataIndex: "product_name", // name_cn
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "产品线",
+      dataIndex: "productline_name", // name_cn
+      props: {
+        tableName: "m_productline",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "操作人员",
+      dataIndex: "operate_user_name",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "备注",
+      dataIndex: "operate_remark",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 120,
+    },
+    {
+      title: "操作时间",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+  ];
+
+  const settledColumn = [
+    {
+      title: "结算单号",
+      dataIndex: "settlement_code",
+      width: 120,
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "开题单号",
+      dataIndex: "task_code",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "结算单样本数量",
+      dataIndex: "settle_num",
+      width: 180,
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "结算金额",
+      dataIndex: "settle_amount",
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "入库单号",
+      dataIndex: "storage_codes",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "合同编号",
+      dataIndex: "contract_code",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "总收款金额",
+      dataIndex: "total_collected_amount",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "子项目编号",
+      dataIndex: "sub_project_code",
+      props: {
+        tableName: "p_settlement",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "客户姓名",
+      dataIndex: "name_cn",
+      props: {
+        tableName: "m_contact",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "销售姓名",
+      dataIndex: "part_b_contact",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "销售区域",
+      // dataIndex: "proposal_time",
+      // props: {
+      //   tableName: "o_proposaltask",
+      //   showTime: true,
+      // },
+      width: 120,
+    },
+    {
+      title: "产品名称",
+      dataIndex: "product_name", // name_cn
+      props: {
+        tableName: "m_product",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "产品线",
+      dataIndex: "productline_name", // name_cn
+      props: {
+        tableName: "m_productline",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "操作人员",
+      dataIndex: "operate_user_name",
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "备注",
+      dataIndex: "operate_remark",
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+      width: 120,
+    },
+    {
+      title: "操作时间",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 120,
+    },
+  ];
+
+  const COLUMN_MAP: ObjType = {
+    "1": waitSettleColumn,
+    "2": preSettleColumn,
+    "3": settledColumn,
+  };
+
+  return COLUMN_MAP[tab] || waitSettleColumn;
+};

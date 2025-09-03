@@ -25,11 +25,23 @@ const Index = () => {
         is_precision: 1,
       },
     },
+    pl_operaterecord: {
+      operate_type: {
+        value: 1130,
+        is_null: -1,
+        is_precision: 1,
+      },
+      tab_status: {
+        value: 200,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
   });
 
-  const getSummaryList = useCallback(async () => {
+  const getSummaryList = async () => {
     try {
-      const res = await request.post(apiMap.getProposalList, {
+      const res = await request.post(apiMap.pauseOrderSettleList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -38,11 +50,16 @@ const Index = () => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            ...item.o_proposaltask,
-            name_cn: item.m_contract.name_cn,
+            id: item.o_proposaltask.id,
+            task_code: item.o_proposaltask.task_code,
+            storage_codes: item.o_proposaltask.storage_codes,
+            contract_num: item.o_proposaltask.contract_num,
+            sub_project_code: item.o_proposaltask.sub_project_code,
+            name_cn: item.m_contact.name_cn,
+            part_b_contact: item.m_contract.part_b_contact,
+            sample_num: item.o_proposaltask.sample_num,
             product_name: item.m_project.name_cn,
-            pms_proj_type: item.m_project.pms_proj_type,
-            productline_name: item.m_productline.name_cn,
+            productline_name: item.m_projectline.name_cn,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
@@ -54,15 +71,18 @@ const Index = () => {
     } catch (err) {
       console.log(err);
     }
-  }, [activeKey, pagesObj, requestParams]);
+  };
 
   const downloadList = async () => {
     try {
-      const { status, data } = await request.post(apiMap.excelProposalList, {
-        page: pagesObj.page,
-        page_size: pagesObj.size,
-        data_params: requestParams,
-      });
+      const { status, data } = await request.post(
+        apiMap.exportPauseOrderSettleList,
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: requestParams,
+        }
+      );
       if (status.value === 200) {
         window.open(data.url, "_self");
       }
@@ -71,15 +91,35 @@ const Index = () => {
     }
   };
 
-  const tabChange = useCallback((key: string) => {
+  const tabChange = (key: string) => {
     setActiveKey(key);
-    setRequestParams({});
+    setRequestParams({
+      o_proposaltask: {
+        data_status: {
+          value: 0,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+      pl_operaterecord: {
+        operate_type: {
+          value: 1130,
+          is_null: -1,
+          is_precision: 1,
+        },
+        tab_status: {
+          value: key === "1" ? 200 : 201,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+    });
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
       size: 100,
     });
-  }, []);
+  };
 
   const onSelectChange = useCallback((selectedRowKeys: any) => {
     setSelectedRowKeys(selectedRowKeys);
