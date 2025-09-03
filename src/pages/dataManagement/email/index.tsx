@@ -5,6 +5,7 @@ import Editor from '@/components/editor';
 import MultiEmailInput from '@/components/multiEmailInput';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
+import { getResultData } from './data';
 
 const deliveryTypeMap: Record<string, string> = {
     2: 'PMS运营结算订单分析结果',
@@ -14,7 +15,7 @@ const deliveryTypeMap: Record<string, string> = {
 
 interface Props {
     id: string;
-    deliveryType: string;
+    deliveryType: number;
     analysisDelivery: string;
     rawDelivery: string;
     open: boolean;
@@ -30,6 +31,7 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
             getProposalEmailInfo();
         }
     }, [open]);
+
     // 获取开题单邮件信息
     const getProposalEmailInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.getProposalEmailInfo, {
@@ -61,24 +63,70 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
         const { data, status, msg }: any = await request.get(apiMap.emailPreview + emailId);
         if (status.value === 200) {
             const { send_to, send_cc, email_subject, content, ...rest } = data;
+            let project_info = '';
+            let analysis_result = '';
+            let all_result = '';
+            proposalData.project_info.forEach((item: ObjType) => {
+                project_info += `
+                    <td style="text-align: center; padding: 0 10px;">${item.contract_num}</td>
+                    <td style="text-align: center; padding: 0 10px;">${item.product_name}</td>
+                    <td style="text-align: center; padding: 0 10px;">${item.task_code}</td>
+                    <td style="text-align: center; padding: 0 10px;">${item.sample_num}</td>
+                    <td style="text-align: center; padding: 0 10px;">${item.after_sale_email}</td>
+                    `;
+            });
 
-            // form.setFieldsValue({
-            //     send_to: send_to.replace('${customer_emails}', customer_emails),
-            //     send_cc: send_cc
-            //         .replace('${sale_emails}', sale_emails)
-            //         .replace('${public_emails}', proposalData.public_email),
-            //     email_subject: email_subject
-            //         .replace('${contract_name}', customer_name)
-            //         .replace('${contract_num}', proposalData.contract_num)
-            //         .replace('${sub_project_code}', proposalData.sub_project_code)
-            //         .replace('${customer_name}', customer_name)
-            //         .replace('${customer_unit}', proposalData.customer_unit),
-            //     content: content
-            //         .replace('${customer_name}', customer_name)
-            //         .replace('${storage_codes}', proposalData.storage_codes)
-            //         .replace('${sample_num}', proposalData.sample_num)
-            //         .replace('${task_code}', proposalData.task_code),
-            // });
+            if (deliveryType === 2) {
+                analysisDelivery.split(';').forEach((item) => {
+                    analysis_result += getResultData({ deliveryMethod: item, data: {} });
+                });
+            } else {
+                if (analysisDelivery === rawDelivery) {
+                    all_result = '<p>以下您的分析结果和原始数据路径请查收：</p>';
+                    rawDelivery.split(';').forEach((item) => {
+                        all_result += getResultData({ deliveryMethod: item, data: {} });
+                    });
+                } else {
+                    all_result = '<p>以下您的分析结果路径请查收：</p>';
+                    analysisDelivery.split(';').forEach((item) => {
+                        all_result += getResultData({ deliveryMethod: item, data: {} });
+                    });
+                    all_result += '<p>以下是您的原始数据路径请查收：';
+                    rawDelivery.split(';').forEach((item) => {
+                        all_result += getResultData({ deliveryMethod: item, data: {} });
+                    });
+                }
+            }
+
+            form.setFieldsValue({
+                send_to: send_to.replace('${customer_emails}', proposalData.customer_emails),
+                send_cc: send_cc
+                    .replace('${sale_emails}', proposalData.sale_emails)
+                    .replace('${public_emails}', proposalData.public_email),
+                email_subject: email_subject
+                    .replace('${project_name}', proposalData.project_name)
+                    .replace('${contract_num}', proposalData.contract_num)
+                    .replace('${customer_name}', proposalData.customer_name)
+                    .replace('${customer_unit}', proposalData.customer_unit),
+                content: content
+                    .replace('${customer_name}', proposalData.customer_name)
+                    .replace(
+                        '${project_info}',
+                        `<table border="1" cellspacing="0" cellpadding="0">
+                        <tr>
+                        <td>合同信息</td>
+                        <td>产品名称</td>
+                        <td>开题单号</td>
+                        <td>y样品个数</td>
+                        <td>售后邮箱</td>
+                        </tr>
+                        <tr>${project_info}</tr>
+                        </table>`
+                    )
+                    .replace('${analysis_result}', analysis_result)
+                    .replace('${all_result}', all_result)
+                    .replace('${public_emails}', proposalData.public_email),
+            });
             setEmailRestValue(rest);
         } else {
             message.error(msg);
