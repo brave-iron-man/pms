@@ -37,7 +37,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
         const arr: ObjType[] = [];
         if (status.value === 200) {
             const amountKeys = getAmountFields(change_type);
-            data.result.forEach((item: ObjType) => {
+            data.settlementChangeList.forEach((item: ObjType) => {
                 if (change_type) {
                     amountKeys.forEach((k) => {
                         item.settlementChangeList[k] = getNumThousandth(item.settlementChangeList[k]);
@@ -157,6 +157,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
                     setSelectedRows={setSelectedRows}
                 />
                 <Table
+                    style={{ padding: '24px 12px 0 12px' }}
                     rowKey="detail_id"
                     loading={loading}
                     columns={newColumns}

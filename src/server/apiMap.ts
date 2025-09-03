@@ -251,6 +251,5 @@ export const apiMap: ApisMap = {
   getProductList: "/pms/maindata/product/list", // 获取产品列表
   settleChangeSubmit: "/pms/settlement/settleChangeSubmit", // 结算单金额和产品变更提交
   checkSubmit: "/pms/settlement/checkSubmit", // 结算单金额和产品审核
-  getSettlementChangeDetailList:
-    "/pms/settlement/getSettlementChangeDetailList", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
+  getSettlementChangeDetailList: "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
 };

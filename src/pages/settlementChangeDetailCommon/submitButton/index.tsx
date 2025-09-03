@@ -154,7 +154,7 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
                 onOk={type === 'apply' ? settleChangeSubmit : checkSubmit}
             >
                 <div style={{ display: 'flex' }}>
-                    <span style={{ marginRight: 10 }}>备注</span>
+                    <span style={{ marginRight: 10, whiteSpace: 'nowrap' }}>备注</span>
                     <Input.TextArea
                         value={inputValue}
                         placeholder="请输入备注"
