@@ -3,7 +3,7 @@ import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, S
 import dayjs, { Dayjs } from 'dayjs';
 import { BaseIcon } from '@/uiComponents';
 import ProposalModal from '../proposalModal';
-import { cycleRe } from '@/utils/regular';
+import { numRe } from '@/utils/regular';
 import { getExtraDisabled } from './../data';
 import { getProposalData, getReProductType } from './data';
 import request, { apiMap } from '@/server';
@@ -103,8 +103,8 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
         const taskCycle = form.getFieldValue('task_cycle');
         const analysisCycle = form.getFieldValue('analysis_cycle');
         const proposalTime = form.getFieldValue('proposal_time');
-        const isTaskCycle = cycleRe.test(taskCycle);
-        const isAnalysisCycle = cycleRe.test(analysisCycle);
+        const isTaskCycle = numRe.test(taskCycle);
+        const isAnalysisCycle = numRe.test(analysisCycle);
 
         // 测序截止时间
         if (isTaskCycle && proposalTime) {
@@ -131,7 +131,7 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
     // 分析待办-自产复制-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
     // 委外项目开题-测序周期事件
     const taskCycleChange = (value: string) => {
-        if (cycleRe.test(value)) {
+        if (numRe.test(value)) {
             const taskTime = form.getFieldValue('proposal_time');
             const now = dayjs(taskTime);
             const daysLater = now.add(Number(value), 'day').format('YYYY-MM-DD HH:mm:ss');
@@ -163,7 +163,7 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
             analysis_check_finish_time: '',
         };
         const analysisSycle = form.getFieldValue('analysis_cycle');
-        if (value && cycleRe.test(analysisSycle)) {
+        if (value && numRe.test(analysisSycle)) {
             const projectCycle = Number(value) + Number(analysisSycle);
             const taskTime = form.getFieldValue('proposal_time');
             const now = dayjs(taskTime);

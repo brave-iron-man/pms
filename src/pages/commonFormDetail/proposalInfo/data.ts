@@ -1,4 +1,4 @@
-import { cycleRe, negativeDecimalNumRe } from '@/utils/regular';
+import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getNumThousandth } from "@/utils/tools";
 const cycleChange = (title: string) => {
     return [
@@ -7,7 +7,7 @@ const cycleChange = (title: string) => {
             validator: (rule: any, value: string) => {
                 if (!value) {
                     return Promise.reject(`请输入${title}`);
-                } else if (!cycleRe.test(value)) {
+                } else if (!numRe.test(value)) {
                     return Promise.reject(`请输入正确的${title}`);
                 }
                 return Promise.resolve();

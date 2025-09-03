@@ -77,6 +77,9 @@ export const componentTabs: ObjType = {
   copyManage: "数据管理-拷贝管理",
   projectArchiving: "项目管理-数据归档",
   dataQueryRecovery: "数据管理-数据查询和恢复",
+  settlementTodoDetail: "结算待办-结算待办详情",
+  settlementChangeApplyDetail: "结算待办-结算变更申请详情",
+  settlementChangeReviewDetail: "结算待办-结算变更审核详情",
 };
 
 export const componentSet: ObjType = import.meta.glob([
@@ -98,5 +101,7 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/deliveryMangement/*/index.tsx",
   "@/pages/settleOrderUpdate/*/index.tsx",
   "@/pages/dataManagement/*/index.tsx",
+  "@/pages/settlementTodoEnter/*/index.tsx",
+  "@/pages/settleOrderUpdate/*/index.tsx",
   "@/pages/home/*/index.tsx",
 ]);

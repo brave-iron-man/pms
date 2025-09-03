@@ -53,3 +53,4 @@ interface PageSizeType {
 
 
 declare module '@univerjs/*';
+declare module 'big.js';

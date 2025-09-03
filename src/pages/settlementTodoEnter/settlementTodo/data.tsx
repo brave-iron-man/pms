@@ -219,7 +219,7 @@ export const columns = (tab: string) => {
         tableName: "m_contract",
         singleSearch: true,
       },
-      width: 120,
+      width: 150,
     },
     {
       title: "已开票金额",
@@ -228,7 +228,7 @@ export const columns = (tab: string) => {
         tableName: "m_contract",
         singleSearch: true,
       },
-      width: 120,
+      width: 150,
     },
     {
       title: "子项目编号",
