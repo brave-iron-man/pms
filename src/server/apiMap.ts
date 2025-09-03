@@ -5,7 +5,7 @@ export const apiMap: ApisMap = {
   // ==========================================公共接口==============================================
   logout: "/auth/apiAuth/logout/", // 登出接口 {id}
   // ==========================================合同管理==============================
-  // =================================对账单申请============================
+  // ==========================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表
   getStatementInfoList: "/pms/statement/getStatementInfoList", // 待提交列表
   createStatement: "/pms/statement/createStatement", // 创建对账单
@@ -214,4 +214,29 @@ export const apiMap: ApisMap = {
   deliveryBack: "/pms/delivery/back", //交付 退回
   deferDelivery: "/pms/delivery/defer", // 暂缓交付
   allDelivery: "/pms/delivery/all", // 全部交付
+
+  // 终止订单结算
+  finishOrderSettleList: "/pms/settlement/getOrderList", // 终止并结算订单
+  exportOrderSettleList: "/pms/settlement/excelOrderList", // 终止并结算订单--导出
+  pauseOrderSettleList: "/pms/settlement/getProposalList", // 终止开题单结算
+  exportPauseOrderSettleList: "/pms/settlement/excelProposalList", // 终止开题单结算--导出
+  // 结算待办
+  waitSettleList: "/pms/settlement/getProposalList", // 待结算 - 数据列
+  exportWaitSettleList: "/pms/settlement/excelProposalList", // 待结算 - 数据列导出
+  createSettleOrder: "/pms/settlement/generaSettlement", // 结算单生成
+  getSettlementList: "/pms/settlement/getSettlementList", // 结算单列表
+  excelSettlementList: "/pms/settlement/excelSettlementList", // 结算单列表导出
+  settleConfirm: "/pms/settlement/settleConfirm", // 确认结算
+  settleOrderBack: "pms/settlement/back", // 结算单退回
+  // 结算单汇总
+  getSettlementSummaryList: "/pms/settlement/getSettlementList", // 结算单汇总列表
+  excelSettlementSummaryList: "/pms/settlement/excelSettlementList", // 导出结算单汇总列表
+  // 结算单变更申请
+  getSettlementChangeList: "/pms/settlement/getSettlementChangeList", // 结算单变更申请列表
+  excelSettlementChangeList: "/pms/settlement/excelSettlementChangeList", // 导出结算单变更申请列表
+  // 数据管理
+  hardDiskList: "/pms/datamanage/disk/list/", // {tag} 硬盘管理-硬盘列表
+  addStorage: "/pms/datamanage/disk/save", // 硬盘管理-新建入库
+  exportHardDiskList: "/pms/datamanage/disk/export/", // {tag} 导出硬盘管理列表
+  storageIn: "/pms/datamanage/disk/in", // 硬盘管理-确认入库
 };

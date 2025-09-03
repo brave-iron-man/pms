@@ -1,0 +1,32 @@
+.modalBox {
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.wraper {
+  width: 99%;
+  height: 106px;
+  border: 1px solid #e1e1e1;
+  border-radius: 4px;
+
+  .header {
+    height: 36px;
+    line-height: 36px;
+    padding: 0 10px;
+    background-color: #e7f4e4;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .content {
+    margin: 20px;
+  }
+}
+
+.originDelivery {
+  @extend .wraper;
+  margin-top: 20px;
+
+  .header {
+    background-color: #e4f0f4;
+  }
+}

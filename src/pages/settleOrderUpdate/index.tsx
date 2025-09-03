@@ -5,17 +5,17 @@ import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 
 const TAB_DATAMAP: ObjType = {
-  projectOrder: {
-    icon: "icon-contract_data",
+  settleOrderUpdateApply: {
+    icon: "icon-rfc",
     label: "结算单变更申请",
-    color: "#2BBA25",
-    task_name: "projectOrder",
+    color: "#4099FF",
+    task_name: "settleOrderUpdateApply",
   },
-  projectProposal: {
-    icon: "icon-contract_return",
+  settleOrderUpdateReview: {
+    icon: "icon-change_review",
     label: "结算单变更审核",
-    color: "#FF762E",
-    task_name: "projectProposal",
+    color: "#FF6666",
+    task_name: "settleOrderUpdateReview",
   },
 };
 
@@ -52,10 +52,10 @@ const Index = () => {
     // if (status.value === 200) {
     const dataset = [
       {
-        task_name: "projectOrder",
+        task_name: "settleOrderUpdateApply",
       },
       {
-        task_name: "projectProposal",
+        task_name: "settleOrderUpdateReview",
       },
     ];
 

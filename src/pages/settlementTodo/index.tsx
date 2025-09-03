@@ -16,36 +16,97 @@ const Index = () => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    o_proposaltask: {
+      data_status: {
+        value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+    pl_operaterecord: {
+      operate_type: {
+        value: 1131,
+        is_null: -1,
+        is_precision: 1,
+      },
+      tab_status: {
+        value: 205,
+        is_null: -1,
+        is_precision: 1,
+      },
+      data_status: {
+        value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+  });
 
-  // 待提交列表
-  const getReviewList = useCallback(async () => {
+  // 待结算列表
+  const getWaitSettleList = useCallback(async () => {
     try {
-      const res = await request.post(
-        apiMap.outsourceDataReturnList + activeKey,
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.waitSettleList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.o_proposaltask.id,
             task_code: item.o_proposaltask.task_code,
-            out_code: item.o_proposaltask.out_code,
+            sample_num: item.o_proposaltask.sample_num,
+            total_collected_amount: item.m_contract.total_collected_amount,
+            invoiced_amount: item.m_contract.invoiced_amount,
             storage_codes: item.o_proposaltask.storage_codes,
             contract_num: item.o_proposaltask.contract_num,
             sub_project_code: item.o_proposaltask.sub_project_code,
-            customer_name: item.o_proposaltask.customer_name,
-            sale_man: item.o_proposaltask.sale_man,
-            sample_num: item.o_proposaltask.sample_num,
-            name_cn: item.m_project.name_cn,
-            task_level: item.o_proposaltask.task_level,
-            outsource_unit: item.o_proposaltask.name_cn,
-            proposal_time: item.o_proposaltask.proposal_time,
+            name_cn: item.m_contact.name_cn,
+            part_b_contact: item.m_contract.part_b_contact,
+            product_name: item.m_contract.name_cn,
+            productline_name: item.m_productline.productline_name,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+            operate_remark: item.pl_operaterecord.operate_remark,
+            operate_time: item.pl_operaterecord.operate_time,
+          };
+        });
+        setDataSource(dataArr);
+        setListData(data);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  }, [pagesObj, requestParams, activeKey]);
+
+  // 预结算列表
+  const getPreSettleList = useCallback(async () => {
+    try {
+      const res = await request.post(apiMap.getSettlementList, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
+      const { status, data } = res;
+      if (status.value === 200) {
+        const dataArr = data.result.map((item: ObjType) => {
+          return {
+            id: item.p_settlement.id,
+            settlement_code: item.p_settlement.settlement_code,
+            status: item.p_settlement.status,
+            task_code: item.o_proposaltask.task_code,
+            settle_num: item.p_settlement.settle_num,
+            settle_amount: item.p_settlement.settle_amount,
+            storage_codes: item.o_proposaltask.storage_codes,
+            contract_code: item.m_contract.contract_code,
+            total_collected_amount: item.m_contract.total_collected_amount,
+            invoiced_amount: item.m_contract.invoiced_amount,
+            sub_project_code: item.p_settlement.sub_project_code,
+            name_cn: item.m_contact.name_cn,
+            part_b_contact: item.m_contract.part_b_contact,
+            product_name: item.m_contract.product_name,
+            productline_name: item.m_productline.productline_name,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
@@ -61,14 +122,16 @@ const Index = () => {
 
   const downloadList = async () => {
     try {
-      const { status, data } = await request.post(
-        apiMap.exportOutsourceDataReturnList,
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const URL_MAP: ObjType = {
+        "1": apiMap.exportWaitSettleList,
+        "2": apiMap.excelSettlementList,
+        "3": apiMap.excelSettlementList,
+      };
+      const { status, data } = await request.post(URL_MAP[activeKey], {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       if (status.value === 200) {
         window.open(data.url, "_self");
       }
@@ -78,13 +141,83 @@ const Index = () => {
   };
 
   const tabChange = useCallback((key: string) => {
+    const PARAMS_MAP: ObjType = {
+      "1": {
+        o_proposaltask: {
+          data_status: {
+            value: 0,
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+        pl_operaterecord: {
+          operate_type: {
+            value: 1131,
+            is_null: -1,
+            is_precision: 1,
+          },
+          tab_status: {
+            value: 205,
+            is_null: -1,
+            is_precision: 1,
+          },
+          data_status: {
+            value: 0,
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+      },
+      "2": {
+        p_settlement: {
+          data_status: {
+            value: 0,
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+        pl_operaterecord: {
+          operate_type: {
+            value: 1131,
+            is_null: -1,
+            is_precision: 1,
+          },
+          tab_status: {
+            value: 206,
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+      },
+      "3": {
+        p_settlement: {
+          data_status: {
+            value: 0,
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+        pl_operaterecord: {
+          operate_type: {
+            value: 1131,
+            is_null: -1,
+            is_precision: 1,
+          },
+          tab_status: {
+            value: 207,
+            is_null: -1,
+            is_precision: 1,
+          },
+        },
+      },
+    };
     setActiveKey(key);
-    setRequestParams({});
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
       size: 100,
     });
+    setRequestParams(PARAMS_MAP[key]);
   }, []);
 
   const onSelectChange = useCallback((selectedRowKeys: any) => {
@@ -98,12 +231,78 @@ const Index = () => {
       children: (
         <Table
           style={{ marginTop: "20px" }}
-          columns={columns}
+          columns={columns("1")}
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
-          onRefresh={getReviewList}
+          onRefresh={getWaitSettleList}
           onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        >
+          <BaseButton type="primary">生成结算单</BaseButton>
+        </Table>
+      ),
+    },
+    {
+      key: "2",
+      label: "预结算",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns("2")}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getWaitSettleList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        >
+          <BaseModalButton
+            buttonType={"cancel"}
+            buttonName={"确认结算"}
+            buttonIcon={"icon-del_samples"}
+            modalTitleIcon={"icon-r_termination"}
+            modalTitle={"确认结算"}
+            modalText={"确认要结算吗？"}
+            requestUrl={apiMap.settleConfirm}
+            is_remark={true}
+            inputField={"remark"}
+            refreshList={getPreSettleList}
+            selectedKeys={selectedRowKeys}
+            operateText={"终止并结算"}
+            resetKeys={() => setSelectedRowKeys([])}
+          />
+        </Table>
+      ),
+    },
+    {
+      key: "3",
+      label: "已结算",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns("3")}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getWaitSettleList}
           requestParams={requestParams}
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
@@ -117,75 +316,32 @@ const Index = () => {
         >
           <BaseModalButton
             buttonType={"danger"}
-            buttonName={"终止并结算"}
+            buttonName={"退回"}
             buttonIcon={"icon-del_samples"}
             modalTitleIcon={"icon-r_termination"}
-            modalTitle={"终止并结算"}
-            modalText={"确定要终止并结算此单据吗？"}
-            requestUrl={apiMap.finishOutsourceDataReturn}
+            modalTitle={"确认退回"}
+            modalText={"确认要把单据退回到预结算页面吗？"}
+            requestUrl={apiMap.settleOrderBack}
             is_remark={true}
             inputField={"remark"}
-            refreshList={getReviewList}
+            refreshList={getPreSettleList}
             selectedKeys={selectedRowKeys}
-            operateText={"终止并结算"}
+            operateText={"退回"}
             resetKeys={() => setSelectedRowKeys([])}
           />
         </Table>
       ),
     },
-    {
-      key: "2",
-      label: "预结算",
-      children: (
-        <Table
-          style={{ marginTop: "20px" }}
-          columns={columns}
-          loading={loading}
-          listData={listData}
-          pageSize={pagesObj}
-          onRefresh={getReviewList}
-          requestParams={requestParams}
-          setRequestParams={setRequestParams}
-          paginationPosition={"bottom"}
-          dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          rowSelection={{
-            selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
-          }}
-          setPagesObj={setPagesObj}
-        />
-      ),
-    },
-    {
-      key: "3",
-      label: "已结算",
-      children: (
-        <Table
-          style={{ marginTop: "20px" }}
-          columns={columns}
-          loading={loading}
-          listData={listData}
-          pageSize={pagesObj}
-          onRefresh={getReviewList}
-          requestParams={requestParams}
-          setRequestParams={setRequestParams}
-          paginationPosition={"bottom"}
-          dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          rowSelection={{
-            selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
-          }}
-          setPagesObj={setPagesObj}
-        />
-      ),
-    },
   ];
 
   useEffect(() => {
-    withLoading(getReviewList());
-  }, [pagesObj, requestParams]);
+    const LISTMAP: ObjType = {
+      "1": getWaitSettleList,
+      "2": getPreSettleList,
+      "3": getPreSettleList,
+    };
+    withLoading(LISTMAP[activeKey]());
+  }, [activeKey, pagesObj, requestParams]);
 
   return (
     <div className="global-container">

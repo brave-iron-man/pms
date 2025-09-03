@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
-import BaseModalButton from "@/components/baseModalButton";
 import { useLoading } from "@/hooks";
 import { tabsStore } from "@/stores";
 import { columns } from "./data";
+import BaseModalButton from "@/components/baseModalButton";
 
 const Index = () => {
   const [activeKey, setActiveKey] = useState<string>("1");
@@ -18,9 +18,21 @@ const Index = () => {
     size: 100,
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
-    o_proposaltask: {
+    o_ordertask: {
       data_status: {
         value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+    pl_operaterecord: {
+      operate_type: {
+        value: 1130,
+        is_null: -1,
+        is_precision: 1,
+      },
+      tab_status: {
+        value: 200,
         is_null: -1,
         is_precision: 1,
       },
@@ -29,7 +41,7 @@ const Index = () => {
 
   const getSummaryList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.getProposalList, {
+      const res = await request.post(apiMap.finishOrderSettleList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -38,14 +50,20 @@ const Index = () => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            ...item.o_proposaltask,
-            name_cn: item.m_contract.name_cn,
-            product_name: item.m_project.name_cn,
-            pms_proj_type: item.m_project.pms_proj_type,
+            id: item.proposalOperate.id,
+            storage_code: item.o_ordertask.storage_code,
+            operate_time: item.proposalOperate.operate_time,
+            operate_remark: item.proposalOperate.operate_remark,
+            contract_code: item.o_ordertask.contract_code,
+            project_code: item.o_ordertask.project_code,
+            name_cn: item.m_contact.name_cn,
+            part_b_contact: item.m_contract.part_b_contact,
+            proposal_finish_num: item.o_ordertask.proposal_finish_num,
+            product_name: item.m_product.name_cn,
             productline_name: item.m_productline.name_cn,
             operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_remark: item.pl_operaterecord.operate_remark,
-            operate_time: item.pl_operaterecord.operate_time,
+            remark: item.pl_operaterecord.operate_remark,
+            time: item.pl_operaterecord.operate_time,
           };
         });
         setDataSource(dataArr);
@@ -58,11 +76,14 @@ const Index = () => {
 
   const downloadList = async () => {
     try {
-      const { status, data } = await request.post(apiMap.excelProposalList, {
-        page: pagesObj.page,
-        page_size: pagesObj.size,
-        data_params: requestParams,
-      });
+      const { status, data } = await request.post(
+        apiMap.exportOrderSettleList,
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: requestParams,
+        }
+      );
       if (status.value === 200) {
         window.open(data.url, "_self");
       }
@@ -71,15 +92,35 @@ const Index = () => {
     }
   };
 
-  const tabChange = useCallback((key: string) => {
+  const tabChange = (key: string) => {
     setActiveKey(key);
-    setRequestParams({});
+    setRequestParams({
+      o_ordertask: {
+        data_status: {
+          value: 0,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+      pl_operaterecord: {
+        operate_type: {
+          value: 1130,
+          is_null: -1,
+          is_precision: 1,
+        },
+        tab_status: {
+          value: key === "1" ? 200 : 201,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+    });
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
       size: 100,
     });
-  }, []);
+  };
 
   const onSelectChange = useCallback((selectedRowKeys: any) => {
     setSelectedRowKeys(selectedRowKeys);

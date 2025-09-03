@@ -4,6 +4,7 @@ import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import BaseModalButton from "@/components/baseModalButton";
 import AnalysisResultDelivery from "./analysisResultDelivery";
+import AllDelivery from "./allDelivery";
 import { BaseButton } from "@/uiComponents";
 import { useLoading } from "@/hooks";
 import { columns } from "./data";
@@ -18,6 +19,7 @@ const Index = () => {
     page: 1,
     size: 100,
   });
+  const [deliveryType, setDeliveryType] = useState<"a" | "b" | "c">("a");
   const [requestParams, setRequestParams] = useState<ObjType>({
     o_proposaltask: {},
   });
@@ -31,7 +33,6 @@ const Index = () => {
       });
       const { status, data } = res;
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.o_proposaltask.id,
@@ -90,9 +91,24 @@ const Index = () => {
     });
   }, []);
 
-  const onSelectChange = useCallback((selectedRowKeys: any) => {
-    setSelectedRowKeys(selectedRowKeys);
-  }, []);
+  const onSelectChange = useCallback(
+    (selectedRowKeys: any, selectedRows: any) => {
+      setSelectedRowKeys(selectedRowKeys);
+      if (selectedRows.length === 1) {
+        const { analysis_type, is_cloud } = selectedRows[0];
+        if (is_cloud === 1) {
+          setDeliveryType("a");
+        }
+        if (analysis_type === "全套项目") {
+          setDeliveryType("b");
+        }
+        if (analysis_type === "只建库测序") {
+          setDeliveryType("c");
+        }
+      }
+    },
+    []
+  );
 
   const tabItems = [
     {
@@ -158,20 +174,12 @@ const Index = () => {
             resetKeys={() => setSelectedRowKeys([])}
             refreshList={getDeliveryList}
           />
-          <BaseModalButton
-            buttonType={"cancel"}
-            buttonName={"全部交付"}
-            buttonIcon={"icon-delivery"}
-            modalTitleIcon={"icon-statement_submit"}
-            modalTitle={"复制操作"}
-            modalText={"确定要把单据复制到分析代办吗？"}
-            requestUrl={apiMap.copyToAnalysis}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getDeliveryList}
+
+          <AllDelivery
+            type={deliveryType}
             selectedKeys={selectedRowKeys}
-            operateText={"复制"}
             resetKeys={() => setSelectedRowKeys([])}
+            refreshList={getDeliveryList}
           />
 
           <BaseModalButton

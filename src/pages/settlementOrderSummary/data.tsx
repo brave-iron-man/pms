@@ -3,52 +3,52 @@ import { tabsStore } from "@/stores";
 export const columns = [
   {
     title: "结算单号",
-    dataIndex: "task_code",
+    dataIndex: "settlement_code",
     width: 120,
     props: {
-      tableName: "o_proposaltask",
+      tableName: "p_settlement",
       singleSearch: true,
     },
   },
   {
     title: "结算单状态",
-    dataIndex: "out_code",
+    dataIndex: "status",
     width: 150,
     props: {
-      tableName: "o_proposaltask",
+      tableName: "p_settlement",
       showTime: true,
     },
   },
   {
     title: "开题单号",
-    dataIndex: "storage_codes",
+    dataIndex: "task_code",
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 170,
+    width: 120,
   },
   {
     title: "结算单样本数量",
-    dataIndex: "contract_num",
+    dataIndex: "settle_num",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "p_settlement",
       singleSearch: true,
     },
     width: 170,
   },
   {
     title: "结算金额",
-    dataIndex: "sub_project_code",
-    width: 160,
+    dataIndex: "settle_amount",
+    width: 120,
     props: {
-      tableName: "o_proposaltask",
+      tableName: "p_settlement",
       singleSearch: true,
     },
   },
   {
     title: "入库单号",
-    dataIndex: "customer_name",
+    dataIndex: "storage_codes",
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
@@ -57,54 +57,54 @@ export const columns = [
   },
   {
     title: "合同编号",
-    dataIndex: "sale_man",
+    dataIndex: "contract_code",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_contract",
       singleSearch: true,
     },
-    width: 150,
+    width: 120,
   },
   {
     title: "总收款金额",
-    dataIndex: "sample_num",
+    dataIndex: "total_collected_amount",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_contract",
       singleSearch: true,
     },
     width: 120,
   },
   {
     title: "已开票金额",
-    dataIndex: "name_cn",
+    dataIndex: "invoiced_amount",
     props: {
-      tableName: "m_project",
+      tableName: "m_contract",
       singleSearch: true,
     },
-    width: 120,
+    width: 140,
   },
   {
     title: "子项目编号",
-    dataIndex: "task_level",
+    dataIndex: "sub_project_code",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "p_settlement",
       showTime: true,
     },
     width: 150,
   },
   {
     title: "客户姓名",
-    dataIndex: "outsource_unit",
+    dataIndex: "name_cn",
     props: {
-      tableName: "m_outsource",
+      tableName: "m_contact",
       showTime: true,
     },
     width: 120,
   },
   {
     title: "销售姓名",
-    dataIndex: "proposal_time",
+    dataIndex: "part_b_contact",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_contract",
       showTime: true,
     },
     width: 120,
@@ -115,27 +115,27 @@ export const columns = [
   },
   {
     title: "产品名称",
-    dataIndex: "proposal_time",
+    dataIndex: "product_name", // name_cn
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_product",
       showTime: true,
     },
     width: 120,
   },
   {
     title: "产品线",
-    dataIndex: "proposal_time",
+    dataIndex: "productline_name", // name_cn
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_productline",
       showTime: true,
     },
     width: 120,
   },
   {
     title: "操作人员",
-    dataIndex: "proposal_time",
+    dataIndex: "operate_user_name",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "pl_operaterecord",
       showTime: true,
     },
     width: 120,

@@ -26,7 +26,7 @@ const Index = () => {
   const items: TabsProps["items"] = [
     {
       key: "a",
-      label: "终止结算代办",
+      label: "终止结算待办",
       children: <EntryTabsNum listData={list} />,
     },
   ];

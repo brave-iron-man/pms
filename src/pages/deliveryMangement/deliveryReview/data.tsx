@@ -91,6 +91,13 @@ export const columns = (tab: string) => {
         singleSearch: true,
       },
       width: 120,
+      render: (num: string) => {
+        const DATA_MAP: ObjType = {
+          "1": "是",
+          "-1": "否",
+        };
+        return DATA_MAP[num];
+      },
     },
     {
       title: "结算单号",
@@ -260,6 +267,13 @@ export const columns = (tab: string) => {
         singleSearch: true,
       },
       width: 120,
+      render: (num: string) => {
+        const DATA_MAP: ObjType = {
+          "1": "是",
+          "-1": "否",
+        };
+        return DATA_MAP[num];
+      },
     },
     {
       title: "结算单号",
