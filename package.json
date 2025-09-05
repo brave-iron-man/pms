@@ -26,6 +26,7 @@
         "antd": "^5.26.3",
         "axios": "1.7.7",
         "big.js": "^7.0.1",
+        "clipboard": "^2.0.11",
         "mobx": "^6.13.1",
         "mobx-persist-store": "^1.1.5",
         "mobx-react-lite": "^4.0.7",

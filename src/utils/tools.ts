@@ -91,9 +91,10 @@ export const handleRequestParams = (requestParams: Record<string, any>, fieldsMa
 
 // 数字千分位转换
 export const getNumThousandth = (value: number = 0) => {
-  const [start, end] = `${value ?? 0}`.split('.') || [];
+  const [start, end] = `${value || 0.00}`.split('.') || [];
   const v = `${start}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return end ? `${v}.${end}` : v;
+  return end ? `${v}.${end}` : `${Number(v) || '0.00'}`;
+  // return `${v}.${end || '00'}`;
   // return `${end ? `${v}.${end}` : `${v}`}`;
   // return `${end ? `${v}.${end}` : `0.00`}`;
 };

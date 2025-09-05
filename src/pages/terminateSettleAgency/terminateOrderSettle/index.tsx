@@ -5,7 +5,7 @@ import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import { tabsStore, settlementManageStore } from '@/stores';
-import { columns } from './data';
+import { columns, columnsed } from './data';
 import BaseModalButton from '@/components/baseModalButton';
 
 const Index = () => {
@@ -53,8 +53,30 @@ const Index = () => {
             const { status, data } = res;
             if (status.value === 200) {
                 const dataArr = data.result.map((item: ObjType) => {
+                    let proposalCodesEl = '';
+                    const proposalIds = item.o_ordertask?.proposal_ids?.split(';');
+                    item.o_ordertask?.proposal_codes?.split(';').forEach((code: string, j: number) => {
+                        proposalCodesEl += (
+                            <div
+                                style={{
+                                    cursor: 'pointer',
+                                    color: '#4099ff',
+                                }}
+                                onClick={() => {
+                                    setTerminateOrderSettle({
+                                        disabled: true,
+                                        proposalId: proposalIds[j],
+                                    });
+                                    addTabKeys('terminateOrderSettleDetail');
+                                }}
+                            >
+                                {code}
+                            </div>
+                        );
+                    });
                     return {
-                        id: item.proposalOperate.id,
+                        id: item.pl_operaterecord.id,
+                        proposal_codes: proposalCodesEl,
                         storage_code: item.o_ordertask.storage_code,
                         operate_time: item.proposalOperate.operate_time,
                         operate_remark: item.proposalOperate.operate_remark,
@@ -131,6 +153,7 @@ const Index = () => {
         setSelectedRowKeys(selectedRowKeys);
     }, []);
 
+    // 结算
     const settlementChange = () => {
         const selfArr: ObjType = [];
         const outsourceArr: ObjType = [];
@@ -173,7 +196,6 @@ const Index = () => {
         });
         addTabKeys('terminateOrderSettleDetail');
     };
-
     const tabItems = [
         {
             key: '1',
@@ -225,7 +247,7 @@ const Index = () => {
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns}
+                    columns={columnsed}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}

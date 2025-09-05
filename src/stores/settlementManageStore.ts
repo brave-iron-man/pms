@@ -32,6 +32,7 @@ class SettlementManage {
         ordertaskIds: [],
         storageCodes: [],
         project_code: '',
+        proposalId: '',
     };
 
     terminateProposalSettle: SettlementManageProps = {

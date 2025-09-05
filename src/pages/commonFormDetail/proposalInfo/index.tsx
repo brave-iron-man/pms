@@ -36,8 +36,11 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
     const [chargeType, setChargeType] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
-        if ((type === 'projectProposal' || type === 'proposalAgency') && proposal_type === 7) {
-            getDictList('setChargeType', setChargeType);
+        if (
+            ((type === 'projectProposal' || type === 'proposalAgency') && proposal_type === 7) ||
+            type === 'terminateOrderSettle'
+        ) {
+            getDictList('proposal_charge_type', setChargeType);
         }
         if (
             type === 'projectProposal' ||
@@ -273,7 +276,9 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
                         } else if (type === 'analyzeTodoList') {
                             taskTimeTaskCycle(rest.name, obj);
                         } else if (type === 'terminateOrderSettle') {
-                            obj.onChange = terminateOrderProposalTimeChange;
+                            if (rest.name === 'proposal_time') {
+                                obj.onChange = terminateOrderProposalTimeChange;
+                            }
                         }
 
                         return (

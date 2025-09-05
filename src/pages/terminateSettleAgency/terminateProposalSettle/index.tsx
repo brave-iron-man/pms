@@ -50,10 +50,22 @@ const Index = () => {
             });
             const { status, data } = res;
             if (status.value === 200) {
-                const dataArr = data.result.map((item: ObjType) => {
+                const dataArr: ObjType[] = data.result.map((item: ObjType) => {
                     return {
                         id: item.o_proposaltask.id,
-                        task_code: item.o_proposaltask.task_code,
+                        task_code: (
+                            <span
+                                onClick={() => {
+                                    setTerminateProposalSettle({
+                                        disabled: activeKey === '2',
+                                        proposalId: item.o_proposaltask.id,
+                                    });
+                                    addTabKeys('terminateProposalSettleDetail');
+                                }}
+                            >
+                                {item.o_proposaltask.task_code}
+                            </span>
+                        ),
                         storage_codes: item.o_proposaltask.storage_codes,
                         contract_num: item.o_proposaltask.contract_num,
                         sub_project_code: item.o_proposaltask.sub_project_code,

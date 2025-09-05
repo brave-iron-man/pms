@@ -28,13 +28,13 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
 
     useEffect(() => {
         if (open) {
-            getProposalEmailInfo();
+            datamanageGetEmailInfo();
         }
     }, [open]);
 
-    // 获取开题单邮件信息
-    const getProposalEmailInfo = async () => {
-        const { data, status, msg } = await request.post(apiMap.getProposalEmailInfo, {
+    // 获取邮件信息
+    const datamanageGetEmailInfo = async () => {
+        const { data, status, msg } = await request.post(apiMap.datamanageGetEmailInfo, {
             id,
         });
         if (status.value === 200) {
@@ -45,71 +45,68 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
     };
 
     // 获取邮件模版列表
-    const listmodel = async (proposalData: ObjType) => {
+    const listmodel = async (emailData: ObjType) => {
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
             page_size: 10000,
             model_name: deliveryTypeMap[deliveryType],
         });
         if (status.value === 200) {
-            getEmailPreview(data.result[0].id, proposalData);
+            getEmailPreview(data.result[0].id, emailData);
         } else {
             message.error(msg);
         }
     };
 
     // 获取模板数据
-    const getEmailPreview = async (emailId: string, proposalData: ObjType) => {
+    const getEmailPreview = async (emailId: string, emailData: ObjType) => {
         const { data, status, msg }: any = await request.get(apiMap.emailPreview + emailId);
         if (status.value === 200) {
-            const { send_to, send_cc, email_subject, content, ...rest } = data;
             let project_info = '';
-            let analysis_result = '';
-            let all_result = '';
-            proposalData.project_info.forEach((item: ObjType) => {
-                project_info += `
-                    <td style="text-align: center; padding: 0 10px;">${item.contract_num}</td>
-                    <td style="text-align: center; padding: 0 10px;">${item.product_name}</td>
-                    <td style="text-align: center; padding: 0 10px;">${item.task_code}</td>
-                    <td style="text-align: center; padding: 0 10px;">${item.sample_num}</td>
-                    <td style="text-align: center; padding: 0 10px;">${item.after_sale_email}</td>
+            const style = 'text-align: center; padding: 0 10px;';
+            const { send_to, send_cc, email_subject, content, ...rest } = data;
+            let project_result = `
+                    <td style="${style}">${emailData.contract_num}</td>
+                    <td style="${style}">${emailData.product_name}</td>
+                    <td style="${style}">${emailData.task_code}</td>
+                    <td style="${style}">${emailData.sample_num}</td>
+                    <td style="${style}">${emailData.public_email}</td>
                     `;
-            });
 
             if (deliveryType === 2) {
                 analysisDelivery.split(';').forEach((item) => {
-                    analysis_result += getResultData({ deliveryMethod: item, data: {} });
+                    project_result += getResultData({ deliveryMethod: item, data: emailData });
                 });
             } else {
                 if (analysisDelivery === rawDelivery) {
-                    all_result = '<p>以下您的分析结果和原始数据路径请查收：</p>';
+                    project_result = '<p>以下您的分析结果和原始数据路径请查收：</p>';
                     rawDelivery.split(';').forEach((item) => {
-                        all_result += getResultData({ deliveryMethod: item, data: {} });
+                        project_result += getResultData({ deliveryMethod: item, data: emailData });
                     });
                 } else {
-                    all_result = '<p>以下您的分析结果路径请查收：</p>';
+                    project_result = '<p>以下您的分析结果路径请查收：</p>';
                     analysisDelivery.split(';').forEach((item) => {
-                        all_result += getResultData({ deliveryMethod: item, data: {} });
+                        project_result += getResultData({ deliveryMethod: item, data: emailData });
                     });
-                    all_result += '<p>以下是您的原始数据路径请查收：';
+                    project_result += '<p>以下是您的原始数据路径请查收：';
                     rawDelivery.split(';').forEach((item) => {
-                        all_result += getResultData({ deliveryMethod: item, data: {} });
+                        project_result += getResultData({ deliveryMethod: item, data: emailData });
                     });
                 }
             }
 
             form.setFieldsValue({
-                send_to: send_to.replace('${customer_emails}', proposalData.customer_emails),
+                send_to: send_to.replace('${customer_emails}', emailData.customer_email),
                 send_cc: send_cc
-                    .replace('${sale_emails}', proposalData.sale_emails)
-                    .replace('${public_emails}', proposalData.public_email),
+                    .replace('${sale_emails}', emailData.sale_email)
+                    .replace('${public_emails}', emailData.public_email),
                 email_subject: email_subject
-                    .replace('${project_name}', proposalData.project_name)
-                    .replace('${contract_num}', proposalData.contract_num)
-                    .replace('${customer_name}', proposalData.customer_name)
-                    .replace('${customer_unit}', proposalData.customer_unit),
+                    .replace('${project_name}', emailData.project_name)
+                    .replace('${contract_num}', emailData.contract_num)
+                    .replace('${customer_name}', emailData.customer_name)
+                    .replace('${customer_unit}', emailData.customer_unit),
                 content: content
-                    .replace('${customer_name}', proposalData.customer_name)
+                    .replace('${customer_name}', emailData.customer_name)
                     .replace(
                         '${project_info}',
                         `<table border="1" cellspacing="0" cellpadding="0">
@@ -123,9 +120,8 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
                         <tr>${project_info}</tr>
                         </table>`
                     )
-                    .replace('${analysis_result}', analysis_result)
-                    .replace('${all_result}', all_result)
-                    .replace('${public_emails}', proposalData.public_email),
+                    .replace('${project_result}', project_result)
+                    .replace('${public_emails}', emailData.public_email),
             });
             setEmailRestValue(rest);
         } else {
@@ -134,7 +130,7 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
     };
 
     // 发送邮件接口
-    const sendProposal = async () => {
+    const datamanageEmailSend = async () => {
         const { fileInfo, ...rest } = await form.validateFields();
         const formData: ObjType = new FormData();
         formData.append('id', id);
@@ -151,7 +147,7 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
             });
         }
         // 发送接口
-        const { status, msg } = await request.post(apiMap.sendProposal, formData, {
+        const { status, msg } = await request.post(apiMap.datamanageEmailSend, formData, {
             headers: { 'Content-Type': 'multipart/form-data' },
         });
         if (status.value === 200) {
@@ -164,14 +160,16 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
 
     // 发送邮件
     const validatorChange = () => {
-        form.validateFields().then(async () => {});
+        form.validateFields().then(async () => {
+            datamanageEmailSend();
+        });
     };
 
     return (
         <Fragment>
             <Drawer
                 width={1200}
-                title="邮件预览"
+                title="邮件发送"
                 okText="发送"
                 cancelText="取消"
                 open={open}

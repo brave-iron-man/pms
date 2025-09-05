@@ -1,139 +1,286 @@
-import { tabsStore } from "@/stores";
+import { tabsStore } from '@/stores';
 
 export const columns: ObjType[] = [
-  {
-    title: "入库单号",
-    dataIndex: "storage_code",
-    width: 120,
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
+    {
+        title: '入库单号',
+        dataIndex: 'storage_code',
+        width: 120,
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
     },
-  },
-  {
-    title: "终止节点",
-    // dataIndex: "contract_num",
-    // props: {
-    //   tableName: "o_proposaltask",
-    //   singleSearch: true,
-    // },
-    width: 120,
-  },
-  {
-    title: "提交终止时间",
-    dataIndex: "operate_time",
-    props: {
-      tableName: "proposalOperate",
-      singleSearch: true,
+    {
+        title: '终止节点',
+        // dataIndex: "contract_num",
+        // props: {
+        //   tableName: "o_proposaltask",
+        //   singleSearch: true,
+        // },
+        width: 120,
     },
-    width: 170,
-  },
-  {
-    title: "终止备注",
-    dataIndex: "operate_remark",
-    props: {
-      tableName: "proposalOperate",
-      singleSearch: true,
+    {
+        title: '提交终止时间',
+        dataIndex: 'operate_time',
+        props: {
+            tableName: 'proposalOperate',
+            singleSearch: true,
+        },
+        width: 170,
     },
-    width: 140,
-  },
-  {
-    title: "合同编号",
-    dataIndex: "contract_code",
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
+    {
+        title: '终止备注',
+        dataIndex: 'operate_remark',
+        props: {
+            tableName: 'proposalOperate',
+            singleSearch: true,
+        },
+        width: 140,
     },
-    width: 140,
-  },
-  {
-    title: "子项目编号",
-    dataIndex: "project_code",
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
+    {
+        title: '合同编号',
+        dataIndex: 'contract_code',
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+        width: 140,
     },
-    width: 150,
-  },
-  {
-    title: "客户姓名",
-    dataIndex: "name_cn",
-    props: {
-      tableName: "m_contact",
-      singleSearch: true,
+    {
+        title: '子项目编号',
+        dataIndex: 'project_code',
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+        width: 150,
     },
-    width: 120,
-  },
-  {
-    title: "销售姓名",
-    dataIndex: "part_b_contact",
-    props: {
-      tableName: "m_contract",
-      singleSearch: true,
+    {
+        title: '客户姓名',
+        dataIndex: 'name_cn',
+        props: {
+            tableName: 'm_contact',
+            singleSearch: true,
+        },
+        width: 120,
     },
-    width: 140,
-  },
-  {
-    title: "销售区域",
-    // dataIndex: "project_status",
-    // props: {
-    //   tableName: "o_proposaltask",
-    //   singleSearch: true,
-    // },
-    width: 120,
-  },
-  {
-    title: "终止样本数量",
-    dataIndex: "proposal_finish_num",
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
+    {
+        title: '销售姓名',
+        dataIndex: 'part_b_contact',
+        props: {
+            tableName: 'm_contract',
+            singleSearch: true,
+        },
+        width: 140,
     },
-    width: 170,
-  },
-  {
-    title: "产品名称",
-    dataIndex: "product_name", // name_cn
-    props: {
-      tableName: "m_product",
-      singleSearch: true,
+    {
+        title: '销售区域',
+        // dataIndex: "project_status",
+        // props: {
+        //   tableName: "o_proposaltask",
+        //   singleSearch: true,
+        // },
+        width: 120,
     },
-    width: 120,
-  },
-  {
-    title: "产品线",
-    dataIndex: "productline_name", // name_cn
-    props: {
-      tableName: "m_productline",
-      singleSearch: true,
+    {
+        title: '终止样本数量',
+        dataIndex: 'proposal_finish_num',
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+        width: 170,
     },
-    width: 120,
-  },
-  {
-    title: "操作人员",
-    dataIndex: "operate_user_name",
-    props: {
-      tableName: "pl_operaterecord",
-      singleSearch: true,
+    {
+        title: '产品名称',
+        dataIndex: 'product_name', // name_cn
+        props: {
+            tableName: 'm_product',
+            singleSearch: true,
+        },
+        width: 120,
     },
-    width: 120,
-  },
-  {
-    title: "备注",
-    dataIndex: "remark", // operate_remark
-    props: {
-      tableName: "pl_operaterecord",
-      singleSearch: true,
+    {
+        title: '产品线',
+        dataIndex: 'productline_name', // name_cn
+        props: {
+            tableName: 'm_productline',
+            singleSearch: true,
+        },
+        width: 120,
     },
-    width: 120,
-  },
-  {
-    title: "操作时间",
-    dataIndex: "time", // operate_time
-    props: {
-      tableName: "pl_operaterecord",
-      showTime: true,
+    {
+        title: '操作人员',
+        dataIndex: 'operate_user_name',
+        props: {
+            tableName: 'pl_operaterecord',
+            singleSearch: true,
+        },
+        width: 120,
     },
-    width: 120,
-  },
+    {
+        title: '备注',
+        dataIndex: 'remark', // operate_remark
+        props: {
+            tableName: 'pl_operaterecord',
+            singleSearch: true,
+        },
+        width: 120,
+    },
+    {
+        title: '操作时间',
+        dataIndex: 'time', // operate_time
+        props: {
+            tableName: 'pl_operaterecord',
+            showTime: true,
+        },
+        width: 120,
+    },
+];
+
+export const columnsed: ObjType[] = [
+    {
+        title: '入库单号',
+        dataIndex: 'storage_code',
+        width: 120,
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+    },
+    {
+        title: '开题单号',
+        dataIndex: 'proposal_codes',
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+        width: 120,
+    },
+    {
+        title: '终止节点',
+        // dataIndex: "contract_num",
+        // props: {
+        //   tableName: "o_proposaltask",
+        //   singleSearch: true,
+        // },
+        width: 120,
+    },
+    {
+        title: '提交终止时间',
+        dataIndex: 'operate_time',
+        props: {
+            tableName: 'proposalOperate',
+            singleSearch: true,
+        },
+        width: 170,
+    },
+    {
+        title: '终止备注',
+        dataIndex: 'operate_remark',
+        props: {
+            tableName: 'proposalOperate',
+            singleSearch: true,
+        },
+        width: 140,
+    },
+    {
+        title: '合同编号',
+        dataIndex: 'contract_code',
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+        width: 140,
+    },
+    {
+        title: '子项目编号',
+        dataIndex: 'project_code',
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+        width: 150,
+    },
+    {
+        title: '客户姓名',
+        dataIndex: 'name_cn',
+        props: {
+            tableName: 'm_contact',
+            singleSearch: true,
+        },
+        width: 120,
+    },
+    {
+        title: '销售姓名',
+        dataIndex: 'part_b_contact',
+        props: {
+            tableName: 'm_contract',
+            singleSearch: true,
+        },
+        width: 140,
+    },
+    {
+        title: '销售区域',
+        // dataIndex: "project_status",
+        // props: {
+        //   tableName: "o_proposaltask",
+        //   singleSearch: true,
+        // },
+        width: 120,
+    },
+    {
+        title: '开题样本数量',
+        dataIndex: 'proposal_finish_num',
+        props: {
+            tableName: 'o_ordertask',
+            singleSearch: true,
+        },
+        width: 170,
+    },
+    {
+        title: '产品名称',
+        dataIndex: 'product_name', // name_cn
+        props: {
+            tableName: 'm_product',
+            singleSearch: true,
+        },
+        width: 120,
+    },
+    {
+        title: '产品线',
+        dataIndex: 'productline_name', // name_cn
+        props: {
+            tableName: 'm_productline',
+            singleSearch: true,
+        },
+        width: 120,
+    },
+    {
+        title: '操作人员',
+        dataIndex: 'operate_user_name',
+        props: {
+            tableName: 'pl_operaterecord',
+            singleSearch: true,
+        },
+        width: 120,
+    },
+    {
+        title: '备注',
+        dataIndex: 'remark', // operate_remark
+        props: {
+            tableName: 'pl_operaterecord',
+            singleSearch: true,
+        },
+        width: 120,
+    },
+    {
+        title: '操作时间',
+        dataIndex: 'time', // operate_time
+        props: {
+            tableName: 'pl_operaterecord',
+            showTime: true,
+        },
+        width: 120,
+    },
 ];
