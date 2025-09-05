@@ -8,7 +8,7 @@ const cycleChange = (title: string) => {
                 if (!value) {
                     return Promise.reject(`请输入${title}`);
                 } else if (!numRe.test(value)) {
-                    return Promise.reject(`请输入正确的${title}`);
+                    return Promise.reject(`${title}只能输入整数，请重新输入`);
                 }
                 return Promise.resolve();
             }

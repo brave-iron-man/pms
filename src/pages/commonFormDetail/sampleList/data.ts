@@ -621,13 +621,13 @@ export const getMixedVerificate = ({ type, proposal_type, isRedo }: ObjType) => 
             1: {
                 fields: ['lib_name'],
                 tooltips: {
-                    project_type: '样本的项目类型不一致，不允许混样'
+                    lib_name: '样本的项目类型不一致，不允许混样'
                 }
             },
             6: {
                 fields: ['lib_name'],
                 tooltips: {
-                    project_type: '样本的项目类型不一致，不允许混样'
+                    lib_name: '样本的项目类型不一致，不允许混样'
                 }
             },
             5: {
@@ -676,13 +676,13 @@ export const getMixedVerificate = ({ type, proposal_type, isRedo }: ObjType) => 
                 1: {
                     fields: ['lib_name'],
                     tooltips: {
-                        project_type: '样本的项目类型不一致，不允许混样'
+                        lib_name: '样本的项目类型不一致，不允许混样'
                     }
                 },
                 6: {
                     fields: ['lib_name'],
                     tooltips: {
-                        project_type: '样本的项目类型不一致，不允许混样'
+                        lib_name: '样本的项目类型不一致，不允许混样'
                     }
                 },
                 5: {
