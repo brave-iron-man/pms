@@ -203,14 +203,14 @@ const Index = ({
     };
 
     // 取消弹框
-    const handleCancel = () => {
+    const handleCancel = (value = false) => {
         const fWorkbook = univerRef.current.getActiveWorkbook();
         const fWorksheet = fWorkbook.getActiveSheet();
         const fRange = fWorksheet.getRange(0, 0, 1000, 21);
         fWorksheet.setRowCount(1000);
         fWorksheet.setColumnCount(21);
         fRange.clear();
-        setOpen(false);
+        setOpen(value);
     };
 
     const showChange = () => {
@@ -238,7 +238,7 @@ const Index = ({
                 title={title}
                 style={{ minWidth: 1200 }}
                 destroyOnHidden={false}
-                onCancel={handleCancel}
+                onCancel={() => handleCancel()}
                 onOk={async () => {
                     const fWorkbook = univerRef.current.getActiveWorkbook();
                     await fWorkbook.endEditingAsync(true);
@@ -303,7 +303,12 @@ const Index = ({
                     >
                         导出数据
                     </BaseButton>
-                    <BaseButton type="cancel" icon={<SyncOutlined />} iconType="antd" onClick={handleCancel}>
+                    <BaseButton
+                        type="cancel"
+                        icon={<SyncOutlined />}
+                        iconType="antd"
+                        onClick={() => handleCancel(true)}
+                    >
                         重置表格
                     </BaseButton>
                 </div>

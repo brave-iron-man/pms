@@ -20,13 +20,14 @@ import {
     getOutsourceInfo,
     getAnalysisInfo,
     getSampleList,
+    outsourceTypeMap,
 } from './data';
 import { getProposalData, excludeProposalFields } from './proposalInfo/data';
 import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
 
 /**
  * 页面开题单类型
- * 开题单类型：1-蛋白代谢、2-高通量、3-委外、4-仅分析、5-仅测序、6-基因工程、7-仅收费/重结算、11-外包测序、12-全外包、13-外包仅分析
+ * 开题单类型：1-蛋白代谢、2-高通量、3-委外、4-仅分析、5-仅测序、6-基因工程、7-仅收费/重结算、11-外包测序、12-全外包、13-外包仅分析、8-终止订单开题（自产和委外一样）
  * 开题待办-新建开题单（高通量、蛋白代谢、基因工程、仅测序、仅分析）、重结算、重生产
  * 重生产类型：
  * 高通量：1-重提重测、2-重扩重测、3-重建库重测、4-只补测
@@ -135,11 +136,16 @@ const Index = ({
                 data.proposalTask.proposal_type = data.proposalTask.proposal_type?.value ?? 2;
             } else if (type === 'outsourceProjectProposal') {
                 data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value ?? 12;
+            } else {
+                data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value;
             }
 
             // 终止订单-委外
-            if (type === 'terminateOrderSettle' && data.proposalTask?.outsource_code) {
-                setIsOrderOutsource(true);
+            if (type === 'terminateOrderSettle') {
+                setIsOrderOutsource(!!data.proposalTask?.outsource_code);
+                data.proposalTask.task_type = proposalType
+                    ? outsourceTypeMap[proposalType]
+                    : data.proposalTask.task_type;
             }
 
             const now = dayjs();
@@ -184,7 +190,8 @@ const Index = ({
             });
             analysisData.forEach((item: ObjType) => {
                 if (!excludeAnalysisFields.includes(item.name)) {
-                    obj[item.name] = data.proposalAnalysis[item.name];
+                    let value = data.proposalAnalysis[item.name];
+                    obj[item.name] = item.name.includes('amount') ? value ?? 0 : value;
                 }
             });
             setMixInfo(data.mixInfo);
@@ -198,13 +205,13 @@ const Index = ({
             form.setFieldsValue({
                 ...obj,
                 ...rest,
-                total_amount: getNumThousandth(total_amount || 0),
-                total_collected_amount: getNumThousandth(total_collected_amount || 0),
-                sample_num: getNumThousandth(sample_num || 0),
-                price: getNumThousandth(price || 0),
-                project_price: getNumThousandth(project_price || 0),
-                proposaled_amount: getNumThousandth(proposaled_amount || 0),
-                open_proposal_amount: getNumThousandth(open_proposal_amount || 0),
+                total_amount: getNumThousandth(total_amount),
+                total_collected_amount: getNumThousandth(total_collected_amount),
+                sample_num: getNumThousandth(sample_num),
+                price: getNumThousandth(price),
+                project_price: getNumThousandth(project_price),
+                proposaled_amount: getNumThousandth(proposaled_amount),
+                open_proposal_amount: getNumThousandth(open_proposal_amount),
                 fileInfo: data.fileInfo,
                 need_group: data.proposalAnalysis?.need_group,
                 group_info: data.proposalAnalysis?.group_info,

@@ -150,7 +150,7 @@ const Index = ({
     // 校验
     const submitChange = (setState: (value: boolean) => void) => {
         return () => {
-            form.validateFields().then(() => {
+            form.validateFields().then((params) => {
                 const data = getValidatorFields({ type, proposal_type, isRedo });
                 if (!data.length || !sampleData.data.length) {
                     multipleProposalConfirm(setState);
@@ -183,7 +183,7 @@ const Index = ({
                 提交
             </BaseButton>
             {getEmailButton({ type, proposal_type, isRedo }) && (
-                <BaseButton type="cancel" icon="icon-submitc" disabled={disabled} onClick={submitChange(setEmailOpen)}>
+                <BaseButton type="cancel" icon="icon-mailing" disabled={disabled} onClick={submitChange(setEmailOpen)}>
                     提交并发送
                 </BaseButton>
             )}

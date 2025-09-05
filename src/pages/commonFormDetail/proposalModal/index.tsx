@@ -3,6 +3,9 @@ import { message, Select, SelectProps } from 'antd';
 import { BaseModal } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 
+const getTitle = (isMergeAnalysis?: boolean) => {
+    return isMergeAnalysis ? '请选择开题单号' : '请选择历史已删除开题单号';
+};
 interface Props {
     type: string;
     open: boolean;
@@ -60,7 +63,7 @@ const Index = ({ analyzeTodoType, type, open, setOpen, isMergeAnalysis, onChange
     };
     return (
         <BaseModal
-            title="请选择开题单号"
+            title={getTitle(isMergeAnalysis)}
             titleIcon="icon-replace"
             open={open}
             onCancel={() => setOpen(false)}
@@ -73,7 +76,7 @@ const Index = ({ analyzeTodoType, type, open, setOpen, isMergeAnalysis, onChange
                     marginTop: 12,
                 }}
                 options={list}
-                placeholder="请选择开题单号"
+                placeholder={getTitle(isMergeAnalysis)}
                 onChange={selectChange}
             />
         </BaseModal>

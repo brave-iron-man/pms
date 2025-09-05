@@ -47,12 +47,20 @@ const Index = ({
     };
     return (
         <Fragment>
-            <BaseButton type="cancel" icon="icon-add_print-copy" iconType="font" onClick={() => setOpen(true)}>
-                添加
-            </BaseButton>
-            <BaseButton type="danger" icon="icon-del3" iconType="font" onClick={deleteChange}>
-                删除
-            </BaseButton>
+            <div style={{ marginTop: 16 }}>
+                <BaseButton
+                    type="cancel"
+                    icon="icon-add_print-copy"
+                    iconType="font"
+                    style={{ marginRight: 16, marginLeft: 12 }}
+                    onClick={() => setOpen(true)}
+                >
+                    添加
+                </BaseButton>
+                <BaseButton type="danger" icon="icon-del3" iconType="font" onClick={deleteChange}>
+                    删除
+                </BaseButton>
+            </div>
             <BaseModal title="开题单列表" width={1200} open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
                 <Table
                     id="detail_id"

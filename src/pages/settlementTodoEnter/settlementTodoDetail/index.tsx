@@ -53,8 +53,8 @@ const Index = () => {
     // 生成结算单并获取详情
     const generaSettlement = async () => {
         const { data, status, msg } = await request.post(apiMap.generaSettlement, {
-            // ids,
-            ids: ['a9fbf5c1269141478c1420553d6ad5c8'],
+            ids,
+            // ids: ['a9fbf5c1269141478c1420553d6ad5c8'],
         });
         if (status.value === 200) {
             initialAssignment(data);
@@ -66,8 +66,8 @@ const Index = () => {
     // 获取结算单详情
     const getSettlementDetailInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.getSettlementDetailInfo, {
-            // ids,
-            ids: ['a9fbf5c1269141478c1420553d6ad5c8'],
+            ids,
+            // ids: ['a9fbf5c1269141478c1420553d6ad5c8'],
         });
         if (status.value === 200) {
             initialAssignment(data);

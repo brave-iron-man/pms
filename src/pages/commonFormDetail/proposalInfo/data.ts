@@ -29,10 +29,11 @@ const getNumberProps = (placeholder: string, disabled = true) => {
     return {
         min: 0,
         step: 0.01,
-        formatter: getNumThousandth,
         disabled,
-        style: { width: '100%' },
         placeholder,
+        style: { width: '100%' },
+        formatter: getNumThousandth,
+        parser: (value: string) => Number(value.replace(/,/g, ''))
     }
 }
 
@@ -130,7 +131,7 @@ export const highThroughputData: ObjType[] = [
         props: {
             readOnly: true,
             enterButton: '选择',
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -148,6 +149,7 @@ export const highThroughputData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -320,7 +322,7 @@ export const onlyAnalyzeData: ObjType[] = [
         props: {
             readOnly: true,
             enterButton: '添加',
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -333,6 +335,7 @@ export const onlyAnalyzeData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -485,7 +488,7 @@ export const onlyChargedData: ObjType[] = [
         props: {
             readOnly: true,
             enterButton: '添加',
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -503,6 +506,7 @@ export const onlyChargedData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -662,7 +666,7 @@ export const resettlementData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -680,6 +684,7 @@ export const resettlementData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -812,7 +817,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
         component: 'search',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -830,6 +835,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -1006,7 +1012,7 @@ export const outsourceProjectProposalData: ObjType[] = [
         props: {
             readOnly: true,
             enterButton: '选择',
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -1016,7 +1022,7 @@ export const outsourceProjectProposalData: ObjType[] = [
         isSubmit: true,
         props: {
             readOnly: true,
-            placeholder: '请输入委外单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -1034,6 +1040,7 @@ export const outsourceProjectProposalData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -1189,7 +1196,7 @@ export const outsourceDataReturn: ObjType[] = [
         component: 'search',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -1198,7 +1205,7 @@ export const outsourceDataReturn: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -1216,6 +1223,7 @@ export const outsourceDataReturn: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -1367,7 +1375,7 @@ export const analysisSelfhighThroughputData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -1385,6 +1393,7 @@ export const analysisSelfhighThroughputData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -1554,7 +1563,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -1563,6 +1572,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
         component: 'time',
         props: {
             disabled: true,
+            style: { width: '100%' },
             placeholder: '请选择开题时间'
         }
     },
@@ -1713,7 +1723,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
         props: {
             readOnly: true,
             enterButton: '选择',
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -1731,6 +1741,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -1902,7 +1913,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
         props: {
             readOnly: true,
             enterButton: '选择',
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2059,7 +2070,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2068,7 +2079,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2086,6 +2097,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -2239,7 +2251,7 @@ export const terminateOrderSettleSelfData: ObjType[] = [
         isSubmit: true,
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2257,6 +2269,7 @@ export const terminateOrderSettleSelfData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -2396,7 +2409,7 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2405,7 +2418,7 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
         component: 'input',
         isSubmit: true,
         props: {
-            placeholder: '请输入委外单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2423,6 +2436,7 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -2575,7 +2589,7 @@ export const terminateHighThroughputData: ObjType[] = [
         component: 'search',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2593,6 +2607,7 @@ export const terminateHighThroughputData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }
@@ -2765,7 +2780,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
         component: 'search',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2924,7 +2939,7 @@ export const terminateOutsourceProposalData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请选择开题单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2933,7 +2948,7 @@ export const terminateOutsourceProposalData: ObjType[] = [
         component: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外单号'
+            placeholder: '提交后系统自动生成'
         }
     },
     {
@@ -2951,6 +2966,7 @@ export const terminateOutsourceProposalData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请选择开题时间'
         }

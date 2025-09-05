@@ -108,6 +108,7 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
             >
                 <InputNumber
                     formatter={getNumThousandth}
+                    parser={(value: string = '') => Number(value.replace(/,/g, ''))}
                     style={{ width: '100%' }}
                     min={0}
                     step={0.01}

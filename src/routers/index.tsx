@@ -24,6 +24,7 @@ const SettleOrderUpdate = lazy(() => import('@/pages/settleOrderUpdate'));
 const DeliveryMangement = lazy(() => import('@/pages/deliveryMangement'));
 const DataManagement = lazy(() => import('@/pages/dataManagement'));
 const SettlementConfirmation = lazy(() => import('@/pages/settlementTodoEnter/settlementConfirmation'));
+const TosComponent = lazy(() => import('@/pages/dataManagement/tos'));
 
 export const routers: IRouterModule[] = [
     {
@@ -174,6 +175,10 @@ export const routers: IRouterModule[] = [
     {
         path: '/pms/settlementConfirmation/:id/:action',
         element: <SettlementConfirmation />,
+    },
+    {
+        path: '/pms/tos',
+        element: <TosComponent />,
     },
     {
         path: '/pms',

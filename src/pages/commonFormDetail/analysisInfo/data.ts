@@ -19,32 +19,27 @@ const cycleChange = (title: string) => {
     ]
 };
 
-const amountChange = (title: string) => {
-    return [
-        {
-            required: true,
-            validator: (rule: any, value: number) => {
-                if (!value && value !== 0) {
-                    return Promise.reject(`请输入${title}`);
-                } else if (!negativeDecimalNumRe.test(value.toString())) {
-                    return Promise.reject(`请输入正确的${title}`);
-                }
-                return Promise.resolve();
-            }
-        }
-    ]
+const amountValidator = (value: number, msg: string) => {
+    if (!value && value !== 0) {
+        return Promise.reject(`请输入${msg}`);
+    } else if (!negativeDecimalNumRe.test(value.toString())) {
+        return Promise.reject(`请输入正确的${msg}`);
+    }
+    return Promise.resolve();
 };
 
 const getNumberProps = (placeholder: string, disabled = true) => {
     return {
         min: 0,
         step: 0.01,
-        formatter: getNumThousandth,
         disabled,
-        style: { width: '100%' },
         placeholder,
+        style: { width: '100%' },
+        formatter: getNumThousandth,
+        parser: (value: string) => Number(value.replace(/,/g, ''))
     }
 }
+
 
 // 项目开题-高通量、蛋白代谢、基因工程、仅测序；委外项目开题-委外测试/全委外、委外仅分析
 export const highThroughputData: ObjType[] = [
@@ -129,7 +124,10 @@ export const highThroughputData: ObjType[] = [
         name: 'analysis_amount',
         component: 'number',
         isSubmit: true,
-        rules: amountChange('分析金额'),
+        rules: [{
+            required: true,
+            validator: (rule: any, value: number) => amountValidator(value, '分析金额')
+        }],
         props: getNumberProps('请输入分析金额', false)
     },
 ];
@@ -221,6 +219,7 @@ export const onlyAnalyzeData: ObjType[] = [
             showNow: true,
             showTime: true,
             allowClear: false,
+            style: { width: '100%' },
             format: 'YYYY-MM-DD HH:mm:ss',
             placeholder: '请输入分析开始时间'
         },
@@ -387,7 +386,10 @@ export const proposalTodoData: ObjType[] = [
         name: 'analysis_amount',
         component: 'number',
         isSubmit: true,
-        rules: amountChange('分析金额'),
+        rules: [{
+            required: true,
+            validator: (rule: any, value: number) => amountValidator(value, '分析金额')
+        }],
         props: getNumberProps('请输入分析金额')
     },
 ];
@@ -473,7 +475,10 @@ export const outsourceDataReturn: ObjType[] = [
         name: 'analysis_amount',
         component: 'number',
         isSubmit: true,
-        rules: amountChange('分析金额'),
+        rules: [{
+            required: true,
+            validator: (rule: any, value: number) => amountValidator(value, '分析金额')
+        }],
         props: getNumberProps('请输入分析金额')
     },
 ];
@@ -486,6 +491,7 @@ export const analysisTodoData: ObjType[] = [
         component: 'time',
         isSubmit: true,
         props: {
+            style: { width: '100%' },
             placeholder: '请输入分析开始时间'
         },
     },
@@ -580,7 +586,10 @@ export const analysisTodoData: ObjType[] = [
         name: 'analysis_amount',
         component: 'number',
         isSubmit: true,
-        rules: amountChange('分析金额'),
+        rules: [{
+            required: true,
+            validator: (rule: any, value: number) => amountValidator(value, '分析金额')
+        }],
         props: getNumberProps('请输入分析金额', false)
     },
 ];
@@ -666,7 +675,10 @@ export const terminateHighThroughputData: ObjType[] = [
         label: '分析金额',
         name: 'analysis_amount',
         component: 'number',
-        rules: amountChange('分析金额'),
+        rules: [{
+            required: true,
+            validator: (rule: any, value: number) => amountValidator(value, '分析金额')
+        }],
         props: getNumberProps('请输入分析金额')
     },
 ];

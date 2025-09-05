@@ -258,3 +258,10 @@ export const submitTypeMap: Record<string, number> = {
 export const getExtraDisabled = (type: string) => {
     return type === 'outsourceDataReturn' || type === 'outsourceDataReview';
 };
+
+
+export const outsourceTypeMap: Record<string, string> = {
+    12: '全委外',
+    11: '委外测序',
+    13: '委外仅分析',
+};

@@ -455,7 +455,7 @@ export const reviewProductColumns = [
         },
     },
 ];
-export const headerStyle: React.CSSProperties = { position: 'sticky', top: 0, zIndex: 9 };
+export const headerStyle: React.CSSProperties = { position: 'sticky', top: 0, zIndex: 9, boxShadow: '0 1px 5px #ccc', borderRadius: "4px 4px 0 0" };
 
 export const getColumns = ({ type, change_type }: ObjType) => {
     if (type === 'apply') {
