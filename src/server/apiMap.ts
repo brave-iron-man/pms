@@ -239,6 +239,20 @@ export const apiMap: ApisMap = {
   addStorage: "/pms/datamanage/disk/save", // 硬盘管理-新建入库
   exportHardDiskList: "/pms/datamanage/disk/export/", // {tag} 导出硬盘管理列表
   storageIn: "/pms/datamanage/disk/in", // 硬盘管理-确认入库
+  hardDiskException: "/pms/datamanage/disk/exception", // 硬盘管理-硬盘异常
+  // 数据管理-数据释放
+  getDataReleaseList: "/pms/datamanage/release/list/", // {tag} 获取数据释放列表
+  exportReleaseList: "/pms/datamanage/release/export/", // {tag} 导出数据释放列表
+  addLink: "/pms/datamanage/release/link", // 数据释放-添加链接
+  updateReleaseMethod: "/pms/datamanage/release/change", // 数据释放-变更释放方式
+  releaseAgain: "/pms/datamanage/release/again", // 数据释放-重新释放
+  // 数据管理-数据拷贝
+  dataCopyList: "/pms/datamanage/copy/list/", // {tag} 获取拷贝管理列表
+  exportCopyList: "/pms/datamanage/copy/export/", // {tag} 导出拷贝管理列表
+  getHardDiskList: "/pms/datamanage/copy/disk/", // {id} 获取硬盘列表
+  submitWaitCopy: "/pms/datamanage/copy/submit", // 提交(待拷贝)
+  submitCopying: "/pms/datamanage/copy/submit2", // 提交(拷贝中)
+  hardDiskChange: "/pms/datamanage/copy/change", // 硬盘变更
   // 终止结算管理
   generaSettlement: "/pms/settlement/generaSettlement", // 结算待办-生成结算单
   settlementSubmit: "/pms/settlement/settlementSubmit", // 结算待办-提交

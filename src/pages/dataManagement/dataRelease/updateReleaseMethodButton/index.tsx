@@ -29,7 +29,7 @@ const Index: React.FC<IProps> = (props) => {
         message.warning("请选择交付方式");
         return;
       }
-      const res = await request.post(apiMap.analysisResultDelivery, {
+      const res = await request.post(apiMap.updateReleaseMethod, {
         ids: selectedKeys,
         datas: {
           result: values.join(";"),
@@ -37,12 +37,12 @@ const Index: React.FC<IProps> = (props) => {
       });
       const { status } = res;
       if (status.value === 200) {
-        message.success("交付成功");
+        message.success("释放成功");
         refreshList?.();
         resetKeys?.();
         setOpen(false);
       } else {
-        message.error("交付失败");
+        message.error("释放失败");
       }
     } catch (err) {
       console.log(err);
@@ -60,8 +60,8 @@ const Index: React.FC<IProps> = (props) => {
   return (
     <div className={style.modalBox}>
       <BaseButton
-        type={"cancel"}
-        icon={"icon-result_delivery"}
+        type={"warning"}
+        icon={"icon-hdd"}
         onClick={openModal}
       >
         变更释放方式
@@ -70,7 +70,7 @@ const Index: React.FC<IProps> = (props) => {
         open={open}
         width={600}
         title={"数据释放方式"}
-        titleIcon={"icon-result_delivery"}
+        titleIcon={"icon-o_change_release"}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
       >

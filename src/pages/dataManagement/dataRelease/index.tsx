@@ -9,7 +9,7 @@ import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
 
 const Index = () => {
-  const [activeKey, setActiveKey] = useState<string>("1");
+  const [activeKey, setActiveKey] = useState<string>("230");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
@@ -18,32 +18,12 @@ const Index = () => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({
-    p_settlementchangetask: {
-      data_status: {
-        value: 0,
-        is_null: -1,
-        is_precision: 1,
-      },
-    },
-    pl_operaterecord: {
-      operate_type: {
-        value: 1133,
-        is_null: -1,
-        is_precision: 1,
-      },
-      tab_status: {
-        value: 210,
-        is_null: -1,
-        is_precision: 1,
-      },
-    },
-  });
+  const [requestParams, setRequestParams] = useState<ObjType>({});
 
-  // 待结算列表
+  // 待释放列表
   const getReviewList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.getSettlementChangeList, {
+      const res = await request.post(apiMap.getDataReleaseList + activeKey, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -52,15 +32,23 @@ const Index = () => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.p_settlement.id,
-            task_code: item.p_settlementchangetask.task_code,
-            status: item.p_settlementchangetask.status,
-            change_type: item.p_settlementchangetask.change_type,
+            id: item.p_release.id,
+            status: item.p_release.status,
+            content: item.p_release.content,
+            result_type: item.p_release.result_type,
+            data_type: item.p_release.data_type,
+            is_cloud: item.o_proposalanalysis.is_cloud,
+            contract_num: item.o_proposaltask.contract_num,
+            customer_name: item.o_proposaltask.customer_name,
+            sale_man: item.o_proposaltask.sale_man,
+            task_code: item.o_proposaltask.task_code,
             settlement_code: item.p_settlement.settlement_code,
-            business_name: item.p_settlementchangetask.business_name,
-            insert_username: item.p_settlementchangetask.insert_username,
-            remark: item.p_settlementchangetask.remark,
-            insert_time: item.p_settlementchangetask.insert_time,
+            storage_codes: item.o_proposaltask.storage_codes,
+            name_cn: item.m_productline.name_cn,
+            analysis_credit_amount: item.m_contract.analysis_credit_amount,
+            data_free_credit_amount: item.m_contract.data_free_credit_amount,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+            operate_time: item.pl_operaterecord.operate_time,
           };
         });
         setDataSource(dataArr);
@@ -73,11 +61,14 @@ const Index = () => {
 
   const downloadList = async () => {
     try {
-      const { status, data } = await request.post(apiMap.exportWaitSettleList, {
-        page: pagesObj.page,
-        page_size: pagesObj.size,
-        data_params: requestParams,
-      });
+      const { status, data } = await request.post(
+        apiMap.exportReleaseList + activeKey,
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: requestParams,
+        }
+      );
       if (status.value === 200) {
         window.open(data.url, "_self");
       }
@@ -93,27 +84,7 @@ const Index = () => {
       page: 1,
       size: 100,
     });
-    setRequestParams({
-      p_settlementchangetask: {
-        data_status: {
-          value: 0,
-          is_null: -1,
-          is_precision: 1,
-        },
-      },
-      pl_operaterecord: {
-        operate_type: {
-          value: 1133,
-          is_null: -1,
-          is_precision: 1,
-        },
-        tab_status: {
-          value: key === "1" ? 210 : 211,
-          is_null: -1,
-          is_precision: 1,
-        },
-      },
-    });
+    setRequestParams({});
   }, []);
 
   const onSelectChange = useCallback((selectedRowKeys: any) => {
@@ -122,7 +93,7 @@ const Index = () => {
 
   const tabItems = [
     {
-      key: "1",
+      key: "230",
       label: "待释放",
       children: (
         <Table
@@ -159,7 +130,7 @@ const Index = () => {
       ),
     },
     {
-      key: "2",
+      key: "231",
       label: "已释放",
       children: (
         <Table
@@ -169,6 +140,7 @@ const Index = () => {
           listData={listData}
           pageSize={pagesObj}
           onRefresh={getReviewList}
+          onDownload={downloadList}
           requestParams={requestParams}
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
@@ -183,10 +155,12 @@ const Index = () => {
           <BaseModalButton
             selectedKeys={selectedRowKeys}
             buttonName={"重新释放"}
-            buttonType={"cancel"}
+            buttonType={"success"}
+            buttonIcon={"icon-release"}
             modalTitle={"重新释放"}
-            modalText={"确定要重新释放吗？"}
-            requestUrl={""}
+            modalTitleIcon={"icon-r_release"}
+            modalText={"确认是否提交到待释放吗？"}
+            requestUrl={apiMap.releaseAgain}
             operateText={"重新释放"}
           />
         </Table>
