@@ -5,6 +5,7 @@ import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import BaseModalButton from "@/components/baseModalButton";
 import AddStorageButton from "./addStorageButton";
+import SelectButtonModal from "./selectButtonModal";
 import { columns } from "./data";
 
 const Index = () => {
@@ -120,6 +121,7 @@ const Index = () => {
           listData={listData}
           pageSize={pagesObj}
           onRefresh={getReviewList}
+          onDownload={downloadList}
           requestParams={requestParams}
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
@@ -139,20 +141,34 @@ const Index = () => {
             modalText={"是否确定返还信息？"}
             is_remark={true}
             inputField={"return_code"}
+            refreshList={getReviewList}
             requestUrl={apiMap.storageIn}
             operateText={"入库"}
           />
 
-          <BaseModalButton
+          <SelectButtonModal
             selectedKeys={selectedRowKeys}
             buttonName={"异常"}
             buttonType={"danger"}
-            modalTitle={"确认入库"}
-            modalText={"是否确定返还信息？"}
-            is_remark={true}
-            inputField={"return_code"}
-            requestUrl={apiMap.storageIn}
-            operateText={"入库"}
+            modalTitle={"异常操作"}
+            fields={"reason"}
+            modalText={"请选择异常原因"}
+            options={[
+              {
+                label: "损坏",
+                value: 1,
+              },
+              {
+                label: "丢失",
+                value: 2,
+              },
+              {
+                label: "客购",
+                value: 3,
+              },
+            ]}
+            requestUrl={apiMap.hardDiskException}
+            operateText={"异常"}
           />
         </Table>
       ),
@@ -168,6 +184,7 @@ const Index = () => {
           listData={listData}
           pageSize={pagesObj}
           onRefresh={getReviewList}
+          onDownload={downloadList}
           requestParams={requestParams}
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
@@ -178,17 +195,7 @@ const Index = () => {
             onChange: onSelectChange,
           }}
           setPagesObj={setPagesObj}
-        >
-          <BaseModalButton
-            selectedKeys={selectedRowKeys}
-            buttonName={"重新释放"}
-            buttonType={"cancel"}
-            modalTitle={"重新释放"}
-            modalText={"确定要重新释放吗？"}
-            requestUrl={""}
-            operateText={"重新释放"}
-          />
-        </Table>
+        ></Table>
       ),
     },
     {
@@ -202,6 +209,7 @@ const Index = () => {
           listData={listData}
           pageSize={pagesObj}
           onRefresh={getReviewList}
+          onDownload={downloadList}
           requestParams={requestParams}
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
@@ -215,12 +223,14 @@ const Index = () => {
         >
           <BaseModalButton
             selectedKeys={selectedRowKeys}
-            buttonName={"重新释放"}
+            buttonName={"结算"}
             buttonType={"cancel"}
-            modalTitle={"重新释放"}
-            modalText={"确定要重新释放吗？"}
-            requestUrl={""}
-            operateText={"重新释放"}
+            modalTitle={"结算操作"}
+            modalText={"请备注开题单号确认结算"}
+            is_remark={true}
+            inputField={"return_code"}
+            requestUrl={apiMap.storageIn}
+            operateText={"结算"}
           />
         </Table>
       ),

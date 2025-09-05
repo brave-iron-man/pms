@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { BaseModal, BaseButton } from "@/uiComponents";
 import { message, Input } from "antd";
-import request from "@/server";
+import request, { apiMap } from "@/server";
 
 interface IProps {
   selectedKeys: string[];
@@ -24,9 +24,11 @@ const Index: React.FC<IProps> = (props) => {
 
   const handleOk = async () => {
     try {
-      const res = await request.post("", {
+      const res = await request.post(apiMap.addLink, {
         ids: selectedKeys,
-        datas: {},
+        datas: {
+          link: inputData,
+        },
       });
       const { status } = res;
       if (status.value === 200) {
@@ -44,7 +46,7 @@ const Index: React.FC<IProps> = (props) => {
     <div style={{ display: "inline-block", marginRight: "10px" }}>
       <BaseButton
         type={"cancel"}
-        icon={""}
+        icon={"icon-add_link"}
         onClick={openModal}
       >
         添加链接
@@ -52,7 +54,7 @@ const Index: React.FC<IProps> = (props) => {
       <BaseModal
         open={open}
         title={"请添加数据链接"}
-        titleIcon={""}
+        titleIcon={"icon-b_geturl"}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
       >

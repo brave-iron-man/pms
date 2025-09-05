@@ -6,33 +6,33 @@ import request, { apiMap } from "@/server";
 
 const TAB_DATAMAP: ObjType = {
   dataRelease: {
-    icon: "icon-delivery_review",
+    icon: "icon-datenfreigabe",
     label: "数据释放",
-    color: "#4099ff",
+    color: "#FF6666",
     task_name: "dataRelease",
   },
   hardDiskManage: {
-    icon: "icon-delivery_review",
+    icon: "icon-hd_management",
     label: "硬盘管理",
-    color: "#4099ff",
+    color: "#4099FF",
     task_name: "hardDiskManage",
   },
   copyManage: {
-    icon: "icon-delivery_review",
+    icon: "icon-copy_management",
     label: "拷贝管理",
-    color: "#4099ff",
+    color: "#2BBA25",
     task_name: "copyManage",
   },
   dataQueryRecovery: {
-    icon: "icon-delivery_review",
-    label: "拷贝管理",
-    color: "#4099ff",
+    icon: "icon-data_recovery",
+    label: "数据查询和恢复",
+    color: "#4099FF",
     task_name: "dataQueryRecovery",
   },
   projectArchiving: {
-    icon: "icon-delivery_review",
+    icon: "icon-delivery_review1",
     label: "项目归档",
-    color: "#4099ff",
+    color: "#FFAA0B",
     task_name: "projectArchiving",
   },
 };

@@ -29,6 +29,7 @@ const Index: React.FC<IProps> = (props) => {
       if (status.value === 200) {
         refreshList?.();
         setOpen(false);
+        message.success("新建成功");
       } else {
         message.error("新建失败");
       }
@@ -46,6 +47,7 @@ const Index: React.FC<IProps> = (props) => {
       >
         新建入库
       </BaseButton>
+
       <BaseModal
         open={open}
         width={800}
