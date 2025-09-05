@@ -60,10 +60,6 @@ const nodeFlow = [
         value: 5,
     },
     {
-        label: '删除',
-        value: 6,
-    },
-    {
         label: '委外',
         value: 7,
     },
@@ -96,16 +92,8 @@ const nodeFlow = [
         value: 14,
     },
     {
-        label: '三代建库/基因组建库',
-        value: 15,
-    },
-    {
         label: '微生物建库',
         value: 16,
-    },
-    {
-        label: '微生物建库/基因组建库',
-        value: 17,
     },
     {
         label: '微生物分析',
