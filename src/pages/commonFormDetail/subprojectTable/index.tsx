@@ -1,10 +1,11 @@
 import React, { useState, Fragment, useEffect } from 'react';
 import { message, Table } from 'antd';
+import Big from 'big.js';
 import TableComponent from '@/components/table';
 import { BaseButton, BaseModal } from '@/uiComponents';
 import { EditableCell, EditableRowHook } from '../editableModule';
 import request, { apiMap } from '@/server';
-import { handleRequestParams } from '@/utils/tools';
+import { handleRequestParams, getNumThousandth } from '@/utils/tools';
 import { getSubprojectBtn } from './data';
 import { columns, addColumns, editFields, fieldsMap } from './data';
 import styles from './index.module.scss';
@@ -185,7 +186,11 @@ const Index = ({
 
     const handleSave = (row: ObjType) => {
         console.log(row);
+        const proposalAmount = [];
+        const incrementAmount = [];
         const keys = Object.keys(row);
+        const proposal_amount = form.getFieldValue('proposal_amount') || 0;
+        const increment_amount = form.getFieldValue('increment_amount') || 0;
         proposalProjectInfo.forEach((item: ObjType, index: number) => {
             editFields.forEach((k) => {
                 const key = k + '_' + index;
@@ -193,8 +198,23 @@ const Index = ({
                     item[k] = row[key];
                 }
             });
+            proposalAmount.push(item.proposal_amount || 0);
+            incrementAmount.push(item.increment_amount || 0);
         });
+        proposalAmount.push(proposal_amount);
+        incrementAmount.push(increment_amount);
         setProposalProjectInfo([...proposalProjectInfo]);
+        const actual_opening_amount = new Big(`${proposal_amount}`).plus(`${increment_amount}`).toString();
+        const total_opening_amount = proposalAmount.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
+        const actual_opening_total_amount = [...proposalAmount, ...incrementAmount]
+            .reduce((pre, cur) => pre.plus(cur), new Big('0'))
+            .toString();
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            actual_opening_amount: getNumThousandth(actual_opening_amount),
+            total_opening_amount: getNumThousandth(total_opening_amount),
+            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+        });
     };
 
     const newColumns = columns.map(({ editable, ...rest }: ObjType) => {

@@ -1,12 +1,14 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, SelectProps, message } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
+import Big from 'big.js';
 import { BaseIcon } from '@/uiComponents';
 import ProposalModal from '../proposalModal';
-import { numRe } from '@/utils/regular';
+import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getExtraDisabled } from './../data';
 import { getProposalData, getReProductType } from './data';
 import request, { apiMap } from '@/server';
+import { getNumThousandth } from '@/utils/tools';
 
 const typeMap: Record<string, React.FC> = {
     input: Input,
@@ -27,9 +29,10 @@ interface Props {
     isRedo: boolean;
     analyzeTodoType: number;
     isOrderOutsource: boolean;
+    mixInfo: ObjType[];
 }
 
-const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, isOrderOutsource }: Props) => {
+const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, isOrderOutsource, mixInfo }: Props) => {
     const [open, setOpen] = useState<boolean>(false);
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
     const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
@@ -218,6 +221,49 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
         });
     };
 
+    // 开题金额
+    const proposalAmountChange = (e: any) => {
+        const proposalAmount: number[] = [];
+        const incrementAmount: number[] = [];
+        const value = negativeDecimalNumRe.test(e.target.value) ? e.target.value : 0;
+        const increment_amount = form.getFieldValue('increment_amount') || 0;
+        mixInfo.forEach((item) => {
+            proposalAmount.push(item.proposal_amount || 0);
+            incrementAmount.push(item.increment_amount || 0);
+        });
+        proposalAmount.push(value);
+        incrementAmount.push(increment_amount);
+        const actual_opening_amount = new Big(`${value}`).plus(`${increment_amount}`).toString();
+        const total_opening_amount = proposalAmount.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
+        const actual_opening_total_amount = [...proposalAmount, ...incrementAmount]
+            .reduce((pre, cur) => pre.plus(cur), new Big('0'))
+            .toString();
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            actual_opening_amount: getNumThousandth(actual_opening_amount),
+            total_opening_amount: getNumThousandth(total_opening_amount),
+            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+        });
+    };
+
+    // 增值金额
+    const incrementAmountChange = (e: any) => {
+        const amountArr = [];
+        const value = negativeDecimalNumRe.test(e.target.value) ? e.target.value : 0;
+        const proposal_amount = form.getFieldValue('proposal_amount') || 0;
+        mixInfo.forEach((item) => {
+            amountArr.push(item.proposal_amount || 0, item.increment_amount || 0);
+        });
+        amountArr.push(value, proposal_amount);
+        const actual_opening_amount = new Big(`${value}`).plus(`${proposal_amount}`).toString();
+        const actual_opening_total_amount = amountArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            actual_opening_amount: getNumThousandth(actual_opening_amount),
+            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+        });
+    };
+
     return (
         <Fragment>
             {type === 'proposalAgency' && proposal_type !== 7 && isRedo && (
@@ -261,6 +307,10 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
                             obj.options = taskLevel;
                         } else if (rest.name === 'charge_type') {
                             obj.options = chargeType;
+                        } else if (rest.name === 'proposal_amount') {
+                            obj.onBlur = proposalAmountChange;
+                        } else if (rest.name === 'increment_amount') {
+                            obj.onBlur = incrementAmountChange;
                         }
 
                         if (type === 'projectProposal' || type === 'proposalAgency') {
