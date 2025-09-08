@@ -1,5 +1,5 @@
 import React, { Fragment, useEffect, useRef, useState } from 'react';
-import { Upload, Tooltip } from 'antd';
+import { Upload, Tooltip, message } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import type { RcFile } from 'antd/es/upload';
@@ -22,7 +22,6 @@ import '@univerjs/preset-sheets-core/lib/index.css';
 import '@univerjs/preset-sheets-filter/lib/index.css';
 import '@univerjs/preset-sheets-sort/lib/index.css';
 import '@univerjs/preset-sheets-find-replace/lib/index.css';
-import { message } from 'antd';
 
 const filesType = ['xls', 'xlsx'];
 const stringToNumber = (value: string) => {
@@ -31,6 +30,7 @@ const stringToNumber = (value: string) => {
     }
     return value;
 };
+
 interface Props {
     disabled?: boolean;
     buttonText?: string;

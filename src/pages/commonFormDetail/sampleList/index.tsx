@@ -355,6 +355,7 @@ const SampleButton = ({
     setMixInfo,
     list,
 }: MixedSampleTableProps) => {
+    const [open, setOpen] = useState<boolean>(false);
     // 批量导入
     const importProposalSample = async (detailList: ObjType[]) => {
         const { status, msg } = await request.post(apiMap.importProposalSample, {
@@ -415,7 +416,7 @@ const SampleButton = ({
     };
     return (
         <Fragment>
-            {getExportButton(type) && (
+            {getExportButton(type) && open && (
                 <ExcelModal
                     columns={getColumns({ type, proposal_type })}
                     disabled={disabled}
