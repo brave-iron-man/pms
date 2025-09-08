@@ -195,7 +195,9 @@ export const apiMap: ApisMap = {
   disMixProposalSample: "/pms/proposal/disMixDetail", // 开题管理-拆样
   getProposalEmailInfo: "/pms/proposal/getProposalEmailInfo", // 开题管理-获取开题单邮件信息
   sendProposal: "/pms/proposal/sendProposal", // 开题管理-发送开题单
-
+  // 分析待办
+  getAnalysisList: "/pms/analysis/getAnalysisList", // 分析待办（待处理）自产
+  exportAnalysisList: "/pms/analysis/excelAnalysisList", // 导出分析列表
   // 开题管理-异常处理
   exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表
   analysisExceptionReview: "/pms/exception/analysis/audit", // 异常处理-分析异常审核
@@ -265,7 +267,8 @@ export const apiMap: ApisMap = {
   getProductList: "/pms/maindata/product/list", // 获取产品列表
   settleChangeSubmit: "/pms/settlement/settleChangeSubmit", // 结算单金额和产品变更提交
   checkSubmit: "/pms/settlement/checkSubmit", // 结算单金额和产品审核
-  getSettlementChangeDetailList: "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
+  getSettlementChangeDetailList:
+    "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
   datamanageGetEmailInfo: "/pms/datamanage/release/getEmailInfo", // 数据释放-获取邮件信息
   datamanageEmailSend: "/pms/datamanage/release/send", // 数据释放-发送邮件
 };
