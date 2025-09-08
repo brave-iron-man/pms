@@ -10,7 +10,7 @@ import { columns } from "./data";
 const Index = () => {
   const { setBillApplicationDetail } = contractManageStore;
   const { addTabKeys } = tabsStore;
-  const [activeKey, setActiveKey] = useState<string>("1");
+  const [activeKey, setActiveKey] = useState<string>("180");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
@@ -19,36 +19,52 @@ const Index = () => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    o_proposaltask: {
+      data_status: {
+        value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+    pl_operaterecord: {
+      operate_type: {
+        value: 1120,
+        is_null: -1,
+        is_precision: 1,
+      },
+      tab_status: {
+        value: 180,
+        is_null: -1,
+        is_precision: 1,
+      },
+    },
+  });
 
   // 待提交列表
   const getReviewList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.qualityList + activeKey, {
+      const res = await request.post(apiMap.getAnalysisList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
       });
       const { status, data } = res;
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.o_ordertask.id,
-            storage_code: item.o_ordertask.storage_code,
-            project_code: item.o_ordertask.project_code,
-            customer_name: item.l_sampleorder.customer_name,
-            sale_name: item.l_sampleorder.sale_name,
-            total_num: item.l_sampleorder.total_num,
+            id: item.m_project.id,
+            task_code: item.o_proposaltask.task_code,
+            storage_codes: item.o_proposaltask.storage_codes,
+            pending_type: item.o_proposaltask.pending_type,
+            contract_num: item.o_proposaltask.contract_num,
             name_cn: item.m_product.name_cn,
-            outsource_unit: item.m_outsource.outsource_unit,
-            contact_name: item.m_outsource.contact_name,
+            customer_name: item.o_proposaltask.customer_name,
+            sale_man: item.o_proposaltask.sale_man,
+            analysis_type: item.o_proposalanalysis.analysis_type,
+            operate_remark: item.pl_operaterecord.operate_remark,
             operate_user_name: item.pl_operaterecord.operate_user_name,
-            remark: item.pl_operaterecord.remark,
             operate_time: item.pl_operaterecord.operate_time,
-            is_send: item.o_ordertask.is_send,
-            detection_level: item.o_ordertask.detection_level,
-            detection_time: item.o_ordertask.detection_time,
           };
         });
         setDataSource(dataArr);
@@ -61,7 +77,27 @@ const Index = () => {
 
   const tabChange = useCallback((key: string) => {
     setActiveKey(key);
-    setRequestParams({});
+    setRequestParams({
+      o_proposaltask: {
+        data_status: {
+          value: 0,
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+      pl_operaterecord: {
+        operate_type: {
+          value: 1120,
+          is_null: -1,
+          is_precision: 1,
+        },
+        tab_status: {
+          value: parseInt(key),
+          is_null: -1,
+          is_precision: 1,
+        },
+      },
+    });
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
@@ -75,7 +111,7 @@ const Index = () => {
 
   const downloadList = async () => {
     try {
-      const { status, data } = await request.post(apiMap.qualityExport, {
+      const { status, data } = await request.post(apiMap.exportAnalysisList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
@@ -90,7 +126,7 @@ const Index = () => {
 
   const tabItems = [
     {
-      key: "1",
+      key: "180",
       label: "待处理(国产)",
       children: (
         <Table
@@ -147,7 +183,7 @@ const Index = () => {
       ),
     },
     {
-      key: "2",
+      key: "181",
       label: "待处理(委外)",
       children: (
         <Table
@@ -173,7 +209,7 @@ const Index = () => {
       ),
     },
     {
-      key: "3",
+      key: "182",
       label: "已处理",
       children: (
         <Table
@@ -197,7 +233,7 @@ const Index = () => {
       ),
     },
     {
-      key: "4",
+      key: "183",
       label: "已终止",
       children: (
         <Table
