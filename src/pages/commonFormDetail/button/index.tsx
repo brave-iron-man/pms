@@ -150,7 +150,7 @@ const Index = ({
     // 校验
     const submitChange = (setState: (value: boolean) => void) => {
         return () => {
-            form.validateFields().then((params) => {
+            form.validateFields().then(() => {
                 const data = getValidatorFields({ type, proposal_type, isRedo });
                 if (!data.length || !sampleData.data.length) {
                     multipleProposalConfirm(setState);

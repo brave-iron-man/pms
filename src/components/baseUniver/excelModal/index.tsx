@@ -107,18 +107,18 @@ const Index = ({
         if (status.value === 200) {
             if (columns.length) {
                 const obj: ObjType = { 0: {} };
-                const arr = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
+                // const arr = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
                 const fWorkbook = univerRef.current.getActiveWorkbook();
                 const fWorksheet = fWorkbook.getActiveSheet();
-                const fRange = fWorksheet.getRange(0, 0, arr.length, data.result.length);
-                fWorksheet.setRowCount(data.result.length);
-                fWorksheet.setColumnCount(arr.length);
-                arr.forEach((item: ObjType, i: number) => {
+                const fRange = fWorksheet.getRange(0, 0, columns.length, data.result.length + 1);
+                fWorksheet.setRowCount(data.result.length + 1);
+                fWorksheet.setColumnCount(columns.length);
+                columns.forEach((item: ObjType, i: number) => {
                     obj[0][i] = item.title;
                 });
                 data.result.forEach((item: ObjType, i: number) => {
                     obj[i + 1] = {};
-                    arr.forEach((subItem: ObjType, j: number) => {
+                    columns.forEach((subItem: ObjType, j: number) => {
                         const tableName = subItem?.props?.tableName;
                         const k = subItem.alias || subItem.dataIndex;
                         const fieldMapObj = fieldsMap[k] || {};
@@ -177,7 +177,7 @@ const Index = ({
     // 导出数据
     const exportChange = async () => {
         const fWorkbook = univerRef.current.getActiveWorkbook();
-        await fWorkbook.endEditingAsync(true);
+        await fWorkbook.endEditingAsync();
         const fWorksheet = fWorkbook.getActiveSheet();
         const { cellData } = fWorksheet.getSheet().getSnapshot();
         if (!Object.keys(cellData).length) {
@@ -185,11 +185,15 @@ const Index = ({
             return;
         }
         const data: any = [];
+        // const newColumns: ObjType[] = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
         Object.values(cellData).forEach((item: any, i: number) => {
             data[i] = [];
-            for (let k in item) {
-                data[i].push(item[k].v || item[k]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
-            }
+            columns.forEach((subItem, j) => {
+                data[i].push(item[j]?.v || item[j]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
+            });
+            // for (let k in item) {
+            //     data[i].push(item[k].v || item[k]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
+            // }
         });
         const workbook = XLSX.utils.book_new();
         // 将数据转换为工作表
@@ -241,7 +245,7 @@ const Index = ({
                 onCancel={() => handleCancel()}
                 onOk={async () => {
                     const fWorkbook = univerRef.current.getActiveWorkbook();
-                    await fWorkbook.endEditingAsync(true);
+                    await fWorkbook.endEditingAsync();
                     const fWorksheet = fWorkbook.getActiveSheet();
                     const { cellData } = fWorksheet.getSheet().getSnapshot();
                     console.log(cellData);
@@ -255,10 +259,9 @@ const Index = ({
                         : columns;
 
                     // 排除索引列
-                    if (header[0].dataIndex === 'sort_num') {
-                        header = header.slice(1);
-                    }
-
+                    // if (header[0].dataIndex === 'sort_num') {
+                    //     header = header.slice(1);
+                    // }
                     for (let j in cellData) {
                         const obj: ObjType = {};
                         header.forEach((item: ObjType, index: number) => {
@@ -272,7 +275,7 @@ const Index = ({
                                 );
                             }
                             // 如何有换行就会出现第二种
-                            const value = cellData[j][index]?.v ?? cellData[j][index]?.p?.body?.dataStream;
+                            const value = (cellData[j][index]?.v ?? cellData[j][index]?.p?.body?.dataStream) || null;
                             obj[item.dataIndex] = fieldMapObj[value] ?? value;
                         });
                         data.push(obj);

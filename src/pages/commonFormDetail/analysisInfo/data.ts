@@ -11,7 +11,7 @@ const cycleChange = (title: string) => {
                 if (!value) {
                     return Promise.reject(`请输入${title}`);
                 } else if (!numRe.test(value)) {
-                    return Promise.reject(`请输入正确的${title}`);
+                    return Promise.reject(`${title}只能输入整数，请重新输入`);
                 }
                 return Promise.resolve();
             }
@@ -136,9 +136,19 @@ export const groupData = [
     {
         label: '分组信息是否审核',
         name: 'is_group_audit',
-        component: 'input',
+        component: 'select',
         props: {
             disabled: true,
+            options: [
+                {
+                    label: '是',
+                    value: 1
+                },
+                {
+                    label: '否',
+                    value: -1
+                },
+            ],
             placeholder: '请选择分组信息是否审核',
         },
     },

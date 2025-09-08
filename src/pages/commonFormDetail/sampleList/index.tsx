@@ -176,8 +176,7 @@ const MixedSampleTable = ({
 
             obj.remark = '';
             obj.psn_code = '';
-            obj.name_cn = value.name_cn;
-
+            obj.name_cn = value.sample_name;
             mixProposalSample(obj);
         });
     };
@@ -376,6 +375,17 @@ const SampleButton = ({
         });
         if (status.value === 200) {
             list();
+            getProposalInfo();
+        } else {
+            message.error(msg);
+        }
+    };
+    const getProposalInfo = async () => {
+        const { data, status, msg } = await request.post(apiMap.getProposalInfo, {
+            id,
+        });
+        if (status.value === 200) {
+            setMixInfo?.(data.mixInfo);
         } else {
             message.error(msg);
         }
@@ -399,7 +409,7 @@ const SampleButton = ({
             message.warning('请至少选择一条数据!');
             return true;
         } else if (selectedRows.some((item) => item.psn_code.includes('S') || item.psn_code.includes('_'))) {
-            message.warning('衍生样本不可一次拆样，请重新选择!');
+            message.warning('衍生样本不可二次拆样，请重新选择！');
             return true;
         }
     };
@@ -459,6 +469,7 @@ const SampleButton = ({
 };
 // 混样关系表
 const MixedSampleRelationTable = ({ mixInfo }: ObjType) => {
+    if (!mixInfo?.length) return;
     return (
         <Fragment>
             <div

@@ -349,7 +349,7 @@ const Index = ({
                                 );
                             })}
                         <Col span={6}>
-                            <Form.Item label="是否需要分组审核" name="need_group">
+                            <Form.Item label="是否需要分组表" name="need_group">
                                 <Select
                                     options={[
                                         {
