@@ -415,7 +415,7 @@ const SampleButton = ({
     };
     return (
         <Fragment>
-            {getExportButton(type) && (
+            {/* {getExportButton(type) && (
                 <ExcelModal
                     columns={getColumns({ type, proposal_type })}
                     disabled={disabled}
@@ -424,7 +424,7 @@ const SampleButton = ({
                     url={apiMap.getProposalSampleList}
                     list={importProposalSample}
                 />
-            )}
+            )} */}
             {getAddDeleteButton(type) && (
                 <Fragment>
                     <AddSampleTable id={id} type={type} proposal_type={proposal_type} disabled={disabled} list={list} />
