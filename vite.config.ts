@@ -26,11 +26,16 @@ export default defineConfig(({ mode, command }) => {
       outDir: "build",
       sourcemap: "inline",
       rollupOptions: {
-        external: ['@univerjs/presets'],
         output: {
           entryFileNames: "js/pms/[name].js",
           chunkFileNames: "js/pms/[name]-[hash].js",
           assetFileNames: "static/pms/[ext]/[name].[hash].[ext]",
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              return 'vendor';
+            }
+            return null;
+          }
         },
       },
       chunkSizeWarningLimit: 5000,
