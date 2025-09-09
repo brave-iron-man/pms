@@ -248,14 +248,14 @@ const Index: React.FC<IProps> = (props) => {
               </Form.Item>
             </Col>
 
-            <Col span={11}>
+            {/* <Col span={11}>
               <Form.Item
                 label="快递单号"
                 name="company_code"
               >
                 <Input placeholder="请输入顺丰单号" />
               </Form.Item>
-            </Col>
+            </Col> */}
           </Row>
         </Form>
       </BaseModal>

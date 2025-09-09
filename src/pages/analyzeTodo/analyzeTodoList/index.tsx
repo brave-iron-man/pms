@@ -127,7 +127,7 @@ const Index = () => {
   const tabItems = [
     {
       key: "180",
-      label: "待处理(国产)",
+      label: "待处理(自产)",
       children: (
         <Table
           style={{ marginTop: "20px" }}
@@ -148,22 +148,6 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <BaseModalButton
-            buttonType={"cancel"}
-            buttonName={"提交"}
-            buttonIcon={"icon-zengzhishenhe"}
-            modalTitleIcon={"icon-c_zengzhishenhe"}
-            modalTitle={"提交操作"}
-            modalText={"确定要提交吗？"}
-            requestUrl={apiMap.writeOffReview}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getReviewList}
-            selectedKeys={selectedRowKeys}
-            operateText={"审核"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
-
           <BaseModalButton
             buttonType={"danger"}
             buttonName={"终止并结算"}
