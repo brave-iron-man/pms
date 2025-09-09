@@ -333,8 +333,9 @@ const Index = ({
                                     type={type}
                                     isRedo={isRedo}
                                     disabled={disabled}
-                                    isOrderOutsource={isOrderOutsource}
+                                    mixInfo={mixInfo}
                                     proposal_type={proposal_type}
+                                    isOrderOutsource={isOrderOutsource}
                                     analyzeTodoType={analyzeTodoType}
                                 />
                             ),

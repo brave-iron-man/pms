@@ -1,3 +1,5 @@
+import addValueApplyDetail from "@/pages/addedValueManage/addValueApplyDetail";
+
 export const isFunction = (fn: unknown): boolean => {
   return typeof fn === "function";
 };
@@ -93,7 +95,7 @@ export const handleRequestParams = (requestParams: Record<string, any>, fieldsMa
 export const getNumThousandth = (value: number = 0) => {
   const [start, end] = `${value || 0.00}`.split('.') || [];
   const v = `${start}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return end ? `${v}.${end}` : `${Number(v) || '0.00'}`;
+  return end ? `${v}.${end}` : `${v.includes(',') ? v : Number(v) || '0.00'}`;
   // return `${v}.${end || '00'}`;
   // return `${end ? `${v}.${end}` : `${v}`}`;
   // return `${end ? `${v}.${end}` : `0.00`}`;
