@@ -475,7 +475,7 @@ const SampleButton = ({
                     />
                 </Fragment>
             )}
-            {open && (
+            {open ? (
                 <ExcelModal
                     open={open}
                     setOpen={setOpen}
@@ -486,7 +486,7 @@ const SampleButton = ({
                     url={apiMap.getProposalSampleList}
                     list={importProposalSample}
                 />
-            )}
+            ) : null}
         </Fragment>
     );
 };

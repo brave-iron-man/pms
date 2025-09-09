@@ -12,15 +12,15 @@ import { negativeDecimalNumRe } from '@/utils/regular';
 import { createUniver, LocaleType, mergeLocales } from '@univerjs/presets';
 import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core';
 import UniverPresetSheetsCoreZhCN from '@univerjs/preset-sheets-core/locales/zh-CN';
-import { UniverSheetsFilterPreset } from '@univerjs/preset-sheets-filter';
-import UniverPresetSheetsFilterZhCN from '@univerjs/preset-sheets-filter/locales/zh-CN';
-import { UniverSheetsSortPreset } from '@univerjs/preset-sheets-sort';
-import UniverPresetSheetsSortZhCN from '@univerjs/preset-sheets-sort/locales/zh-CN';
+// import { UniverSheetsFilterPreset } from '@univerjs/preset-sheets-filter';
+// import UniverPresetSheetsFilterZhCN from '@univerjs/preset-sheets-filter/locales/zh-CN';
+// import { UniverSheetsSortPreset } from '@univerjs/preset-sheets-sort';
+// import UniverPresetSheetsSortZhCN from '@univerjs/preset-sheets-sort/locales/zh-CN';
 import { UniverSheetsFindReplacePreset } from '@univerjs/preset-sheets-find-replace';
 import UniverPresetSheetsFindReplaceZhCN from '@univerjs/preset-sheets-find-replace/locales/zh-CN';
 import '@univerjs/preset-sheets-core/lib/index.css';
-import '@univerjs/preset-sheets-filter/lib/index.css';
-import '@univerjs/preset-sheets-sort/lib/index.css';
+// import '@univerjs/preset-sheets-filter/lib/index.css';
+// import '@univerjs/preset-sheets-sort/lib/index.css';
 import '@univerjs/preset-sheets-find-replace/lib/index.css';
 
 const filesType = ['xls', 'xlsx'];
@@ -75,8 +75,8 @@ const Index = ({
             locales: {
                 [LocaleType.ZH_CN]: mergeLocales(
                     UniverPresetSheetsCoreZhCN,
-                    UniverPresetSheetsFilterZhCN,
-                    UniverPresetSheetsSortZhCN,
+                    // UniverPresetSheetsFilterZhCN,
+                    // UniverPresetSheetsSortZhCN,
                     UniverPresetSheetsFindReplaceZhCN
                 ),
             },
@@ -88,8 +88,8 @@ const Index = ({
                     // contextMenu: false,
                     footer: false,
                 }),
-                UniverSheetsFilterPreset(),
-                UniverSheetsSortPreset(),
+                // UniverSheetsFilterPreset(),
+                // UniverSheetsSortPreset(),
                 UniverSheetsFindReplacePreset(),
             ],
         });
