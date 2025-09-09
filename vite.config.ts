@@ -26,7 +26,7 @@ export default defineConfig(({ mode, command }) => {
       outDir: "build",
       sourcemap: "inline",
       rollupOptions: {
-        external: ['@univerjs/preset-sheets-core', '@univerjs/preset-sheets-filter', '@univerjs/preset-sheets-find-replace', '@univerjs/preset-sheets-sort', '@univerjs/presets'],
+        external: ['@univerjs/presets'],
         output: {
           entryFileNames: "js/pms/[name].js",
           chunkFileNames: "js/pms/[name]-[hash].js",
