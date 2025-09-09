@@ -25,19 +25,11 @@ const Index = () => {
 
   const getSubmitList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "-1",
-        "2": "1",
-      };
-
-      const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.writeOffApplyList + activeKey, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {

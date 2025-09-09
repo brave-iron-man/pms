@@ -8,9 +8,7 @@ import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
 
 const Index = () => {
-  const { setBillApplicationDetail } = contractManageStore;
-  const { addTabKeys } = tabsStore;
-  const [activeKey, setActiveKey] = useState<string>("1");
+  const [activeKey, setActiveKey] = useState<string>("3");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
@@ -24,19 +22,11 @@ const Index = () => {
   // 待提交列表
   const getReviewList = useCallback(async () => {
     try {
-      const TAB_MAP: Record<string, string> = {
-        "1": "1",
-        "2": "0",
-      };
-
-      const res = await request.post(
-        apiMap.writeOffApplyList + TAB_MAP[activeKey],
-        {
-          page: pagesObj.page,
-          page_size: pagesObj.size,
-          data_params: requestParams,
-        }
-      );
+      const res = await request.post(apiMap.writeOffApplyList + activeKey, {
+        page: pagesObj.page,
+        page_size: pagesObj.size,
+        data_params: requestParams,
+      });
       const { status, data } = res;
       if (status.value === 200) {
         console.log(data);
@@ -88,7 +78,7 @@ const Index = () => {
   const tabItems = useMemo(() => {
     return [
       {
-        key: "1",
+        key: "3",
         label: "待审核",
         children: (
           <Table
@@ -145,7 +135,7 @@ const Index = () => {
         ),
       },
       {
-        key: "2",
+        key: "4",
         label: "已审核",
         children: (
           <Table
@@ -180,18 +170,8 @@ const Index = () => {
     listData,
   ]);
 
-  const getTableList = () => {
-    const DATA_MAP: Record<string, () => Promise<void>> = {
-      "1": getReviewList,
-      "2": getReviewList,
-    };
-    if (DATA_MAP[activeKey]) {
-      withLoading(DATA_MAP[activeKey]());
-    }
-  };
-
   useEffect(() => {
-    getTableList();
+    withLoading(getReviewList());
   }, [pagesObj, requestParams]);
 
   return (
