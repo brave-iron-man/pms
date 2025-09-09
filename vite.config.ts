@@ -30,13 +30,6 @@ export default defineConfig(({ mode, command }) => {
           entryFileNames: "js/pms/[name].js",
           chunkFileNames: "js/pms/[name]-[hash].js",
           assetFileNames: "static/pms/[ext]/[name].[hash].[ext]",
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              // return 'vendor';
-              return id.toString().split('node_modules/')[1].split('/')[0].toString()
-            }
-            return null;
-          }
         },
       },
       chunkSizeWarningLimit: 5000,

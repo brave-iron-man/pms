@@ -355,6 +355,7 @@ const SampleButton = ({
     setMixInfo,
     list,
 }: MixedSampleTableProps) => {
+    const [open, setOpen] = useState<boolean>(false);
     // 批量导入
     const importProposalSample = async (detailList: ObjType[]) => {
         const { status, msg } = await request.post(apiMap.importProposalSample, {
@@ -403,6 +404,15 @@ const SampleButton = ({
         }
     };
 
+    const showChange = () => {
+        const columns = getColumns({ type, proposal_type });
+        if (!columns.length) {
+            message.warning('必须配置列信息');
+            return;
+        }
+        setOpen(true);
+    };
+
     // 拆样事件
     const disassemblyChange = () => {
         if (!selectedRows.length) {
@@ -416,14 +426,15 @@ const SampleButton = ({
     return (
         <Fragment>
             {getExportButton(type) && (
-                <ExcelModal
-                    columns={getColumns({ type, proposal_type })}
+                <BaseButton
+                    type="cancel"
+                    icon="icon-bulk_import"
                     disabled={disabled}
-                    fieldsMap={fieldsMap}
-                    requestParams={{ data_params: requestParams }}
-                    url={apiMap.getProposalSampleList}
-                    list={importProposalSample}
-                />
+                    style={{ marginRight: 16 }}
+                    onClick={showChange}
+                >
+                    批量导入
+                </BaseButton>
             )}
             {getAddDeleteButton(type) && (
                 <Fragment>
@@ -463,6 +474,18 @@ const SampleButton = ({
                         customValidator={disassemblyChange}
                     />
                 </Fragment>
+            )}
+            {open && (
+                <ExcelModal
+                    open={open}
+                    setOpen={setOpen}
+                    columns={getColumns({ type, proposal_type })}
+                    disabled={disabled}
+                    fieldsMap={fieldsMap}
+                    requestParams={{ data_params: requestParams }}
+                    url={apiMap.getProposalSampleList}
+                    list={importProposalSample}
+                />
             )}
         </Fragment>
     );
