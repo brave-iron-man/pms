@@ -80,7 +80,7 @@ const Index = ({
     const [isNeedGroup, setIsNeedGroup] = useState<boolean>(false); // 是否需要分组审核
     const [isCloud, setIsCloud] = useState<boolean>(false); // 是否上云
     const [proposalAnalysisId, setProposalAnalysisId] = useState<string>(''); // 开题分析id
-    const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-委外
+    const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-
 
     useEffect(() => {
         if (

@@ -5,7 +5,7 @@ import path from "path";
 // https://vitejs.dev/config/
 export default defineConfig(({ mode, command }) => {
   return {
-    plugins: [react()],
+    plugins: [react(),],
     resolve: {
       alias: [
         {
