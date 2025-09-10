@@ -32,8 +32,6 @@ const stringToNumber = (value: string) => {
 };
 
 interface Props {
-    open: boolean;
-    setOpen: (value: boolean) => void;
     disabled?: boolean;
     buttonText?: string;
     buttonIcon?: string;
@@ -49,13 +47,11 @@ interface Props {
     list?: (value: ObjType[]) => void;
 }
 const Index = ({
-    open,
-    setOpen,
     disabled,
-    // buttonType = 'cancel',
-    // buttonText = '批量导入',
-    // buttonIcon = 'icon-bulk_import',
-    // buttonIconType = 'symbol',
+    buttonType = 'cancel',
+    buttonText = '批量导入',
+    buttonIcon = 'icon-bulk_import',
+    buttonIconType = 'symbol',
     title = '批量导入导出',
     columns = [],
     partialFields = [],
@@ -65,7 +61,7 @@ const Index = ({
     url,
     list,
 }: Props) => {
-    // const [open, setOpen] = useState<boolean>(false);
+    const [open, setOpen] = useState<boolean>(false);
     const univerRef = useRef<any>();
 
     useEffect(() => {
@@ -221,17 +217,17 @@ const Index = ({
         setOpen(value);
     };
 
-    // const showChange = () => {
-    //     if (!columns.length) {
-    //         message.warning('必须配置列信息');
-    //         return;
-    //     }
-    //     setOpen(true);
-    // };
+    const showChange = () => {
+        if (!columns.length) {
+            message.warning('必须配置列信息');
+            return;
+        }
+        setOpen(true);
+    };
 
     return (
         <Fragment>
-            {/* <BaseButton
+            <BaseButton
                 type={buttonType}
                 icon={buttonIcon}
                 iconType={buttonIconType}
@@ -240,7 +236,7 @@ const Index = ({
                 onClick={showChange}
             >
                 {buttonText}
-            </BaseButton> */}
+            </BaseButton>
             <BaseModal
                 open={open}
                 title={title}
