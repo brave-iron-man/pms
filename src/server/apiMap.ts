@@ -3,7 +3,7 @@ type ApisMap = Record<string, string>;
 // 接口地址
 export const apiMap: ApisMap = {
   // ==========================================公共接口==============================================
-  logout: "/auth/apiAuth/logout/", // /auth/apiAuth/logout/{id}-登出接口 {id}
+  logout: "/auth/apiAuth/logout/", // /auth/apiAuth/logout/{id}-登出接口
   // ==========================================合同管理==============================
   // ==========================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表

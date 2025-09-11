@@ -174,7 +174,7 @@ export const projectColumns: ObjType[] = [
     },
     {
         title: '乙方联系人',
-        dataIndex: 'part_b_contact',
+        dataIndex: 'sale_man',
         width: 150,
         props: {
             tableName: 'm_contract',
