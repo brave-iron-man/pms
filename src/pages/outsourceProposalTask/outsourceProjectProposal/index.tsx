@@ -42,7 +42,8 @@ const Index = () => {
                     return {
                         id: item.o_ordertask.id,
                         storage_code: item.l_sampleorder.storage_code,
-                        ei_proposal_codes: item.o_ordertask.ei_proposal_codes,
+                        proposal_codes: item.o_ordertask.proposal_codes,
+                        proposal_ids: item.o_ordertask.proposal_ids,
                         contract_code: item.m_contract.contract_code,
                         name_cn: item.m_contract.name_cn,
                         project_code: item.l_sampleorder.project_code,
