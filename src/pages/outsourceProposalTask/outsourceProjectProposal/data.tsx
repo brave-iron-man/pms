@@ -202,6 +202,7 @@ export const columns = (tab: string): any => {
             title: '开题单号',
             dataIndex: 'proposal_codes',
             width: 120,
+            ellipsis: true,
             props: {
                 tableName: 'o_ordertask',
                 singleSearch: true,

@@ -156,6 +156,7 @@ export const columnsed: ObjType[] = [
             singleSearch: true,
         },
         width: 120,
+        ellipsis: true,
     },
     {
         title: '终止节点',

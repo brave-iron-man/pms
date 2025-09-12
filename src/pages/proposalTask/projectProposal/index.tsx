@@ -124,7 +124,17 @@ const Index = () => {
         ));
         return (
             <Popover content={<Fragment>{arr}</Fragment>}>
-                <a>{proposalCodes}</a>
+                <a
+                    style={{
+                        display: 'inline-block',
+                        width: '100%',
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                    }}
+                >
+                    {proposalCodes}
+                </a>
             </Popover>
         );
     };
