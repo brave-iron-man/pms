@@ -1,8 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { Popover } from 'antd';
 import { BaseButton, BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
+import { tabsStore, proposalManageStore } from '@/stores';
 import BaseModalButton from '@/components/baseModalButton';
 import ButtonModal from './buttonModal';
 import ChaingProjectButton from './chaingProjectButton';
@@ -12,6 +14,8 @@ import ProposalButton from './proposalButton';
 import { columns } from './data';
 
 const Index = () => {
+    const { addTabKeys } = tabsStore;
+    const { setProjectProposal } = proposalManageStore;
     const [activeKey, setActiveKey] = useState<string>('1');
     const [loading, withLoading] = useLoading();
     const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -68,8 +72,10 @@ const Index = () => {
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         operate_remark: item.pl_operaterecord.operate_remark,
                         operate_time: item.pl_operaterecord.operate_time,
-                        proposal_codes: item.o_ordertask.proposal_codes,
-                        proposal_ids: item.o_ordertask.proposal_ids,
+                        proposal_codes: getProposalCodes(
+                            item.o_ordertask.proposal_codes,
+                            item.o_ordertask.proposal_ids
+                        ),
                     };
                 });
                 setDataSource(dataArr);
@@ -93,6 +99,34 @@ const Index = () => {
         } catch (err) {
             console.log(err);
         }
+    };
+
+    const getProposalCodes = (proposalCodes: string, proposalIds: string) => {
+        const codes = proposalCodes?.split(';') || [];
+        const ids = proposalIds?.split(';') || [];
+        const arr = codes.map((item, i) => (
+            <div style={{ color: '#1677ff' }}>
+                <a
+                    key={item}
+                    onClick={(e) => {
+                        e.preventDefault();
+                        setProjectProposal({
+                            disabled: true,
+                            proposalId: ids[i],
+                        });
+                        addTabKeys('projectProposalDetail');
+                    }}
+                >
+                    {item}
+                </a>
+                {codes.length - 1 === i ? '' : ';'}
+            </div>
+        ));
+        return (
+            <Popover content={<Fragment>{arr}</Fragment>}>
+                <a>{proposalCodes}</a>
+            </Popover>
+        );
     };
 
     const tabChange = useCallback((key: string) => {

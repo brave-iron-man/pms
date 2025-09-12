@@ -1,9 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'react';
+import { Popover } from 'antd';
 import { BaseButton, BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
-import { contractManageStore, tabsStore } from '@/stores';
+import { contractManageStore, tabsStore, outsourceManageStore } from '@/stores';
 import BaseModalButton from '@/components/baseModalButton';
 import CopyOrderModalButton from './copyOrderModalButton';
 import ProposalButton from './proposalButton';
@@ -11,8 +12,9 @@ import ChainProjectButton from './chaingProjectButton';
 import { columns } from './data';
 
 const Index = () => {
-    const { setBillApplicationDetail } = contractManageStore;
     const { addTabKeys } = tabsStore;
+    const { setBillApplicationDetail } = contractManageStore;
+    const { setOutsourceProjectProposal } = outsourceManageStore;
     const [activeKey, setActiveKey] = useState<string>('1');
     const [loading, withLoading] = useLoading();
     const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -42,8 +44,6 @@ const Index = () => {
                     return {
                         id: item.o_ordertask.id,
                         storage_code: item.l_sampleorder.storage_code,
-                        proposal_codes: item.o_ordertask.proposal_codes,
-                        proposal_ids: item.o_ordertask.proposal_ids,
                         contract_code: item.m_contract.contract_code,
                         name_cn: item.m_contract.name_cn,
                         project_code: item.l_sampleorder.project_code,
@@ -61,6 +61,10 @@ const Index = () => {
                         update_username: item.pl_operaterecord.update_username,
                         remark: item.pl_operaterecord.remark,
                         update_time: item.pl_operaterecord.update_time,
+                        proposal_codes: getProposalCodes(
+                            item.o_ordertask.proposal_codes,
+                            item.o_ordertask.proposal_ids
+                        ),
                     };
                 });
                 setDataSource(dataArr);
@@ -94,6 +98,34 @@ const Index = () => {
         } catch (err) {
             console.log(err);
         }
+    };
+
+    const getProposalCodes = (proposalCodes: string, proposalIds: string) => {
+        const codes = proposalCodes?.split(';') || [];
+        const ids = proposalIds?.split(';') || [];
+        const arr = codes.map((item, i) => (
+            <div style={{ color: '#1677ff' }}>
+                <a
+                    key={item}
+                    onClick={(e) => {
+                        e.preventDefault();
+                        setOutsourceProjectProposal({
+                            disabled: true,
+                            proposalId: ids[i],
+                        });
+                        addTabKeys('outsourceProjectProposalDetail');
+                    }}
+                >
+                    {item}
+                </a>
+                {codes.length - 1 === i ? '' : ';'}
+            </div>
+        ));
+        return (
+            <Popover content={<Fragment>{arr}</Fragment>}>
+                <a>{proposalCodes}</a>
+            </Popover>
+        );
     };
 
     const onSelectChange = useCallback((selectedRowKeys: any, selectedRows: any) => {

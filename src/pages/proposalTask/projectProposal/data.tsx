@@ -1,8 +1,7 @@
-import { tabsStore, writeOffManageStore, proposalManageStore } from '@/stores';
+import { tabsStore, writeOffManageStore } from '@/stores';
 
 const { addTabKeys } = tabsStore;
 const { setReverseWriteOffApplyDetail } = writeOffManageStore;
-const { setProjectProposal } = proposalManageStore;
 
 export const columns = (tab: string): any => {
     const waitProposalColumn = [
@@ -255,32 +254,6 @@ export const columns = (tab: string): any => {
             props: {
                 tableName: 'o_ordertask',
                 singleSearch: true,
-            },
-            render: (text: string, record: ObjType) => {
-                const codes = text?.split(';') || [];
-                const ids = record.proposal_ids?.split(';') || [];
-                return (
-                    <>
-                        {codes.map((item, i) => (
-                            <>
-                                <a
-                                    key={item}
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        setProjectProposal({
-                                            disabled: true,
-                                            proposalId: ids[i],
-                                        });
-                                        setTimeout(() => addTabKeys('projectProposalDetail'));
-                                    }}
-                                >
-                                    {item}
-                                </a>
-                                {codes.length - 1 === i ? '' : ';'}
-                            </>
-                        ))}
-                    </>
-                );
             },
         },
         {

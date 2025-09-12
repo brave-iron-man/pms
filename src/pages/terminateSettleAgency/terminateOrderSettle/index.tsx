@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { message } from 'antd';
+import React, { useCallback, useEffect, useState, Fragment } from 'react';
+import { message, Popover } from 'antd';
 import { BaseButton, BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import Table from '@/components/table';
@@ -53,30 +53,8 @@ const Index = () => {
             const { status, data } = res;
             if (status.value === 200) {
                 const dataArr = data.result.map((item: ObjType) => {
-                    let proposalCodesEl = '';
-                    const proposalIds = item.o_ordertask?.proposal_ids?.split(';');
-                    item.o_ordertask?.proposal_codes?.split(';').forEach((code: string, j: number) => {
-                        proposalCodesEl += (
-                            <div
-                                style={{
-                                    cursor: 'pointer',
-                                    color: '#4099ff',
-                                }}
-                                onClick={() => {
-                                    setTerminateOrderSettle({
-                                        disabled: true,
-                                        proposalId: proposalIds[j],
-                                    });
-                                    addTabKeys('terminateOrderSettleDetail');
-                                }}
-                            >
-                                {code}
-                            </div>
-                        );
-                    });
                     return {
                         id: item.pl_operaterecord.id,
-                        proposal_codes: proposalCodesEl,
                         storage_code: item.o_ordertask.storage_code,
                         operate_time: item.proposalOperate.operate_time,
                         operate_remark: item.proposalOperate.operate_remark,
@@ -93,6 +71,10 @@ const Index = () => {
                         outsource_unit: item.m_outsource.name_cn,
                         is_outsource: item.o_ordertask.is_outsource,
                         order_id: item.o_ordertask.id,
+                        proposal_codes: getProposalCodes(
+                            item.o_ordertask.proposal_codes,
+                            item.o_ordertask.proposal_ids
+                        ),
                     };
                 });
                 setDataSource(dataArr);
@@ -116,6 +98,33 @@ const Index = () => {
         } catch (err) {
             console.log(err);
         }
+    };
+
+    const getProposalCodes = (proposalCodes: string, proposalIds: string) => {
+        const codes = proposalCodes?.split(';') || [];
+        const ids = proposalIds?.split(';') || [];
+        const arr = codes.map((item, i) => (
+            <div style={{ color: '#1677ff' }}>
+                <a
+                    key={item}
+                    onClick={(e) => {
+                        setTerminateOrderSettle({
+                            disabled: true,
+                            proposalId: ids[i],
+                        });
+                        addTabKeys('terminateOrderSettleDetail');
+                    }}
+                >
+                    {item}
+                </a>
+                {codes.length - 1 === i ? '' : ';'}
+            </div>
+        ));
+        return (
+            <Popover content={<Fragment>{arr}</Fragment>}>
+                <a>{proposalCodes}</a>
+            </Popover>
+        );
     };
 
     const tabChange = (key: string) => {
