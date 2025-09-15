@@ -51,6 +51,7 @@ const Index = () => {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
                         id: item.o_ordertask.id,
+                        order_id: item.o_ordertask.order_id,
                         storage_code: item.l_sampleorder.storage_code,
                         contract_code: item.m_contract.contract_code,
                         name_cn: item.m_contract.name_cn,

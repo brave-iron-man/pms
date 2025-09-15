@@ -6,22 +6,21 @@ import style from './index.module.scss';
 import { outsourceManageStore, tabsStore } from '@/stores';
 
 interface IProps {
-    ids: string[];
     selectedRows: ObjType[];
     resetKeys: () => void;
     refreshList: () => void;
 }
 
 const Index: React.FC<IProps> = (props) => {
-    const { ids, selectedRows, refreshList, resetKeys } = props;
+    const { selectedRows, refreshList, resetKeys } = props;
     const { addTabKeys } = tabsStore;
     const { setOutsourceProjectProposal } = outsourceManageStore;
 
     const handleClick = (proposalType: number) => {
-        if (ids.length < 1) {
+        if (selectedRows.length < 1) {
             message.warning(`请至少选择一条数据！`);
             return;
-        } else if (ids.length > 1) {
+        } else if (selectedRows.length > 1) {
             const project_code = selectedRows[0].project_code;
             const outsource_unit = selectedRows[0].outsource_unit;
             const arr = selectedRows.slice(1);
@@ -35,8 +34,8 @@ const Index: React.FC<IProps> = (props) => {
         }
         setOutsourceProjectProposal({
             proposalType,
-            ordertaskIds: ids,
             list: refreshList,
+            ordertaskIds: selectedRows.map((item) => item.order_id),
             project_code: selectedRows[0].project_code,
         });
         addTabKeys('outsourceProjectProposalDetail');

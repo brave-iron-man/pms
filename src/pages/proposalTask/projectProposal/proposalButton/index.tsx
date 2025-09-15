@@ -47,7 +47,7 @@ const Index = ({ tab_status, selectedRows, list }: Props) => {
         setProjectProposal({
             list,
             project_code: selectedRows[0].project_code,
-            ordertaskIds: selectedRows.map((item) => item.id),
+            ordertaskIds: selectedRows.map((item) => item.order_id),
             storageCodes: selectedRows.map((item) => item.storage_code),
         });
         addTabKeys('projectProposalDetail');
