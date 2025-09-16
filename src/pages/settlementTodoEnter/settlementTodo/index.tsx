@@ -276,7 +276,7 @@ const Index = () => {
             return;
         }
         setSettlementChangeApply({
-            id: '1',
+            id: selectedRowKeys[0],
             change_type,
             disabled: false,
             list: getPreSettleList,
