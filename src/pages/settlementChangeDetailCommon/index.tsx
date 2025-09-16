@@ -27,33 +27,50 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
         if (type === 'apply' && !change_type) {
             getProductList();
         }
-        getSettlementChangeDetailList();
+        type === 'apply' ? settleChange() : getSettlementChangeDetailList();
     }, [id, type, change_type, disabled, list]);
 
+    // 申请
+    const settleChange = async () => {
+        const { data, status, msg } = await request.post(apiMap.settleChange, {
+            ids: [id],
+        });
+        getData({
+            status,
+            msg,
+            data,
+        });
+    };
+
+    // 审核
     const getSettlementChangeDetailList = async () => {
         setLoading(true);
         const { data, status, msg } = await request.get(apiMap.getSettlementChangeDetailList + id);
-
-        const arr: ObjType[] = [];
-        if (status.value === 200) {
-            const amountKeys = getAmountFields(change_type);
-            data.settlementChangeList.forEach((item: ObjType) => {
-                if (change_type) {
-                    amountKeys.forEach((k) => {
-                        item.settlementChangeList[k] = getNumThousandth(item.settlementChangeList[k]);
-                    });
-                }
-                arr.push({
-                    ...item.settlementChangeList,
-                });
-            });
-        } else {
-            message.error(msg);
-        }
-        setLoading(false);
-        setDataSource(arr);
-        setSelectedRowKeys([]);
-        setSelectedRows([]);
+        getData({
+            status,
+            msg,
+            data: data.settlementChangeList,
+        });
+        // const arr: ObjType[] = [];
+        // if (status.value === 200) {
+        //     const amountKeys = getAmountFields(change_type);
+        //     data.settlementChangeList.forEach((item: ObjType) => {
+        //         if (change_type) {
+        //             amountKeys.forEach((k) => {
+        //                 item.settlementChangeList[k] = getNumThousandth(item.settlementChangeList[k]);
+        //             });
+        //         }
+        //         arr.push({
+        //             ...item.settlementChangeList,
+        //         });
+        //     });
+        // } else {
+        //     message.error(msg);
+        // }
+        // setLoading(false);
+        // setDataSource(arr);
+        // setSelectedRowKeys([]);
+        // setSelectedRows([]);
     };
     // 获取产品列表
     const getProductList = async () => {
@@ -77,6 +94,33 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
         } else {
             message.error(msg);
         }
+    };
+
+    const getData = ({ msg, status, data = [] }: ObjType) => {
+        const arr: ObjType[] = [];
+        if (status.value === 200) {
+            const amountKeys = getAmountFields(change_type);
+            data.forEach((item: ObjType) => {
+                if (change_type) {
+                    amountKeys.forEach((k) => {
+                        if (type === 'apply') {
+                            item[k] = getNumThousandth(item[k]);
+                        } else {
+                            item.settlementChangeList[k] = getNumThousandth(item.settlementChangeList[k]);
+                        }
+                    });
+                }
+                arr.push({
+                    ...(type === 'apply' ? item : item.settlementChangeList),
+                });
+            });
+        } else {
+            message.error(msg);
+        }
+        setLoading(false);
+        setDataSource(arr);
+        setSelectedRowKeys([]);
+        setSelectedRows([]);
     };
 
     // 编辑的字段
@@ -158,7 +202,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
                 />
                 <Table
                     style={{ padding: '24px 12px 0 12px' }}
-                    rowKey="detail_id"
+                    rowKey="settlement_code"
                     loading={loading}
                     columns={newColumns}
                     dataSource={dataSource}

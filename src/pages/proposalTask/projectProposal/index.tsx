@@ -50,8 +50,9 @@ const Index = () => {
             if (status.value === 200) {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
-                        id: item.o_ordertask.id,
+                        task_id: item.o_ordertask.id,
                         order_id: item.o_ordertask.order_id,
+                        id: item.pl_operaterecord.id,
                         storage_code: item.l_sampleorder.storage_code,
                         contract_code: item.m_contract.contract_code,
                         name_cn: item.m_contract.name_cn,
@@ -211,25 +212,25 @@ const Index = () => {
                         is_remark={true}
                         inputField={'project_code'}
                         refreshList={getProjectList}
-                        selectedKeys={selectedRowKeys}
+                        selectedKeys={selectedRows.map((item) => item.task_id)}
                         operateText={'终止并结算'}
                         resetKeys={() => setSelectedRowKeys([])}
                     />
 
                     <ChaingProjectButton
-                        ids={selectedRowKeys}
+                        ids={selectedRows.map((item) => item.task_id)}
                         resetKeys={() => setSelectedRowKeys([])}
                         refreshList={getProjectList}
                     />
 
                     <ChargeProposalButton
-                        ids={selectedRowKeys}
+                        ids={selectedRows.map((item) => item.task_id)}
                         resetKeys={() => setSelectedRowKeys([])}
                         refreshList={getProjectList}
                     />
 
                     <BackOrderButton
-                        selectedKeys={selectedRowKeys}
+                        selectedKeys={selectedRows.map((item) => item.task_id)}
                         resetKeys={() => setSelectedRowKeys([])}
                         refreshList={getProjectList}
                     />
@@ -272,7 +273,7 @@ const Index = () => {
                         is_remark={true}
                         inputField={'project_code'}
                         refreshList={getProjectList}
-                        selectedKeys={selectedRowKeys}
+                        selectedKeys={selectedRows.map((item) => item.task_id)}
                         operateText={'终止并结算'}
                         resetKeys={() => setSelectedRowKeys([])}
                     />

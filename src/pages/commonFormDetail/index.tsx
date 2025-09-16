@@ -140,6 +140,8 @@ const Index = ({
                 data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value;
             }
 
+            console.log(data.proposalTask.proposal_type);
+
             // 终止订单-委外
             if (type === 'terminateOrderSettle') {
                 setIsOrderOutsource(!!data.proposalTask?.outsource_code);

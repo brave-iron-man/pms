@@ -106,7 +106,7 @@ const Index = () => {
                                 }}
                                 onClick={() => {
                                     setSettlementTodo({
-                                        ids: [item.o_proposaltask.id],
+                                        ids: [item.p_settlement.id],
                                         disabled: true,
                                         list: getWaitSettleList,
                                     });
