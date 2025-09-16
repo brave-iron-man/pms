@@ -28,7 +28,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
             getProductList();
         }
         getSettlementChangeDetailList();
-    }, []);
+    }, [id, type, change_type, disabled, list]);
 
     const getSettlementChangeDetailList = async () => {
         setLoading(true);

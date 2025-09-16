@@ -105,13 +105,12 @@ const Index = () => {
                                     color: '#4099ff',
                                 }}
                                 onClick={() => {
-                                    setSettlementChangeApply({
-                                        id: item.p_settlement.id,
+                                    setSettlementTodo({
+                                        ids: [item.o_proposaltask.id],
                                         disabled: true,
-                                        change_type: item.o_proposaltask.change_type?.value,
-                                        list: getPreSettleList,
+                                        list: getWaitSettleList,
                                     });
-                                    addTabKeys('settlementChangeApplyDetail');
+                                    addTabKeys('settlementTodoDetail');
                                 }}
                             >
                                 {item.p_settlement.settlement_code}
