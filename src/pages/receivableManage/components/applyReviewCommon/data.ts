@@ -991,12 +991,12 @@ export const columnsMap: Record<string, any> = {
 
 export const activeKeyMap: Record<string, any> = {
     apply: {
-        0: '-1',
-        1: '1'
+        0: 1,
+        1: 2
     },
     review: {
-        0: '1',
-        1: '0'
+        0: 3,
+        1: 4
     }
 };
 

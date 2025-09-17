@@ -1,9 +1,18 @@
 export const applyAmountColumns = [
     {
+        title: '序号',
+        dataIndex: 'sort_num',
+        fixed: 'left',
+        width: 80,
+        align: 'center',
+        render: (_: any, __: any, index: number) => index + 1,
+    },
+    {
         title: '结算单号',
         dataIndex: 'settlement_code',
         fixed: 'left',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -13,6 +22,7 @@ export const applyAmountColumns = [
         title: '开题单号',
         dataIndex: 'task_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -22,6 +32,7 @@ export const applyAmountColumns = [
         title: '合同编号',
         dataIndex: 'contract_num',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -31,6 +42,7 @@ export const applyAmountColumns = [
         title: '子项目编号',
         dataIndex: 'sub_project_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -40,6 +52,7 @@ export const applyAmountColumns = [
         title: '客户姓名',
         dataIndex: 'customer_name',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -49,6 +62,7 @@ export const applyAmountColumns = [
         title: '销售姓名',
         dataIndex: 'sale_man',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -58,6 +72,7 @@ export const applyAmountColumns = [
         title: '产品名称',
         dataIndex: 'product_name',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -67,6 +82,7 @@ export const applyAmountColumns = [
         title: '原开题金额',
         dataIndex: 'proposal_amount',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -76,6 +92,7 @@ export const applyAmountColumns = [
         title: '原增值金额',
         dataIndex: 'increment_amount',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -85,6 +102,7 @@ export const applyAmountColumns = [
         title: '变更后开题金额',
         dataIndex: 'proposal_amount_changed',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -96,6 +114,7 @@ export const applyAmountColumns = [
         title: '变更后增值金额',
         dataIndex: 'increment_amount_changed',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -105,12 +124,20 @@ export const applyAmountColumns = [
     },
 ];
 export const applyProductColumns = [
-
+    {
+        title: '序号',
+        dataIndex: 'sort_num',
+        fixed: 'left',
+        width: 80,
+        align: 'center',
+        render: (_: any, __: any, index: number) => index + 1,
+    },
     {
         title: '结算单号',
         dataIndex: 'settlement_code',
         fixed: 'left',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -120,6 +147,7 @@ export const applyProductColumns = [
         title: '开题单号',
         dataIndex: 'task_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -129,6 +157,7 @@ export const applyProductColumns = [
         title: '合同编号',
         dataIndex: 'contract_num',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -138,6 +167,7 @@ export const applyProductColumns = [
         title: '子项目编号',
         dataIndex: 'sub_project_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -147,6 +177,7 @@ export const applyProductColumns = [
         title: '客户姓名',
         dataIndex: 'customer_name',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -156,6 +187,7 @@ export const applyProductColumns = [
         title: '销售姓名',
         dataIndex: 'sale_man',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -165,6 +197,7 @@ export const applyProductColumns = [
         title: '原产品编码',
         dataIndex: 'product_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -174,6 +207,7 @@ export const applyProductColumns = [
         title: '变更后产品编码',
         dataIndex: 'product_code_changed',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -185,6 +219,7 @@ export const applyProductColumns = [
         title: '原产品名称',
         dataIndex: 'product_name',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -194,6 +229,7 @@ export const applyProductColumns = [
         title: '变更后产品名称',
         dataIndex: 'product_name_changed',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -203,6 +239,7 @@ export const applyProductColumns = [
         title: '原提成点（%）',
         dataIndex: 'proposal_amount',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -212,6 +249,7 @@ export const applyProductColumns = [
         title: '变更后提成点（%）',
         dataIndex: 'comm_point_changed',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -221,6 +259,7 @@ export const applyProductColumns = [
         title: '备注',
         dataIndex: 'remark',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -232,10 +271,19 @@ export const applyProductColumns = [
 
 export const reviewAmountColumns = [
     {
+        title: '序号',
+        dataIndex: 'sort_num',
+        fixed: 'left',
+        width: 80,
+        align: 'center',
+        render: (_: any, __: any, index: number) => index + 1,
+    },
+    {
         title: '结算单号',
         dataIndex: 'settlement_code',
         fixed: 'left',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -245,6 +293,7 @@ export const reviewAmountColumns = [
         title: '开题单号',
         dataIndex: 'task_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -254,6 +303,7 @@ export const reviewAmountColumns = [
         title: '合同编号',
         dataIndex: 'contract_num',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -263,6 +313,7 @@ export const reviewAmountColumns = [
         title: '子项目编号',
         dataIndex: 'sub_project_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -272,6 +323,7 @@ export const reviewAmountColumns = [
         title: '客户姓名',
         dataIndex: 'customer_name',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -281,6 +333,7 @@ export const reviewAmountColumns = [
         title: '销售姓名',
         dataIndex: 'sale_man',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -290,6 +343,7 @@ export const reviewAmountColumns = [
         title: '产品名称',
         dataIndex: 'name_cn',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -299,6 +353,7 @@ export const reviewAmountColumns = [
         title: '原开题金额',
         dataIndex: 'proposal_amount',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -308,6 +363,7 @@ export const reviewAmountColumns = [
         title: '原增值金额',
         dataIndex: 'increment_amount',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -317,6 +373,7 @@ export const reviewAmountColumns = [
         title: '变更后开题金额',
         dataIndex: 'proposal_amount_changed',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -326,6 +383,7 @@ export const reviewAmountColumns = [
         title: '变更后增值金额',
         dataIndex: 'increment_amount_changed',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -335,10 +393,19 @@ export const reviewAmountColumns = [
 
 export const reviewProductColumns = [
     {
+        title: '序号',
+        dataIndex: 'sort_num',
+        fixed: 'left',
+        width: 80,
+        align: 'center',
+        render: (_: any, __: any, index: number) => index + 1,
+    },
+    {
         title: '结算单号',
         dataIndex: 'settlement_code',
         fixed: 'left',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -348,6 +415,7 @@ export const reviewProductColumns = [
         title: '开题单号',
         dataIndex: 'task_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -357,6 +425,7 @@ export const reviewProductColumns = [
         title: '合同编号',
         dataIndex: 'contract_num',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -366,6 +435,7 @@ export const reviewProductColumns = [
         title: '子项目编号',
         dataIndex: 'sub_project_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -375,6 +445,7 @@ export const reviewProductColumns = [
         title: '客户姓名',
         dataIndex: 'customer_name',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -384,6 +455,7 @@ export const reviewProductColumns = [
         title: '销售姓名',
         dataIndex: 'sale_man',
         width: 120,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -393,6 +465,7 @@ export const reviewProductColumns = [
         title: '原产品编码',
         dataIndex: 'product_code',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -402,6 +475,7 @@ export const reviewProductColumns = [
         title: '变更后产品编码',
         dataIndex: 'product_code_changed',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -411,6 +485,7 @@ export const reviewProductColumns = [
         title: '原产品名称',
         dataIndex: 'product_name',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -420,6 +495,7 @@ export const reviewProductColumns = [
         title: '变更后产品名称',
         dataIndex: 'product_name_changed',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -429,6 +505,7 @@ export const reviewProductColumns = [
         title: '原提成点（%）',
         dataIndex: 'proposal_amount',
         width: 150,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -438,6 +515,7 @@ export const reviewProductColumns = [
         title: '变更后提成点（%）',
         dataIndex: 'comm_point_changed',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -449,6 +527,7 @@ export const reviewProductColumns = [
         title: '备注',
         dataIndex: 'remark',
         width: 180,
+        align: 'center',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,

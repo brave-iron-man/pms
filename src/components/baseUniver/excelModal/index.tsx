@@ -3,7 +3,7 @@ import { Upload, Tooltip, message } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import type { RcFile } from 'antd/es/upload';
-// import * as XLSX from 'xlsx';
+import * as XLSX from 'xlsx';
 import { BaseModal, BaseButton } from '@/uiComponents';
 import { ButtonType } from '@/uiComponents/button';
 import request, { apiMap } from '@/server';
@@ -147,61 +147,63 @@ const Index = ({
     const customRequest = ({ file }: ObjType) => {
         const reader = new FileReader();
 
-        // reader.onload = (e: any) => {
-        //     const bstr = e.target.result;
-        //     const wb = XLSX.read(bstr, { type: 'binary' });
-        //     const wsname = wb.SheetNames[0]; // 获取第一个工作表的名称
-        //     const ws = wb.Sheets[wsname]; // 获取工作表数据
-        //     const data = XLSX.utils.sheet_to_json(ws, { header: 1 }); // 转换为JSON数组，header: 1 表示第一行是标题行
-        //     const fWorkbook = univerRef.current.getActiveWorkbook();
-        //     const fWorksheet = fWorkbook.getActiveSheet();
-        //     if (data.length > 0) {
-        //         const rowCount = data.length;
-        //         const columnCount = Math.max(...data.map((item: any) => item.length));
-        //         fWorksheet.setRowCount(rowCount);
-        //         fWorksheet.setColumnCount(columnCount);
-        //         const fRange = fWorksheet.getRange(0, 0, rowCount, columnCount);
-        //         const row: ObjType = {};
-        //         data.forEach((item: any, i: number) => {
-        //             row[i] = {};
-        //             item.forEach((subItem: any, j: number) => {
-        //                 row[i][j] = subItem;
-        //             });
-        //         });
-        //         fRange.setValues(row);
-        //     }
-        // };
-        // reader.readAsArrayBuffer(file);
+        reader.onload = (e: any) => {
+            const bstr = e.target.result;
+            const wb = XLSX.read(bstr, { type: 'binary' });
+            const wsname = wb.SheetNames[0]; // 获取第一个工作表的名称
+            const ws = wb.Sheets[wsname]; // 获取工作表数据
+            const data = XLSX.utils.sheet_to_json(ws, { header: 1 }); // 转换为JSON数组，header: 1 表示第一行是标题行
+            const fWorkbook = univerRef.current.getActiveWorkbook();
+            const fWorksheet = fWorkbook.getActiveSheet();
+            if (data.length > 0) {
+                const rowCount = data.length;
+                const columnCount = Math.max(...data.map((item: any) => item.length));
+                fWorksheet.setRowCount(rowCount);
+                fWorksheet.setColumnCount(columnCount);
+                const fRange = fWorksheet.getRange(0, 0, rowCount, columnCount);
+                const row: ObjType = {};
+                data.forEach((item: any, i: number) => {
+                    row[i] = {};
+                    item.forEach((subItem: any, j: number) => {
+                        row[i][j] = subItem;
+                    });
+                });
+                fRange.setValues(row);
+            }
+        };
+        reader.readAsArrayBuffer(file);
     };
 
     // 导出数据
     const exportChange = async () => {
-        // const fWorkbook = univerRef.current.getActiveWorkbook();
-        // await fWorkbook.endEditingAsync();
-        // const fWorksheet = fWorkbook.getActiveSheet();
-        // const { cellData } = fWorksheet.getSheet().getSnapshot();
-        // if (!Object.keys(cellData).length) {
-        //     message.warning('暂无数据！');
-        //     return;
-        // }
-        // const data: any = [];
-        // // const newColumns: ObjType[] = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
-        // Object.values(cellData).forEach((item: any, i: number) => {
-        //     data[i] = [];
-        //     columns.forEach((subItem, j) => {
-        //         data[i].push(item[j]?.v || item[j]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
-        //     });
-        //     // for (let k in item) {
-        //     //     data[i].push(item[k].v || item[k]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
-        //     // }
-        // });
-        // const workbook = XLSX.utils.book_new();
-        // // 将数据转换为工作表
-        // const worksheet = XLSX.utils.aoa_to_sheet(data);
-        // // 将工作表添加到工作簿中
-        // XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
-        // // 导出Excel文件
-        // XLSX.writeFile(workbook, `${dayjs().format('YYYYMMDDHHmmssSSS')}.xlsx`);
+        const fWorkbook = univerRef.current.getActiveWorkbook();
+        await fWorkbook.endEditingAsync();
+        const fWorksheet = fWorkbook.getActiveSheet();
+        const { cellData } = fWorksheet.getSheet().getSnapshot();
+        if (!Object.keys(cellData).length) {
+            message.warning('暂无数据！');
+            return;
+        }
+        const data: any = [];
+        // const newColumns: ObjType[] = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
+        Object.values(cellData).forEach((item: any, i: number) => {
+            data[i] = [];
+            columns.forEach((subItem, j) => {
+                data[i].push(item[j]?.v || item[j]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
+            });
+            // for (let k in item) {
+            //     data[i].push(item[k].v || item[k]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
+            // }
+        });
+        const workbook = XLSX.utils.book_new();
+        // 将数据转换为工作表
+        const worksheet = XLSX.utils.aoa_to_sheet(data);
+
+        // 将工作表添加到工作簿中
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1');
+
+        // 导出Excel文件
+        XLSX.writeFile(workbook, `${dayjs().format('YYYYMMDDHHmmssSSS')}.xlsx`);
     };
 
     // 取消弹框

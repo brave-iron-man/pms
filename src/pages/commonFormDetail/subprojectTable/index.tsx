@@ -198,6 +198,10 @@ const Index = ({
                     item[k] = row[key];
                 }
             });
+            const actual_opening_amount = new Big(`${item.proposal_amount}`)
+                .plus(`${item.increment_amount}`)
+                .toString();
+            item.actual_proposal_amount = Number(actual_opening_amount);
             proposalAmount.push(item.proposal_amount || 0);
             incrementAmount.push(item.increment_amount || 0);
         });

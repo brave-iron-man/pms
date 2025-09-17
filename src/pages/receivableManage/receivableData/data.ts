@@ -150,7 +150,7 @@ export const columns = [
     },
     {
         title: '乙方联系人',
-        dataIndex: 'part_b_contact',
+        dataIndex: 'sale_man',
         width: 120,
         props: {
             tableName: 'm_contract',

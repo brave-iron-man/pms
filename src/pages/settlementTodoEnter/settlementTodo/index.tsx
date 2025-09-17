@@ -1,4 +1,4 @@
-import React, { act, useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { message, Dropdown } from "antd";
 import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
@@ -167,6 +167,37 @@ const Index = () => {
     }
   };
 
+  // 变更申请
+  const applyChange = (change_type: number) => {
+    if (!selectedRowKeys.length) {
+      message.warning("请至少选择一条数据！");
+      return;
+    } else if (selectedRowKeys.length > 1) {
+      message.warning("只能对单条数据进行操作，请重新选择！");
+      return;
+    }
+    if (selectedRows[0].status?.value === 1) {
+      message.warning("该结算单为变更中，请勿重复操作！");
+      return;
+    }
+    setSettlementChangeApply({
+      id: "1",
+      change_type,
+      disabled: false,
+      list: getPreSettleList,
+    });
+    addTabKeys("settlementChangeApplyDetail");
+  };
+
+  useEffect(() => {
+    const LISTMAP: ObjType = {
+      "1": getWaitSettleList,
+      "2": getPreSettleList,
+      "3": getPreSettleList,
+    };
+    withLoading(LISTMAP[activeKey]());
+  }, [activeKey, pagesObj, requestParams]);
+
   const tabChange = useCallback((key: string) => {
     const PARAMS_MAP: ObjType = {
       "1": {
@@ -268,29 +299,6 @@ const Index = () => {
     });
     addTabKeys("settlementTodoDetail");
   };
-
-  // 变更申请
-  const applyChange = (change_type: number) => {
-    if (!selectedRowKeys.length) {
-      message.warning("请至少选择一条数据！");
-      return;
-    } else if (selectedRowKeys.length > 1) {
-      message.warning("只能对单条数据进行操作，请重新选择！");
-      return;
-    }
-    if (selectedRows[0].status?.value === 1) {
-      message.warning("该结算单为变更中，请勿重复操作！");
-      return;
-    }
-    setSettlementChangeApply({
-      id: "1",
-      change_type,
-      disabled: false,
-      list: getPreSettleList,
-    });
-    addTabKeys("settlementChangeApplyDetail");
-  };
-
   const tabItems = [
     {
       key: "1",

@@ -3,7 +3,7 @@ type ApisMap = Record<string, string>;
 // 接口地址
 export const apiMap: ApisMap = {
   // ==========================================公共接口==============================================
-  logout: "/auth/apiAuth/logout/", // 登出接口 {id}
+  logout: "/auth/apiAuth/logout/", // /auth/apiAuth/logout/{id}-登出接口
   // ==========================================合同管理==============================
   // ==========================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表
@@ -267,8 +267,8 @@ export const apiMap: ApisMap = {
   getProductList: "/pms/maindata/product/list", // 获取产品列表
   settleChangeSubmit: "/pms/settlement/settleChangeSubmit", // 结算单金额和产品变更提交
   checkSubmit: "/pms/settlement/checkSubmit", // 结算单金额和产品审核
-  getSettlementChangeDetailList:
-    "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
+  getSettlementChangeDetailList: "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
+  settleChange: "/pms/settlement/settleChange", // 结算待办-结算变更
   datamanageGetEmailInfo: "/pms/datamanage/release/getEmailInfo", // 数据释放-获取邮件信息
   datamanageEmailSend: "/pms/datamanage/release/send", // 数据释放-发送邮件
 };

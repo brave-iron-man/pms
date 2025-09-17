@@ -136,8 +136,9 @@ const Index: React.FC<BaseTableProps> = (props) => {
 
             return {
                 ...item,
-                sorter: !!item.props,
+                // sorter: !!item.props,
                 key: item?.dataIndex,
+                // align: item?.align || 'center',
                 title: (
                     <FilterTitle
                         filterKey={item.dataIndex}

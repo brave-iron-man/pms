@@ -29,7 +29,7 @@ const Index = ({ tab_status, selectedRows, list }: Props) => {
         }
         const { data, status, msg } = await request.post(apiMap.checkOrderTask, {
             tab_status,
-            orderIds: selectedRows.map((item) => item.id),
+            orderIds: selectedRows.map((item) => item.order_id),
         });
         if (status.value === 200) {
             if (data) {
@@ -47,7 +47,7 @@ const Index = ({ tab_status, selectedRows, list }: Props) => {
         setProjectProposal({
             list,
             project_code: selectedRows[0].project_code,
-            ordertaskIds: selectedRows.map((item) => item.id),
+            ordertaskIds: selectedRows.map((item) => item.task_id),
             storageCodes: selectedRows.map((item) => item.storage_code),
         });
         addTabKeys('projectProposalDetail');

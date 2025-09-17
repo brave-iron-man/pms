@@ -60,7 +60,7 @@ class SettlementManage {
     constructor() {
         makeAutoObservable(this);
         makePersistable(this, {
-            name: "outsourceManageStore",
+            name: "settlementManageStore",
             properties: [
                 "terminateOrderSettle",
                 "terminateProposalSettle",
