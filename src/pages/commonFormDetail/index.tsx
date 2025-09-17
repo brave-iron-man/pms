@@ -174,6 +174,8 @@ const Index = ({
                     ? outsourceTypeMap[proposalType]
                     : data.proposalTask.task_type;
                 data.proposalTask.project_cycle = 0;
+                data.proposalTask.task_level = '无';
+                data.proposalTask.task_type = '终止结算';
                 data.proposalTask.proposal_finish_time =
                     data.proposalTask.task_finish_time || proposal_time.format('YYYY-MM-DD HH:mm:ss');
             }
