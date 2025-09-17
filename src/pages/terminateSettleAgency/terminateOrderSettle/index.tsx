@@ -70,7 +70,6 @@ const Index = () => {
                         time: item.pl_operaterecord.operate_time,
                         outsource_unit: item.m_outsource.name_cn,
                         is_outsource: item.o_ordertask.is_outsource,
-                        order_id: item.o_ordertask.id,
                         task_id: item.o_ordertask.id,
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,

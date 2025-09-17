@@ -268,7 +268,7 @@ export const apiMap: ApisMap = {
   settleChangeSubmit: "/pms/settlement/settleChangeSubmit", // 结算单金额和产品变更提交
   checkSubmit: "/pms/settlement/checkSubmit", // 结算单金额和产品审核
   getSettlementChangeDetailList: "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
-  settleChange: "pms/settlement/settleChange", // 结算待办-结算变更
+  settleChange: "/pms/settlement/settleChange", // 结算待办-结算变更
   datamanageGetEmailInfo: "/pms/datamanage/release/getEmailInfo", // 数据释放-获取邮件信息
   datamanageEmailSend: "/pms/datamanage/release/send", // 数据释放-发送邮件
 };
