@@ -71,6 +71,7 @@ const Index = () => {
                         outsource_unit: item.m_outsource.name_cn,
                         is_outsource: item.o_ordertask.is_outsource,
                         order_id: item.o_ordertask.id,
+                        task_id: item.o_ordertask.id,
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,
                             item.o_ordertask.proposal_ids
@@ -179,7 +180,7 @@ const Index = () => {
         const storageCodes: string[] = [];
         const ordertaskIds: string[] = [];
         selectedRows.forEach((item) => {
-            ordertaskIds.push(item.order_id);
+            ordertaskIds.push(item.task_id);
             storageCodes.push(item.storage_code);
             if (item.is_outsource === 1) {
                 outsourceArr.push(item);
@@ -208,8 +209,8 @@ const Index = () => {
             }
         }
         setTerminateOrderSettle({
-            ordertaskIds,
             storageCodes,
+            ordertaskIds,
             project_code: selectedRows[0].project_code,
             list: getSummaryList,
         });
