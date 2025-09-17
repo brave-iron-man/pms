@@ -140,16 +140,7 @@ const Index = ({
                 data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value;
             }
 
-            console.log(data.proposalTask.proposal_type);
-
-            // 终止订单-委外
-            if (type === 'terminateOrderSettle') {
-                setIsOrderOutsource(!!data.proposalTask?.outsource_code);
-                data.proposalTask.task_type = proposalType
-                    ? outsourceTypeMap[proposalType]
-                    : data.proposalTask.task_type;
-            }
-
+            const obj: ObjType = {};
             const now = dayjs();
             const proposal_time = data.proposalTask.proposal_time ? dayjs(data.proposalTask.proposal_time) : now;
             const analysis_start_time = data.proposalAnalysis.analysis_start_time
@@ -176,7 +167,17 @@ const Index = ({
                 }
             }
 
-            const obj: ObjType = {};
+            // 终止订单-委外
+            if (type === 'terminateOrderSettle') {
+                setIsOrderOutsource(!!data.proposalTask?.outsource_code);
+                data.proposalTask.task_type = proposalType
+                    ? outsourceTypeMap[proposalType]
+                    : data.proposalTask.task_type;
+                data.proposalTask.project_cycle = 0;
+                data.proposalTask.proposal_finish_time =
+                    data.proposalTask.task_finish_time || proposal_time.format('YYYY-MM-DD HH:mm:ss');
+            }
+
             const propsData = getProposalData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             const analysisData = getAnalysisData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             propsData.forEach((item: ObjType) => {

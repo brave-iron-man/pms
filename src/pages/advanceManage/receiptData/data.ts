@@ -639,10 +639,3 @@ export const writeOffColumns = [
         },
     },
 ];
-
-
-// 申请单号颜色
-export const codeStyle = {
-    cursor: "pointer",
-    color: "#4099ff",
-};

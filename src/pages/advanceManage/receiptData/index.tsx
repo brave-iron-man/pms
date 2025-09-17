@@ -7,7 +7,7 @@ import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
 import { tabsStore, advanceManageStore } from '@/stores';
-import { columns, claimColumns, writeOffColumns, codeStyle } from './data';
+import { columns, claimColumns, writeOffColumns } from './data';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
@@ -57,11 +57,7 @@ const Index = () => {
                 let obj: ObjType = { id: item.m_receipt.id };
                 columns.forEach((subItem: ObjType) => {
                     if (activeKey === '1' && subItem.dataIndex === 'receipt_no') {
-                        obj[subItem.dataIndex] = (
-                            <span style={codeStyle} onClick={() => goreceiptList(item.m_receipt.receipt_no)}>
-                                {item[subItem.props.tableName][subItem.dataIndex]}
-                            </span>
-                        );
+                        obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
                         obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.dataIndex];
                     }
@@ -77,10 +73,18 @@ const Index = () => {
         setListData(data);
     };
 
-    // 查看垫款记录
-    const goreceiptList = (value: string) => {
-        setOpen(true);
-        setReceiptNo(value);
+    const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
+        return (
+            <span
+                className="global-highlight-entrance"
+                onClick={() => {
+                    setOpen(true);
+                    setReceiptNo(item.m_receipt.receipt_no);
+                }}
+            >
+                {item[subItem.props.tableName][subItem.dataIndex]}
+            </span>
+        );
     };
 
     const tabChange = (key: string) => {

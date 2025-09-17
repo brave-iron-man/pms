@@ -1010,9 +1010,3 @@ export const labelMap: Record<string, any> = {
         submited: '已审核'
     }
 };
-
-
-export const codeStyle = {
-    cursor: "pointer",
-    color: "#4099ff",
-};

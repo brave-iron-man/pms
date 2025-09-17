@@ -53,25 +53,7 @@ const Index = () => {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
                         id: item.p_settlement.id,
-                        task_code: (
-                            <span
-                                style={{
-                                    cursor: 'pointer',
-                                    color: '#4099ff',
-                                }}
-                                onClick={() => {
-                                    setSettlementChangeReview({
-                                        id: item.p_settlement.id,
-                                        disabled: activeKey === '2',
-                                        change_type: item.p_settlementchangetask.change_type?.value,
-                                        list: getReviewList,
-                                    });
-                                    addTabKeys('settlementChangeReviewDetail');
-                                }}
-                            >
-                                {item.p_settlementchangetask.task_code}
-                            </span>
-                        ),
+                        task_code: addHighlightEntrance(item),
                         status: item.p_settlementchangetask.status,
                         change_type: item.p_settlementchangetask.change_type,
                         settlement_code: item.p_settlement.settlement_code,
@@ -102,6 +84,25 @@ const Index = () => {
         } catch (err) {
             console.log(err);
         }
+    };
+
+    const addHighlightEntrance = (item: ObjType) => {
+        return (
+            <span
+                className="global-highlight-entrance"
+                onClick={() => {
+                    setSettlementChangeReview({
+                        id: item.p_settlement.id,
+                        disabled: activeKey === '2',
+                        change_type: item.p_settlementchangetask.change_type?.value,
+                        list: getReviewList,
+                    });
+                    addTabKeys('settlementChangeReviewDetail');
+                }}
+            >
+                {item.p_settlementchangetask.task_code}
+            </span>
+        );
     };
 
     const tabChange = useCallback((key: string) => {

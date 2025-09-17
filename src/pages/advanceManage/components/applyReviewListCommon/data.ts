@@ -388,8 +388,3 @@ export const operateType: Record<string, number> = {
     review: 1051
 };
 
-// 申请单号颜色
-export const codeStyle = {
-    cursor: "pointer",
-    color: "#4099ff",
-};

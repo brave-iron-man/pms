@@ -22,7 +22,6 @@ import {
     marginTitleStyle,
     marginTableStyle,
     iconStyle,
-    sendStyle,
     editFields,
     headerStyle,
 } from './data';
@@ -84,24 +83,8 @@ const Index = () => {
         data.emailList.forEach((item: ObjType) => {
             emailArr.push({
                 ...item,
-                operate: (
-                    <BaseIcon
-                        style={iconStyle}
-                        icon={disabled ? 'icon-mailing' : 'icon-revamp-copy'}
-                        onClick={() =>
-                            emailChange({
-                                id: item.proposaltask_id,
-                                task_code: item.task_code,
-                                type: item.type,
-                            })
-                        }
-                    />
-                ),
-                send_count: (
-                    <span style={sendStyle} onClick={() => recordChange(item.id, item.send_num)}>
-                        {getNumThousandth(item.send_num)}
-                    </span>
-                ),
+                operate: operateChange(item),
+                send_count: addHighlightEntrance(item),
             });
             if (item.type === '结算单') {
                 setSettlementId(item.id);
@@ -135,9 +118,29 @@ const Index = () => {
         ]);
     };
 
-    const emailChange = (params: ObjType) => {
-        setEmailOpen(true);
-        setEmailParams(params);
+    const operateChange = (item: ObjType) => {
+        return (
+            <BaseIcon
+                style={iconStyle}
+                icon={disabled ? 'icon-mailing' : 'icon-revamp-copy'}
+                onClick={() => {
+                    setEmailOpen(true);
+                    setEmailParams({
+                        id: item.proposaltask_id,
+                        task_code: item.task_code,
+                        type: item.type,
+                    });
+                }}
+            />
+        );
+    };
+
+    const addHighlightEntrance = (item: ObjType) => {
+        return (
+            <span className="global-highlight-entrance" onClick={() => recordChange(item.id, item.send_num)}>
+                {getNumThousandth(item.send_num)}
+            </span>
+        );
     };
 
     const recordChange = (id: string, send_num: number) => {

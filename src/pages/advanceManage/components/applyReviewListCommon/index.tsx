@@ -7,7 +7,7 @@ import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
 import { advanceManageStore, tabsStore } from '@/stores';
-import { fieldsMap, columnsMap, operateType, codeStyle } from './data';
+import { fieldsMap, columnsMap, operateType } from './data';
 
 interface Props {
     type: string;
@@ -65,11 +65,7 @@ const Index = ({ type }: Props) => {
                 let obj: ObjType = { id: item.p_advances.id };
                 columnsMap[activeKey].forEach((subItem: ObjType) => {
                     if (subItem.dataIndex === 'flow_no') {
-                        obj[subItem.dataIndex] = (
-                            <span style={codeStyle} onClick={() => goDetail(item.p_advances.id)}>
-                                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
-                            </span>
-                        );
+                        obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
                         obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                     }
@@ -83,6 +79,14 @@ const Index = ({ type }: Props) => {
         setDataSource(arr);
         setSelectedRowKeys([]);
         setListData(data);
+    };
+
+    const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
+        return (
+            <span className="global-highlight-entrance" onClick={() => goDetail(item.p_advances.id)}>
+                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
+            </span>
+        );
     };
 
     const goDetail = (id: string) => {

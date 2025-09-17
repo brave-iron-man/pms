@@ -285,6 +285,7 @@ export const highThroughputData: ObjType[] = [
         name: 'storage_codes',
         component: 'input',
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -451,6 +452,7 @@ export const onlyAnalyzeData: ObjType[] = [
         name: 'storage_codes',
         component: 'input',
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -1876,6 +1878,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
         component: 'input',
         isSubmit: true,
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -2035,6 +2038,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
         component: 'input',
         isSubmit: true,
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -2554,6 +2558,7 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
         component: 'input',
         isSubmit: true,
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },

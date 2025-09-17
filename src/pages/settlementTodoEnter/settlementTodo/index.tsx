@@ -98,24 +98,7 @@ const Index = () => {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
                         id: item.p_settlement.id,
-                        settlement_code: (
-                            <span
-                                style={{
-                                    cursor: 'pointer',
-                                    color: '#4099ff',
-                                }}
-                                onClick={() => {
-                                    setSettlementTodo({
-                                        ids: [item.p_settlement.id],
-                                        disabled: true,
-                                        list: getWaitSettleList,
-                                    });
-                                    addTabKeys('settlementTodoDetail');
-                                }}
-                            >
-                                {item.p_settlement.settlement_code}
-                            </span>
-                        ),
+                        settlement_code: addHighlightEntrance(item),
                         status: item.p_settlement.status,
                         task_code: item.o_proposaltask.task_code,
                         settle_num: item.p_settlement.settle_num,
@@ -161,6 +144,24 @@ const Index = () => {
         } catch (err) {
             console.log(err);
         }
+    };
+
+    const addHighlightEntrance = (item: ObjType) => {
+        return (
+            <span
+                className="global-highlight-entrance"
+                onClick={() => {
+                    setSettlementTodo({
+                        ids: [item.p_settlement.id],
+                        disabled: true,
+                        list: getWaitSettleList,
+                    });
+                    addTabKeys('settlementTodoDetail');
+                }}
+            >
+                {item.p_settlement.settlement_code}
+            </span>
+        );
     };
 
     const tabChange = useCallback((key: string) => {

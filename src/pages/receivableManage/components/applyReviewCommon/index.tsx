@@ -7,7 +7,7 @@ import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
 import { tabsStore, receivableManageStore } from '@/stores';
-import { columnsMap, activeKeyMap, labelMap, codeStyle } from './data';
+import { columnsMap, activeKeyMap, labelMap } from './data';
 
 const typeStoreMap: Record<string, any> = {
     apply: {
@@ -57,11 +57,7 @@ const Index = ({ type }: IProps) => {
                 let obj: ObjType = { id: item.p_baddebt.id };
                 columnsMap[type].forEach((subItem: ObjType) => {
                     if (subItem.dataIndex === 'application_code') {
-                        obj[subItem.dataIndex] = (
-                            <span style={codeStyle} onClick={() => goDetail(item.p_baddebt.id)}>
-                                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
-                            </span>
-                        );
+                        obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
                         obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                     }
@@ -77,6 +73,13 @@ const Index = ({ type }: IProps) => {
         setListData(data);
     };
 
+    const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
+        return (
+            <span className="global-highlight-entrance" onClick={() => goDetail(item.p_baddebt.id)}>
+                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
+            </span>
+        );
+    };
     // 去详情
     const goDetail = (id: string) => {
         typeStoreMap[type].setData({
