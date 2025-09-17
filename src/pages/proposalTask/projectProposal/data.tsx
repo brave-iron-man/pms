@@ -1,9 +1,3 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
-import { render } from "react-dom";
-
-const { addTabKeys } = tabsStore;
-const { setReverseWriteOffApplyDetail } = writeOffManageStore;
-
 export const columns = (tab: string): any => {
   const waitProposalColumn = [
     {
@@ -230,22 +224,6 @@ export const columns = (tab: string): any => {
       props: {
         tableName: "l_sampleorder",
         singleSearch: true,
-      },
-      render: (text: string, record: ObjType) => {
-        return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setReverseWriteOffApplyDetail({
-                ids: [record.id],
-                type: tab === "1" ? "edit" : "view",
-              });
-              setTimeout(() => addTabKeys("reverseWriteOffApplyDetail"));
-            }}
-          >
-            {text}
-          </a>
-        );
       },
     },
     {

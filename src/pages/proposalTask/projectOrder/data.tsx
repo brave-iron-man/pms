@@ -1,8 +1,3 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
-
-const { addTabKeys } = tabsStore;
-const { setReverseWriteOffReviewDetail } = writeOffManageStore;
-
 export const columns = [
   {
     title: "入库单号",
@@ -19,7 +14,7 @@ export const columns = [
     width: 150,
     props: {
       tableName: "p_credittask",
-      showTime: true,
+      singleSearch: true,
     },
   },
   {
@@ -63,7 +58,8 @@ export const columns = [
       tableName: "o_ordertask",
       singleSearch: true,
     },
-    width: 120,
+    width: 160,
+    render: (data: ObjType) => data?.label,
   },
   // {
   //   title: "订单编号",
@@ -90,7 +86,7 @@ export const columns = [
       tableName: "m_contract",
       singleSearch: true,
     },
-    width: 120,
+    width: 320,
   },
   {
     title: "子项目编号",
@@ -106,7 +102,7 @@ export const columns = [
     dataIndex: "customer_name",
     props: {
       tableName: "l_sampleorder",
-      showTime: true,
+      singleSearch: true,
     },
     width: 170,
   },
@@ -115,7 +111,7 @@ export const columns = [
     dataIndex: "sale_name",
     props: {
       tableName: "l_sampleorder",
-      showTime: true,
+      singleSearch: true,
     },
     width: 170,
   },
@@ -133,7 +129,7 @@ export const columns = [
     dataIndex: "total_num",
     props: {
       tableName: "l_sampleorder",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
@@ -142,7 +138,7 @@ export const columns = [
     dataIndex: "sample_num",
     props: {
       tableName: "o_ordertask",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
@@ -151,7 +147,7 @@ export const columns = [
     dataIndex: "result",
     props: {
       tableName: "o_ordertask",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
@@ -162,7 +158,7 @@ export const columns = [
       tableName: "o_ordertask",
       showTime: true,
     },
-    width: 120,
+    width: 160,
   },
   // {
   //   title: "是否VIP客户",
@@ -178,7 +174,7 @@ export const columns = [
     dataIndex: "is_topspeed",
     props: {
       tableName: "l_sampleorder",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
     render: (num: number) => {
@@ -194,9 +190,9 @@ export const columns = [
     dataIndex: "product_name", // name_cn
     props: {
       tableName: "m_product",
-      showTime: true,
+      singleSearch: true,
     },
-    width: 150,
+    width: 300,
   },
   {
     title: "产品线",
