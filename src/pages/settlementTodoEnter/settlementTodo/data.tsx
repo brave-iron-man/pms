@@ -105,7 +105,7 @@ export const columns = (tab: string) => {
       title: "产品名称",
       dataIndex: "product_name", // name_cn
       props: {
-        tableName: "m_contract",
+        tableName: "m_product",
         singleSearch: true,
       },
       width: 120,
@@ -270,7 +270,7 @@ export const columns = (tab: string) => {
       title: "产品名称",
       dataIndex: "product_name", // name_cn
       props: {
-        tableName: "m_contract",
+        tableName: "m_product",
         singleSearch: true,
       },
       width: 120,

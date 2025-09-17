@@ -1,4 +1,4 @@
-import React, { act, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { message, Dropdown } from 'antd';
 import { BaseButton, BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
@@ -70,8 +70,8 @@ const Index = () => {
                         sub_project_code: item.o_proposaltask.sub_project_code,
                         name_cn: item.m_contact.name_cn,
                         part_b_contact: item.m_contract.part_b_contact,
-                        product_name: item.m_contract.name_cn,
-                        productline_name: item.m_productline.productline_name,
+                        product_name: item.m_product.name_cn,
+                        productline_name: item.m_productline.name_cn,
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         operate_remark: item.pl_operaterecord.operate_remark,
                         operate_time: item.pl_operaterecord.operate_time,
@@ -110,8 +110,8 @@ const Index = () => {
                         sub_project_code: item.p_settlement.sub_project_code,
                         name_cn: item.m_contact.name_cn,
                         part_b_contact: item.m_contract.part_b_contact,
-                        product_name: item.m_contract.product_name,
-                        productline_name: item.m_productline.productline_name,
+                        product_name: item.m_product.name_cn,
+                        productline_name: item.m_productline.name_cn,
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         operate_remark: item.pl_operaterecord.operate_remark,
                         operate_time: item.pl_operaterecord.operate_time,
@@ -146,23 +146,36 @@ const Index = () => {
         }
     };
 
-    const addHighlightEntrance = (item: ObjType) => {
-        return (
-            <span
-                className="global-highlight-entrance"
-                onClick={() => {
-                    setSettlementTodo({
-                        ids: [item.p_settlement.id],
-                        disabled: true,
-                        list: getWaitSettleList,
-                    });
-                    addTabKeys('settlementTodoDetail');
-                }}
-            >
-                {item.p_settlement.settlement_code}
-            </span>
-        );
+    // 变更申请
+    const applyChange = (change_type: number) => {
+        if (!selectedRowKeys.length) {
+            message.warning('请至少选择一条数据！');
+            return;
+        } else if (selectedRowKeys.length > 1) {
+            message.warning('只能对单条数据进行操作，请重新选择！');
+            return;
+        }
+        if (selectedRows[0].status?.value === 1) {
+            message.warning('该结算单为变更中，请勿重复操作！');
+            return;
+        }
+        setSettlementChangeApply({
+            id: '1',
+            change_type,
+            disabled: false,
+            list: getPreSettleList,
+        });
+        addTabKeys('settlementChangeApplyDetail');
     };
+
+    useEffect(() => {
+        const LISTMAP: ObjType = {
+            '1': getWaitSettleList,
+            '2': getPreSettleList,
+            '3': getPreSettleList,
+        };
+        withLoading(LISTMAP[activeKey]());
+    }, [activeKey, pagesObj, requestParams]);
 
     const tabChange = useCallback((key: string) => {
         const PARAMS_MAP: ObjType = {
@@ -249,6 +262,26 @@ const Index = () => {
         setSelectedRowKeys(selectedRowKeys);
     }, []);
 
+    const addHighlightEntrance = (item: ObjType) => {
+        return activeKey === '3' ? (
+            <span
+                className="global-highlight-entrance"
+                onClick={() => {
+                    setSettlementChangeApply({
+                        id: item.p_settlement.id,
+                        disabled: true,
+                        change_type: item.o_proposaltask.change_type?.value,
+                        list: getPreSettleList,
+                    });
+                    addTabKeys('settlementChangeApplyDetail');
+                }}
+            >
+                {item.p_settlement.settlement_code}
+            </span>
+        ) : (
+            item.p_settlement.settlement_code
+        );
+    };
     // 生成结算单
     const generateSettlementChange = () => {
         if (!selectedRowKeys.length) {
@@ -261,28 +294,6 @@ const Index = () => {
             list: getWaitSettleList,
         });
         addTabKeys('settlementTodoDetail');
-    };
-
-    // 变更申请
-    const applyChange = (change_type: number) => {
-        if (!selectedRowKeys.length) {
-            message.warning('请至少选择一条数据！');
-            return;
-        } else if (selectedRowKeys.length > 1) {
-            message.warning('只能对单条数据进行操作，请重新选择！');
-            return;
-        }
-        if (selectedRows[0].status?.value === 1) {
-            message.warning('该结算单为变更中，请勿重复操作！');
-            return;
-        }
-        setSettlementChangeApply({
-            id: selectedRowKeys[0],
-            change_type,
-            disabled: false,
-            list: getPreSettleList,
-        });
-        addTabKeys('settlementChangeApplyDetail');
     };
 
     const tabItems = [
@@ -371,7 +382,7 @@ const Index = () => {
                         inputField={'remark'}
                         refreshList={getPreSettleList}
                         selectedKeys={selectedRowKeys}
-                        operateText={'终止并结算'}
+                        operateText={'确认结算'}
                         resetKeys={() => setSelectedRowKeys([])}
                     />
                 </Table>

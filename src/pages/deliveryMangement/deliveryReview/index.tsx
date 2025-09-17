@@ -222,20 +222,11 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <BaseModalButton
-            buttonType={"cancel"}
-            buttonName={"全部交付"}
-            buttonIcon={"icon-delivery"}
-            modalTitleIcon={"icon-statement_submit"}
-            modalTitle={"复制操作"}
-            modalText={"确定要把单据复制到分析代办吗？"}
-            requestUrl={apiMap.copyToAnalysis}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getDeliveryList}
+          <AllDelivery
+            type={"c"}
             selectedKeys={selectedRowKeys}
-            operateText={"复制"}
             resetKeys={() => setSelectedRowKeys([])}
+            refreshList={getDeliveryList}
           />
 
           <BaseModalButton

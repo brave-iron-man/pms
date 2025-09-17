@@ -89,7 +89,7 @@ const Index: React.FC<IProps> = (props) => {
       <BaseModal
         open={open}
         width={600}
-        title={"分析结果释放方式"}
+        title={"数据释放方式"}
         titleIcon={"icon-result_delivery"}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
