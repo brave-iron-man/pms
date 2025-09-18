@@ -75,7 +75,7 @@ const Index = ({ type }: IProps) => {
 
     const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
         return (
-            <span className="global-highlight-entrance" onClick={() => goDetail(item.p_baddebt.id)}>
+            <span className="global-highlight-entry" onClick={() => goDetail(item.p_baddebt.id)}>
                 {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
             </span>
         );

@@ -265,7 +265,7 @@ const Index = () => {
     const addHighlightEntrance = (item: ObjType) => {
         return activeKey === '3' ? (
             <span
-                className="global-highlight-entrance"
+                className="global-highlight-entry"
                 onClick={() => {
                     setSettlementChangeApply({
                         id: item.p_settlement.id,

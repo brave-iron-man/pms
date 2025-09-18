@@ -92,7 +92,7 @@ const Index = ({ type }: Props) => {
     const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
         return (
             <span
-                className="global-highlight-entrance"
+                className="global-highlight-entry"
                 onClick={() => goDetail(item.p_increment.id, item.m_contract.contract_code)}
             >
                 {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}

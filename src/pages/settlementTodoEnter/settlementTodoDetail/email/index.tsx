@@ -38,7 +38,7 @@ const Index = ({
 
     useEffect(() => {
         if (emailOpen && emailParams.task_code) {
-            if (emailParams.type === '结算单') {
+            if (emailParams.task_code.includes('JS')) {
                 if (emailData[emailParams.task_code]) {
                     form.setFieldsValue(emailData[emailParams.task_code].main);
                 } else {
@@ -158,7 +158,7 @@ const Index = ({
         if (status.value === 200) {
             let obj: ObjType = {};
             const { send_to, send_cc, email_subject, content, ...rest } = data;
-            if (emailParams.type === '结算单') {
+            if (emailParams.task_code.includes('JS')) {
                 const url = disabled
                     ? import.meta.env.VITE_WEBSITE_BASE_URL + `/pms/settlementConfirmation/${id}`
                     : '${url}';

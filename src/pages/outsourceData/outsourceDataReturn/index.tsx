@@ -92,7 +92,7 @@ const Index = () => {
     const addHighlightEntrance = (item: ObjType) => {
         return (
             <span
-                className="global-highlight-entrance"
+                className="global-highlight-entry"
                 onClick={() => {
                     setOutsourceDataReturn({
                         disabled: activeKey !== '1',

@@ -137,7 +137,7 @@ const Index = () => {
 
     const addHighlightEntrance = (item: ObjType) => {
         return (
-            <span className="global-highlight-entrance" onClick={() => recordChange(item.id, item.send_num)}>
+            <span className="global-highlight-entry" onClick={() => recordChange(item.id, item.send_num)}>
                 {getNumThousandth(item.send_num)}
             </span>
         );

@@ -46,6 +46,7 @@ const Index = () => {
     // 合同列表
     const getAdvanceReceiptList = async () => {
         setLoading(true);
+        keepDefaultCondition();
         const { data, status, msg } = await request.post(apiMap.getAdvanceReceiptList, {
             page: pagesObj.page,
             page_size: pagesObj.size,
@@ -76,7 +77,7 @@ const Index = () => {
     const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
         return (
             <span
-                className="global-highlight-entrance"
+                className="global-highlight-entry"
                 onClick={() => {
                     setOpen(true);
                     setReceiptNo(item.m_receipt.receipt_no);
@@ -87,6 +88,65 @@ const Index = () => {
         );
     };
 
+    const keepDefaultCondition = () => {
+        if (requestParams.m_receipt.un_verification_amount?.value) {
+            requestParams.m_receipt.un_verification_amount.value = Number(
+                requestParams.m_receipt.un_verification_amount?.value
+            );
+        }
+        if (requestParams.m_receipt.un_make_advances_amount?.value) {
+            requestParams.m_receipt.un_make_advances_amount.value = Number(
+                requestParams.m_receipt.un_make_advances_amount.value
+            );
+        }
+
+        const un_verification_amount = requestParams.m_receipt.un_verification_amount?.value;
+        const un_make_advances_amount = requestParams.m_receipt.un_make_advances_amount?.value;
+        if (activeKey === '0') {
+            if (!un_verification_amount && un_verification_amount !== 0) {
+                requestParams.m_receipt.un_verification_amount = {
+                    ...requestParams.m_receipt.un_verification_amount,
+                    value: 0.01,
+                    is_null: -1,
+                    is_precision: -1,
+                };
+            }
+            if (!un_make_advances_amount && un_make_advances_amount !== 0) {
+                requestParams.m_receipt.un_make_advances_amount = {
+                    ...requestParams.m_receipt.un_make_advances_amount,
+                    value: 0.01,
+                    is_null: -1,
+                    is_precision: -1,
+                };
+            }
+        } else if (activeKey === '1') {
+            if (!un_make_advances_amount && un_make_advances_amount !== 0) {
+                requestParams.m_receipt.un_verification_amount = {
+                    ...requestParams.m_receipt.un_verification_amount,
+                    value: 0.01,
+                    is_null: -1,
+                    is_precision: -1,
+                };
+            }
+            if (!un_make_advances_amount && un_make_advances_amount !== 0) {
+                requestParams.m_receipt.un_make_advances_amount = {
+                    ...requestParams.m_receipt.un_make_advances_amount,
+                    value: 0,
+                    is_null: -1,
+                    is_precision: 1,
+                };
+            }
+        } else if (activeKey === '2') {
+            if (!un_verification_amount && un_verification_amount !== 0) {
+                requestParams.m_receipt.un_verification_amount = {
+                    ...requestParams.m_receipt.un_verification_amount,
+                    value: 0,
+                    is_null: -1,
+                    is_precision: 1,
+                };
+            }
+        }
+    };
     const tabChange = (key: string) => {
         const params = JSON.parse(JSON.stringify(requestParams));
         if (key === '0') {

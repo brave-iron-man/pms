@@ -90,7 +90,7 @@ const Index = ({ type }: Props) => {
     const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
         return (
             <span
-                className="global-highlight-entrance"
+                className="global-highlight-entry"
                 onClick={() =>
                     goDetail({
                         id: item.p_increment.id,

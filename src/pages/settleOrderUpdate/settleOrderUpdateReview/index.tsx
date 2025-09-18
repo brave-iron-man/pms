@@ -89,7 +89,7 @@ const Index = () => {
     const addHighlightEntrance = (item: ObjType) => {
         return (
             <span
-                className="global-highlight-entrance"
+                className="global-highlight-entry"
                 onClick={() => {
                     setSettlementChangeReview({
                         id: item.p_settlement.id,
