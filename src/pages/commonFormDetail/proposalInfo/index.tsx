@@ -3,6 +3,7 @@ import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, S
 import dayjs, { Dayjs } from 'dayjs';
 import Big from 'big.js';
 import { BaseIcon } from '@/uiComponents';
+import UserAllListByName from '@/components/userAllListByName';
 import ProposalModal from '../proposalModal';
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getExtraDisabled } from './../data';
@@ -17,6 +18,7 @@ const typeMap: Record<string, React.FC> = {
     search: Input.Search,
     textarea: Input.TextArea,
     time: DatePicker,
+    userAllListByName: UserAllListByName,
 };
 
 const outsourceProposalTypes = [11, 12, 13];
@@ -30,9 +32,20 @@ interface Props {
     analyzeTodoType: number;
     isOrderOutsource: boolean;
     mixInfo: ObjType[];
+    setSupportManLabel: (value: string) => void;
 }
 
-const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, isOrderOutsource, mixInfo }: Props) => {
+const Index = ({
+    type,
+    proposal_type,
+    disabled,
+    isRedo,
+    form,
+    analyzeTodoType,
+    isOrderOutsource,
+    mixInfo,
+    setSupportManLabel,
+}: Props) => {
     const [open, setOpen] = useState<boolean>(false);
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
     const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
@@ -311,6 +324,8 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
                             obj.onBlur = proposalAmountChange;
                         } else if (rest.name === 'increment_amount') {
                             obj.onBlur = incrementAmountChange;
+                        } else if (rest.name === 'support_man_id') {
+                            obj.setLabel = setSupportManLabel;
                         }
 
                         if (type === 'projectProposal' || type === 'proposalAgency') {

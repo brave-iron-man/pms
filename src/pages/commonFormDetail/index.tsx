@@ -24,6 +24,7 @@ import {
 } from './data';
 import { getProposalData, excludeProposalFields } from './proposalInfo/data';
 import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
+import { set } from 'mobx';
 
 /**
  * 页面开题单类型
@@ -80,7 +81,8 @@ const Index = ({
     const [isNeedGroup, setIsNeedGroup] = useState<boolean>(false); // 是否需要分组审核
     const [isCloud, setIsCloud] = useState<boolean>(false); // 是否上云
     const [proposalAnalysisId, setProposalAnalysisId] = useState<string>(''); // 开题分析id
-    const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-
+    const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-是否委外
+    const [supportManLabel, setSupportManLabel] = useState<string>(''); // 支持人-名称
 
     useEffect(() => {
         if (
@@ -255,6 +257,7 @@ const Index = ({
                     proposalAnalysisId={proposalAnalysisId}
                     proposalProjectInfo={proposalProjectInfo}
                     pooled_analysis_ids={pooled_analysis_ids}
+                    supportManLabel={supportManLabel}
                     list={list}
                 />
             </HeaderDetail>
@@ -342,6 +345,7 @@ const Index = ({
                                     proposal_type={proposal_type}
                                     isOrderOutsource={isOrderOutsource}
                                     analyzeTodoType={analyzeTodoType}
+                                    setSupportManLabel={setSupportManLabel}
                                 />
                             ),
                         },

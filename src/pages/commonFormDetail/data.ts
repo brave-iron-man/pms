@@ -249,9 +249,9 @@ export const submitTypeMap: Record<string, number> = {
     outsourceProjectProposal: 1,
     outsourceDataReturn: 1,
     outsourceDataReview: 1,
-    analyzeTodoList: 3,
+    analyzeTodoList: 4,
     terminateOrderSettle: 2,
-    terminateProposalSettle: 2,
+    terminateProposalSettle: 3,
 };
 
 // 额外的禁止

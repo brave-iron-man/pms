@@ -196,8 +196,8 @@ export const highThroughputData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
         // component: 'select',
         isSubmit: true,
         rules: [
