@@ -379,12 +379,55 @@ export const invoiceColumns = [
 
 export const projectColumns = [
     {
-        title: '任务单状态',
-        dataIndex: 'task_status',
+        title: '开题单号',
+        dataIndex: 'task_code',
         width: 150,
         props: {
             tableName: 'p_stateproposaltask',
             singleSearch: true,
+        },
+    },
+    {
+        title: '项目状态状态',
+        dataIndex: 'project_status',
+        width: 150,
+        render: (data: ObjType) => data?.label,
+        props: {
+            tableName: 'p_stateproposaltask',
+            checkboxOptions: [
+                // {
+                //     label: '待处理',
+                //     value: -1
+                // },
+                {
+                    label: '已开题',
+                    value: 0
+                },
+                {
+                    label: '建库中',
+                    value: 1
+                },
+                {
+                    label: '建库完成',
+                    value: 2
+                },
+                {
+                    label: '分析派单',
+                    value: 3
+                },
+                {
+                    label: '分析中',
+                    value: 4
+                },
+                {
+                    label: '已结题',
+                    value: 5
+                },
+                {
+                    label: '分析中',
+                    value: 6
+                },
+            ],
         },
     },
     {
@@ -397,16 +440,7 @@ export const projectColumns = [
         },
     },
     {
-        title: '开题单号',
-        dataIndex: 'task_code',
-        width: 150,
-        props: {
-            tableName: 'p_stateproposaltask',
-            singleSearch: true,
-        },
-    },
-    {
-        title: '开题单类型',
+        title: '任务单类型',
         dataIndex: 'task_type',
         width: 150,
         props: {
@@ -422,25 +456,6 @@ export const projectColumns = [
             tableName: 'p_stateproposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
-        },
-    },
-    {
-        title: '开题金额',
-        dataIndex: 'opening_money',
-        width: 150,
-        props: {
-            tableName: 'p_stateproposaltask',
-            singleSearch: true,
-            searchTypeValue: 'number',
-        },
-    },
-    {
-        title: '测序平台',
-        dataIndex: 'seq_machine',
-        width: 150,
-        props: {
-            tableName: 'p_stateproposaltask',
-            singleSearch: true,
         },
     },
     {
@@ -477,6 +492,16 @@ export const projectColumns = [
         props: {
             tableName: 'p_stateproposaltask',
             showTime: true,
+        },
+    },
+    {
+        title: '开题金额',
+        dataIndex: 'opening_money',
+        width: 150,
+        props: {
+            tableName: 'p_stateproposaltask',
+            singleSearch: true,
+            searchTypeValue: 'number',
         },
     },
     {

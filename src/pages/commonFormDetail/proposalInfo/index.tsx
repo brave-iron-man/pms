@@ -9,7 +9,7 @@ import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getExtraDisabled } from './../data';
 import { getProposalData, getReProductType } from './data';
 import request, { apiMap } from '@/server';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 
 const typeMap: Record<string, React.FC> = {
     input: Input,
@@ -253,9 +253,9 @@ const Index = ({
             .toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getNumThousandth(actual_opening_amount),
-            total_opening_amount: getNumThousandth(total_opening_amount),
-            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
+            total_opening_amount: getAmountThousandth({ value: total_opening_amount }),
+            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
         });
     };
 
@@ -272,8 +272,8 @@ const Index = ({
         const actual_opening_total_amount = amountArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getNumThousandth(actual_opening_amount),
-            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
+            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
         });
     };
 

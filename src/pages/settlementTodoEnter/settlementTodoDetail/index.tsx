@@ -10,7 +10,7 @@ import Email from './email';
 import EmailRecordModal from './emailRecordModal';
 import Button from './button';
 import request, { apiMap } from '@/server';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { settlementManageStore } from '@/stores';
 import { EditableRowHook, EditableCell } from './editableModule';
 import {
@@ -93,17 +93,19 @@ const Index = () => {
         data.businessSettle.forEach((item: ObjType) => {
             businessArr.push({
                 ...item,
-                sample_num: getNumThousandth(item.sample_num),
-                total_proposal_amount: getNumThousandth(item.total_proposal_amount),
+                sample_num: getNumThousandth({ value: item.sample_num }),
+                total_proposal_amount: getAmountThousandth({ value: item.total_proposal_amount }),
             });
         });
         data.customerSettle.forEach((item: ObjType) => {
             customerArr.push({
                 ...item,
-                sample_num: disabled ? getNumThousandth(item.sample_num) : item.sample_num || 0,
-                total_proposal_amount: disabled
-                    ? getNumThousandth(item.total_proposal_amount)
-                    : item.total_proposal_amount || 0,
+                sample_num: getNumThousandth({ value: item.sample_num }),
+                total_proposal_amount: getAmountThousandth({ value: item.total_proposal_amount }),
+                // sample_num: disabled ? getNumThousandth(item.sample_num) : item.sample_num || 0,
+                // total_proposal_amount: disabled
+                //     ? getAmountThousandth(item.total_proposal_amount)
+                //     : item.total_proposal_amount || 0,
             });
         });
         setEmailList(emailArr);
@@ -112,8 +114,8 @@ const Index = () => {
         setSettlementBaseInfo([
             {
                 ...data.baseInfoMap,
-                settle_num: getNumThousandth(data.baseInfoMap.settle_num),
-                settle_amount: getNumThousandth(data.baseInfoMap.settle_amount),
+                settle_num: getNumThousandth({ value: data.baseInfoMap.settle_num }),
+                settle_amount: getAmountThousandth({ value: data.baseInfoMap.settle_amount }),
             },
         ]);
     };
@@ -138,7 +140,7 @@ const Index = () => {
     const addHighlightEntrance = (item: ObjType) => {
         return (
             <span className="global-highlight-entry" onClick={() => recordChange(item.id, item.send_num)}>
-                {getNumThousandth(item.send_num)}
+                {getNumThousandth({ value: item.send_num })}
             </span>
         );
     };

@@ -157,7 +157,7 @@ export const formItems = [
         type: 'inputSearch',
         label: '发票号',
         name: 'invoice_no',
-        rules: [{ required: true, message: '请选择发票号' }],
+        // rules: [{ required: true, message: '请选择发票号' }],
         componentProps: {
             readOnly: true,
             enterButton: '添加',
@@ -168,7 +168,7 @@ export const formItems = [
         type: 'inputSearch',
         label: '开题单号',
         name: 'task_code',
-        rules: [{ required: true, message: '请选择开题单号' }],
+        // rules: [{ required: true, message: '请选择开题单号' }],
         componentProps: {
             readOnly: true,
             enterButton: '添加',

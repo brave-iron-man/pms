@@ -23,7 +23,7 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
                 return;
             }
             // 催发票要求当前合同下的开题应开票金额不能小于0(正常是大于等于0的但系统可能会出现负值，负值和0一样不允许催发票)
-            if (type === 'invoice') {
+            if (type === 'payment') {
                 const arr: string[] = [];
                 const isAllProposalInvoiceAmount = selectedRows.every((item) => {
                     if (item.proposal_invoice_amount <= 0) {
@@ -32,7 +32,23 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
                     return item.proposal_invoice_amount > 0;
                 });
                 if (!isAllProposalInvoiceAmount) {
-                    message.warning(`合同编号号为${arr.join(',')}的开题应开票金额不能小于0}`);
+                    message.warning(`合同编号号为${arr.join(',')}的开题应开票金额不能小于0`);
+                    return;
+                }
+            } else if (type === 'invoice') {
+                const arr: string[] = [];
+                const isreceivableAmount = selectedRows.every((item) => {
+                    if (
+                        item.invoice_rec_amount <= 0 &&
+                        item.proposal_rec_amount <= 0 &&
+                        item.completed_rec_amount <= 0
+                    ) {
+                        arr.push(item.contract_code);
+                    }
+                    return item.invoice_rec_amount > 0 || item.proposal_rec_amount > 0 || item.completed_rec_amount > 0;
+                });
+                if (!isreceivableAmount) {
+                    message.warning(`合同编号号为${arr.join(',')}的应收金额不能小于0`);
                     return;
                 }
             }

@@ -5,7 +5,7 @@ import TableComponent from '@/components/table';
 import { BaseButton, BaseModal } from '@/uiComponents';
 import { EditableCell, EditableRowHook } from '../editableModule';
 import request, { apiMap } from '@/server';
-import { handleRequestParams, getNumThousandth } from '@/utils/tools';
+import { handleRequestParams, getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { getSubprojectBtn } from './data';
 import { columns, addColumns, editFields, fieldsMap } from './data';
 import styles from './index.module.scss';
@@ -215,9 +215,9 @@ const Index = ({
             .toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getNumThousandth(actual_opening_amount),
-            total_opening_amount: getNumThousandth(total_opening_amount),
-            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
+            total_opening_amount: getAmountThousandth({ value: total_opening_amount }),
+            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
         });
     };
 

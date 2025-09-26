@@ -521,7 +521,7 @@ export const reviewProductColumns = [
             singleSearch: true,
         },
         editable: true,
-        componentType: 'intNumber',
+        componentType: 'percentNumber',
     },
     {
         title: '备注',

@@ -9,7 +9,7 @@ import { handleRequestParams } from '@/utils/tools';
 import { columns, fieldsMap } from './data';
 
 const Index = () => {
-    const { contractReturn } = contractManageStore;
+    const { contractReturn, setContractReturn } = contractManageStore;
     const [loading, setLoading] = useState<boolean>(false);
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
@@ -38,6 +38,16 @@ const Index = () => {
             },
         },
     });
+
+    useEffect(() => {
+        // 重置查看催返记录数据
+        return () => {
+            setContractReturn({
+                contract_code: '',
+                isInitial: true,
+            });
+        };
+    }, []);
 
     useEffect(() => {
         // 判断是否是第一次渲染，如果是，则不执行
@@ -72,9 +82,11 @@ const Index = () => {
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.m_contract.id };
+                let obj: ObjType = { id: item.p_contractreturn.id };
                 columns.forEach((subItem: ObjType) => {
-                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+                    obj[subItem.dataIndex] = subItem.props?.tableName
+                        ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
+                        : item[subItem.dataIndex];
                 });
                 arr.push(obj);
             });
@@ -93,9 +105,9 @@ const Index = () => {
     }, []);
 
     return (
-        <div className="global-container">
+        <div className="global-container" style={{ paddingTop: 20 }}>
             <Table
-                style={{ marginTop: '20px' }}
+                style={{ marginTop: 20 }}
                 columns={columns}
                 loading={loading}
                 listData={listData}

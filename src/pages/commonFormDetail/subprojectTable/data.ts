@@ -1,4 +1,4 @@
-import { getNumThousandth } from "@/utils/tools"
+import { getNumThousandth, getAmountThousandth } from "@/utils/tools"
 export const columns: ObjType[] = [
     {
         title: '序号',
@@ -20,45 +20,45 @@ export const columns: ObjType[] = [
         title: '子项目金额',
         dataIndex: 'project_price',
         align: 'right',
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
     },
     {
         title: '已开题金额',
         dataIndex: 'proposed_amount',
         align: 'right',
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
     },
     {
         title: '可开题金额',
         dataIndex: 'open_proposal_amount',
         align: 'right',
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
     },
     {
         title: '信用金额',
         dataIndex: 'credit_amount',
         align: 'right',
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
     },
     {
         title: '实际开题金额',
         dataIndex: 'actual_proposal_amount',
         align: 'right',
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
     },
     {
         title: '开题金额',
         dataIndex: 'proposal_amount',
         fixed: 'right',
         editable: true,
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
     },
     {
         title: '增值金额',
         dataIndex: 'increment_amount',
         fixed: 'right',
         editable: true,
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
     },
 ];
 
@@ -112,7 +112,7 @@ export const addColumns: ObjType[] = [
         title: '子项目金额',
         dataIndex: 'project_price',
         align: 'right',
-        render: (value: number) => getNumThousandth(value),
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'm_project',
             singleSearch: true,

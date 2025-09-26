@@ -64,11 +64,13 @@ const Index = ({
     };
     return (
         <Select
+            showSearch
             style={{ width }}
             value={testerValue}
             options={testerList}
             mode={mode || undefined}
             placeholder={placeholder}
+            optionFilterProp="label"
             onChange={selectChange}
         />
     );

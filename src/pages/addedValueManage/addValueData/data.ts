@@ -29,7 +29,7 @@ export const columns = [
     },
     {
         title: '参考增值比例',
-        dataIndex: 'refer_increment_ratio',
+        dataIndex: 'increment_ratio',
         width: 150,
         props: {
             tableName: 'm_contract',
@@ -39,7 +39,7 @@ export const columns = [
     },
     {
         title: '参考增值金额',
-        dataIndex: 'refer_increment_amount',
+        dataIndex: 'increment_amount',
         width: 150,
         props: {
             tableName: 'm_contract',

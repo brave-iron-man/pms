@@ -2,38 +2,38 @@ import React from 'react';
 import { FormInstance, Form, Row, Col, Input, InputNumber } from 'antd';
 import FilesUpload from '@/components/filesLocalUpload';
 import { decimalNumRe } from '@/utils/regular';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 
 type Props = {
     form: FormInstance;
-    id: string;
     totalAmount: number;
     isAdvance?: boolean;
     activeKey: string;
     type: string;
 };
 
-const Index = ({ id, type, totalAmount, isAdvance, activeKey, form }: Props) => {
+const Index = ({ type, totalAmount, isAdvance, activeKey, form }: Props) => {
     return (
         <Form form={form} wrapperCol={{ span: 22 }} layout="vertical">
             <Row>
                 <Col span={6}>
                     <Form.Item label="申请单号" name="flow_no">
-                        <Input placeholder="请输入申请单号" disabled />
+                        <Input placeholder="自动生成" disabled />
                     </Form.Item>
                 </Col>
                 <Col span={6}>
                     <Form.Item label="申请人员" name="insert_username">
-                        <Input placeholder="请输入申请人员" disabled />
+                        <Input placeholder="自动带出" disabled />
                     </Form.Item>
                 </Col>
                 <Col span={6}>
                     <Form.Item label="所属部门" name="part">
-                        <Input placeholder="请输入所属部门" disabled />
+                        <Input placeholder="自动带出" disabled />
                     </Form.Item>
                 </Col>
                 <Col span={6}>
                     <Form.Item label="合同所属销售" name="sale_man">
-                        <Input placeholder="请输入合同所属销售" disabled />
+                        <Input placeholder="自动带出" disabled />
                     </Form.Item>
                 </Col>
                 <Col span={6}>
@@ -44,7 +44,7 @@ const Index = ({ id, type, totalAmount, isAdvance, activeKey, form }: Props) => 
                             {
                                 required: true,
                                 validator: (rule, value) => {
-                                    if (!value) {
+                                    if (!value.toString()) {
                                         return Promise.reject('请输入申请增值启用比例');
                                     } else if (value < 0) {
                                         return Promise.reject('申请增值启用比例不能小于0');
@@ -58,9 +58,14 @@ const Index = ({ id, type, totalAmount, isAdvance, activeKey, form }: Props) => 
                             },
                         ]}
                     >
-                        <Input
+                        <InputNumber
+                            min={0}
+                            max={100}
+                            step={1}
+                            addonAfter="%"
+                            style={{ width: '100%' }}
                             placeholder="请输入申请增值启用比例"
-                            // disabled={type === 'data' ? !isAdvance : activeKey === '0'}
+                            disabled={type === 'data' ? !isAdvance : activeKey === '0'}
                         />
                     </Form.Item>
                 </Col>
@@ -86,7 +91,15 @@ const Index = ({ id, type, totalAmount, isAdvance, activeKey, form }: Props) => 
                             },
                         ]}
                     >
-                        <Input placeholder="请输入申请增值启用金额" disabled={type !== 'data' && activeKey === '0'} />
+                        <InputNumber
+                            min={0}
+                            step={0.01}
+                            style={{ width: '100%' }}
+                            formatter={(value) => getAmountThousandth({ value })}
+                            parser={(value: string = '') => Number(value.replace(/,/g, ''))}
+                            placeholder="请输入申请增值启用金额"
+                            disabled={type !== 'data' && activeKey === '0'}
+                        />
                     </Form.Item>
                 </Col>
                 <Col span={24}>
@@ -101,11 +114,7 @@ const Index = ({ id, type, totalAmount, isAdvance, activeKey, form }: Props) => 
                 </Col>
                 <Col span={24}>
                     <Form.Item label="附件" name="fileInfo" valuePropName="fileInfo" style={{ width: '100%' }}>
-                        <FilesUpload
-                            // id={id}
-                            // path="pms.contract.increment"
-                            disabled={type !== 'data' && activeKey === '0'}
-                        />
+                        <FilesUpload disabled={type !== 'data' && activeKey === '0'} />
                     </Form.Item>
                 </Col>
             </Row>

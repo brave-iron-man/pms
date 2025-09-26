@@ -4,7 +4,7 @@ import HeaderDetail from '@/components/headerDetail';
 import TableButton from './tableButton';
 import SubmitButton from './submitButton';
 import request, { apiMap } from '@/server';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { getColumns, getEditFields, headerStyle, getAmountFields } from './data';
 
 interface Props {
@@ -51,26 +51,6 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
             msg,
             data: data.settlementChangeList,
         });
-        // const arr: ObjType[] = [];
-        // if (status.value === 200) {
-        //     const amountKeys = getAmountFields(change_type);
-        //     data.settlementChangeList.forEach((item: ObjType) => {
-        //         if (change_type) {
-        //             amountKeys.forEach((k) => {
-        //                 item.settlementChangeList[k] = getNumThousandth(item.settlementChangeList[k]);
-        //             });
-        //         }
-        //         arr.push({
-        //             ...item.settlementChangeList,
-        //         });
-        //     });
-        // } else {
-        //     message.error(msg);
-        // }
-        // setLoading(false);
-        // setDataSource(arr);
-        // setSelectedRowKeys([]);
-        // setSelectedRows([]);
     };
     // 获取产品列表
     const getProductList = async () => {
@@ -104,9 +84,9 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
                 if (change_type) {
                     amountKeys.forEach((k) => {
                         if (type === 'apply') {
-                            item[k] = getNumThousandth(item[k]);
+                            item[k] = getAmountThousandth({ value: item[k] });
                         } else {
-                            item.settlementChangeList[k] = getNumThousandth(item.settlementChangeList[k]);
+                            item.settlementChangeList[k] = getAmountThousandth({ value: item.settlementChangeList[k] });
                         }
                     });
                 }

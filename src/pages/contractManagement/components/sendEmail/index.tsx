@@ -108,8 +108,8 @@ const Index = ({
                     .replace('${service_content}', contractData.service_content)
                     .replace('${sign_type}', contractData.sign_type);
                 contentStr = content
-                    .replace('${customer_name}', contractData.customer_name)
-                    .replace('${party_b_company}', contractData.party_b_company)
+                    .replace('${customer_name}', contractData.contact)
+                    .replace('${party_a_company}', contractData.party_a_company)
                     .replace('${contract_code}', contractData.contract_code)
                     .replace('${partyABInfo}', getPartyInfo(contractData))
                     .replace('${serviceContent}', getServiceContent(contractData))

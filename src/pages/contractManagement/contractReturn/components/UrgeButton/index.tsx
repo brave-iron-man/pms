@@ -14,9 +14,13 @@ const Index = ({ selectedRows, list }: IProps) => {
     const [open, setOpen] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [dataSource, setDataSource] = useState<any>([]);
+    const [saleMans, setSaleMans] = useState<string[]>([]);
 
     useEffect(() => {
-        open && setDataSource(selectedRows);
+        if (open) {
+            setDataSource(selectedRows);
+            setSaleMans([...new Set(selectedRows.map((item) => item.sale_man))]);
+        }
     }, [open]);
 
     // 打开弹框
@@ -30,9 +34,11 @@ const Index = ({ selectedRows, list }: IProps) => {
 
     // 删除乙方联系人
     const delteSaleManChange = (index: number) => {
-        const arr = [...dataSource];
-        arr.splice(index, 1);
-        setDataSource(arr);
+        const saleManArr = [...saleMans];
+        const dataSourceArr = dataSource.filter((item: Record<string, any>) => item.sale_man !== saleManArr[index]);
+        saleManArr.splice(index, 1);
+        setSaleMans(saleManArr);
+        setDataSource(dataSourceArr);
     };
 
     // 复选框
@@ -74,9 +80,9 @@ const Index = ({ selectedRows, list }: IProps) => {
             >
                 <div className={styles.title}>乙方联系人</div>
                 <div className={styles.textarea}>
-                    {dataSource.map((item: Record<string, any>, index: number) => (
-                        <div className={styles.tag} key={item.id}>
-                            <div className={styles.name}>{item.sale_man}</div>
+                    {saleMans.map((item: string, index: number) => (
+                        <div className={styles.tag} key={item}>
+                            <div className={styles.name}>{item}</div>
                             <CloseOutlined className={styles.icon} onClick={() => delteSaleManChange(index)} />
                         </div>
                     ))}

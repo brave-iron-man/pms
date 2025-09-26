@@ -1,5 +1,5 @@
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
-import { getNumThousandth } from "@/utils/tools";
+import { getNumThousandth, getAmountThousandth } from "@/utils/tools";
 const cycleChange = (title: string) => {
     return [
         {
@@ -32,7 +32,7 @@ const getNumberProps = (placeholder: string, disabled = true) => {
         disabled,
         placeholder,
         style: { width: '100%' },
-        formatter: getNumThousandth,
+        formatter: (value: string | number) => getAmountThousandth({ value }),
         parser: (value: string) => Number(value.replace(/,/g, ''))
     }
 }

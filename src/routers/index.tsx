@@ -28,7 +28,8 @@ const TosComponent = lazy(() => import('@/pages/dataManagement/tos'));
 
 export const routers: IRouterModule[] = [
     {
-        path: '/pms/',
+        key: 'pms',
+        path: '/pms',
         element: <Home />,
         children: [
             {

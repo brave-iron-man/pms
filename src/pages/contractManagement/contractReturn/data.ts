@@ -99,7 +99,7 @@ export const columns: any = [
     },
     {
         title: '合同创建人',
-        dataIndex: 'create_username',
+        dataIndex: 'insert_username',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -117,25 +117,12 @@ export const columns: any = [
     },
     {
         title: '是否邮寄',
-        dataIndex: 'post_date',
+        dataIndex: 'is_post',
         width: 120,
-        props: {
-            tableName: 'm_contract',
-            checkboxOptions: [
-                {
-                    label: '是',
-                    value: 1,
-                },
-                {
-                    label: '否',
-                    value: 0,
-                },
-            ],
-        },
     },
     {
         title: '邮寄日期',
-        dataIndex: 'return_date',
+        dataIndex: 'post_date',
         width: 180,
         props: {
             tableName: 'm_contract',
@@ -143,7 +130,7 @@ export const columns: any = [
         },
     },
     {
-        title: '摧返次数',
+        title: '催返次数',
         dataIndex: 'urge_return_num',
         width: 120,
         props: {
@@ -153,7 +140,7 @@ export const columns: any = [
         },
     },
     {
-        title: '摧返时间',
+        title: '催返时间',
         dataIndex: 'urge_return_time',
         width: 180,
         props: {
@@ -290,7 +277,7 @@ export const returnedColumns: any = [
     },
     {
         title: '合同创建人',
-        dataIndex: 'create_username',
+        dataIndex: 'insert_username',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -308,24 +295,29 @@ export const returnedColumns: any = [
     },
     {
         title: '是否邮寄',
-        dataIndex: 'post_date',
+        dataIndex: 'is_post',
         width: 120,
-        props: {
-            tableName: 'm_contract',
-            checkboxOptions: [
-                {
-                    label: '是',
-                    value: 1,
-                },
-                {
-                    label: '否',
-                    value: 0,
-                },
-            ],
-        },
     },
     {
         title: '邮寄日期',
+        dataIndex: 'post_date',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '返还签收人',
+        dataIndex: 'return_username',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '合同返还日期',
         dataIndex: 'return_date',
         width: 180,
         props: {
@@ -334,7 +326,16 @@ export const returnedColumns: any = [
         },
     },
     {
-        title: '摧返次数',
+        title: '返还周期',
+        dataIndex: 'return_cycle',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
+        },
+    },
+    {
+        title: '催返次数',
         dataIndex: 'urge_return_num',
         width: 120,
         props: {
@@ -344,7 +345,7 @@ export const returnedColumns: any = [
         },
     },
     {
-        title: '摧返时间',
+        title: '催返时间',
         dataIndex: 'urge_return_time',
         width: 180,
         props: {
@@ -361,15 +362,15 @@ export const returnedColumns: any = [
             singleSearch: true,
         },
     },
-    {
-        title: '返还备注',
-        dataIndex: 'return_remark',
-        width: 200,
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-    },
+    // {
+    //     title: '返还备注',
+    //     dataIndex: 'return_remark',
+    //     width: 200,
+    //     props: {
+    //         tableName: 'm_contract',
+    //         singleSearch: true,
+    //     },
+    // },
     {
         title: '备注',
         dataIndex: 'remark',

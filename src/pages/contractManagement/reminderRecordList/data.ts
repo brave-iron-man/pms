@@ -99,7 +99,7 @@ export const columns: any = [
     },
     {
         title: '创建人',
-        dataIndex: 'create_username',
+        dataIndex: 'insert_username',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -117,21 +117,8 @@ export const columns: any = [
     },
     {
         title: '是否邮寄',
-        dataIndex: 'post_date',
+        dataIndex: 'is_post',
         width: 120,
-        props: {
-            tableName: 'm_contract',
-            checkboxOptions: [
-                {
-                    label: '是',
-                    value: 1,
-                },
-                {
-                    label: '否',
-                    value: 0,
-                },
-            ],
-        },
     },
     {
         title: '邮寄日期',

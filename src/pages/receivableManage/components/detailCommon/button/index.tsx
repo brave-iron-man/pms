@@ -2,7 +2,7 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { FormInstance, message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
-import ReviewModal from './../reviewModal';
+import RemarkModal from '../remarkModal';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 
@@ -32,7 +32,6 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
     const { removeTabKeys } = tabsStore;
     const [applyId, setApplyId] = useState(id);
     const [open, setOpen] = useState(false);
-    const [formValues, setFormValues] = useState<ObjType>({});
 
     useEffect(() => {
         setApplyId(id);
@@ -62,8 +61,9 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
     };
 
     // 保存接口
-    const save = async ({ k, remark, formValues }: ObjType) => {
+    const save = async (k: string, remark?: string) => {
         setSpinning(true);
+        const formValues = form.getFieldsValue();
         const { fileInfo, ...rest } = formValues;
         const { data, status, msg } = await request.post(apiMap.badDebtApplySave, {
             datas: {
@@ -115,28 +115,10 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
         if (k === 'save') {
             list?.();
             setSpinning(false);
-            removeTabKeys(typeMap[type]);
+            // removeTabKeys(typeMap[type]);
         } else {
             submit({ id, remark, rest });
         }
-    };
-
-    // 保存、提交
-    const saveSubmitOnChange = (k: string) => {
-        return () => {
-            form.validateFields().then((value: ObjType) => {
-                setFormValues(value);
-                if (k === 'save') {
-                    save({
-                        k,
-                        remark: undefined,
-                        formValues: value,
-                    });
-                } else {
-                    setOpen(true);
-                }
-            });
-        };
     };
 
     // 删除、撤回
@@ -166,22 +148,20 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
         />
     ) : (
         <Fragment>
-            <BaseButton
-                type="success"
-                icon="icon-save"
-                style={{ marginRight: 16 }}
-                onClick={saveSubmitOnChange('save')}
-            >
+            <BaseButton type="success" icon="icon-save" style={{ marginRight: 16 }} onClick={() => save('save')}>
                 保存
             </BaseButton>
-            <ButtonRemarkModal
-                text="提交"
+            <BaseButton
                 type="cancel"
                 icon="icon-bad_debt_submit"
-                title="确定要把单据提交到下一个页面"
-                buttonStyle={{ marginRight: 0 }}
-                list={saveSubmitOnChange('submit')}
-            />
+                onClick={() =>
+                    form.validateFields().then(() => {
+                        setOpen(true);
+                    })
+                }
+            >
+                提交
+            </BaseButton>
             {type !== 'create' && (
                 <ButtonRemarkModal
                     text="删除"
@@ -192,17 +172,11 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
                     list={deleteWithdraw('delete')}
                 />
             )}
-            <ReviewModal
+            <RemarkModal
                 open={open}
                 setOpen={setOpen}
                 title="确定要把单据提交到下一个页面"
-                list={(remark?: string) =>
-                    save({
-                        k: 'submit',
-                        remark,
-                        formValues,
-                    })
-                }
+                list={(remark?: string) => save('submit', remark)}
             />
         </Fragment>
     );
@@ -288,7 +262,7 @@ const ReviewButton = ({ type, disabled, id, list, form, setSpinning, contractDat
                     buttonStyle={{ marginRight: 0 }}
                     list={badDebtAuditDetail}
                 />
-                <ReviewModal open={open} setOpen={setOpen} list={uploadFiles} />
+                <RemarkModal open={open} setOpen={setOpen} list={uploadFiles} />
             </Fragment>
         )
     );

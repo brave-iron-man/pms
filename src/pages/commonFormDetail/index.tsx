@@ -10,7 +10,7 @@ import AnalysisInfo from './analysisInfo';
 import SampleList from './sampleList';
 import OutsourceInfo from './outsourceInfo';
 import request, { apiMap } from '@/server';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import {
     headerStyle,
     contractData,
@@ -212,13 +212,13 @@ const Index = ({
             form.setFieldsValue({
                 ...obj,
                 ...rest,
-                total_amount: getNumThousandth(total_amount),
-                total_collected_amount: getNumThousandth(total_collected_amount),
-                sample_num: getNumThousandth(sample_num),
-                price: getNumThousandth(price),
-                project_price: getNumThousandth(project_price),
-                proposaled_amount: getNumThousandth(proposaled_amount),
-                open_proposal_amount: getNumThousandth(open_proposal_amount),
+                total_amount: getAmountThousandth({ value: total_amount }),
+                total_collected_amount: getAmountThousandth({ value: total_collected_amount }),
+                sample_num: getNumThousandth({ value: sample_num }),
+                price: getNumThousandth({ value: price }),
+                project_price: getAmountThousandth({ value: project_price }),
+                proposaled_amount: getAmountThousandth({ value: proposaled_amount }),
+                open_proposal_amount: getAmountThousandth({ value: open_proposal_amount }),
                 fileInfo: data.fileInfo,
                 need_group: data.proposalAnalysis?.need_group,
                 group_info: data.proposalAnalysis?.group_info,
@@ -231,7 +231,7 @@ const Index = ({
                 outsource_auth: data.proposalAnalysis?.outsource_auth,
                 outsource_allocation_path: data.proposalAnalysis?.outsource_allocation_path,
                 analysis_remark: data.proposalAnalysis?.remark,
-                outsource_amount: getNumThousandth(data.proposalTask?.outsource_amount),
+                outsource_amount: getAmountThousandth({ value: data.proposalTask?.outsource_amount }),
                 outsource_contract_code: data.proposalTask?.outsource_contract_code,
                 outsource_unit: data.outsourceInfo?.outsource_unit,
                 outsource_contact: data.outsourceInfo?.outsource_contact,

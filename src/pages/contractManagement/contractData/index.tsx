@@ -40,7 +40,9 @@ const Index = () => {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
                 columns.forEach((subItem: ObjType) => {
-                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+                    obj[subItem.dataIndex] = subItem.props?.tableName
+                        ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
+                        : item[subItem.dataIndex];
                 });
                 arr.push(obj);
             });

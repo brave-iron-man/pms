@@ -1,4 +1,4 @@
-import { Form, Row, Col, Input, FormInstance } from 'antd';
+import { Form, Row, Col, Input, InputNumber, FormInstance } from 'antd';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import { decimalNumRe } from '@/utils/regular';
 
@@ -33,7 +33,7 @@ const Index = ({ form, disabled }: Props) => {
                             {
                                 required: true,
                                 validator: (rule, value) => {
-                                    if (!value) {
+                                    if (!value.toSring()) {
                                         return Promise.reject('请输入申请坏账金额');
                                     } else if (value < 0) {
                                         return Promise.reject('申请坏账金额不能小于0');
@@ -45,7 +45,7 @@ const Index = ({ form, disabled }: Props) => {
                             },
                         ]}
                     >
-                        <Input disabled={disabled} />
+                        <InputNumber min={0} step={0.01} disabled={disabled} style={{ width: '100%' }} />
                     </Form.Item>
                 </Col>
                 <Col span={24}>
