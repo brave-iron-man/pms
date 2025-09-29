@@ -23,8 +23,8 @@ const Index = ({ open, setOpen, form }: Props) => {
     const getAdvanceContractData = async () => {
         setLoading(true);
         const { data, status, msg } = await request.post(apiMap.getAdvanceContractData, {
-            sale_man: ['任可'],
-            // sale_man: [form.getFieldValue('sale_man')],
+            // sale_man: ['任可'],
+            sale_man: [form.getFieldValue('sale_man')],
         });
         if (status.value !== 200) {
             message.error(msg);
@@ -55,7 +55,7 @@ const Index = ({ open, setOpen, form }: Props) => {
     };
 
     return (
-        <BaseModal width={1200} title="收款单列表" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
+        <BaseModal width={1200} title="合同列表" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
             <Table
                 style={{ marginTop: '20px' }}
                 rowKey="contract_code"

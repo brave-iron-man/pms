@@ -36,7 +36,7 @@ export const contractColumns: ObjType[] = [
     },
     {
         title: '客户单位',
-        dataIndex: 'customer_ame',
+        dataIndex: 'customer_name',
         width: 120,
         props: {
             singleSearch: true,
@@ -79,6 +79,7 @@ export const contractColumns: ObjType[] = [
         title: '增值比例',
         dataIndex: 'increment_ratio',
         width: 120,
+        render: (text: any) => text || text === 0 ? `${text}%` : text,
         props: {
             singleSearch: true,
             searchValueType: 'number',
@@ -312,8 +313,9 @@ export const proposalColumns: ObjType[] = [
         },
     },
     {
-        title: "任务单状态",
+        title: "项目状态",
         dataIndex: "project_status",
+        // dataIndex: "project_status",
         width: 120,
         render: (text: number) => projectStatus[text]!,
         props: {
@@ -329,17 +331,8 @@ export const proposalColumns: ObjType[] = [
         },
     },
     {
-        title: "开题日期",
-        dataIndex: "proposal_time",
-        width: 120,
-        props: {
-            showTime: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: "开题单类型",
-        dataIndex: "customer_unit",
+        title: "任务单类型",
+        dataIndex: "task_type",
         props: {
             singleSearch: true,
         },
@@ -351,33 +344,6 @@ export const proposalColumns: ObjType[] = [
         props: {
             singleSearch: true,
             searchValueType: 'number',
-        },
-    },
-    {
-        title: "开题金额",
-        dataIndex: "proposed_amount",
-        width: 120,
-        props: {
-            singleSearch: true,
-            searchValueType: 'number',
-        },
-    },
-    {
-        // TODO：待定
-        title: "提成比例",
-        dataIndex: "commission_rate",
-        width: 120,
-        props: {
-            singleSearch: true,
-            searchValueType: 'number',
-        },
-    },
-    {
-        title: "测序平台",
-        dataIndex: "seq_machine",
-        width: 120,
-        props: {
-            singleSearch: true,
         },
     },
     {
@@ -397,7 +363,14 @@ export const proposalColumns: ObjType[] = [
             showTime: true,
         },
     },
-
+    {
+        title: "开题日期",
+        dataIndex: "proposal_time",
+        width: 120,
+        props: {
+            showTime: true,
+        },
+    },
     {
         // TODO：待定
         title: "结题日期",
@@ -405,6 +378,15 @@ export const proposalColumns: ObjType[] = [
         width: 120,
         props: {
             showTime: true,
+        },
+    },
+    {
+        title: "开题金额",
+        dataIndex: "proposed_amount",
+        width: 120,
+        props: {
+            singleSearch: true,
+            searchValueType: 'number',
         },
     },
     {
@@ -428,6 +410,16 @@ export const proposalColumns: ObjType[] = [
     {
         title: "未核销金额",
         dataIndex: "rec_amount",
+        width: 120,
+        props: {
+            singleSearch: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        // TODO：待定
+        title: "提成比例",
+        dataIndex: "commission_rate",
         width: 120,
         props: {
             singleSearch: true,

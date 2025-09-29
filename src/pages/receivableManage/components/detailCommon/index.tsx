@@ -18,6 +18,7 @@ const Index = (props: IProps) => {
     const [contractIds, setContractIds] = useState<string[]>([]);
 
     useEffect(() => {
+        console.log(props);
         if (props.type !== 'create') {
             badDebtApplyDetail();
         }

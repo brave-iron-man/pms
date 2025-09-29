@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import { BaseModal, BaseButton } from '@/uiComponents';
 import Testers from '@/components/testers';
 import request, { apiMap } from '@/server';
+import { getItem } from '@/utils/tools';
 
 type List = {
     return_confirm_username: string;
@@ -25,6 +26,11 @@ const Index = ({ selectedRowKeys, list }: Props) => {
             return;
         }
         setOpen(true);
+        form.setFieldsValue({
+            return_confirm_username: getItem('userStore')?.user_name,
+            return_date: dayjs(),
+            return_remark: '',
+        });
     };
 
     // 确认

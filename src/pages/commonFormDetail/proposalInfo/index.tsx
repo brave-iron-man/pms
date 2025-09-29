@@ -3,12 +3,13 @@ import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, S
 import dayjs, { Dayjs } from 'dayjs';
 import Big from 'big.js';
 import { BaseIcon } from '@/uiComponents';
+import UserAllListByName from '@/components/userAllListByName';
 import ProposalModal from '../proposalModal';
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getExtraDisabled } from './../data';
 import { getProposalData, getReProductType } from './data';
 import request, { apiMap } from '@/server';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 
 const typeMap: Record<string, React.FC> = {
     input: Input,
@@ -17,6 +18,7 @@ const typeMap: Record<string, React.FC> = {
     search: Input.Search,
     textarea: Input.TextArea,
     time: DatePicker,
+    userAllListByName: UserAllListByName,
 };
 
 const outsourceProposalTypes = [11, 12, 13];
@@ -30,9 +32,20 @@ interface Props {
     analyzeTodoType: number;
     isOrderOutsource: boolean;
     mixInfo: ObjType[];
+    setSupportManLabel: (value: string) => void;
 }
 
-const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, isOrderOutsource, mixInfo }: Props) => {
+const Index = ({
+    type,
+    proposal_type,
+    disabled,
+    isRedo,
+    form,
+    analyzeTodoType,
+    isOrderOutsource,
+    mixInfo,
+    setSupportManLabel,
+}: Props) => {
     const [open, setOpen] = useState<boolean>(false);
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
     const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
@@ -240,9 +253,9 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
             .toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getNumThousandth(actual_opening_amount),
-            total_opening_amount: getNumThousandth(total_opening_amount),
-            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
+            total_opening_amount: getAmountThousandth({ value: total_opening_amount }),
+            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
         });
     };
 
@@ -259,8 +272,8 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
         const actual_opening_total_amount = amountArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getNumThousandth(actual_opening_amount),
-            actual_opening_total_amount: getNumThousandth(actual_opening_total_amount),
+            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
+            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
         });
     };
 
@@ -311,6 +324,8 @@ const Index = ({ type, proposal_type, disabled, isRedo, form, analyzeTodoType, i
                             obj.onBlur = proposalAmountChange;
                         } else if (rest.name === 'increment_amount') {
                             obj.onBlur = incrementAmountChange;
+                        } else if (rest.name === 'support_man_id') {
+                            obj.setLabel = setSupportManLabel;
                         }
 
                         if (type === 'projectProposal' || type === 'proposalAgency') {

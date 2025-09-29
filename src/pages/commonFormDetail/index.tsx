@@ -10,7 +10,7 @@ import AnalysisInfo from './analysisInfo';
 import SampleList from './sampleList';
 import OutsourceInfo from './outsourceInfo';
 import request, { apiMap } from '@/server';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import {
     headerStyle,
     contractData,
@@ -24,6 +24,7 @@ import {
 } from './data';
 import { getProposalData, excludeProposalFields } from './proposalInfo/data';
 import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
+import { set } from 'mobx';
 
 /**
  * 页面开题单类型
@@ -80,7 +81,8 @@ const Index = ({
     const [isNeedGroup, setIsNeedGroup] = useState<boolean>(false); // 是否需要分组审核
     const [isCloud, setIsCloud] = useState<boolean>(false); // 是否上云
     const [proposalAnalysisId, setProposalAnalysisId] = useState<string>(''); // 开题分析id
-    const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-
+    const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-是否委外
+    const [supportManLabel, setSupportManLabel] = useState<string>(''); // 支持人-名称
 
     useEffect(() => {
         if (
@@ -140,16 +142,7 @@ const Index = ({
                 data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value;
             }
 
-            console.log(data.proposalTask.proposal_type);
-
-            // 终止订单-委外
-            if (type === 'terminateOrderSettle') {
-                setIsOrderOutsource(!!data.proposalTask?.outsource_code);
-                data.proposalTask.task_type = proposalType
-                    ? outsourceTypeMap[proposalType]
-                    : data.proposalTask.task_type;
-            }
-
+            const obj: ObjType = {};
             const now = dayjs();
             const proposal_time = data.proposalTask.proposal_time ? dayjs(data.proposalTask.proposal_time) : now;
             const analysis_start_time = data.proposalAnalysis.analysis_start_time
@@ -176,7 +169,19 @@ const Index = ({
                 }
             }
 
-            const obj: ObjType = {};
+            // 终止订单-委外
+            if (type === 'terminateOrderSettle') {
+                setIsOrderOutsource(!!data.proposalTask?.outsource_code);
+                data.proposalTask.task_type = proposalType
+                    ? outsourceTypeMap[proposalType]
+                    : data.proposalTask.task_type;
+                data.proposalTask.project_cycle = 0;
+                data.proposalTask.task_level = '无';
+                data.proposalTask.task_type = '终止结算';
+                data.proposalTask.proposal_finish_time =
+                    data.proposalTask.task_finish_time || proposal_time.format('YYYY-MM-DD HH:mm:ss');
+            }
+
             const propsData = getProposalData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             const analysisData = getAnalysisData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
             propsData.forEach((item: ObjType) => {
@@ -207,13 +212,13 @@ const Index = ({
             form.setFieldsValue({
                 ...obj,
                 ...rest,
-                total_amount: getNumThousandth(total_amount),
-                total_collected_amount: getNumThousandth(total_collected_amount),
-                sample_num: getNumThousandth(sample_num),
-                price: getNumThousandth(price),
-                project_price: getNumThousandth(project_price),
-                proposaled_amount: getNumThousandth(proposaled_amount),
-                open_proposal_amount: getNumThousandth(open_proposal_amount),
+                total_amount: getAmountThousandth({ value: total_amount }),
+                total_collected_amount: getAmountThousandth({ value: total_collected_amount }),
+                sample_num: getNumThousandth({ value: sample_num }),
+                price: getNumThousandth({ value: price }),
+                project_price: getAmountThousandth({ value: project_price }),
+                proposaled_amount: getAmountThousandth({ value: proposaled_amount }),
+                open_proposal_amount: getAmountThousandth({ value: open_proposal_amount }),
                 fileInfo: data.fileInfo,
                 need_group: data.proposalAnalysis?.need_group,
                 group_info: data.proposalAnalysis?.group_info,
@@ -226,7 +231,7 @@ const Index = ({
                 outsource_auth: data.proposalAnalysis?.outsource_auth,
                 outsource_allocation_path: data.proposalAnalysis?.outsource_allocation_path,
                 analysis_remark: data.proposalAnalysis?.remark,
-                outsource_amount: getNumThousandth(data.proposalTask?.outsource_amount),
+                outsource_amount: getAmountThousandth({ value: data.proposalTask?.outsource_amount }),
                 outsource_contract_code: data.proposalTask?.outsource_contract_code,
                 outsource_unit: data.outsourceInfo?.outsource_unit,
                 outsource_contact: data.outsourceInfo?.outsource_contact,
@@ -252,6 +257,7 @@ const Index = ({
                     proposalAnalysisId={proposalAnalysisId}
                     proposalProjectInfo={proposalProjectInfo}
                     pooled_analysis_ids={pooled_analysis_ids}
+                    supportManLabel={supportManLabel}
                     list={list}
                 />
             </HeaderDetail>
@@ -339,6 +345,7 @@ const Index = ({
                                     proposal_type={proposal_type}
                                     isOrderOutsource={isOrderOutsource}
                                     analyzeTodoType={analyzeTodoType}
+                                    setSupportManLabel={setSupportManLabel}
                                 />
                             ),
                         },

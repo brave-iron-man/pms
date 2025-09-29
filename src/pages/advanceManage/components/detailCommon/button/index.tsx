@@ -40,18 +40,16 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState(false);
     const [applyId, setApplyId] = useState(id);
-    const [formValues, setFormValues] = useState<ObjType>({});
 
     useEffect(() => {
         setApplyId(id);
     }, [id]);
 
     // 多文件上传
-    const uploadFiles = async ({ k, id, remark, formValues }: Record<string, any>) => {
-        const { fileInfo, ...rest } = formValues;
+    const uploadFiles = async ({ k, id, remark, fileInfo }: Record<string, any>) => {
         const files = fileInfo.filter((item: ObjType) => !item.down_url);
         if (!files.length) {
-            saveSubmitCommon({ k, remark, rest });
+            saveSubmitCommon({ k, remark });
         } else {
             const formData = new FormData();
             formData.append('id', id);
@@ -63,7 +61,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
             });
 
             if (status.value === 200) {
-                saveSubmitCommon({ k, remark, rest });
+                saveSubmitCommon({ k, remark });
             } else {
                 message.error(msg);
                 setSpinning(false);
@@ -72,9 +70,9 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
     };
 
     // 保存接口
-    const save = async ({ k, remark, formValues }: ObjType) => {
+    const save = async (k: string, remark?: string) => {
         setSpinning(true);
-        const { fileInfo, ...rest } = formValues;
+        const { fileInfo, ...rest } = form.getFieldsValue();
         const { data, status, msg } = await request.post(apis.save, {
             advances: {
                 id: applyId,
@@ -107,7 +105,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
             uploadFiles({
                 k,
                 remark,
-                formValues,
+                fileInfo,
                 id: data.id,
             });
         } else {
@@ -131,28 +129,14 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
         setSpinning(false);
     };
 
-    const saveSubmitCommon = ({ k, remark, rest }: ObjType) => {
+    const saveSubmitCommon = ({ k, remark }: ObjType) => {
         if (k === 'save') {
             list?.();
             setSpinning(false);
-            removeTabKeys(typeMap[type]);
+            // removeTabKeys(typeMap[type]);
         } else {
             submit({ id, remark });
         }
-    };
-
-    // 保存、提交
-    const saveSubmitOnChange = (k: string) => {
-        return () => {
-            form.validateFields().then((value: ObjType) => {
-                setFormValues(value);
-                if (k === 'save') {
-                    save({ k, formValues: value });
-                } else {
-                    setOpen(true);
-                }
-            });
-        };
     };
 
     // 删除、撤回
@@ -182,15 +166,18 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
         />
     ) : (
         <Fragment>
-            <BaseButton
-                type="success"
-                icon="icon-save"
-                style={{ marginRight: 16 }}
-                onClick={saveSubmitOnChange('save')}
-            >
+            <BaseButton type="success" icon="icon-save" style={{ marginRight: 16 }} onClick={() => save('save')}>
                 保存
             </BaseButton>
-            <BaseButton type="cancel" icon="icon-audit_submit" onClick={saveSubmitOnChange('submit')}>
+            <BaseButton
+                type="cancel"
+                icon="icon-audit_submit"
+                onClick={() =>
+                    form.validateFields().then(() => {
+                        setOpen(true);
+                    })
+                }
+            >
                 提交
             </BaseButton>
             {type !== 'create' && (
@@ -203,11 +190,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
                     list={deleteRetract('delete')}
                 />
             )}
-            <SubmitModal
-                open={open}
-                setOpen={setOpen}
-                list={(remark?: string) => save({ k: 'submit', remark, formValues })}
-            />
+            <SubmitModal open={open} setOpen={setOpen} list={(remark?: string) => save('submit', remark)} />
         </Fragment>
     );
 };

@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useRef } from 'react';
 import type { GetRef, InputRef } from 'antd';
 import { Form, Input, TableProps, SelectProps, Select, InputNumber } from 'antd';
 import { decimalNumRe, numRe } from '@/utils/regular';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import './index.scss';
 
 const rulesChange = (title: React.ReactNode, type: string) => {
@@ -142,7 +142,8 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                     <Input placeholder={`请输入${title}`} onPressEnter={save} onBlur={save} />
                 ) : componentType === 'number' ? (
                     <InputNumber
-                        formatter={getNumThousandth}
+                        formatter={(value) => getNumThousandth({ value })}
+                        parser={(value: string = '') => Number(value.replace(/,/g, ''))}
                         style={{ width: '100%' }}
                         min={0}
                         step={1}
@@ -151,7 +152,8 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                     />
                 ) : (
                     <InputNumber
-                        formatter={getNumThousandth}
+                        formatter={(value) => getAmountThousandth({ value })}
+                        parser={(value: string = '') => Number(value.replace(/,/g, ''))}
                         style={{ width: '100%' }}
                         min={0}
                         step={0.01}

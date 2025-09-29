@@ -6,7 +6,7 @@ import ApplyContent from './applyContent';
 import Button from './button';
 import request, { apiMap } from '@/server';
 import { getTypeAll } from '@/pages/addedValueManage/tools';
-import { getItem } from '@/utils/tools';
+import { getItem, getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { contractColumns, writeOffColumns, proposalColumns, marginBottom } from './data';
 
 interface Props {
@@ -17,6 +17,8 @@ interface Props {
     sale_man?: string;
     contract_id?: string; // 合同订单id
     contract_code: string; // 合同号
+    increment_ratio?: number; // 增值启用比例
+    increment_amount?: number; // 增值启用金额
     isAdvance?: boolean; // false-启用，true-提前启用
     list?: () => void; // 列表接口
 }
@@ -49,7 +51,7 @@ const Index = (props: Props) => {
         if (status.value === 200) {
             setData(data);
             if (props.type === 'data') {
-                const { id, contract_code, type, activeKey, isAdvance } = props;
+                const { id, contract_code, type, activeKey, isAdvance, increment_ratio, increment_amount } = props;
                 setIncrementInfoRest({
                     id,
                     contract_code,
@@ -64,8 +66,12 @@ const Index = (props: Props) => {
                     reason: '',
                     flow_no: '',
                     sale_man: props.sale_man,
-                    increment_ratio: data.contractInfo[0]?.increment_ratio,
-                    increment_amount: data.contractInfo[0]?.increment_amount,
+                    increment_ratio: getNumThousandth({
+                        value: increment_ratio ?? data.contractInfo[0]?.increment_ratio,
+                    }),
+                    increment_amount: getAmountThousandth({
+                        value: increment_amount ?? data.contractInfo[0]?.increment_amount,
+                    }),
                     insert_username: getItem('userStore')?.user_name,
                 });
                 setTotalAmount(data.contractInfo[0]?.total_amount);
@@ -131,7 +137,6 @@ const Index = (props: Props) => {
                                     isAdvance={props.isAdvance}
                                     activeKey={props.activeKey}
                                     totalAmount={totalAmount}
-                                    id={incrementInfoRest.id}
                                 />
                             ),
                             style: marginBottom,

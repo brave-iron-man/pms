@@ -35,17 +35,7 @@ const Index = () => {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
                         id: item.o_proposaltask.id,
-                        task_code: (
-                            <span
-                                style={{
-                                    cursor: 'pointer',
-                                    color: '#4099ff',
-                                }}
-                                onClick={() => goDetail(item.o_proposaltask.id)}
-                            >
-                                {item.o_proposaltask.task_code}
-                            </span>
-                        ),
+                        task_code: addHighlightEntrance(item),
                         out_code: item.o_proposaltask.out_code,
                         storage_codes: item.o_proposaltask.storage_codes,
                         contract_num: item.o_proposaltask.contract_num,
@@ -99,12 +89,21 @@ const Index = () => {
         setSelectedRowKeys(selectedRowKeys);
     }, []);
 
-    const goDetail = (id: string) => {
-        setOutsourceDataReturn({
-            proposalId: id,
-            disabled: activeKey !== '1',
-        });
-        addTabKeys('outsourceDataReturnDetail');
+    const addHighlightEntrance = (item: ObjType) => {
+        return (
+            <span
+                className="global-highlight-entry"
+                onClick={() => {
+                    setOutsourceDataReturn({
+                        disabled: activeKey !== '1',
+                        proposalId: item.o_proposaltask.id,
+                    });
+                    addTabKeys('outsourceDataReturnDetail');
+                }}
+            >
+                {item.o_proposaltask.task_code}
+            </span>
+        );
     };
 
     const tabItems = [

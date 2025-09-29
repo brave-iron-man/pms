@@ -8,12 +8,6 @@ export const operateType: Record<string, number> = {
     disabledReview: 1025,
 };
 
-// 申请单号颜色
-export const codeStyle = {
-    cursor: "pointer",
-    color: "#4099ff",
-};
-
 // 增值启用申请、变更申请、审核、变更审核详情页名称
 export const detailMap: Record<string, string> = {
     apply: "addValueApplyDetail",

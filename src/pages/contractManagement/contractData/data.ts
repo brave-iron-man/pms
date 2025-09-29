@@ -11,7 +11,7 @@ export const columns = [
     {
         title: '合同生效日期',
         dataIndex: 'effective_date',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -27,8 +27,28 @@ export const columns = [
             checkboxOptions: [
                 {
 
+                    label: "未启动",
+                    value: 0
+                },
+                {
+
+                    label: "进行中",
+                    value: 1
+                },
+                {
+
+                    label: "冻结",
+                    value: 2
+                },
+                {
+
                     label: "关闭",
                     value: 3
+                },
+                {
+
+                    label: "归档",
+                    value: 4
                 },
             ],
         },
@@ -40,12 +60,7 @@ export const columns = [
         render: (data: ObjType) => data?.label || '-',
         props: {
             tableName: 'm_contract',
-            checkboxOptions: [
-                {
-                    label: '测试',
-                    value: 1,
-                },
-            ],
+            singleSearch: true,
         },
     },
     {
@@ -70,32 +85,41 @@ export const columns = [
         title: '增值比例',
         dataIndex: 'increment_ratio',
         width: 150,
+        render: (text: number) => `${text || text === 0 ? text + '%' : text}`,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
             serachValueType: 'number',
         },
     },
-    // TODO：丢失
-    // {
-    //     title: '增值状态',
-    //     dataIndex: 'storage_code',
-    //     width: 120,
-    //     props: {
-    //         tableName: 'l_sampleorder',
-    //         checkboxOptions: [
-    //             {
-    //                 label: '测试',
-    //                 value: 1,
-    //             },
-    //         ],
-    //     },
-    // },
+    {
+        title: '增值状态',
+        dataIndex: 'increment_status',
+        width: 120,
+        render: (data: ObjType) => data?.label,
+        props: {
+            tableName: 'm_contract',
+            checkboxOptions: [
+                {
+                    label: '未启用',
+                    value: -1,
+                },
+                {
+                    label: '已启用',
+                    value: 0,
+                },
+                {
+                    label: '禁用',
+                    value: 1,
+                },
+            ],
+        },
+    },
     {
         title: '合同名称',
         dataIndex: 'contractName',
         alias: 'name_cn',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -105,7 +129,7 @@ export const columns = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -151,7 +175,7 @@ export const columns = [
     {
         title: '客户邮箱',
         dataIndex: 'email',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contact',
             singleSearch: true,
@@ -168,7 +192,7 @@ export const columns = [
     },
     {
         title: '乙方单位名称',
-        dataIndex: 'part_company',
+        dataIndex: 'part_b_company',
         width: 200,
         props: {
             tableName: 'm_contract',
@@ -213,6 +237,11 @@ export const columns = [
         },
     },
     {
+        title: '是否返还',
+        dataIndex: 'is_return',
+        width: 180,
+    },
+    {
         title: '合同返还日期',
         dataIndex: 'return_date',
         width: 180,
@@ -223,11 +252,20 @@ export const columns = [
     },
     {
         title: '合同创建人',
-        dataIndex: 'create_username',
-        width: 120,
+        dataIndex: 'insert_username',
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
+        },
+    },
+    {
+        title: '创建日期',
+        dataIndex: 'insert_time',
+        width: 180,
+        props: {
+            tableName: 'm_contract',
+            showTime: true,
         },
     },
     {
@@ -342,7 +380,7 @@ export const columns = [
     {
         title: '开题应收金额',
         dataIndex: 'proposal_rec_amount',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -352,7 +390,7 @@ export const columns = [
     {
         title: '结题应收金额',
         dataIndex: 'completed_rec_amount',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -362,7 +400,7 @@ export const columns = [
     {
         title: '开题应开票金额',
         dataIndex: 'proposal_invoice_amount',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -392,6 +430,16 @@ export const columns = [
     {
         title: '已用增值金额',
         dataIndex: 'incremented_amount',
+        width: 150,
+        props: {
+            tableName: 'm_contract',
+            singleSearch: true,
+            searchValueType: 'number',
+        },
+    },
+    {
+        title: '可用增值金额',
+        dataIndex: 'open_increment_amount',
         width: 120,
         props: {
             tableName: 'm_contract',
@@ -399,17 +447,6 @@ export const columns = [
             searchValueType: 'number',
         },
     },
-    // TODO：待定
-    // {
-    //     title: '可用增值金额',
-    //     dataIndex: 'proposal_credit_amount',
-    //     width: 120,
-    //     props: {
-    //         tableName: 'm_contract',
-    //         singleSearch: true,
-    //         searchValueType: 'number',
-    //     },
-    // },
     {
         title: '开题信用金额',
         dataIndex: 'proposal_credit_amount',
@@ -421,9 +458,9 @@ export const columns = [
         },
     },
     {
-        title: '分析结果信用金额',
+        title: '分析结果释放信用金额',
         dataIndex: 'analysis_credit_amount',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -431,9 +468,9 @@ export const columns = [
         },
     },
     {
-        title: '数据释放信用金额',
+        title: '原始数据释放信用金额',
         dataIndex: 'data_free_credit_amount',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -473,6 +510,7 @@ export const columns = [
         title: '首付比例',
         dataIndex: 'down_payment_ratio',
         width: 120,
+        render: (text: number) => `${text || text === 0 ? text + '%' : text}`,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -483,6 +521,7 @@ export const columns = [
         title: '尾款比例',
         dataIndex: 'final_payment_ratio',
         width: 120,
+        render: (text: number) => `${text || text === 0 ? text + '%' : text}`,
         props: {
             tableName: 'm_contract',
             singleSearch: true,

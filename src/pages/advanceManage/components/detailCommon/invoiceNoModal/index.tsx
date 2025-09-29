@@ -23,8 +23,8 @@ const Index = ({ open, setOpen, form }: Props) => {
     const getAdvanceIPData = async () => {
         setLoading(true);
         const { data, status, msg } = await request.post(apiMap.getAdvanceIPData, {
-            contractCode: ['YF20212876'],
-            // contractCode: [form.getFieldValue('contract_code')],
+            // contractCode: ['YF20212876'],
+            contractCode: [form.getFieldValue('contract_code')],
         });
         if (status.value !== 200) {
             message.error(msg);
@@ -53,7 +53,7 @@ const Index = ({ open, setOpen, form }: Props) => {
     };
 
     return (
-        <BaseModal width={1200} title="收款单列表" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
+        <BaseModal width={1200} title="发票列表" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
             <Table
                 style={{ marginTop: '20px' }}
                 rowKey="invoice_no"

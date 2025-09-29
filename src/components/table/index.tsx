@@ -128,17 +128,18 @@ const Index: React.FC<BaseTableProps> = (props) => {
             title: '序号',
             fixed: 'left',
             width: 50,
+            align: 'center',
             render: (_: number, __: any, index: number) => pageSize?.size! * (pageSize?.page! - 1) + index + 1,
         };
 
         const processedColumns = columns.map((item) => {
-            if (!item.props) return { ...item, sorter: !!item.props };
+            if (!item.props) return { ...item, sorter: !!item.props, align: item?.align || 'center' };
 
             return {
                 ...item,
-                // sorter: !!item.props,
+                sorter: !!item.props,
                 key: item?.dataIndex,
-                // align: item?.align || 'center',
+                align: item?.align || 'center',
                 title: (
                     <FilterTitle
                         filterKey={item.dataIndex}

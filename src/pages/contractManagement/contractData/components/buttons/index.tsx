@@ -15,8 +15,8 @@ const Index = ({ selectedRowKeys, list }: IProps) => {
     const contractOpenChange = (type: string) => {
         const apis: Record<string, string> = {
             open: apiMap.contractOpen,
-            freeze: apiMap.contractClose,
-            close: apiMap.contractFreeze,
+            freeze: apiMap.contractFreeze,
+            close: apiMap.contractClose,
             file: apiMap.contractFile,
         };
 

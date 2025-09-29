@@ -7,7 +7,7 @@ import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
 import { tabsStore, addValueManageStore } from '@/stores';
-import { operateType, codeStyle, detailMap } from '@/pages/addedValueManage/data';
+import { operateType, detailMap } from '@/pages/addedValueManage/data';
 import { columns, fieldsMap } from './data';
 
 const typeMap: Record<string, any> = {
@@ -71,21 +71,7 @@ const Index = ({ type }: Props) => {
                 let obj: ObjType = { id: item.p_increment.id, contract_id: item.m_contract.id };
                 columns.forEach((subItem: ObjType) => {
                     if (type !== 'disabledApply' && subItem.dataIndex === 'flow_no') {
-                        obj[subItem.dataIndex] = (
-                            <span
-                                style={codeStyle}
-                                onClick={() =>
-                                    goDetail({
-                                        id: item.p_increment.id,
-                                        contract_id: item.m_contract.id,
-                                        contract_code: item.m_contract.contract_code,
-                                        isAdvance: !item.p_increment.sub_type,
-                                    })
-                                }
-                            >
-                                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
-                            </span>
-                        );
+                        obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
                         obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                     }
@@ -99,6 +85,24 @@ const Index = ({ type }: Props) => {
         setDataSource(arr);
         setSelectedRowKeys([]);
         setListData(data);
+    };
+
+    const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
+        return (
+            <span
+                className="global-highlight-entry"
+                onClick={() =>
+                    goDetail({
+                        id: item.p_increment.id,
+                        contract_id: item.m_contract.id,
+                        contract_code: item.m_contract.contract_code,
+                        isAdvance: !item.p_increment.sub_type,
+                    })
+                }
+            >
+                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
+            </span>
+        );
     };
 
     // 去详情

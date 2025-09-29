@@ -1,5 +1,5 @@
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
-import { getNumThousandth } from "@/utils/tools";
+import { getNumThousandth, getAmountThousandth } from "@/utils/tools";
 const cycleChange = (title: string) => {
     return [
         {
@@ -32,7 +32,7 @@ const getNumberProps = (placeholder: string, disabled = true) => {
         disabled,
         placeholder,
         style: { width: '100%' },
-        formatter: getNumThousandth,
+        formatter: (value: string | number) => getAmountThousandth({ value }),
         parser: (value: string) => Number(value.replace(/,/g, ''))
     }
 }
@@ -196,8 +196,8 @@ export const highThroughputData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
         // component: 'select',
         isSubmit: true,
         rules: [
@@ -285,6 +285,7 @@ export const highThroughputData: ObjType[] = [
         name: 'storage_codes',
         component: 'input',
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -451,6 +452,7 @@ export const onlyAnalyzeData: ObjType[] = [
         name: 'storage_codes',
         component: 'input',
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -1876,6 +1878,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
         component: 'input',
         isSubmit: true,
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -2035,6 +2038,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
         component: 'input',
         isSubmit: true,
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },
@@ -2554,6 +2558,7 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
         component: 'input',
         isSubmit: true,
         props: {
+            disabled: true,
             placeholder: '请输入入库单号'
         }
     },

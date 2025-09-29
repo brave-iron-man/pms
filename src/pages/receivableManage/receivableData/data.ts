@@ -1,3 +1,5 @@
+import { render } from "react-dom";
+
 export const columns = [
     {
         title: '合同编号',
@@ -22,9 +24,27 @@ export const columns = [
         title: '应收状态',
         dataIndex: 'receive_status',
         width: 150,
+        render: (data: ObjType) => data?.label,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            checkboxOptions: [
+                {
+                    label: '开票应收',
+                    value: 0
+                },
+                {
+                    label: '开题应收',
+                    value: 1
+                },
+                {
+                    label: '结题应收',
+                    value: 2
+                },
+                {
+                    label: '结题未开票未回款',
+                    value: 3
+                },
+            ]
         },
     },
     {
@@ -69,9 +89,23 @@ export const columns = [
         title: '增值状态',
         dataIndex: 'increment_status',
         width: 180,
+        render: (data: ObjType) => data?.label,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            checkboxOptions: [
+                {
+                    label: '未启用',
+                    value: -1
+                },
+                {
+                    label: '已启用',
+                    value: 0
+                },
+                {
+                    label: '禁用',
+                    value: 1
+                },
+            ]
         },
     },
     {
@@ -181,9 +215,27 @@ export const columns = [
         title: '是否返还',
         dataIndex: 'return_status',
         width: 120,
+        render: (data: ObjType) => data?.label,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            checkboxOptions: [
+                {
+                    label: '待处理',
+                    value: -1
+                },
+                {
+                    label: '待返还',
+                    value: 0
+                },
+                {
+                    label: '已返还',
+                    value: 1
+                },
+                {
+                    label: '无需返还',
+                    value: 2
+                },
+            ]
         },
     },
     {

@@ -1,6 +1,6 @@
 import axios from "axios";
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
-import { getNumThousandth } from "@/utils/tools";
+import { getNumThousandth, getAmountThousandth } from "@/utils/tools";
 
 
 const cycleChange = (title: string) => {
@@ -35,7 +35,7 @@ const getNumberProps = (placeholder: string, disabled = true) => {
         disabled,
         placeholder,
         style: { width: '100%' },
-        formatter: getNumThousandth,
+        formatter: (value: number | string) => getAmountThousandth({ value }),
         parser: (value: string) => Number(value.replace(/,/g, ''))
     }
 }

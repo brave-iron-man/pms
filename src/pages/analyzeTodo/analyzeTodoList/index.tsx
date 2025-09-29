@@ -55,24 +55,7 @@ const Index = () => {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
                         id: item.m_project.id,
-                        task_code: (
-                            <span
-                                style={{
-                                    cursor: 'pointer',
-                                    color: '#4099ff',
-                                }}
-                                onClick={() => {
-                                    setAnalyzeTodoList({
-                                        proposalId: item.o_proposaltask.id,
-                                        disabled: activeKey === '182' || activeKey === '183',
-                                        list: getReviewList,
-                                    });
-                                    addTabKeys('analyzeTodoListDetail');
-                                }}
-                            >
-                                {item.o_proposaltask.task_code}
-                            </span>
-                        ),
+                        task_code: addHighlightEntrance(item),
                         storage_codes: item.o_proposaltask.storage_codes,
                         pending_type: item.o_proposaltask.pending_type,
                         contract_num: item.o_proposaltask.contract_num,
@@ -92,6 +75,24 @@ const Index = () => {
             console.log(err);
         }
     }, [pagesObj, requestParams, activeKey]);
+
+    const addHighlightEntrance = (item: ObjType) => {
+        return (
+            <span
+                className="global-highlight-entry"
+                onClick={() => {
+                    setAnalyzeTodoList({
+                        proposalId: item.o_proposaltask.id,
+                        disabled: activeKey === '182' || activeKey === '183',
+                        list: getReviewList,
+                    });
+                    addTabKeys('analyzeTodoListDetail');
+                }}
+            >
+                {item.o_proposaltask.task_code}
+            </span>
+        );
+    };
 
     const tabChange = useCallback((key: string) => {
         setActiveKey(key);

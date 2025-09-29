@@ -6,7 +6,7 @@ import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
-import { operateType, codeStyle, detailMap } from '@/pages/addedValueManage/data';
+import { operateType, detailMap } from '@/pages/addedValueManage/data';
 import { addValueManageStore, tabsStore } from '@/stores';
 import { columns, fieldsMap } from './data';
 
@@ -73,14 +73,7 @@ const Index = ({ type }: Props) => {
                 let obj: ObjType = { id: item.p_increment.id };
                 columns.forEach((subItem: ObjType) => {
                     if (type !== 'disabledReview' && subItem.dataIndex === 'flow_no') {
-                        obj[subItem.dataIndex] = (
-                            <span
-                                style={codeStyle}
-                                onClick={() => goDetail(item.p_increment.id, item.m_contract.contract_code)}
-                            >
-                                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
-                            </span>
-                        );
+                        obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
                         obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                     }
@@ -96,6 +89,16 @@ const Index = ({ type }: Props) => {
         setListData(data);
     };
 
+    const addHighlightEntrance = (item: ObjType, subItem: ObjType) => {
+        return (
+            <span
+                className="global-highlight-entry"
+                onClick={() => goDetail(item.p_increment.id, item.m_contract.contract_code)}
+            >
+                {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
+            </span>
+        );
+    };
     // 去详情
     const goDetail = (id: string, contract_code: string) => {
         typeMap[type].setData({

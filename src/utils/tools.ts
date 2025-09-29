@@ -91,12 +91,26 @@ export const handleRequestParams = (requestParams: Record<string, any>, fieldsMa
 };
 
 
-// 数字千分位转换
-export const getNumThousandth = (value: number = 0) => {
-  const [start, end] = `${value || 0.00}`.split('.') || [];
+// 金额数字千分位转换
+export const getAmountThousandth = ({
+  value,
+  defaultVaue = '0.00',
+  isDefaultValue = true
+}: ObjType) => {
+  if (!isDefaultValue && !value) return value;
+  const [start, end] = `${value || defaultVaue}`.split('.') || [];
   const v = `${start}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return end ? `${v}.${end}` : `${v.includes(',') ? v : Number(v) || '0.00'}`;
-  // return `${v}.${end || '00'}`;
-  // return `${end ? `${v}.${end}` : `${v}`}`;
-  // return `${end ? `${v}.${end}` : `0.00`}`;
+  return end ? `${v}.${end}` : `${v}.00`;
+  // return end ? `${v}.${end}` : `${v.includes(',') ? v : Number(v) || defaultVaue}`;
 };
+
+// 数量千分位转换
+export const getNumThousandth = ({
+  value,
+  defaultVaue = 0,
+  isDefaultValue = true
+}: ObjType) => {
+  if (!isDefaultValue && !value) return value;
+  return `${value || defaultVaue}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+};
+

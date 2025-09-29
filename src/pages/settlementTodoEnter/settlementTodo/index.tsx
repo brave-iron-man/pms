@@ -98,28 +98,7 @@ const Index = () => {
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.p_settlement.id,
-            settlement_code:
-              activeKey === "3" ? (
-                <span
-                  style={{
-                    cursor: "pointer",
-                    color: "#4099ff",
-                  }}
-                  onClick={() => {
-                    setSettlementChangeApply({
-                      id: item.p_settlement.id,
-                      disabled: true,
-                      change_type: item.o_proposaltask.change_type?.value,
-                      list: getPreSettleList,
-                    });
-                    addTabKeys("settlementChangeApplyDetail");
-                  }}
-                >
-                  {item.p_settlement.settlement_code}
-                </span>
-              ) : (
-                item.p_settlement.settlement_code
-              ),
+            settlement_code: addHighlightEntrance(item),
             status: item.p_settlement.status,
             task_code: item.o_proposaltask.task_code,
             settle_num: item.p_settlement.settle_num,
@@ -286,6 +265,26 @@ const Index = () => {
     []
   );
 
+  const addHighlightEntrance = (item: ObjType) => {
+    return activeKey === "3" ? (
+      <span
+        className="global-highlight-entry"
+        onClick={() => {
+          setSettlementChangeApply({
+            id: item.p_settlement.id,
+            disabled: true,
+            change_type: item.o_proposaltask.change_type?.value,
+            list: getPreSettleList,
+          });
+          addTabKeys("settlementChangeApplyDetail");
+        }}
+      >
+        {item.p_settlement.settlement_code}
+      </span>
+    ) : (
+      item.p_settlement.settlement_code
+    );
+  };
   // 生成结算单
   const generateSettlementChange = () => {
     if (!selectedRowKeys.length) {
@@ -299,6 +298,7 @@ const Index = () => {
     });
     addTabKeys("settlementTodoDetail");
   };
+
   const tabItems = [
     {
       key: "1",

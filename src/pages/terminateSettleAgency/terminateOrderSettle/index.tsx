@@ -6,7 +6,6 @@ import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import { tabsStore, settlementManageStore } from '@/stores';
 import { columns, columnsed } from './data';
-import BaseModalButton from '@/components/baseModalButton';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
@@ -242,21 +241,6 @@ const Index = () => {
                     <BaseButton type="cancel" icon="icon-statement_submit" onClick={settlementChange}>
                         结算
                     </BaseButton>
-                    {/* <BaseModalButton
-            buttonType={"cancel"}
-            buttonName={"结算"}
-            buttonIcon={"icon-statement_submit"}
-            modalTitleIcon={"icon-statement_submit"}
-            modalTitle={"复制操作"}
-            modalText={"确定要把单据复制到分析代办吗？"}
-            requestUrl={apiMap.copyToAnalysis}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getSummaryList}
-            selectedKeys={selectedRowKeys}
-            operateText={"复制"}
-            resetKeys={() => setSelectedRowKeys([])}
-          /> */}
                 </Table>
             ),
         },

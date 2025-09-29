@@ -25,6 +25,7 @@ interface Props {
     proposal_type: number;
     proposalAnalysisId: string;
     pooled_analysis_ids: string;
+    supportManLabel?: string;
     list?: () => void;
 }
 
@@ -40,6 +41,7 @@ const Index = ({
     proposalProjectInfo,
     pooled_analysis_ids,
     proposalAnalysisId,
+    supportManLabel,
     list,
 }: Props) => {
     const { removeTabKeys } = tabsStore;
@@ -61,6 +63,9 @@ const Index = ({
         });
         proposalData.forEach((item: ObjType) => {
             if (item.isSubmit) {
+                if (item.name === 'support_man_id') {
+                    proposalTask.support_man = supportManLabel;
+                }
                 proposalTask[item.name] = value[item.name];
             }
         });

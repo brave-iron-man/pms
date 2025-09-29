@@ -10,7 +10,7 @@ import Email from './email';
 import EmailRecordModal from './emailRecordModal';
 import Button from './button';
 import request, { apiMap } from '@/server';
-import { getNumThousandth } from '@/utils/tools';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { settlementManageStore } from '@/stores';
 import { EditableRowHook, EditableCell } from './editableModule';
 import {
@@ -22,7 +22,6 @@ import {
     marginTitleStyle,
     marginTableStyle,
     iconStyle,
-    sendStyle,
     editFields,
     headerStyle,
 } from './data';
@@ -84,24 +83,8 @@ const Index = () => {
         data.emailList.forEach((item: ObjType) => {
             emailArr.push({
                 ...item,
-                operate: (
-                    <BaseIcon
-                        style={iconStyle}
-                        icon={disabled ? 'icon-mailing' : 'icon-revamp-copy'}
-                        onClick={() =>
-                            emailChange({
-                                id: item.proposaltask_id,
-                                task_code: item.task_code,
-                                type: item.type,
-                            })
-                        }
-                    />
-                ),
-                send_count: (
-                    <span style={sendStyle} onClick={() => recordChange(item.id, item.send_num)}>
-                        {getNumThousandth(item.send_num)}
-                    </span>
-                ),
+                operate: operateChange(item),
+                send_count: addHighlightEntrance(item),
             });
             if (item.type === '结算单') {
                 setSettlementId(item.id);
@@ -110,17 +93,19 @@ const Index = () => {
         data.businessSettle.forEach((item: ObjType) => {
             businessArr.push({
                 ...item,
-                sample_num: getNumThousandth(item.sample_num),
-                total_proposal_amount: getNumThousandth(item.total_proposal_amount),
+                sample_num: getNumThousandth({ value: item.sample_num }),
+                total_proposal_amount: getAmountThousandth({ value: item.total_proposal_amount }),
             });
         });
         data.customerSettle.forEach((item: ObjType) => {
             customerArr.push({
                 ...item,
-                sample_num: disabled ? getNumThousandth(item.sample_num) : item.sample_num || 0,
-                total_proposal_amount: disabled
-                    ? getNumThousandth(item.total_proposal_amount)
-                    : item.total_proposal_amount || 0,
+                sample_num: getNumThousandth({ value: item.sample_num }),
+                total_proposal_amount: getAmountThousandth({ value: item.total_proposal_amount }),
+                // sample_num: disabled ? getNumThousandth(item.sample_num) : item.sample_num || 0,
+                // total_proposal_amount: disabled
+                //     ? getAmountThousandth(item.total_proposal_amount)
+                //     : item.total_proposal_amount || 0,
             });
         });
         setEmailList(emailArr);
@@ -129,15 +114,35 @@ const Index = () => {
         setSettlementBaseInfo([
             {
                 ...data.baseInfoMap,
-                settle_num: getNumThousandth(data.baseInfoMap.settle_num),
-                settle_amount: getNumThousandth(data.baseInfoMap.settle_amount),
+                settle_num: getNumThousandth({ value: data.baseInfoMap.settle_num }),
+                settle_amount: getAmountThousandth({ value: data.baseInfoMap.settle_amount }),
             },
         ]);
     };
 
-    const emailChange = (params: ObjType) => {
-        setEmailOpen(true);
-        setEmailParams(params);
+    const operateChange = (item: ObjType) => {
+        return (
+            <BaseIcon
+                style={iconStyle}
+                icon={disabled ? 'icon-mailing' : 'icon-revamp-copy'}
+                onClick={() => {
+                    setEmailOpen(true);
+                    setEmailParams({
+                        id: item.proposaltask_id,
+                        task_code: item.task_code,
+                        type: item.type,
+                    });
+                }}
+            />
+        );
+    };
+
+    const addHighlightEntrance = (item: ObjType) => {
+        return (
+            <span className="global-highlight-entry" onClick={() => recordChange(item.id, item.send_num)}>
+                {getNumThousandth({ value: item.send_num })}
+            </span>
+        );
     };
 
     const recordChange = (id: string, send_num: number) => {

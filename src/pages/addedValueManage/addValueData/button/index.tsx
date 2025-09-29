@@ -68,6 +68,8 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
             sale_man: selectedRows[0].sale_man,
             contract_id: selectedRows[0].id,
             contract_code: selectedRows[0].contract_code,
+            increment_ratio: selectedRows[0].increment_ratio,
+            increment_amount: selectedRows[0].increment_amount,
         });
         addTabKeys(typeMap[type].detail);
     };

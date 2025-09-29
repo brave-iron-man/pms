@@ -1,3 +1,13 @@
+const checkboxOptions = [
+    {
+        label: '是',
+        value: 1
+    },
+    {
+        label: '否',
+        value: -1
+    },
+];
 export const columns = [
     {
         title: '收款单号',
@@ -90,9 +100,10 @@ export const columns = [
         title: '是否为个人客户',
         dataIndex: 'is_personal',
         width: 150,
+        render: (text: number) => (text === 1 ? '是' : '否'),
         props: {
+            checkboxOptions,
             tableName: 'm_receipt',
-            singleSearch: true,
         },
     },
     {
@@ -230,9 +241,10 @@ export const claimColumns = [
         title: '是否为个人客户',
         dataIndex: 'is_personal',
         width: 150,
+        render: (text: number) => (text === 1 ? '是' : '否'),
         props: {
+            checkboxOptions,
             tableName: 'm_receipt',
-            singleSearch: true,
         },
     },
     {
@@ -471,9 +483,10 @@ export const writeOffColumns = [
         title: '是否为个人客户',
         dataIndex: 'is_personal',
         width: 150,
+        render: (text: number) => (text === 1 ? '是' : '否'),
         props: {
+            checkboxOptions,
             tableName: 'm_receipt',
-            singleSearch: true,
         },
     },
     {
@@ -639,10 +652,3 @@ export const writeOffColumns = [
         },
     },
 ];
-
-
-// 申请单号颜色
-export const codeStyle = {
-    cursor: "pointer",
-    color: "#4099ff",
-};
