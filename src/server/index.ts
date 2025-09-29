@@ -60,7 +60,7 @@ class Client {
     this.instance.interceptors.response.use(
       (response: AxiosResponse) => {
         if (response?.data?.status?.value === 300) {
-          message.warning("登录失效，请重新登录！");
+          // message.warning("登录失效，请重新登录！");
           window.sessionStorage.removeItem("userStore");
           if (import.meta.env.MODE !== "development") {
             location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL
