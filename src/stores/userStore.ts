@@ -8,12 +8,14 @@ class UserStore {
   token: string = urlParams?.token || getItem("userStore").token;
   user_name: string = urlParams?.user_name || getItem("userStore").user_name;
   user_id: string = urlParams?.user_id || getItem("userStore").user_id;
+  isAdmin: boolean = urlParams?.isAdmin || getItem("userStore").isAdmin;
+  permList: string[] = JSON.parse(urlParams?.permList || null) || getItem("userStore").permList || [];
 
   constructor() {
     makeAutoObservable(this);
     makePersistable(this, {
       name: "userStore",
-      properties: ["token", "user_name", "user_id"],
+      properties: ["token", "user_name", "user_id", "isAdmin", "permList"],
       storage: window.sessionStorage,
       stringify: true,
     });
