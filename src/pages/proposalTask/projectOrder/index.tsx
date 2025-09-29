@@ -59,7 +59,7 @@ const Index = () => {
             insert_time: item.o_ordertask.insert_time,
             is_topspeed: item.l_sampleorder.is_topspeed,
             product_name: item.m_product.name_cn,
-            productline_name: item.m_productline.productline_name,
+            productline_name: item.m_productline.name_cn,
             order_type: item.l_sampleorder.order_type,
             task_platform: item.o_ordertask.task_platform,
             seq_type: item.m_product.seq_type,
