@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { BaseButton } from '@/uiComponents';
 import { receivableManageStore, tabsStore } from '@/stores';
 import { message } from 'antd';
+import { getPermission } from '@/utils/tools';
 
 const invoicingArr = ['0', '2'];
 
@@ -63,7 +64,7 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
     };
     return (
         <Fragment>
-            {invoicingArr.includes(activeKey) && (
+            {invoicingArr.includes(activeKey) && getPermission('pms_business_receivable_data_invoice_remind') && (
                 <BaseButton
                     type="primary"
                     style={{ marginRight: 16 }}
@@ -74,9 +75,11 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
                     催开票
                 </BaseButton>
             )}
-            <BaseButton type="cancel" icon="icon-urge_playback" onClick={onChange('invoice')}>
-                催回款
-            </BaseButton>
+            {getPermission('pms_business_receivable_data_payment_remind') && (
+                <BaseButton type="cancel" icon="icon-urge_playback" onClick={onChange('invoice')}>
+                    催回款
+                </BaseButton>
+            )}
         </Fragment>
     );
 };

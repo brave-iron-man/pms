@@ -160,7 +160,7 @@ const Index = ({ type }: Props) => {
                     requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
-                <Button activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={applyPage} />
+                <Button type={type} activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={applyPage} />
             </Table>
         );
     }, [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys]);

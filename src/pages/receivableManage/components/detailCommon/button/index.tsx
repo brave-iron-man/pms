@@ -5,6 +5,7 @@ import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import RemarkModal from '../remarkModal';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
+import { getPermission } from '@/utils/tools';
 
 const typeMap: Record<string, string> = {
     create: 'badDebtApplyDetail',
@@ -246,22 +247,26 @@ const ReviewButton = ({ type, disabled, id, list, form, setSpinning, contractDat
     return (
         !disabled && (
             <Fragment>
-                <BaseButton
-                    type="cancel"
-                    onClick={reviewChange}
-                    icon="icon-bad_debt_submit"
-                    style={{ marginRight: 16 }}
-                >
-                    审核通过
-                </BaseButton>
-                <ButtonRemarkModal
-                    text="退回"
-                    type="danger"
-                    icon="icon-back1-copy"
-                    title="确定要把订单退回到上一个页面"
-                    buttonStyle={{ marginRight: 0 }}
-                    list={badDebtAuditDetail}
-                />
+                {getPermission('pms_business_receivable_bad_debt_audit_approve') && (
+                    <BaseButton
+                        type="cancel"
+                        onClick={reviewChange}
+                        icon="icon-bad_debt_submit"
+                        style={{ marginRight: 16 }}
+                    >
+                        审核通过
+                    </BaseButton>
+                )}
+                {getPermission('pms_business_receivable_bad_debt_audit_reject') && (
+                    <ButtonRemarkModal
+                        text="退回"
+                        type="danger"
+                        icon="icon-back1-copy"
+                        title="确定要把订单退回到上一个页面"
+                        buttonStyle={{ marginRight: 0 }}
+                        list={badDebtAuditDetail}
+                    />
+                )}
                 <RemarkModal open={open} setOpen={setOpen} list={uploadFiles} />
             </Fragment>
         )

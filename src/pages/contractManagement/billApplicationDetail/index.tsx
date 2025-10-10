@@ -11,6 +11,7 @@ import request, { apiMap } from '@/server';
 import { observer } from 'mobx-react-lite';
 import SubmitButtonModal from './submitButtonModal';
 import { contractManageStore } from '@/stores';
+import { getPermission } from '@/utils/tools';
 
 export interface ListDataType {
     invoiceInfo: ObjType[];
@@ -52,8 +53,12 @@ const Index = () => {
     return (
         <div className="detail-container">
             <DetailHeader text="对账单申请详情">
-                <SubmitButtonModal form={form} resultList={resultList} type={'save'} />
-                <SubmitButtonModal form={form} resultList={resultList} type={'submit'} />
+                {getPermission('pms_business_contract_apply_save') && (
+                    <SubmitButtonModal form={form} resultList={resultList} type={'save'} />
+                )}
+                {getPermission('pms_business_contract_apply_submit') && (
+                    <SubmitButtonModal form={form} resultList={resultList} type={'submit'} />
+                )}
             </DetailHeader>
             <SubTitle title={'基本信息'} />
             <BasicForm form={form} resultList={resultList} />

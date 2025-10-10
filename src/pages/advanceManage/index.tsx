@@ -3,19 +3,23 @@ import { EntryTabs } from '@/components/projectEntryTabs';
 import { message, TabsProps, Tabs } from 'antd';
 import { BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
+import { getPermission } from '@/utils/tools';
 
 const TAB_DATAMAP: ObjType = {
     receiptData: {
+        code: 'pms_business_advance_data',
         icon: 'icon-receipt',
         label: '收款单数据',
         task_name: 'receiptData',
     },
     advanceClaimApply: {
+        code: 'pms_business_advance_claim_apply',
         icon: 'icon-advance_apply',
         label: '垫款认领申请',
         task_name: 'advanceClaimApply',
     },
     advanceClaimReview: {
+        code: 'pms_business_advance_claim_audit',
         icon: 'icon-advance_check',
         label: '垫款认领审核',
         task_name: 'advanceClaimReview',
@@ -66,10 +70,13 @@ const Index = () => {
                 },
             ];
 
-            const entryTabs = dataset.map((item) => ({
-                ...item,
-                ...TAB_DATAMAP[item.task_name],
-            }));
+            const entryTabs = dataset.map(
+                (item) =>
+                    getPermission(TAB_DATAMAP[item.task_name].code) && {
+                        ...item,
+                        ...TAB_DATAMAP[item.task_name],
+                    }
+            );
             setList(entryTabs);
         } else {
             message.error(msg);

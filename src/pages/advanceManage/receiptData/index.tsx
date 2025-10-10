@@ -5,7 +5,7 @@ import { BaseTabs, BaseButton } from '@/uiComponents';
 import ReceiptNoApplyModal from './receiptNoApplyModal';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
-import { handleRequestParams } from '@/utils/tools';
+import { handleRequestParams, getPermission } from '@/utils/tools';
 import { tabsStore, advanceManageStore } from '@/stores';
 import { columns, claimColumns, writeOffColumns } from './data';
 
@@ -224,7 +224,7 @@ const Index = () => {
                     requestParams,
                 })}
             >
-                {activeKey === '0' && (
+                {activeKey === '0' && getPermission('pms_business_advance_data_claim') && (
                     <BaseButton
                         type="primary"
                         icon="icon-advance_claim"

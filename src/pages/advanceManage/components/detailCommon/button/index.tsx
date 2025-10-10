@@ -5,6 +5,7 @@ import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import SubmitModal from './../submitModal';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
+import { getPermission } from '@/utils/tools';
 
 const typeMap: Record<string, string> = {
     receipt: 'receiptDataDetail',
@@ -214,21 +215,25 @@ const ReviewButton = ({ list, id, disabled }: Appy) => {
     return (
         !disabled && (
             <Fragment>
-                <ButtonRemarkModal
-                    text="审核通过"
-                    type="cancel"
-                    icon="icon-audit_submit"
-                    title="确定要把订单通过审核"
-                    list={checkBack('check')}
-                />
-                <ButtonRemarkModal
-                    text="退回"
-                    type="danger"
-                    icon="icon-back1-copy"
-                    title="确定要把订单退回到上一个页面"
-                    list={checkBack('back')}
-                    buttonStyle={{ marginRight: 0 }}
-                />
+                {getPermission('pms_business_advance_claim_audit_approve') && (
+                    <ButtonRemarkModal
+                        text="审核通过"
+                        type="cancel"
+                        icon="icon-audit_submit"
+                        title="确定要把订单通过审核"
+                        list={checkBack('check')}
+                    />
+                )}
+                {getPermission('pms_business_advance_claim_audit_reject') && (
+                    <ButtonRemarkModal
+                        text="退回"
+                        type="danger"
+                        icon="icon-back1-copy"
+                        title="确定要把订单退回到上一个页面"
+                        list={checkBack('back')}
+                        buttonStyle={{ marginRight: 0 }}
+                    />
+                )}
             </Fragment>
         )
     );

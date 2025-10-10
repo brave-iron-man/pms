@@ -3,21 +3,25 @@ import { EntryTabs } from '@/components/projectEntryTabs';
 import { message, TabsProps, Tabs } from 'antd';
 import { BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
+import { getPermission } from '@/utils/tools';
 
 const TAB_DATAMAP: ObjType = {
     receivableData: {
+        code: 'pms_business_receivable_data',
         icon: 'icon-receipt_data',
         label: '应收数据',
         color: '#2BBA25',
         task_name: 'receivableData',
     },
     badDebtApply: {
+        code: 'pms_business_receivable_bad_debt_apply',
         icon: 'icon-a-bad_debt_apply',
         label: '坏账申请',
         color: '#C578F6',
         task_name: 'badDebtApply',
     },
     badDebtReview: {
+        code: 'pms_business_receivable_bad_debt_audit',
         icon: 'icon-a-bad_debt_check',
         label: '坏账审核',
         color: '#C578F6',
@@ -69,10 +73,13 @@ const Index = () => {
                 },
             ];
 
-            const entryTabs = dataset.map((item) => ({
-                ...item,
-                ...TAB_DATAMAP[item.task_name],
-            }));
+            const entryTabs = dataset.map(
+                (item) =>
+                    getPermission(TAB_DATAMAP[item.task_name].code) && {
+                        ...item,
+                        ...TAB_DATAMAP[item.task_name],
+                    }
+            );
             setList(entryTabs);
         } else {
             message.error(msg);

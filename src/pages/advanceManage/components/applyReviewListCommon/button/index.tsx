@@ -4,6 +4,7 @@ import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { BaseButton } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import { advanceManageStore, tabsStore } from '@/stores';
+import { getPermission } from '@/utils/tools';
 
 type Apply = {
     activeKey: string;
@@ -43,41 +44,49 @@ const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
     };
     return activeKey === '-1' ? (
         <Fragment>
-            <BaseButton
-                type="primary"
-                icon="icon-bad_debt_apply"
-                iconType="font"
-                style={{ marginRight: 16 }}
-                onClick={createChange}
-            >
-                新建申请
-            </BaseButton>
-            <ButtonRemarkModal
-                text="提交"
-                type="cancel"
-                icon="icon-audit_submit"
-                title="确定要把单据提交到下一个页面"
-                selectedRowKeys={selectedRowKeys}
-                list={onChange('submit')}
-            />
-            <ButtonRemarkModal
-                text="删除"
-                type="danger"
-                icon="icon-audit_del"
-                title="确定要删除此单据"
-                selectedRowKeys={selectedRowKeys}
-                list={onChange('delete')}
-            />
+            {getPermission('pms_business_advance_claim_apply_create') && (
+                <BaseButton
+                    type="primary"
+                    icon="icon-bad_debt_apply"
+                    iconType="font"
+                    style={{ marginRight: 16 }}
+                    onClick={createChange}
+                >
+                    新建申请
+                </BaseButton>
+            )}
+            {getPermission('pms_business_advance_claim_apply_submit') && (
+                <ButtonRemarkModal
+                    text="提交"
+                    type="cancel"
+                    icon="icon-audit_submit"
+                    title="确定要把单据提交到下一个页面"
+                    selectedRowKeys={selectedRowKeys}
+                    list={onChange('submit')}
+                />
+            )}
+            {getPermission('pms_business_advance_claim_apply_delete') && (
+                <ButtonRemarkModal
+                    text="删除"
+                    type="danger"
+                    icon="icon-audit_del"
+                    title="确定要删除此单据"
+                    selectedRowKeys={selectedRowKeys}
+                    list={onChange('delete')}
+                />
+            )}
         </Fragment>
     ) : (
-        <ButtonRemarkModal
-            text="撤回"
-            type="cancel"
-            icon="icon-audit_back"
-            title="确定要把已提交的单据撤回"
-            selectedRowKeys={selectedRowKeys}
-            list={onChange('retract')}
-        />
+        getPermission('pms_business_advance_claim_apply_withdraw') && (
+            <ButtonRemarkModal
+                text="撤回"
+                type="cancel"
+                icon="icon-audit_back"
+                title="确定要把已提交的单据撤回"
+                selectedRowKeys={selectedRowKeys}
+                list={onChange('retract')}
+            />
+        )
     );
 };
 
@@ -106,22 +115,26 @@ const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
     ) : (
         activeKey === '-1' && (
             <Fragment>
-                <ButtonRemarkModal
-                    text="审核通过"
-                    type="cancel"
-                    icon="icon-audit_submit"
-                    title="确定要把订单通过审核"
-                    selectedRowKeys={selectedRowKeys}
-                    list={checkBack('check')}
-                />
-                <ButtonRemarkModal
-                    text="退回"
-                    type="danger"
-                    icon="icon-back1-copy"
-                    title="确定要把订单退回到上一个页面"
-                    selectedRowKeys={selectedRowKeys}
-                    list={checkBack('back')}
-                />
+                {getPermission('pms_business_advance_claim_audit_approve') && (
+                    <ButtonRemarkModal
+                        text="审核通过"
+                        type="cancel"
+                        icon="icon-audit_submit"
+                        title="确定要把订单通过审核"
+                        selectedRowKeys={selectedRowKeys}
+                        list={checkBack('check')}
+                    />
+                )}
+                {getPermission('pms_business_advance_claim_audit_reject') && (
+                    <ButtonRemarkModal
+                        text="退回"
+                        type="danger"
+                        icon="icon-back1-copy"
+                        title="确定要把订单退回到上一个页面"
+                        selectedRowKeys={selectedRowKeys}
+                        list={checkBack('back')}
+                    />
+                )}
             </Fragment>
         )
     );

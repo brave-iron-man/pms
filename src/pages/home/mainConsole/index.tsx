@@ -82,8 +82,9 @@ const Index = () => {
                     selectedKeys={selectedKeys}
                     openKeys={openKeys}
                     onOpenChange={onOpenChange}
-                    mode={'vertical'}
-                    triggerSubMenuAction={'hover'}
+                    // mode={'vertical'}
+                    // triggerSubMenuAction={'hover'}
+                    mode={'inline'}
                     onClick={onClick}
                     items={renderItems(routers[0].children as IRouterModule[])}
                 />

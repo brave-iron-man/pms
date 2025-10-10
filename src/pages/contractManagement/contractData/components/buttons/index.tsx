@@ -5,6 +5,7 @@ import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { buttonData } from '@/pages/contractManagement/contractData/data';
 import SendEmail from '@/pages/contractManagement/components/sendEmail';
 import request, { apiMap } from '@/server';
+import { getPermission } from '@/utils/tools';
 
 interface IProps {
     list: () => void;
@@ -66,21 +67,28 @@ const Index = ({ selectedRowKeys, list }: IProps) => {
 
     return (
         <Fragment>
-            {buttonData.map((item: any, index: number) => (
-                <ButtonRemarkModal
-                    {...item}
-                    key={index}
-                    exclusive={true}
-                    selectedRowKeys={selectedRowKeys}
-                    list={contractOpenChange(item.buttonType)}
-                />
-            ))}
-            <SendEmail biz_src="contract" selectedRowKeys={selectedRowKeys} />
-            <Dropdown menu={{ items }}>
-                <BaseButton type="cancel" icon="icon-contract">
-                    下载合同
-                </BaseButton>
-            </Dropdown>
+            {buttonData.map(
+                (item: any, index: number) =>
+                    getPermission(item.key) && (
+                        <ButtonRemarkModal
+                            {...item}
+                            key={index}
+                            exclusive={true}
+                            selectedRowKeys={selectedRowKeys}
+                            list={contractOpenChange(item.buttonType)}
+                        />
+                    )
+            )}
+            {getPermission('pms_business_contract_data_email') && (
+                <SendEmail biz_src="contract" selectedRowKeys={selectedRowKeys} />
+            )}
+            {getPermission('pms_business_contract_data_download') && (
+                <Dropdown menu={{ items }}>
+                    <BaseButton type="cancel" icon="icon-contract">
+                        下载合同
+                    </BaseButton>
+                </Dropdown>
+            )}
         </Fragment>
     );
 };

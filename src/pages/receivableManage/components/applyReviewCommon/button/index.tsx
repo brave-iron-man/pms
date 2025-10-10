@@ -4,6 +4,7 @@ import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import request, { apiMap } from '@/server';
 import { tabsStore, receivableManageStore } from '@/stores';
+import { getPermission } from '@/utils/tools';
 
 interface Apply {
     activeKey: string;
@@ -38,51 +39,59 @@ const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
     };
     return activeKey === '0' ? (
         <Fragment>
-            <BaseButton
-                type="primary"
-                icon="icon-bad_debt_apply"
-                iconType="font"
-                style={{ marginRight: 16 }}
-                onClick={() => {
-                    setBadDebtApply({
-                        list,
-                        type: 'create',
-                        disabled: false,
-                    });
-                    addTabKeys('badDebtApplyDetail');
-                }}
-            >
-                新建申请
-            </BaseButton>
-            <ButtonRemarkModal
-                text="提交"
-                type="cancel"
-                icon="icon-bad_debt_submit"
-                title="确定要把单据提交到下一个页面"
-                titleIcon="icon-bad_debt_submit"
-                selectedRowKeys={selectedRowKeys}
-                list={onChange('submit')}
-            />
-            <ButtonRemarkModal
-                text="删除"
-                type="danger"
-                icon="icon-bad_debt_del"
-                title="确定要删除此单据"
-                titleIcon="icon-bad_debt_del"
-                selectedRowKeys={selectedRowKeys}
-                list={onChange('delete')}
-            />
+            {getPermission('pms_business_receivable_bad_debt_apply_create') && (
+                <BaseButton
+                    type="primary"
+                    icon="icon-bad_debt_apply"
+                    iconType="font"
+                    style={{ marginRight: 16 }}
+                    onClick={() => {
+                        setBadDebtApply({
+                            list,
+                            type: 'create',
+                            disabled: false,
+                        });
+                        addTabKeys('badDebtApplyDetail');
+                    }}
+                >
+                    新建申请
+                </BaseButton>
+            )}
+            {getPermission('pms_business_receivable_bad_debt_apply_submit') && (
+                <ButtonRemarkModal
+                    text="提交"
+                    type="cancel"
+                    icon="icon-bad_debt_submit"
+                    title="确定要把单据提交到下一个页面"
+                    titleIcon="icon-bad_debt_submit"
+                    selectedRowKeys={selectedRowKeys}
+                    list={onChange('submit')}
+                />
+            )}
+            {getPermission('pms_business_receivable_bad_debt_apply_delete') && (
+                <ButtonRemarkModal
+                    text="删除"
+                    type="danger"
+                    icon="icon-bad_debt_del"
+                    title="确定要删除此单据"
+                    titleIcon="icon-bad_debt_del"
+                    selectedRowKeys={selectedRowKeys}
+                    list={onChange('delete')}
+                />
+            )}
         </Fragment>
     ) : (
-        <ButtonRemarkModal
-            text="撤回"
-            type="cancel"
-            icon="icon-bad_debt_back"
-            title="确定要把已提交的单据撤回"
-            titleIcon="icon-bad_debt_back"
-            selectedRowKeys={selectedRowKeys}
-            list={onChange('withdraw')}
-        />
+        getPermission('pms_business_receivable_bad_debt_apply_withdraw') && (
+            <ButtonRemarkModal
+                text="撤回"
+                type="cancel"
+                icon="icon-bad_debt_back"
+                title="确定要把已提交的单据撤回"
+                titleIcon="icon-bad_debt_back"
+                selectedRowKeys={selectedRowKeys}
+                list={onChange('withdraw')}
+            />
+        )
     );
 };
 
@@ -108,7 +117,8 @@ const ReviewButton = ({ activeKey, selectedRowKeys, list }: Review) => {
         }
     };
     return (
-        activeKey === '0' && (
+        activeKey === '0' &&
+        getPermission('pms_business_receivable_bad_debt_audit_reject') && (
             <ButtonRemarkModal
                 text="退回"
                 type="danger"

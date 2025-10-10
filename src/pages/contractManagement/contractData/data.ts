@@ -541,6 +541,7 @@ export const columns = [
 
 export const buttonData = [
     {
+        key: "pms_business_contract_data_enable",
         icon: 'icon-enable',
         titleIcon: 'icon-green_enable',
         text: '启用',
@@ -549,6 +550,7 @@ export const buttonData = [
         buttonType: 'open',
     },
     {
+        key: "pms_business_contract_data_freeze",
         icon: 'icon-freeze',
         titleIcon: 'icon-b_freeze',
         text: '冻结',
@@ -557,6 +559,7 @@ export const buttonData = [
         buttonType: 'freeze'
     },
     {
+        key: "pms_business_contract_data_close",
         icon: 'icon-abort',
         titleIcon: 'icon-o_terminate',
         text: '关闭',
@@ -565,6 +568,7 @@ export const buttonData = [
         buttonType: 'close'
     },
     {
+        key: "pms_business_contract_data_archive",
         icon: 'icon-file',
         titleIcon: 'icon-blue_file',
         text: '归档',

@@ -9,6 +9,7 @@ import SendBill from '@/pages/contractManagement/components/sendBill';
 import { columns } from './data';
 import { message } from 'antd';
 import { viewStatement } from '@/utils/request';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { setBillReviewDetail } = contractManageStore;
@@ -192,30 +193,34 @@ const Index = () => {
                         }}
                         setPagesObj={setPagesObj}
                     >
-                        <BaseButton
-                            type="cancel"
-                            style={{ marginRight: '10px' }}
-                            onClick={gotoReviewDetail}
-                            icon="icon-statement_review"
-                        >
-                            审核
-                        </BaseButton>
-                        <BaseModalButton
-                            buttonType={'danger'}
-                            buttonName={'退回'}
-                            buttonIcon={'icon-statement_recall'}
-                            modalTitleIcon={'icon-red_statement_recall'}
-                            modalTitle={'退回操作'}
-                            modalText={'确定退回吗？'}
-                            requestUrl={apiMap.retract}
-                            is_remark={true}
-                            inputField={'remark'}
-                            otherParams={{ node: 'approval' }}
-                            selectedKeys={selectedRowKeys}
-                            operateText={'退回'}
-                            refreshList={getWaitReviewList}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
+                        {getPermission('pms_business_contract_audit_approve') && (
+                            <BaseButton
+                                type="cancel"
+                                style={{ marginRight: '10px' }}
+                                onClick={gotoReviewDetail}
+                                icon="icon-statement_review"
+                            >
+                                审核
+                            </BaseButton>
+                        )}
+                        {getPermission('pms_business_contract_audit_reject') && (
+                            <BaseModalButton
+                                buttonType={'danger'}
+                                buttonName={'退回'}
+                                buttonIcon={'icon-statement_recall'}
+                                modalTitleIcon={'icon-red_statement_recall'}
+                                modalTitle={'退回操作'}
+                                modalText={'确定退回吗？'}
+                                requestUrl={apiMap.retract}
+                                is_remark={true}
+                                inputField={'remark'}
+                                otherParams={{ node: 'approval' }}
+                                selectedKeys={selectedRowKeys}
+                                operateText={'退回'}
+                                refreshList={getWaitReviewList}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
                     </Table>
                 ),
             },
@@ -241,27 +246,35 @@ const Index = () => {
                         setPagesObj={setPagesObj}
                         scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                     >
-                        <SendBill
-                            text="发送对账单"
-                            okText="发送对账单操作"
-                            selectedRowKeys={selectedRowKeys}
-                            biz_src="contract_statement"
-                            buttonStyle={{ marginRight: 10 }}
-                        />
-                        <BaseButton
-                            type="cancel"
-                            icon="icon-statement_refer"
-                            style={{ marginRight: '10px' }}
-                            onClick={billPreviewChange}
-                        >
-                            预览对账单
-                        </BaseButton>
-                        <BaseButton type="cancel" icon="icon-statement_export" style={{ marginRight: '10px' }}>
-                            导出对账单
-                        </BaseButton>
-                        <BaseButton type="cancel" icon="icon-statement_review">
-                            反审核
-                        </BaseButton>
+                        {getPermission('pms_business_contract_audit_send') && (
+                            <SendBill
+                                text="发送对账单"
+                                okText="发送对账单操作"
+                                selectedRowKeys={selectedRowKeys}
+                                biz_src="contract_statement"
+                                buttonStyle={{ marginRight: 10 }}
+                            />
+                        )}
+                        {getPermission('pms_business_contract_audit_preview') && (
+                            <BaseButton
+                                type="cancel"
+                                icon="icon-statement_refer"
+                                style={{ marginRight: '10px' }}
+                                onClick={billPreviewChange}
+                            >
+                                预览对账单
+                            </BaseButton>
+                        )}
+                        {getPermission('pms_business_contract_audit_export') && (
+                            <BaseButton type="cancel" icon="icon-statement_export" style={{ marginRight: '10px' }}>
+                                导出对账单
+                            </BaseButton>
+                        )}
+                        {getPermission('pms_business_contract_audit_reverse') && (
+                            <BaseButton type="cancel" icon="icon-statement_review">
+                                反审核
+                            </BaseButton>
+                        )}
                     </Table>
                 ),
             },
@@ -287,9 +300,11 @@ const Index = () => {
                         setPagesObj={setPagesObj}
                         scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                     >
-                        <BaseButton type="cancel" icon="icon-statement_export">
-                            导出对账单
-                        </BaseButton>
+                        {getPermission('pms_business_contract_audit_export') && (
+                            <BaseButton type="cancel" icon="icon-statement_export">
+                                导出对账单
+                            </BaseButton>
+                        )}
                     </Table>
                 ),
             },

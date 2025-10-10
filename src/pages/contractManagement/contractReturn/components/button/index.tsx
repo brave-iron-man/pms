@@ -6,7 +6,7 @@ import ConfirmReturn from './../confirmReturn';
 import UrgeButton from './../UrgeButton';
 import { tabsStore, contractManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
-import { getItem } from '@/utils/tools';
+import { getItem, getPermission } from '@/utils/tools';
 
 interface ReturnProps {
     selectedRows: Record<string, any>[];
@@ -54,20 +54,28 @@ const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
 
     return (
         <Fragment>
-            <ConfirmReturn selectedRowKeys={selectedRowKeys} list={list} />
-            <ButtonRemarkModal
-                type="success"
-                text="无需返还"
-                title="确定合同无需返还"
-                icon="icon-no_return-copy"
-                titleIcon="icon-green_no_return"
-                selectedRowKeys={selectedRowKeys}
-                list={contractNotReturn}
-            />
-            <UrgeButton selectedRows={selectedRows} list={list} />
-            <BaseButton type="success" icon="icon-check_records" onClick={onChange}>
-                查看催返记录表
-            </BaseButton>
+            {getPermission('pms_business_contract_return_confirm') && (
+                <ConfirmReturn selectedRowKeys={selectedRowKeys} list={list} />
+            )}
+            {getPermission('pms_business_contract_return_skip') && (
+                <ButtonRemarkModal
+                    type="success"
+                    text="无需返还"
+                    title="确定合同无需返还"
+                    icon="icon-no_return-copy"
+                    titleIcon="icon-green_no_return"
+                    selectedRowKeys={selectedRowKeys}
+                    list={contractNotReturn}
+                />
+            )}
+            {getPermission('pms_business_contract_return_remind') && (
+                <UrgeButton selectedRows={selectedRows} list={list} />
+            )}
+            {getPermission('pms_business_contract_return_view') && (
+                <BaseButton type="success" icon="icon-check_records" onClick={onChange}>
+                    查看催返记录表
+                </BaseButton>
+            )}
         </Fragment>
     );
 };
@@ -92,18 +100,21 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
             message.error(msg);
         }
     };
+
     return activeKey === '0' ? (
         <ReturnButton selectedRowKeys={selectedRowKeys} selectedRows={selectedRows} list={list} />
     ) : (
-        <ButtonRemarkModal
-            type="danger"
-            text="退回"
-            title="确定退回"
-            icon="icon-statement_recall"
-            titleIcon="icon-red_statement_recall"
-            selectedRowKeys={selectedRowKeys}
-            list={back}
-        />
+        getPermission('pms_business_contract_return_reject') && (
+            <ButtonRemarkModal
+                type="danger"
+                text="退回"
+                title="确定退回"
+                icon="icon-statement_recall"
+                titleIcon="icon-red_statement_recall"
+                selectedRowKeys={selectedRowKeys}
+                list={back}
+            />
+        )
     );
 };
 export default Index;

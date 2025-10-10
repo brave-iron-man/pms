@@ -3,45 +3,53 @@ import { EntryTabs } from '@/components/projectEntryTabs';
 import { message, TabsProps, Tabs } from 'antd';
 import { BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
+import { getPermission } from '@/utils/tools';
 
 const TAB_DATAMAP: ObjType = {
     addValueData: {
+        code: 'pms_business_value_data',
         icon: 'icon-appreciation',
         label: '增值数据',
         color: '#2BBA25',
         task_name: 'addValueData',
     },
     addValueApply: {
+        code: 'pms_business_value_enable_apply',
         icon: 'icon-appreciation_apply',
         label: '增值启用申请',
         color: '#FF762E',
         task_name: 'addValueApply',
     },
     addValueReview: {
+        code: 'pms_business_value_enable_audit',
         icon: 'icon-appreciation_check',
         label: '增值启用审核',
         color: '#C578F6',
         task_name: 'addValueReview',
     },
     addValueChangeApply: {
+        code: 'pms_business_value_change_apply',
         icon: 'icon-appreciation_change',
         label: '增值变更申请',
         color: '#00BEF8',
         task_name: 'addValueChangeApply',
     },
     addValueChangeReview: {
+        code: 'pms_business_value_change_audit',
         icon: 'icon-appreciation_change_review',
         label: '增值变更审核',
         color: '#FF9500',
         task_name: 'addValueChangeReview',
     },
     addValueDisableApply: {
+        code: 'pms_business_value_disable_apply',
         icon: 'icon-appreciation_disabled',
         label: '增值禁用申请',
         color: '#FF9500',
         task_name: 'addValueDisableApply',
     },
     addValueDisableReview: {
+        code: 'pms_business_value_disable_audit',
         icon: 'icon-appreciation_disabling_review',
         label: '增值禁用审核',
         color: '#FF9500',
@@ -105,10 +113,13 @@ const Index = () => {
                 },
             ];
 
-            const entryTabs = dataset.map((item) => ({
-                ...item,
-                ...TAB_DATAMAP[item.task_name],
-            }));
+            const entryTabs = dataset.map(
+                (item) =>
+                    getPermission(TAB_DATAMAP[item.task_name].code) && {
+                        ...item,
+                        ...TAB_DATAMAP[item.task_name],
+                    }
+            );
             setList(entryTabs);
         } else {
             message.error(msg);

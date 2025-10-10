@@ -9,6 +9,8 @@ import SendBill from '@/pages/contractManagement/components/sendBill';
 import { columns } from './data';
 import { message } from 'antd';
 import { viewStatement } from '@/utils/request';
+import { getPermission } from '@/utils/tools';
+import { get } from 'http';
 
 const Index = () => {
     const { setBillApplicationDetail } = contractManageStore;
@@ -242,9 +244,11 @@ const Index = () => {
                         }}
                         setPagesObj={setPagesObj}
                     >
-                        <BaseButton type="cancel" onClick={createBillApply} icon="icon-statement_add">
-                            生成对账单
-                        </BaseButton>
+                        {getPermission('pms_business_contract_apply_generate') && (
+                            <BaseButton type="cancel" onClick={createBillApply} icon="icon-statement_add">
+                                生成对账单
+                            </BaseButton>
+                        )}
                     </Table>
                 ),
             },
@@ -270,36 +274,40 @@ const Index = () => {
                         setPagesObj={setPagesObj}
                         scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                     >
-                        <BaseModalButton
-                            buttonType={'cancel'}
-                            buttonName={'提交'}
-                            buttonIcon={'icon-statement_submit'}
-                            modalTitleIcon={'icon-statement_submit'}
-                            modalTitle={'提交操作'}
-                            modalText={'确定要把单据提交到下一个页面吗？'}
-                            requestUrl={apiMap.submitStatement}
-                            is_remark={true}
-                            inputField={'remark'}
-                            refreshList={getWaitSubmitList}
-                            selectedKeys={selectedRowKeys}
-                            operateText={'提交'}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
-                        <BaseModalButton
-                            buttonType={'danger'}
-                            buttonName={'删除'}
-                            buttonIcon={'icon-statement_del'}
-                            modalTitleIcon={'icon-red_statement_del'}
-                            modalTitle={'删除操作'}
-                            modalText={'确定要删除此单据吗？'}
-                            requestUrl={apiMap.delStatement}
-                            refreshList={getWaitSubmitList}
-                            is_remark={true}
-                            inputField={'remark'}
-                            selectedKeys={selectedRowKeys}
-                            operateText={'删除'}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
+                        {getPermission('pms_business_contract_apply_submit') && (
+                            <BaseModalButton
+                                buttonType={'cancel'}
+                                buttonName={'提交'}
+                                buttonIcon={'icon-statement_submit'}
+                                modalTitleIcon={'icon-statement_submit'}
+                                modalTitle={'提交操作'}
+                                modalText={'确定要把单据提交到下一个页面吗？'}
+                                requestUrl={apiMap.submitStatement}
+                                is_remark={true}
+                                inputField={'remark'}
+                                refreshList={getWaitSubmitList}
+                                selectedKeys={selectedRowKeys}
+                                operateText={'提交'}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
+                        {getPermission('pms_business_contract_apply_delete') && (
+                            <BaseModalButton
+                                buttonType={'danger'}
+                                buttonName={'删除'}
+                                buttonIcon={'icon-statement_del'}
+                                modalTitleIcon={'icon-red_statement_del'}
+                                modalTitle={'删除操作'}
+                                modalText={'确定要删除此单据吗？'}
+                                requestUrl={apiMap.delStatement}
+                                refreshList={getWaitSubmitList}
+                                is_remark={true}
+                                inputField={'remark'}
+                                selectedKeys={selectedRowKeys}
+                                operateText={'删除'}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
                     </Table>
                 ),
             },
@@ -325,45 +333,53 @@ const Index = () => {
                         setPagesObj={setPagesObj}
                         scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                     >
-                        <BaseModalButton
-                            buttonType={'danger'}
-                            buttonName={'撤回'}
-                            buttonIcon={'icon-statement_recall'}
-                            modalTitleIcon={'icon-red_statement_recall'}
-                            modalTitle={'撤回操作'}
-                            modalText={'确定要把已提交的单据撤回吗？'}
-                            requestUrl={apiMap.retract}
-                            is_remark={true}
-                            selectedKeys={selectedRowKeys}
-                            otherParams={{ node: 'apply' }}
-                            refreshList={getWaitSubmitList}
-                            inputField={'remark'}
-                            operateText={'撤回'}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
-                        <SendBill
-                            text="发送对账单"
-                            okText="发送对账单操作"
-                            selectedRowKeys={selectedRowKeys}
-                            biz_src="contract_statement"
-                            buttonStyle={{ marginRight: 10 }}
-                        />
-                        <BaseButton
-                            type="cancel"
-                            icon="icon-statement_refer"
-                            style={{ marginRight: '10px' }}
-                            onClick={billPreviewChange}
-                        >
-                            预览对账单
-                        </BaseButton>
-                        <BaseButton
-                            type="cancel"
-                            icon="icon-statement_export"
-                            onClick={exportForExcel}
-                            style={{ marginRight: '10px' }}
-                        >
-                            导出对账单
-                        </BaseButton>
+                        {getPermission('pms_business_contract_apply_withdraw') && (
+                            <BaseModalButton
+                                buttonType={'danger'}
+                                buttonName={'撤回'}
+                                buttonIcon={'icon-statement_recall'}
+                                modalTitleIcon={'icon-red_statement_recall'}
+                                modalTitle={'撤回操作'}
+                                modalText={'确定要把已提交的单据撤回吗？'}
+                                requestUrl={apiMap.retract}
+                                is_remark={true}
+                                selectedKeys={selectedRowKeys}
+                                otherParams={{ node: 'apply' }}
+                                refreshList={getWaitSubmitList}
+                                inputField={'remark'}
+                                operateText={'撤回'}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
+                        {getPermission('pms_business_contract_apply_send') && (
+                            <SendBill
+                                text="发送对账单"
+                                okText="发送对账单操作"
+                                selectedRowKeys={selectedRowKeys}
+                                biz_src="contract_statement"
+                                buttonStyle={{ marginRight: 10 }}
+                            />
+                        )}
+                        {getPermission('pms_business_contract_apply_preview') && (
+                            <BaseButton
+                                type="cancel"
+                                icon="icon-statement_refer"
+                                style={{ marginRight: '10px' }}
+                                onClick={billPreviewChange}
+                            >
+                                预览对账单
+                            </BaseButton>
+                        )}
+                        {getPermission('pms_business_contract_apply_export') && (
+                            <BaseButton
+                                type="cancel"
+                                icon="icon-statement_export"
+                                onClick={exportForExcel}
+                                style={{ marginRight: '10px' }}
+                            >
+                                导出对账单
+                            </BaseButton>
+                        )}
                     </Table>
                 ),
             },
@@ -389,14 +405,16 @@ const Index = () => {
                         setPagesObj={setPagesObj}
                         scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                     >
-                        <BaseButton
-                            type="cancel"
-                            icon="icon-statement_export"
-                            onClick={exportForExcel}
-                            style={{ marginRight: '10px' }}
-                        >
-                            导出对账单
-                        </BaseButton>
+                        {getPermission('pms_business_contract_apply_export') && (
+                            <BaseButton
+                                type="cancel"
+                                icon="icon-statement_export"
+                                onClick={exportForExcel}
+                                style={{ marginRight: '10px' }}
+                            >
+                                导出对账单
+                            </BaseButton>
+                        )}
                     </Table>
                 ),
             },
