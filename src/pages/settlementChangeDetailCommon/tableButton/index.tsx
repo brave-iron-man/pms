@@ -4,6 +4,7 @@ import { BaseButton, BaseModal } from '@/uiComponents';
 import { set } from 'mobx';
 
 interface Props {
+    disabled: boolean;
     columns: ObjType[];
     dataSource: ObjType[];
     setDataSource: (value: ObjType[]) => void;
@@ -13,6 +14,7 @@ interface Props {
     setSelectedRows: (value: Record<string, any>[]) => void;
 }
 const Index = ({
+    disabled,
     columns,
     dataSource,
     setDataSource,
@@ -52,12 +54,13 @@ const Index = ({
                     type="cancel"
                     icon="icon-add_print-copy"
                     iconType="font"
+                    disabled={disabled}
                     style={{ marginRight: 16, marginLeft: 12 }}
                     onClick={() => setOpen(true)}
                 >
                     添加
                 </BaseButton>
-                <BaseButton type="danger" icon="icon-del3" iconType="font" onClick={deleteChange}>
+                <BaseButton type="danger" icon="icon-del3" iconType="font" disabled={disabled} onClick={deleteChange}>
                     删除
                 </BaseButton>
             </div>

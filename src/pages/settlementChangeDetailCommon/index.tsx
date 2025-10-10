@@ -172,6 +172,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
             </HeaderDetail>
             <Form form={form}>
                 <TableButton
+                    disabled={disabled}
                     columns={newColumns}
                     dataSource={dataSource}
                     setDataSource={setDataSource}

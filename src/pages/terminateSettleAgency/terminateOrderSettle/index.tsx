@@ -6,6 +6,7 @@ import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import { tabsStore, settlementManageStore } from '@/stores';
 import { columns, columnsed } from './data';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
@@ -238,9 +239,11 @@ const Index = () => {
                     }}
                     setPagesObj={setPagesObj}
                 >
-                    <BaseButton type="cancel" icon="icon-statement_submit" onClick={settlementChange}>
-                        结算
-                    </BaseButton>
+                    {getPermission('pms_operation_settlement_terminate_todo_order_settle') && (
+                        <BaseButton type="cancel" icon="icon-statement_submit" onClick={settlementChange}>
+                            结算
+                        </BaseButton>
+                    )}
                 </Table>
             ),
         },

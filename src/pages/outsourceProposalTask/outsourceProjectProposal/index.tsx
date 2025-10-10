@@ -10,6 +10,7 @@ import CopyOrderModalButton from './copyOrderModalButton';
 import ProposalButton from './proposalButton';
 import ChainProjectButton from './chaingProjectButton';
 import { columns } from './data';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
@@ -168,55 +169,65 @@ const Index = () => {
                     }}
                     setPagesObj={setPagesObj}
                 >
-                    <ProposalButton
-                        selectedRows={selectedRows}
-                        refreshList={getReviewList}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_task_project_start') && (
+                        <ProposalButton
+                            selectedRows={selectedRows}
+                            refreshList={getReviewList}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
 
-                    <CopyOrderModalButton
-                        ids={selectedRowKeys}
-                        refreshList={getReviewList}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_task_project_copy') && (
+                        <CopyOrderModalButton
+                            ids={selectedRowKeys}
+                            refreshList={getReviewList}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
 
-                    <BaseModalButton
-                        buttonType={'danger'}
-                        buttonName={'终止并结算'}
-                        buttonIcon={'icon-del_samples'}
-                        modalTitleIcon={'icon-r_termination'}
-                        modalTitle={'终止并结算'}
-                        modalText={'确定要终止并结算此单据吗？'}
-                        requestUrl={apiMap.outsourceTerminateSettle}
-                        is_remark={true}
-                        inputField={'remark'}
-                        refreshList={getReviewList}
-                        selectedKeys={selectedRowKeys}
-                        operateText={'终止并结算'}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_task_project_terminate') && (
+                        <BaseModalButton
+                            buttonType={'danger'}
+                            buttonName={'终止并结算'}
+                            buttonIcon={'icon-del_samples'}
+                            modalTitleIcon={'icon-r_termination'}
+                            modalTitle={'终止并结算'}
+                            modalText={'确定要终止并结算此单据吗？'}
+                            requestUrl={apiMap.outsourceTerminateSettle}
+                            is_remark={true}
+                            inputField={'remark'}
+                            refreshList={getReviewList}
+                            selectedKeys={selectedRowKeys}
+                            operateText={'终止并结算'}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
 
-                    <ChainProjectButton
-                        ids={selectedRowKeys}
-                        refreshList={getReviewList}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_task_project_change') && (
+                        <ChainProjectButton
+                            ids={selectedRowKeys}
+                            refreshList={getReviewList}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
 
-                    <BaseModalButton
-                        buttonType={'danger'}
-                        buttonName={'退回'}
-                        buttonIcon={'icon-r_back'}
-                        modalTitleIcon={'icon-r_back'}
-                        modalTitle={'退回操作'}
-                        modalText={'确定要退回此单据吗？'}
-                        requestUrl={apiMap.outsourceProjectBack}
-                        is_remark={true}
-                        inputField={'remark'}
-                        refreshList={getReviewList}
-                        selectedKeys={selectedRowKeys}
-                        operateText={'退回'}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_task_project_reject') && (
+                        <BaseModalButton
+                            buttonType={'danger'}
+                            buttonName={'退回'}
+                            buttonIcon={'icon-r_back'}
+                            modalTitleIcon={'icon-r_back'}
+                            modalTitle={'退回操作'}
+                            modalText={'确定要退回此单据吗？'}
+                            requestUrl={apiMap.outsourceProjectBack}
+                            is_remark={true}
+                            inputField={'remark'}
+                            refreshList={getReviewList}
+                            selectedKeys={selectedRowKeys}
+                            operateText={'退回'}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
                 </Table>
             ),
         },
@@ -242,27 +253,31 @@ const Index = () => {
                     }}
                     setPagesObj={setPagesObj}
                 >
-                    <ProposalButton
-                        selectedRows={selectedRows}
-                        refreshList={getReviewList}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_task_project_start') && (
+                        <ProposalButton
+                            selectedRows={selectedRows}
+                            refreshList={getReviewList}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
 
-                    <BaseModalButton
-                        buttonType={'danger'}
-                        buttonName={'终止并结算'}
-                        buttonIcon={'icon-del_samples'}
-                        modalTitleIcon={'icon-r_termination'}
-                        modalTitle={'终止并结算'}
-                        modalText={'确定要终止并结算此单据吗？'}
-                        requestUrl={apiMap.outsourceTerminateSettle}
-                        is_remark={true}
-                        inputField={'remark'}
-                        refreshList={getReviewList}
-                        selectedKeys={selectedRowKeys}
-                        operateText={'终止并结算'}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_task_project_terminate') && (
+                        <BaseModalButton
+                            buttonType={'danger'}
+                            buttonName={'终止并结算'}
+                            buttonIcon={'icon-del_samples'}
+                            modalTitleIcon={'icon-r_termination'}
+                            modalTitle={'终止并结算'}
+                            modalText={'确定要终止并结算此单据吗？'}
+                            requestUrl={apiMap.outsourceTerminateSettle}
+                            is_remark={true}
+                            inputField={'remark'}
+                            refreshList={getReviewList}
+                            selectedKeys={selectedRowKeys}
+                            operateText={'终止并结算'}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
                 </Table>
             ),
         },

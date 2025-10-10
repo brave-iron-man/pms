@@ -8,6 +8,7 @@ import BaseModalButton from '@/components/baseModalButton';
 import ApprovedModalButton from './approvedModalButton';
 import Email from './email';
 import { columns } from './data';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { setBillApplicationDetail } = contractManageStore;
@@ -115,29 +116,35 @@ const Index = () => {
                         }}
                         setPagesObj={setPagesObj}
                     >
-                        <ApprovedModalButton
-                            ids={selectedRowKeys}
-                            refreshList={getReviewList}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
+                        {getPermission('pms_operation_outsourcing_order_quality_approve') && (
+                            <ApprovedModalButton
+                                ids={selectedRowKeys}
+                                refreshList={getReviewList}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
 
-                        <Email selectedRowKeys={selectedRowKeys} list={getReviewList} />
+                        {getPermission('pms_operation_outsourcing_order_quality_send') && (
+                            <Email selectedRowKeys={selectedRowKeys} list={getReviewList} />
+                        )}
 
-                        <BaseModalButton
-                            buttonType={'danger'}
-                            buttonName={'终止并结算'}
-                            buttonIcon={'icon-delete'}
-                            modalTitleIcon={'icon-r_termination'}
-                            modalTitle={'终止并结算操作'}
-                            modalText={'确定要终止并结算该单据吗？'}
-                            requestUrl={apiMap.qualitySettle}
-                            is_remark={true}
-                            inputField={'remark'}
-                            refreshList={getReviewList}
-                            selectedKeys={selectedRowKeys}
-                            operateText={'终止并结算'}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
+                        {getPermission('pms_operation_outsourcing_order_quality_terminate') && (
+                            <BaseModalButton
+                                buttonType={'danger'}
+                                buttonName={'终止并结算'}
+                                buttonIcon={'icon-delete'}
+                                modalTitleIcon={'icon-r_termination'}
+                                modalTitle={'终止并结算操作'}
+                                modalText={'确定要终止并结算该单据吗？'}
+                                requestUrl={apiMap.qualitySettle}
+                                is_remark={true}
+                                inputField={'remark'}
+                                refreshList={getReviewList}
+                                selectedKeys={selectedRowKeys}
+                                operateText={'终止并结算'}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
                     </Table>
                 ),
             },
@@ -163,15 +170,17 @@ const Index = () => {
                         }}
                         setPagesObj={setPagesObj}
                     >
-                        <Email
-                            buttonIcon="icon-mailing"
-                            buttonText="发送邮件"
-                            title="发送邮件"
-                            okText="发送邮件"
-                            isNeedSubmitButton={false}
-                            selectedRowKeys={selectedRowKeys}
-                            list={getReviewList}
-                        />
+                        {getPermission('pms_operation_outsourcing_order_quality_email') && (
+                            <Email
+                                buttonIcon="icon-mailing"
+                                buttonText="发送邮件"
+                                title="发送邮件"
+                                okText="发送邮件"
+                                isNeedSubmitButton={false}
+                                selectedRowKeys={selectedRowKeys}
+                                list={getReviewList}
+                            />
+                        )}
                     </Table>
                 ),
             },

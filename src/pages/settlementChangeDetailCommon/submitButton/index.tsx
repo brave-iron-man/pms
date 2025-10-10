@@ -5,6 +5,7 @@ import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
 import { tabsStore } from '@/stores';
 import { getAmountFields } from '../data';
+import { getPermission } from '@/utils/tools';
 
 const getTooltip = (type: string, checkResult: boolean) => {
     if (type === 'apply') {
@@ -126,25 +127,29 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
                 </BaseButton>
             ) : (
                 <Fragment>
-                    <BaseButton
-                        iconType="font"
-                        type="primary"
-                        icon="icon-approve1"
-                        disabled={disabled}
-                        style={{ marginRight: 16 }}
-                        onClick={validatorChange('pass')}
-                    >
-                        审核通过
-                    </BaseButton>
-                    <BaseButton
-                        disabled={disabled}
-                        type="cancel"
-                        icon="icon-review_return"
-                        iconType="font"
-                        onClick={validatorChange('refuse')}
-                    >
-                        审核不通过
-                    </BaseButton>
+                    {getPermission('pms_operation_settlement_change_audit_approve') && (
+                        <BaseButton
+                            iconType="font"
+                            type="primary"
+                            icon="icon-approve1"
+                            disabled={disabled}
+                            style={{ marginRight: 16 }}
+                            onClick={validatorChange('pass')}
+                        >
+                            审核通过
+                        </BaseButton>
+                    )}
+                    {getPermission('pms_operation_settlement_change_audit_reject') && (
+                        <BaseButton
+                            disabled={disabled}
+                            type="cancel"
+                            icon="icon-review_return"
+                            iconType="font"
+                            onClick={validatorChange('refuse')}
+                        >
+                            审核不通过
+                        </BaseButton>
+                    )}
                 </Fragment>
             )}
             <BaseModal

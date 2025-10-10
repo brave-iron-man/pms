@@ -6,6 +6,7 @@ import { useLoading } from '@/hooks';
 import { contractManageStore, tabsStore, outsourceManageStore } from '@/stores';
 import BaseModalButton from '@/components/baseModalButton';
 import { columns } from './data';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { setBillApplicationDetail } = contractManageStore;
@@ -130,21 +131,23 @@ const Index = () => {
                     }}
                     setPagesObj={setPagesObj}
                 >
-                    <BaseModalButton
-                        buttonType={'danger'}
-                        buttonName={'终止并结算'}
-                        buttonIcon={'icon-del_samples'}
-                        modalTitleIcon={'icon-r_termination'}
-                        modalTitle={'终止并结算'}
-                        modalText={'确定要终止并结算此单据吗？'}
-                        requestUrl={apiMap.finishOutsourceDataReturn}
-                        is_remark={true}
-                        inputField={'remark'}
-                        refreshList={getReviewList}
-                        selectedKeys={selectedRowKeys}
-                        operateText={'终止并结算'}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_data_return_terminate') && (
+                        <BaseModalButton
+                            buttonType={'danger'}
+                            buttonName={'终止并结算'}
+                            buttonIcon={'icon-del_samples'}
+                            modalTitleIcon={'icon-r_termination'}
+                            modalTitle={'终止并结算'}
+                            modalText={'确定要终止并结算此单据吗？'}
+                            requestUrl={apiMap.finishOutsourceDataReturn}
+                            is_remark={true}
+                            inputField={'remark'}
+                            refreshList={getReviewList}
+                            selectedKeys={selectedRowKeys}
+                            operateText={'终止并结算'}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
                 </Table>
             ),
         },

@@ -6,6 +6,7 @@ import { useLoading } from '@/hooks';
 import BaseModalButton from '@/components/baseModalButton';
 import { columns } from './data';
 import { tabsStore, outsourceManageStore } from '@/stores';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
@@ -130,21 +131,23 @@ const Index = () => {
                     }}
                     setPagesObj={setPagesObj}
                 >
-                    <BaseModalButton
-                        buttonType={'danger'}
-                        buttonName={'退回'}
-                        buttonIcon={'icon-r_back'}
-                        modalTitleIcon={'icon-r_back'}
-                        modalTitle={'退回操作'}
-                        modalText={'确定要退回此单据吗？'}
-                        requestUrl={apiMap.outsourceDataBack}
-                        is_remark={true}
-                        inputField={'remark'}
-                        refreshList={getReviewList}
-                        selectedKeys={selectedRowKeys}
-                        operateText={'退回'}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_outsourcing_data_audit_reject') && (
+                        <BaseModalButton
+                            buttonType={'danger'}
+                            buttonName={'退回'}
+                            buttonIcon={'icon-r_back'}
+                            modalTitleIcon={'icon-r_back'}
+                            modalTitle={'退回操作'}
+                            modalText={'确定要退回此单据吗？'}
+                            requestUrl={apiMap.outsourceDataBack}
+                            is_remark={true}
+                            inputField={'remark'}
+                            refreshList={getReviewList}
+                            selectedKeys={selectedRowKeys}
+                            operateText={'退回'}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
                 </Table>
             ),
         },

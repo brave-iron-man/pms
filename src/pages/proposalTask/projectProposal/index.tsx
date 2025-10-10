@@ -12,6 +12,7 @@ import ChargeProposalButton from './chargeProposalButton';
 import BackOrderButton from './backOrderButton';
 import ProposalButton from './proposalButton';
 import { columns } from './data';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
@@ -199,41 +200,51 @@ const Index = () => {
                     }}
                     setPagesObj={setPagesObj}
                 >
-                    <ProposalButton selectedRows={selectedRows} tab_status={100} list={getProjectList} />
+                    {getPermission('pms_operation_proposal_task_project_start') && (
+                        <ProposalButton selectedRows={selectedRows} tab_status={100} list={getProjectList} />
+                    )}
 
-                    <ButtonModal
-                        buttonType={'danger'}
-                        buttonName={'终止并结算'}
-                        buttonIcon={'icon-termination'}
-                        modalTitleIcon={'icon-r_termination'}
-                        modalTitle={'终止并结算'}
-                        modalText={'确定对单据进行终止并结算吗？'}
-                        requestUrl={apiMap.finishOrderTask}
-                        is_remark={true}
-                        inputField={'project_code'}
-                        refreshList={getProjectList}
-                        selectedKeys={selectedRows.map((item) => item.task_id)}
-                        operateText={'终止并结算'}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_proposal_task_project_terminate') && (
+                        <ButtonModal
+                            buttonType={'danger'}
+                            buttonName={'终止并结算'}
+                            buttonIcon={'icon-termination'}
+                            modalTitleIcon={'icon-r_termination'}
+                            modalTitle={'终止并结算'}
+                            modalText={'确定对单据进行终止并结算吗？'}
+                            requestUrl={apiMap.finishOrderTask}
+                            is_remark={true}
+                            inputField={'project_code'}
+                            refreshList={getProjectList}
+                            selectedKeys={selectedRows.map((item) => item.task_id)}
+                            operateText={'终止并结算'}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
 
-                    <ChaingProjectButton
-                        ids={selectedRows.map((item) => item.task_id)}
-                        resetKeys={() => setSelectedRowKeys([])}
-                        refreshList={getProjectList}
-                    />
+                    {getPermission('pms_operation_proposal_task_project_change') && (
+                        <ChaingProjectButton
+                            ids={selectedRows.map((item) => item.task_id)}
+                            resetKeys={() => setSelectedRowKeys([])}
+                            refreshList={getProjectList}
+                        />
+                    )}
 
-                    <ChargeProposalButton
-                        ids={selectedRows.map((item) => item.task_id)}
-                        resetKeys={() => setSelectedRowKeys([])}
-                        refreshList={getProjectList}
-                    />
+                    {getPermission('pms_operation_proposal_task_project_charge_only') && (
+                        <ChargeProposalButton
+                            ids={selectedRows.map((item) => item.task_id)}
+                            resetKeys={() => setSelectedRowKeys([])}
+                            refreshList={getProjectList}
+                        />
+                    )}
 
-                    <BackOrderButton
-                        selectedKeys={selectedRows.map((item) => item.task_id)}
-                        resetKeys={() => setSelectedRowKeys([])}
-                        refreshList={getProjectList}
-                    />
+                    {getPermission('pms_operation_proposal_task_project_reject') && (
+                        <BackOrderButton
+                            selectedKeys={selectedRows.map((item) => item.task_id)}
+                            resetKeys={() => setSelectedRowKeys([])}
+                            refreshList={getProjectList}
+                        />
+                    )}
                 </Table>
             ),
         },
@@ -260,23 +271,27 @@ const Index = () => {
                     setPagesObj={setPagesObj}
                     scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                 >
-                    <ProposalButton selectedRows={selectedRows} tab_status={101} list={getProjectList} />
+                    {getPermission('pms_operation_proposal_task_project_start') && (
+                        <ProposalButton selectedRows={selectedRows} tab_status={101} list={getProjectList} />
+                    )}
 
-                    <ButtonModal
-                        buttonType={'danger'}
-                        buttonName={'终止并结算'}
-                        buttonIcon={'icon-termination'}
-                        modalTitleIcon={'icon-r_termination'}
-                        modalTitle={'终止并结算'}
-                        modalText={'确定对单据进行终止并结算吗？'}
-                        requestUrl={apiMap.finishOrderTask}
-                        is_remark={true}
-                        inputField={'project_code'}
-                        refreshList={getProjectList}
-                        selectedKeys={selectedRows.map((item) => item.task_id)}
-                        operateText={'终止并结算'}
-                        resetKeys={() => setSelectedRowKeys([])}
-                    />
+                    {getPermission('pms_operation_proposal_task_project_terminate') && (
+                        <ButtonModal
+                            buttonType={'danger'}
+                            buttonName={'终止并结算'}
+                            buttonIcon={'icon-termination'}
+                            modalTitleIcon={'icon-r_termination'}
+                            modalTitle={'终止并结算'}
+                            modalText={'确定对单据进行终止并结算吗？'}
+                            requestUrl={apiMap.finishOrderTask}
+                            is_remark={true}
+                            inputField={'project_code'}
+                            refreshList={getProjectList}
+                            selectedKeys={selectedRows.map((item) => item.task_id)}
+                            operateText={'终止并结算'}
+                            resetKeys={() => setSelectedRowKeys([])}
+                        />
+                    )}
                 </Table>
             ),
         },

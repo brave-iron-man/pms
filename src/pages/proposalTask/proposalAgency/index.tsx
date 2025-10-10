@@ -6,6 +6,7 @@ import { useLoading } from '@/hooks';
 import BaseModalButton from '@/components/baseModalButton';
 import SendButton from './sendButton';
 import { columns } from './data';
+import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const [activeKey, setActiveKey] = useState<string>('1');
@@ -149,36 +150,40 @@ const Index = () => {
                         }}
                         setPagesObj={setPagesObj}
                     >
-                        <BaseModalButton
-                            buttonType={'danger'}
-                            buttonName={'终止并结算'}
-                            buttonIcon={'icon-termination'}
-                            modalTitleIcon={'icon-r_termination'}
-                            modalTitle={'终止并结算'}
-                            modalText={'确定对单据进行终止并结算吗？'}
-                            requestUrl={apiMap.finishProposalTask}
-                            is_remark={true}
-                            inputField={'remark'}
-                            refreshList={getSubmitList}
-                            selectedKeys={selectedRowKeys}
-                            operateText={'终止并结算'}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
-                        <BaseModalButton
-                            buttonType={'danger'}
-                            buttonName={'删除'}
-                            buttonIcon={'icon-del1'}
-                            modalTitleIcon={'icon-del1'}
-                            modalTitle={'删除操作'}
-                            modalText={'确定要删除此单据吗？'}
-                            requestUrl={apiMap.delProposalTask}
-                            is_remark={true}
-                            inputField={'remark'}
-                            refreshList={getSubmitList}
-                            selectedKeys={selectedRowKeys}
-                            operateText={'删除'}
-                            resetKeys={() => setSelectedRowKeys([])}
-                        />
+                        {getPermission('pms_operation_proposal_task_todo_terminate') && (
+                            <BaseModalButton
+                                buttonType={'danger'}
+                                buttonName={'终止并结算'}
+                                buttonIcon={'icon-termination'}
+                                modalTitleIcon={'icon-r_termination'}
+                                modalTitle={'终止并结算'}
+                                modalText={'确定对单据进行终止并结算吗？'}
+                                requestUrl={apiMap.finishProposalTask}
+                                is_remark={true}
+                                inputField={'remark'}
+                                refreshList={getSubmitList}
+                                selectedKeys={selectedRowKeys}
+                                operateText={'终止并结算'}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
+                        {getPermission('pms_operation_proposal_task_todo_delete') && (
+                            <BaseModalButton
+                                buttonType={'danger'}
+                                buttonName={'删除'}
+                                buttonIcon={'icon-del1'}
+                                modalTitleIcon={'icon-del1'}
+                                modalTitle={'删除操作'}
+                                modalText={'确定要删除此单据吗？'}
+                                requestUrl={apiMap.delProposalTask}
+                                is_remark={true}
+                                inputField={'remark'}
+                                refreshList={getSubmitList}
+                                selectedKeys={selectedRowKeys}
+                                operateText={'删除'}
+                                resetKeys={() => setSelectedRowKeys([])}
+                            />
+                        )}
                     </Table>
                 ),
             },
@@ -205,7 +210,9 @@ const Index = () => {
                         setPagesObj={setPagesObj}
                         scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
                     >
-                        <SendButton selectedRowKeys={selectedRowKeys} list={getSubmitList} />
+                        {getPermission('pms_operation_proposal_task_todo_send') && (
+                            <SendButton selectedRowKeys={selectedRowKeys} list={getSubmitList} />
+                        )}
                     </Table>
                 ),
             },
