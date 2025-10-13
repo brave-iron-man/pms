@@ -496,40 +496,40 @@ export const projectColumns = [
     },
     {
         title: '开题金额',
-        dataIndex: 'opening_money',
+        dataIndex: 'proposal_amount',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '结题金额',
-        dataIndex: 'closed_money',
+        dataIndex: 'proposal_amount',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '结题核销金额',
-        dataIndex: 'written_closed_money',
+        dataIndex: 'verify_amt',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
     },
     {
         title: '结题应收金额',
-        dataIndex: 'rec_closing_money',
+        dataIndex: 'rec_amt',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },

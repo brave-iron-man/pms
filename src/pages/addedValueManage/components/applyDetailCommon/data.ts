@@ -382,7 +382,7 @@ export const proposalColumns: ObjType[] = [
     },
     {
         title: "开题金额",
-        dataIndex: "proposed_amount",
+        dataIndex: "proposal_amount",
         width: 120,
         props: {
             singleSearch: true,
@@ -391,7 +391,7 @@ export const proposalColumns: ObjType[] = [
     },
     {
         title: "结题金额",
-        dataIndex: "completed_amount",
+        dataIndex: "proposal_amount",
         width: 120,
         props: {
             singleSearch: true,
@@ -400,7 +400,7 @@ export const proposalColumns: ObjType[] = [
     },
     {
         title: "已核销金额",
-        dataIndex: "verification_amount",
+        dataIndex: "verify_amt",
         width: 120,
         props: {
             singleSearch: true,
@@ -409,7 +409,7 @@ export const proposalColumns: ObjType[] = [
     },
     {
         title: "未核销金额",
-        dataIndex: "rec_amount",
+        dataIndex: "rec_amt",
         width: 120,
         props: {
             singleSearch: true,

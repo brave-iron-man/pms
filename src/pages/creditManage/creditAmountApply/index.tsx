@@ -131,14 +131,14 @@ const Index = () => {
             '2': {
                 p_credittask: {
                     process_state: {
-                        value: 1,
+                        value: 0,
                         is_null: -1,
                         is_precision: 1,
                     },
                 },
                 pl_operaterecord: {
                     tab_status: {
-                        value: 0,
+                        value: -1,
                         is_null: -1,
                         is_precision: 1,
                     },

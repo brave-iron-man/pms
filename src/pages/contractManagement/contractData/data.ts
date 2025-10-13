@@ -3,6 +3,7 @@ export const columns = [
         title: '合同编号',
         dataIndex: 'contract_code',
         width: 150,
+        fixed: 'left',
         props: {
             tableName: 'm_contract',
             singleSearch: true,

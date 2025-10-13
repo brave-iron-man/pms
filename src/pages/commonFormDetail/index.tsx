@@ -126,7 +126,7 @@ const Index = ({
                 sample_num,
                 price,
                 project_price,
-                proposaled_amount,
+                proposed_amount,
                 open_proposal_amount,
                 ...rest
             } = data.contractInfo;
@@ -217,7 +217,7 @@ const Index = ({
                 sample_num: getNumThousandth({ value: sample_num }),
                 price: getNumThousandth({ value: price }),
                 project_price: getAmountThousandth({ value: project_price }),
-                proposaled_amount: getAmountThousandth({ value: proposaled_amount }),
+                proposed_amount: getAmountThousandth({ value: proposed_amount }),
                 open_proposal_amount: getAmountThousandth({ value: open_proposal_amount }),
                 fileInfo: data.fileInfo,
                 need_group: data.proposalAnalysis?.need_group,

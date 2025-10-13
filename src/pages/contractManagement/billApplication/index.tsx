@@ -10,7 +10,6 @@ import { columns } from './data';
 import { message } from 'antd';
 import { viewStatement } from '@/utils/request';
 import { getPermission } from '@/utils/tools';
-import { get } from 'http';
 
 const Index = () => {
     const { setBillApplicationDetail } = contractManageStore;

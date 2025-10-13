@@ -22,7 +22,7 @@ const Index = () => {
         size: 100,
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
-        p_creditverif: {
+        p_credittask: {
             is_verif: {
                 value: -1,
                 is_null: -1,
@@ -50,16 +50,16 @@ const Index = () => {
                         apply_user: item.p_credittask.apply_user,
                         credit_type: item.p_credittask.credit_type,
                         is_overdue: item.p_credittask.is_overdue,
-                        overdue_days: item.p_creditverif.overdue_days,
-                        credit_days: item.p_creditverif.credit_days,
+                        overdue_days: item.p_credittask.overdue_days,
+                        credit_days: item.p_credittask.credit_days,
                         operate_time: item.pl_operaterecord.operate_time,
                         verif_date: item.p_credittask.operate_time,
                         apply_credit_amount: item.p_credittask.apply_credit_amount,
-                        used_credit_amount: item.p_credittask.used_credit_amount,
+                        debt_credit_amount: item.p_credittask.debt_credit_amount,
                         released_credit_amount: item.p_credittask.released_credit_amount,
-                        rest_credit_amount: item.p_credittask.rest_credit_amount,
-                        verified_credit_amount: item.p_creditverif.verified_credit_amount,
-                        unverified_credit_amount: item.p_creditverif.unverified_credit_amount,
+                        avail_credit_amount: item.p_credittask.avail_credit_amount,
+                        verified_credit_amount: item.p_credittask.verified_credit_amount,
+                        unverified_credit_amount: item.p_credittask.unverified_credit_amount,
                         storage_code: item.p_creditcontract.storage_code,
                         task_code: item.p_creditcontract.task_code,
                         contract_code: item.p_creditcontract.contract_code,
@@ -94,11 +94,11 @@ const Index = () => {
                         credit_type: item.p_credittask.credit_type,
                         verif_date: item.p_credittask.operate_time,
                         operate_time: item.pl_operaterecord.operate_time,
-                        used_credit_amount: item.p_credittask.used_credit_amount,
-                        overdue_days: item.p_creditverif.overdue_days,
-                        credit_days: item.p_creditverif.credit_days,
-                        verified_credit_amount: item.p_creditverif.verified_credit_amount,
-                        unverified_credit_amount: item.p_creditverif.unverified_credit_amount,
+                        debt_credit_amount: item.p_credittask.debt_credit_amount,
+                        overdue_days: item.p_credittask.overdue_days,
+                        credit_days: item.p_credittask.credit_days,
+                        verified_credit_amount: item.p_credittask.verified_credit_amount,
+                        unverified_credit_amount: item.p_credittask.unverified_credit_amount,
                         storage_code: item.p_creditcontract.storage_code,
                         task_code: item.p_creditcontract.task_code,
                         contract_code: item.p_creditcontract.contract_code,
@@ -125,7 +125,7 @@ const Index = () => {
 
         const PARAM_MAP: Record<string, ObjType> = {
             '1': {
-                p_creditverif: {
+                p_credittask: {
                     is_verif: {
                         value: -1,
                         is_null: -1,
@@ -134,10 +134,12 @@ const Index = () => {
                 },
             },
             '2': {
-                is_verif: {
-                    value: 1,
-                    is_null: -1,
-                    is_precision: 1,
+                p_credittask: {
+                    is_verif: {
+                        value: 1,
+                        is_null: -1,
+                        is_precision: 1,
+                    },
                 },
             },
         };

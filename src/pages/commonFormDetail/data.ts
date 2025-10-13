@@ -68,7 +68,7 @@ export const contractData: ObjType[] = [
     },
     {
         label: '已开题金额',
-        name: 'proposaled_amount',
+        name: 'proposed_amount',
         props: {
             placeholder: '请输入已开题金额'
         }
@@ -134,7 +134,7 @@ export const subProjectData: ObjType[] = [
     },
     {
         label: '已开题金额',
-        name: 'proposaled_amount',
+        name: 'proposed_amount',
         props: {
             placeholder: '请输入已开题金额'
         }
