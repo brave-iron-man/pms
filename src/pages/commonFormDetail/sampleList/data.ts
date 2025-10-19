@@ -709,37 +709,44 @@ export const getMixedVerificate = ({ type, proposal_type, isRedo }: ObjType) => 
 
 // 获取样本表头
 export const getColumns = ({ type, proposal_type, isRedo }: ObjType) => {
+    const columnsMap: ObjType = {
+        2: highThroughputColumns,
+        1: proteinMetabolismColumn,
+        6: proteinMetabolismColumn,
+        5: onlySequencingColumns,
+        4: onlyAnalyzeColumns
+    };
+    const outsourceColumnsMap: ObjType = {
+        11: projectProposalSequencingColumn,
+        12: projectProposalSequencingColumn,
+        13: projectProposalOnlyAnalyzeColumn
+    };
+
     if (type === 'projectProposal') {
-        const columnsMap: ObjType = {
-            2: highThroughputColumns,
-            1: proteinMetabolismColumn,
-            6: proteinMetabolismColumn,
-            5: onlySequencingColumns,
-            4: onlyAnalyzeColumns
-        };
         return columnsMap[proposal_type] || [];
     } else if (type === 'proposalAgency') {
-        if (isRedo) {
-            return highThroughputColumns;
-        } else {
-            const columnsMap: ObjType = {
-                2: highThroughputColumns,
-                1: proteinMetabolismColumn,
-                6: proteinMetabolismColumn,
-                5: onlySequencingColumns,
-                4: onlyAnalyzeColumns
-            };
-            return columnsMap[proposal_type] || []
-        }
-    } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
-        const columnsMap: ObjType = {
-            11: projectProposalSequencingColumn,
-            12: projectProposalSequencingColumn,
-            13: projectProposalOnlyAnalyzeColumn
-        };
+        // 重生产与正常开题一样
+        // if (isRedo) {
+        //     return highThroughputColumns;
+        // } else {
         return columnsMap[proposal_type] || []
-    } else if (type === 'terminateOrderSettle') {
+        // }
+    } else if (type === 'outsourceProjectProposal' || type === 'outsourceDataReturn' || type === 'outsourceDataReview') {
+        return outsourceColumnsMap[proposal_type] || []
+    }
+    else if (type === 'analyzeTodoList') {
+        if (proposal_type === 11 || proposal_type === 12 || proposal_type === 13) {
+            return outsourceColumnsMap[proposal_type] || []
+        }
+        return columnsMap[proposal_type] || []
+    }
+    else if (type === 'terminateOrderSettle') {
         return onlyAnalyzeColumns;
+    } else if (type === 'terminateProposalSettle') {
+        if (proposal_type === 11 || proposal_type === 12 || proposal_type === 13) {
+            return outsourceColumnsMap[proposal_type] || []
+        }
+        return columnsMap[proposal_type] || []
     }
     return [];
 }
@@ -747,7 +754,8 @@ export const getMixedTable = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         if (proposal_type !== 7) return true;
     } else if (type === 'proposalAgency') {
-        if (!isRedo) return true;
+        // if (!isRedo) return true;
+        return true;
     }
 }
 
@@ -760,6 +768,7 @@ export const fieldsMap: ObjType = {
     }
 };
 
+// 少了分析待办、终止订单、终止开题
 export const getValidatorFields = ({ type, proposal_type, isRedo }: ObjType) => {
     if (type === 'projectProposal') {
         if (proposal_type === 7) {
@@ -818,6 +827,8 @@ export const getAddDeleteButton = (type: string) => {
     } else if (type === 'proposalAgency') {
         return true;
     } else if (type === 'outsourceProjectProposal') {
+        return true;
+    } else if (type === 'terminateOrderSettle') {
         return true;
     }
 };

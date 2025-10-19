@@ -1,7 +1,6 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { message, Select, SelectProps } from 'antd';
 import request, { apiMap } from '@/server';
-import { set } from 'mobx';
 
 interface Props {
     mode?: 'multiple' | 'tags';
@@ -50,7 +49,12 @@ const Index = ({ onChange, containerStyle, mode, setLabel }: Props) => {
             onChange={(value) => {
                 onChange?.(value);
                 if (mode) {
-                    const arr: SelectProps['value'] = options?.map((item) => value.includes(item.value)) || [];
+                    const arr: SelectProps['value'] = [];
+                    options?.forEach((item) => {
+                        if (value.includes(item.value)) {
+                            arr.push(item.user_name);
+                        }
+                    });
                     setLabel?.(arr);
                 } else {
                     const item = options?.find((item) => item.value === value);

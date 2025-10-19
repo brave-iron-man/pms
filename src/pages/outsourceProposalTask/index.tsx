@@ -63,7 +63,7 @@ const Index = () => {
                 },
             ];
 
-            const entryTabs = dataset.map(
+            const entryTabs = dataset.filter(
                 (item) =>
                     getPermission(TAB_DATAMAP[item.task_name].code) && {
                         ...item,
