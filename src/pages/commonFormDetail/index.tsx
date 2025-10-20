@@ -56,6 +56,7 @@ interface Props {
     analyzeTodoType?: number; // 0-自产、1-自产复制、2-委外
     proposalId?: string; // 开题单id
     proposalType?: number; // 开题单类型
+    web_operate_type?: number;
     list?: () => void;
 }
 
@@ -69,6 +70,7 @@ const Index = ({
     analyzeTodoType = 0,
     proposalId,
     proposalType,
+    web_operate_type,
     list,
 }: Props) => {
     const [form] = Form.useForm();
@@ -254,6 +256,7 @@ const Index = ({
                     sampleData={sampleData}
                     storageCodes={storageCodes}
                     proposal_type={proposal_type}
+                    web_operate_type={web_operate_type}
                     proposalAnalysisId={proposalAnalysisId}
                     proposalProjectInfo={proposalProjectInfo}
                     pooled_analysis_ids={pooled_analysis_ids}

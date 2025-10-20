@@ -35,6 +35,7 @@ const Index: React.FC<IProps> = (props) => {
         setOutsourceProjectProposal({
             proposalType,
             list: refreshList,
+            web_operate_type: 2,
             ordertaskIds: selectedRows.map((item) => item.order_id),
             project_code: selectedRows[0].project_code,
         });

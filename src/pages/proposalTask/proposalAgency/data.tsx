@@ -20,6 +20,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
                             e.preventDefault();
                             setProposalAgency({
                                 list: refreshList,
+                                web_operate_type: 1,
                                 proposalId: record.id,
                                 disabled: tab !== '1',
                                 isRedo: record.task_code.includes('-'),

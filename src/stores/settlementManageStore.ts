@@ -9,6 +9,7 @@ interface SettlementManageProps {
     project_code?: string;
     disabled?: boolean;
     proposalId?: string;
+    web_operate_type?: number;
     list?: () => void;
 }
 

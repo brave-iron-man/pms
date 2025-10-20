@@ -23,6 +23,7 @@ interface Props {
     storageCodes: string[];
     proposalProjectInfo: ObjType[];
     proposal_type: number;
+    web_operate_type?: number;
     proposalAnalysisId: string;
     pooled_analysis_ids: string;
     supportManLabel?: string;
@@ -38,6 +39,7 @@ const Index = ({
     sampleData,
     storageCodes,
     proposal_type,
+    web_operate_type,
     proposalProjectInfo,
     pooled_analysis_ids,
     proposalAnalysisId,
@@ -49,7 +51,7 @@ const Index = ({
     const [emailOpen, setEmailOpen] = useState(false);
 
     const getSubmitData = () => {
-        const proposalTask: ObjType = { id, proposal_type };
+        const proposalTask: ObjType = { id, proposal_type, web_operate_type };
         const proposalAnalysis: ObjType = { id: proposalAnalysisId };
         const value = form.getFieldsValue();
         const keys = Object.keys(value);

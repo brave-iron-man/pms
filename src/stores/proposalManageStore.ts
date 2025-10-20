@@ -11,6 +11,7 @@ interface ProjectProposal {
     storageCodes?: string[]
     proposalId?: string;
     proposalType?: number;
+    web_operate_type?: number;
     list?: () => void;
 }
 
@@ -18,10 +19,12 @@ interface ProjectProposal {
 class ProposalManage {
     projectProposal: ProjectProposal = {
         disabled: false,
+        web_operate_type: 0
     };
 
     proposalAgency: ProjectProposal = {
         disabled: false,
+        web_operate_type: 1
     };
 
 

@@ -83,6 +83,7 @@ const Index = () => {
                 className="global-highlight-entry"
                 onClick={() => {
                     setAnalyzeTodoList({
+                        web_operate_type: 3,
                         proposalId: item.o_proposaltask.id,
                         disabled: activeKey === '182' || activeKey === '183',
                         list: getReviewList,

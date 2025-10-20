@@ -6,6 +6,7 @@ import { makePersistable } from "mobx-persist-store";
 interface OutsourceProjectProposal {
     disabled?: boolean;
     proposalType?: number;
+    web_operate_type?: number;
     ordertaskIds?: string[];
     project_code?: string;
     proposalId?: string;

@@ -57,6 +57,7 @@ const Index = () => {
                             <span
                                 onClick={() => {
                                     setTerminateProposalSettle({
+                                        web_operate_type: 5,
                                         disabled: activeKey === '2',
                                         proposalId: item.o_proposaltask.id,
                                     });
