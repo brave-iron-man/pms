@@ -54,6 +54,7 @@ const Index = () => {
         });
         const { data, status, msg } = res;
         if (status.value === 200) {
+            const entryTabs: ObjType[] = [];
             const dataset = [
                 {
                     task_name: 'outsourceDataReturn',
@@ -63,14 +64,14 @@ const Index = () => {
                 },
             ];
 
-            const entryTabs = dataset.filter(
-                (item) =>
-                    getPermission(TAB_DATAMAP[item.task_name].code) && {
+            dataset.forEach((item) => {
+                if (getPermission(TAB_DATAMAP[item.task_name].code)) {
+                    entryTabs.push({
                         ...item,
-                        num: 100,
                         ...TAB_DATAMAP[item.task_name],
-                    }
-            );
+                    });
+                }
+            });
             setList(entryTabs);
         } else {
             message.error(msg);
