@@ -134,14 +134,14 @@ export const subProjectData: ObjType[] = [
     },
     {
         label: '已开题金额',
-        name: 'proposed_amount',
+        name: 'proposed_amt',
         props: {
             placeholder: '请输入已开题金额'
         }
     },
     {
         label: '可开题金额',
-        name: 'open_proposal_amount',
+        name: 'open_proposal_amt',
         props: {
             placeholder: '请输入可开题金额'
         }
