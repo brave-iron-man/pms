@@ -150,6 +150,7 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 120,
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "实验平台",
@@ -171,12 +172,13 @@ export const columns = (tab: string): any => {
     },
     {
       title: "建库类型/项目类型",
-      dataIndex: "pms_proj_type",
-      props: {
-        tableName: "m_product",
-        singleSearch: true,
-      },
+      // dataIndex: "pms_proj_type",
+      // props: {
+      //   tableName: "m_product",
+      //   singleSearch: true,
+      // },
       width: 190,
+      render: () => "待定",
     },
     {
       title: "分析类型",
@@ -186,6 +188,7 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 120,
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "操作人员",
@@ -388,7 +391,7 @@ export const columns = (tab: string): any => {
     },
     {
       title: "实验平台",
-      dataIndex: "seq_machine",
+      dataIndex: "node_flow",
       props: {
         tableName: "m_product",
         singleSearch: true,
@@ -397,21 +400,22 @@ export const columns = (tab: string): any => {
     },
     {
       title: "测序策略",
-      dataIndex: "seq_type",
+      dataIndex: "seq_name",
       props: {
-        tableName: "m_product",
+        tableName: "o_ordertask",
         singleSearch: true,
       },
       width: 150,
     },
     {
       title: "建库类型/项目类型",
-      dataIndex: "pms_proj_type",
-      props: {
-        tableName: "m_product",
-        singleSearch: true,
-      },
+      // dataIndex: "pms_proj_type",
+      // props: {
+      //   tableName: "m_product",
+      //   singleSearch: true,
+      // },
       width: 190,
+      render: () => "待定",
     },
     {
       title: "分析类型",

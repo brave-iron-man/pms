@@ -73,7 +73,7 @@ export const apiMap: ApisMap = {
   creditRetract: "/pms/credit/retract", // 撤回
   getTaskDetailInfo: "/pms/credit/getTaskDetailInfo", // 信用金任务单明细
   saveCreditTask: "/pms/credit/saveCreditTask", // 保存 提交
-  getEmployeeInfo: "/pms/credit/getEmployeeInfo", // 获取销售信息
+  getEmployeeInfo: "/system/sysUser/userListById", // 获取销售信息
   getCreditTaskCode: "/pms/credit/getCreditTaskCode", // 获取信用申请单编号
   getDepartmentInfo: "/pms/credit/getDepartmentInfo", // 获取部门信息
   getStorageCodeInfo: "/pms/credit/getStorageCodeInfo", // 获取入库单号
@@ -269,7 +269,8 @@ export const apiMap: ApisMap = {
   getProductList: "/pms/maindata/product/list", // 获取产品列表
   settleChangeSubmit: "/pms/settlement/settleChangeSubmit", // 结算单金额和产品变更提交
   checkSubmit: "/pms/settlement/checkSubmit", // 结算单金额和产品审核
-  getSettlementChangeDetailList: "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
+  getSettlementChangeDetailList:
+    "/pms/settlement/getSettlementChangeDetailList/", // pms/settlement/getSettlementChangeDetailList/{id} 变更产品和金额数据列查询
   settleChange: "/pms/settlement/settleChange", // 结算待办-结算变更
   datamanageGetEmailInfo: "/pms/datamanage/release/getEmailInfo", // 数据释放-获取邮件信息
   datamanageEmailSend: "/pms/datamanage/release/send", // 数据释放-发送邮件
