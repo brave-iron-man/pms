@@ -59,24 +59,6 @@ const Index: React.FC<IProps> = (props) => {
       console.log(error);
     }
   };
-
-  // 获取申请单号
-  const getApplyNo = async () => {
-    try {
-      const { data, status, msg } = await request.get(apiMap.getCreditTaskCode);
-      if (status.value === 200) {
-        setFlowNo(data.statementCode);
-        form.setFieldsValue({
-          flow_no: data.statementCode,
-        });
-      } else {
-        message.error("获取申请单号失败:" + msg);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   const saleChange = async (value: string) => {
     try {
       const user = employeeData.find((item) => item.user_name === value);
@@ -99,9 +81,6 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   useEffect(() => {
-    if (!baseInfo?.apply_user_id) {
-      getApplyNo();
-    }
     getSalesData();
   }, [baseInfo?.apply_user_id]);
 
@@ -118,8 +97,8 @@ const Index: React.FC<IProps> = (props) => {
             name="flow_no"
           >
             <Input
-              placeholder="请输入申请单号"
               disabled
+              placeholder="请输入申请单号"
             />
           </Form.Item>
         </Col>
