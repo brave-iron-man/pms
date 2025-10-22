@@ -126,9 +126,19 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         {
             title: '是否极速项目',
             dataIndex: 'is_topspeed',
+            render: (data: ObjType) => data?.label,
             props: {
                 tableName: 'o_proposaltask',
-                singleSearch: true,
+                checkboxOptions: [
+                    {
+                        label: '是',
+                        value: 1,
+                    },
+                    {
+                        label: '否',
+                        value: 0,
+                    },
+                ],
             },
             width: 170,
         },

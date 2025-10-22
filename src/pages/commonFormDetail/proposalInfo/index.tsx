@@ -31,7 +31,7 @@ interface Props {
     isRedo: boolean;
     analyzeTodoType: number;
     isOrderOutsource: boolean;
-    mixInfo: ObjType[];
+    proposalProjectInfo: ObjType[];
     setSupportManLabel: (value: string) => void;
 }
 
@@ -43,7 +43,7 @@ const Index = ({
     form,
     analyzeTodoType,
     isOrderOutsource,
-    mixInfo,
+    proposalProjectInfo,
     setSupportManLabel,
 }: Props) => {
     const [open, setOpen] = useState<boolean>(false);
@@ -236,44 +236,46 @@ const Index = ({
 
     // 开题金额
     const proposalAmountChange = (e: any) => {
+        const value = e.target.value.replaceAll(',', '');
         const proposalAmount: number[] = [];
         const incrementAmount: number[] = [];
-        const value = negativeDecimalNumRe.test(e.target.value) ? e.target.value : 0;
+        const proposal_amount = negativeDecimalNumRe.test(value) ? value : 0;
         const increment_amount = form.getFieldValue('increment_amount') || 0;
-        mixInfo.forEach((item) => {
+        proposalProjectInfo.forEach((item) => {
             proposalAmount.push(item.proposal_amount || 0);
             incrementAmount.push(item.increment_amount || 0);
         });
-        proposalAmount.push(value);
+        proposalAmount.push(proposal_amount);
         incrementAmount.push(increment_amount);
-        const actual_opening_amount = new Big(`${value}`).plus(`${increment_amount}`).toString();
-        const total_opening_amount = proposalAmount.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
-        const actual_opening_total_amount = [...proposalAmount, ...incrementAmount]
+        const total_proposal_amount = proposalAmount.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
+        const actual_proposal_amount = new Big(`${proposal_amount}`).plus(`${increment_amount}`).toString();
+        const actual_total_proposal_amount = [...proposalAmount, ...incrementAmount]
             .reduce((pre, cur) => pre.plus(cur), new Big('0'))
             .toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
-            total_opening_amount: getAmountThousandth({ value: total_opening_amount }),
-            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
+            total_proposal_amount: getAmountThousandth({ value: total_proposal_amount }),
+            actual_proposal_amount: getAmountThousandth({ value: actual_proposal_amount }),
+            actual_total_proposal_amount: getAmountThousandth({ value: actual_total_proposal_amount }),
         });
     };
 
     // 增值金额
     const incrementAmountChange = (e: any) => {
         const amountArr = [];
-        const value = negativeDecimalNumRe.test(e.target.value) ? e.target.value : 0;
+        const value = e.target.value.replaceAll(',', '');
+        const increment_amount = negativeDecimalNumRe.test(value) ? value : 0;
         const proposal_amount = form.getFieldValue('proposal_amount') || 0;
-        mixInfo.forEach((item) => {
+        proposalProjectInfo.forEach((item) => {
             amountArr.push(item.proposal_amount || 0, item.increment_amount || 0);
         });
-        amountArr.push(value, proposal_amount);
-        const actual_opening_amount = new Big(`${value}`).plus(`${proposal_amount}`).toString();
-        const actual_opening_total_amount = amountArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
+        amountArr.push(increment_amount, proposal_amount);
+        const actual_proposal_amount = new Big(`${increment_amount}`).plus(`${proposal_amount}`).toString();
+        const actual_total_proposal_amount = amountArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
-            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
+            actual_proposal_amount: getAmountThousandth({ value: actual_proposal_amount }),
+            actual_total_proposal_amount: getAmountThousandth({ value: actual_total_proposal_amount }),
         });
     };
 
