@@ -1,3 +1,4 @@
+import { getAmountThousandth } from '@/utils/tools';
 export const applyAmountColumns = [
     {
         title: '序号',
@@ -83,6 +84,7 @@ export const applyAmountColumns = [
         dataIndex: 'proposal_amount',
         width: 150,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -93,6 +95,7 @@ export const applyAmountColumns = [
         dataIndex: 'increment_amount',
         width: 150,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -103,6 +106,7 @@ export const applyAmountColumns = [
         dataIndex: 'proposal_amount_changed',
         width: 180,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -115,6 +119,7 @@ export const applyAmountColumns = [
         dataIndex: 'increment_amount_changed',
         width: 180,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -237,7 +242,7 @@ export const applyProductColumns = [
     },
     {
         title: '原提成点（%）',
-        dataIndex: 'proposal_amount',
+        dataIndex: 'comm_point',
         width: 150,
         align: 'center',
         props: {
@@ -354,6 +359,7 @@ export const reviewAmountColumns = [
         dataIndex: 'proposal_amount',
         width: 150,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -364,6 +370,7 @@ export const reviewAmountColumns = [
         dataIndex: 'increment_amount',
         width: 150,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -374,6 +381,7 @@ export const reviewAmountColumns = [
         dataIndex: 'proposal_amount_changed',
         width: 180,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -384,6 +392,7 @@ export const reviewAmountColumns = [
         dataIndex: 'increment_amount_changed',
         width: 180,
         align: 'center',
+        render: (value: number) => getAmountThousandth({ value }),
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
@@ -503,7 +512,7 @@ export const reviewProductColumns = [
     },
     {
         title: '原提成点（%）',
-        dataIndex: 'proposal_amount',
+        dataIndex: 'comm_point',
         width: 150,
         align: 'center',
         props: {
@@ -538,7 +547,7 @@ export const headerStyle: React.CSSProperties = { position: 'sticky', top: 0, zI
 
 export const getColumns = ({ type, change_type }: ObjType) => {
     if (type === 'apply') {
-        return change_type ? applyAmountColumns : applyAmountColumns
+        return change_type ? applyAmountColumns : applyProductColumns
     }
     return change_type ? reviewProductColumns : reviewProductColumns
 }

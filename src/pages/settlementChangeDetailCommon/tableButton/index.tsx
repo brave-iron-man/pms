@@ -1,7 +1,6 @@
 import React, { useState, Fragment } from 'react';
 import { Table } from 'antd';
 import { BaseButton, BaseModal } from '@/uiComponents';
-import { set } from 'mobx';
 
 interface Props {
     disabled: boolean;
@@ -34,7 +33,7 @@ const Index = ({
     };
 
     const deleteChange = () => {
-        setDataSource([...dataSource.filter((item) => !selectedRowKeys.includes(item.detail_id))]);
+        setDataSource([...dataSource.filter((item) => !selectedRowKeys.includes(item.settlement_code))]);
         setAddDataSource([...selectedRows, ...addSelectedRows]);
         setSelectedRowKeys([]);
         setSelectedRows([]);
@@ -42,7 +41,7 @@ const Index = ({
 
     const handleOk = () => {
         setOpen(false);
-        setAddDataSource([...addDataSource.filter((item) => !addSelectedRowKeys.includes(item.detail_id))]);
+        setAddDataSource([...addDataSource.filter((item) => !addSelectedRowKeys.includes(item.settlement_code))]);
         setDataSource([...addSelectedRows, ...dataSource]);
         setAddSelectedRowKeys([]);
         setAddSelectedRows([]);
@@ -66,7 +65,7 @@ const Index = ({
             </div>
             <BaseModal title="开题单列表" width={1200} open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
                 <Table
-                    id="detail_id"
+                    rowKey="settlement_code"
                     columns={columns}
                     dataSource={addDataSource}
                     pagination={false}

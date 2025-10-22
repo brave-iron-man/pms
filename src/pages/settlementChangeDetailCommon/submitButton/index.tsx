@@ -45,7 +45,7 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
 
     // 提交
     const settleChangeSubmit = async () => {
-        const detail: ObjType[] = [];
+        let detail: ObjType[] = [];
         const userInfo = getItem('userStore');
         if (change_type) {
             const amountKeys = getAmountFields(change_type);
@@ -56,6 +56,8 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
                 });
                 detail.push(obj);
             });
+        } else {
+            detail = dataSource;
         }
         const { status, msg } = await request.post(apiMap.settleChangeSubmit, {
             datas: {
