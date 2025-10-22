@@ -67,6 +67,9 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
             },
         });
         if (status.value === 200) {
+            removeTabKeys(type === 'apply' ? 'settlementChangeApplyDetail' : 'settlementChangeReviewDetail');
+            handleCancel();
+            list?.();
         } else {
             message.error(msg);
         }
@@ -93,6 +96,7 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
         });
         if (status.value === 200) {
             removeTabKeys(type === 'apply' ? 'settlementChangeApplyDetail' : 'settlementChangeReviewDetail');
+            handleCancel();
             list?.();
         } else {
             message.error(msg);
