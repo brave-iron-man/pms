@@ -537,6 +537,8 @@ export const reviewProductColumns = [
         dataIndex: 'remark',
         width: 180,
         align: 'center',
+        editable: true,
+        componentType: 'input',
         props: {
             tableName: 'settlementChangeList',
             singleSearch: true,
