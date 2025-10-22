@@ -198,6 +198,7 @@ export const highThroughputData: ObjType[] = [
         label: ' 技术支持',
         name: 'support_man_id',
         component: 'userAllListByName',
+        valuePropName: 'value',
         // component: 'select',
         isSubmit: true,
         rules: [
@@ -264,20 +265,23 @@ export const highThroughputData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -431,20 +435,23 @@ export const onlyAnalyzeData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -612,20 +619,23 @@ export const onlyChargedData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -762,20 +772,23 @@ export const resettlementData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -955,20 +968,23 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -1141,20 +1157,23 @@ export const outsourceProjectProposalData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -1320,20 +1339,23 @@ export const outsourceDataReturn: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -1508,20 +1530,23 @@ export const analysisSelfhighThroughputData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -1666,20 +1691,23 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -1856,20 +1884,23 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -2016,20 +2047,23 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -2197,20 +2231,23 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -2357,20 +2394,23 @@ export const terminateOrderSettleSelfData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -2536,20 +2576,23 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -2727,20 +2770,23 @@ export const terminateHighThroughputData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -2887,20 +2933,23 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {
@@ -3070,20 +3119,23 @@ export const terminateOutsourceProposalData: ObjType[] = [
     },
     {
         label: '开题总金额',
-        name: 'total_opening_amount',
+        name: 'total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入开题总金额')
     },
     {
         label: '实际开题金额',
-        name: 'actual_opening_amount',
+        name: 'actual_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题金额')
     },
     {
         label: '实际开题总金额',
-        name: 'actual_opening_total_amount',
+        name: 'actual_total_proposal_amount',
         component: 'number',
+        isSubmit: true,
         props: getNumberProps('请输入实际开题总金额')
     },
     {

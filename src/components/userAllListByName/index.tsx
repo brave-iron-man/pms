@@ -3,12 +3,13 @@ import { message, Select, SelectProps } from 'antd';
 import request, { apiMap } from '@/server';
 
 interface Props {
+    value?: SelectProps['value'];
     mode?: 'multiple' | 'tags';
     setLabel?: (value: SelectProps['value']) => void;
-    onChange?: (value: string | number) => void;
+    onChange?: (value: SelectProps['value']) => void;
     containerStyle?: React.CSSProperties;
 }
-const Index = ({ onChange, containerStyle, mode, setLabel }: Props) => {
+const Index = ({ value, onChange, containerStyle, mode, setLabel }: Props) => {
     const [options, setOptions] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
@@ -41,23 +42,24 @@ const Index = ({ onChange, containerStyle, mode, setLabel }: Props) => {
     return (
         <Select
             showSearch
+            value={value}
             {...(mode ? { mode } : {})}
             optionFilterProp="user_name"
             optionLabelProp="user_name"
             options={options}
             style={containerStyle}
-            onChange={(value) => {
-                onChange?.(value);
+            onChange={(data) => {
+                onChange?.(data);
                 if (mode) {
                     const arr: SelectProps['value'] = [];
                     options?.forEach((item) => {
-                        if (value.includes(item.value)) {
+                        if (data.includes(item.value)) {
                             arr.push(item.user_name);
                         }
                     });
                     setLabel?.(arr);
                 } else {
-                    const item = options?.find((item) => item.value === value);
+                    const item = options?.find((item) => item.value === data);
                     setLabel?.(item?.user_name);
                 }
             }}
