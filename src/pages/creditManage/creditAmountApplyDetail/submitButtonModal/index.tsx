@@ -52,7 +52,7 @@ const Index: React.FC<IProps> = (props) => {
               sampleorder_id: "",
               proposaltask_id: "",
               [selectedOrder.field]: selectedOrder.id,
-              contract_id: "00033f7af3e74d21b4c853bedaaac4f8",
+              contract_id: contractId,
               credit_type: credit_type,
               apply_credit_amount: +formValues.apply_credit_amount,
               proposal_amount: +formValues.proposal_amount,

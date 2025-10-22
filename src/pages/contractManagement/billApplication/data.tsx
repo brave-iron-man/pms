@@ -8,7 +8,7 @@ export const columns = (tab: string): any => {
     {
       title: "合同编号",
       dataIndex: "contract_code",
-      width: 120,
+      width: 150,
       props: {
         tableName: "m_contract",
         singleSearch: true,
