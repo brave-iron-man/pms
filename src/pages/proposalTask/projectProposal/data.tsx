@@ -231,8 +231,8 @@ export const columns = (tab: string): any => {
     },
     {
       title: "开题单号",
-      dataIndex: "ei_proposal_codes",
-      width: 120,
+      dataIndex: "proposal_codes",
+      width: 350,
       props: {
         tableName: "o_ordertask",
         singleSearch: true,
