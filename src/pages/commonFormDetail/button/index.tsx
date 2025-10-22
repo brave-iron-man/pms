@@ -115,14 +115,17 @@ const Index = ({
         }
 
         const projectList: ObjType[] = [];
-        proposalProjectInfo.forEach(({ contract_code, project_code, proposal_amount, increment_amount }: ObjType) => {
-            projectList.push({
-                contract_code,
-                project_code,
-                proposal_amount,
-                increment_amount,
-            });
-        });
+        proposalProjectInfo.forEach(
+            ({ contract_code, project_code, proposal_amount, increment_amount, actual_proposal_amount }: ObjType) => {
+                projectList.push({
+                    contract_code,
+                    project_code,
+                    proposal_amount,
+                    increment_amount,
+                    actual_proposal_amount,
+                });
+            }
+        );
         return { type: submitTypeMap[type], proposalTask, proposalAnalysis, projectList };
     };
     // 提交
