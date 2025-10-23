@@ -153,7 +153,8 @@ const Index = ({
             form.setFieldValue('proposal_time', proposal_time);
             form.setFieldValue('analysis_start_time', analysis_start_time);
 
-            if (data.proposalTask.proposal_type === 7 || data.proposalTask.proposal_type === 8) {
+            if (data.proposalTask.proposal_type === 7) {
+                // if (data.proposalTask.proposal_type === 7 || data.proposalTask.proposal_type === 8) {
                 form.setFieldValue('project_cycle', '0');
                 form.setFieldValue('proposal_finish_time', proposal_time.format('YYYY-MM-DD HH:mm:ss'));
             } else {
@@ -161,7 +162,7 @@ const Index = ({
                 const analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
                 const task_cycle = proposal_finish_time.diff(proposal_time, 'day');
                 const analysis_cycle = analysis_finish_time.diff(proposal_finish_time, 'day');
-                if (data.proposalAnalysis.proposal_finish_time) {
+                if (data.proposalTask.proposal_finish_time) {
                     form.setFieldValue('task_cycle', task_cycle);
                     if (data.proposalAnalysis.analysis_finish_time) {
                         form.setFieldValue('analysis_cycle', analysis_cycle);
@@ -190,7 +191,7 @@ const Index = ({
                 if (!excludeProposalFields.includes(item.name)) {
                     let value = data.proposalTask[item.name];
                     if (item.name === 'node_flow') {
-                        value = value?.label;
+                        value = value?.value;
                     } else if (item.name.includes('amount')) {
                         value = value ?? 0;
                     }
