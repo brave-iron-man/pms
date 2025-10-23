@@ -68,7 +68,14 @@ const Index = ({
                 if (item.name === 'support_man_id') {
                     proposalTask.support_man = supportManLabel;
                 }
-                proposalTask[item.name] = value[item.name];
+                if (
+                    item.name === 'total_proposal_amount' ||
+                    item.name === 'actual_proposal_amount' ||
+                    item.name === 'actual_total_proposal_amount'
+                ) {
+                    proposalTask[item.name] = Number(value[item.name].replaceAll(',', ''));
+                    console.log(typeof proposalTask[item.name]);
+                }
             }
         });
         analysisData.forEach((item: ObjType) => {
@@ -126,6 +133,7 @@ const Index = ({
                 });
             }
         );
+
         return { type: submitTypeMap[type], proposalTask, proposalAnalysis, projectList };
     };
     // 提交
