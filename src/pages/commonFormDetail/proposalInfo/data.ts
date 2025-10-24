@@ -194,24 +194,20 @@ export const highThroughputData: ObjType[] = [
         }
     },
     {
-        // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man_id',
         component: 'userAllListByName',
         valuePropName: 'value',
-        // component: 'select',
         isSubmit: true,
         rules: [
             {
                 required: true,
-                message: '请输入技术支持'
-                // message: '请选择技术支持'
+                message: '请选择技术支持'
             }
         ],
         props: {
             // showSearch: true,
-            placeholder: '请输入技术支持',
-            // placeholder: '请选择技术支持',
+            placeholder: '请选择技术支持',
         }
     },
     {
@@ -370,8 +366,9 @@ export const onlyAnalyzeData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         // component: 'select',
         isSubmit: true,
         rules: [
@@ -558,8 +555,9 @@ export const onlyChargedData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         // component: 'select',
         isSubmit: true,
         rules: [
@@ -910,9 +908,9 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
-        // component: 'select',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         rules: [
             {
@@ -1118,9 +1116,9 @@ export const outsourceProjectProposalData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
-        // component: 'select',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         rules: [
             {
@@ -1833,8 +1831,9 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         // component: 'select',
         rules: [
@@ -1997,7 +1996,8 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man',
-        component: 'input',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         // component: 'select',
         rules: [
@@ -3093,23 +3093,18 @@ export const terminateOutsourceProposalData: ObjType[] = [
         }
     },
     {
-        // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man',
         component: 'input',
-        // component: 'select',
         rules: [
             {
                 required: true,
                 message: '请输入技术支持'
-                // message: '请选择技术支持'
             }
         ],
         props: {
             disabled: true,
-            // showSearch: true,
             placeholder: '请输入技术支持',
-            // placeholder: '请选择技术支持',
         }
     },
     {

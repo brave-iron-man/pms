@@ -131,7 +131,7 @@ const Index = ({
                 proposed_amount,
                 open_proposal_amount,
                 ...rest
-            } = data.contractInfo;
+            } = data.contractInfo || {};
 
             // 分析待办和终止订单/开题不好给默认值-类型太多(分析待办-自产、自产复制、委外；终止-自产和委外)
             if (type === 'projectProposal') {

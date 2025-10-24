@@ -30,6 +30,8 @@ interface Props {
     list?: () => void;
 }
 
+const amounts = ['total_proposal_amount', 'actual_proposal_amount', 'actual_total_proposal_amount'];
+
 const Index = ({
     form,
     id,
@@ -65,15 +67,11 @@ const Index = ({
         });
         proposalData.forEach((item: ObjType) => {
             if (item.isSubmit) {
+                proposalTask[item.name] = value[item.name];
                 if (item.name === 'support_man_id') {
                     proposalTask.support_man = supportManLabel;
                 }
-                proposalTask[item.name] = value[item.name];
-                if (
-                    item.name === 'total_proposal_amount' ||
-                    item.name === 'actual_proposal_amount' ||
-                    item.name === 'actual_total_proposal_amount'
-                ) {
+                if (amounts.includes(item.name) && typeof value[item.name] === 'string') {
                     proposalTask[item.name] = Number(value[item.name].replaceAll(',', ''));
                 }
             }
