@@ -1,7 +1,3 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
-
-const { addTabKeys } = tabsStore;
-
 export const columns = (tab: string) => {
   const waitReviewColumn = [
     {
@@ -197,22 +193,24 @@ export const columns = (tab: string) => {
       width: 120,
     },
     {
-      title: "外包单位",
+      title: "委外单位",
       // dataIndex: "name_cn",
       // props: {
       //   tableName: "m_product",
       //   singleSearch: true,
       // },
       width: 120,
+      render: () => "待定",
     },
     {
-      title: "外包联系人",
+      title: "委外联系人",
       // dataIndex: "name_cn",
       // props: {
       //   tableName: "m_product",
       //   singleSearch: true,
       // },
       width: 120,
+      render: () => "待定",
     },
     {
       title: "操作人员",

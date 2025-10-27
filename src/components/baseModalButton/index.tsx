@@ -16,6 +16,7 @@ interface IProps {
   operateText: string;
   inputField?: string;
   otherParams?: ObjType;
+  mode?: "single" | "multiple";
   resetKeys?: () => void;
   refreshList?: () => void;
 }
@@ -36,6 +37,7 @@ const Index: React.FC<IProps> = (props) => {
     inputField,
     is_remark = true,
     otherParams,
+    mode = "multiple",
   } = props;
 
   const [open, setOpen] = useState(false);
@@ -44,6 +46,12 @@ const Index: React.FC<IProps> = (props) => {
     if (selectedKeys.length < 1) {
       message.warning("请选择要操作的数据");
       return;
+    }
+    if (mode === "single") {
+      if (selectedKeys.length > 1) {
+        message.warning("只能选择一条数据进行操作");
+        return;
+      }
     }
     setOpen(true);
   };

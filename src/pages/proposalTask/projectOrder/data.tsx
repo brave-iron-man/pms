@@ -3,6 +3,7 @@ export const columns = [
     title: "入库单号",
     dataIndex: "storage_code",
     width: 120,
+    fixed: "left",
     props: {
       tableName: "l_sampleorder",
       singleSearch: true,
@@ -30,7 +31,14 @@ export const columns = [
         "-1": "否",
         "1": "是",
       };
-      return NAME_MAP[num];
+      return (
+        <a
+          href="javascript:;"
+          style={num === -1 ? { color: "red" } : { color: "#4099ff" }}
+        >
+          {NAME_MAP[num]}
+        </a>
+      );
     },
   },
   {
