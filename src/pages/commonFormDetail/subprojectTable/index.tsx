@@ -198,26 +198,26 @@ const Index = ({
                     item[k] = row[key];
                 }
             });
-            const actual_opening_amount = new Big(`${item.proposal_amount}`)
+            const actual_proposal_amount = new Big(`${item.proposal_amount}`)
                 .plus(`${item.increment_amount}`)
                 .toString();
-            item.actual_proposal_amount = Number(actual_opening_amount);
+            item.actual_proposal_amount = Number(actual_proposal_amount);
             proposalAmount.push(item.proposal_amount || 0);
             incrementAmount.push(item.increment_amount || 0);
         });
         proposalAmount.push(proposal_amount);
         incrementAmount.push(increment_amount);
         setProposalProjectInfo([...proposalProjectInfo]);
-        const actual_opening_amount = new Big(`${proposal_amount}`).plus(`${increment_amount}`).toString();
-        const total_opening_amount = proposalAmount.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
-        const actual_opening_total_amount = [...proposalAmount, ...incrementAmount]
+        const total_proposal_amount = proposalAmount.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
+        const actual_proposal_amount = new Big(`${proposal_amount}`).plus(`${increment_amount}`).toString();
+        const actual_total_proposal_amount = [...proposalAmount, ...incrementAmount]
             .reduce((pre, cur) => pre.plus(cur), new Big('0'))
             .toString();
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            actual_opening_amount: getAmountThousandth({ value: actual_opening_amount }),
-            total_opening_amount: getAmountThousandth({ value: total_opening_amount }),
-            actual_opening_total_amount: getAmountThousandth({ value: actual_opening_total_amount }),
+            total_proposal_amount: getAmountThousandth({ value: total_proposal_amount }),
+            actual_proposal_amount: getAmountThousandth({ value: actual_proposal_amount }),
+            actual_total_proposal_amount: getAmountThousandth({ value: actual_total_proposal_amount }),
         });
     };
 

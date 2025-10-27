@@ -45,21 +45,10 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
 
     // 提交
     const settleChangeSubmit = async () => {
-        const detail: ObjType[] = [];
         const userInfo = getItem('userStore');
-        if (change_type) {
-            const amountKeys = getAmountFields(change_type);
-            dataSource.forEach((item) => {
-                const obj = { ...item };
-                amountKeys.forEach((k) => {
-                    obj[k] = Number(obj[k].replace(/,/g, ''));
-                });
-                detail.push(obj);
-            });
-        }
         const { status, msg } = await request.post(apiMap.settleChangeSubmit, {
             datas: {
-                detail,
+                detail: dataSource,
                 change_type,
                 settlement_id: id,
                 business_id: userInfo?.user_id,
@@ -67,6 +56,9 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
             },
         });
         if (status.value === 200) {
+            removeTabKeys(type === 'apply' ? 'settlementChangeApplyDetail' : 'settlementChangeReviewDetail');
+            handleCancel();
+            list?.();
         } else {
             message.error(msg);
         }
@@ -76,10 +68,11 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
         const obj: ObjType = {};
         if (checkResult && !change_type) {
             obj.detail = [];
-            dataSource.forEach(({ detail_id, comm_point_changed }) => {
+            dataSource.forEach(({ detail_id, comm_point_changed, remark }) => {
                 obj.detail.push({
                     id: detail_id,
                     comm_point_changed,
+                    remark,
                 });
             });
         }
@@ -93,6 +86,7 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
         });
         if (status.value === 200) {
             removeTabKeys(type === 'apply' ? 'settlementChangeApplyDetail' : 'settlementChangeReviewDetail');
+            handleCancel();
             list?.();
         } else {
             message.error(msg);

@@ -3,6 +3,7 @@ import { Form, message, Table } from 'antd';
 import HeaderDetail from '@/components/headerDetail';
 import TableButton from './tableButton';
 import SubmitButton from './submitButton';
+import { EditableCell, EditableRowHook } from './editableModule';
 import request, { apiMap } from '@/server';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { getColumns, getEditFields, headerStyle, getAmountFields } from './data';
@@ -79,17 +80,17 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
     const getData = ({ msg, status, data = [] }: ObjType) => {
         const arr: ObjType[] = [];
         if (status.value === 200) {
-            const amountKeys = getAmountFields(change_type);
+            // const amountKeys = getAmountFields(change_type);
             data.forEach((item: ObjType) => {
-                if (change_type) {
-                    amountKeys.forEach((k) => {
-                        if (type === 'apply') {
-                            item[k] = getAmountThousandth({ value: item[k] });
-                        } else {
-                            item.settlementChangeList[k] = getAmountThousandth({ value: item.settlementChangeList[k] });
-                        }
-                    });
-                }
+                // if (change_type) {
+                //     amountKeys.forEach((k) => {
+                //         if (type === 'apply') {
+                //             item[k] = getAmountThousandth({ value: item[k] });
+                //         } else {
+                //             item.settlementChangeList[k] = getAmountThousandth({ value: item.settlementChangeList[k] });
+                //         }
+                //     });
+                // }
                 arr.push({
                     ...(type === 'apply' ? item : item.settlementChangeList),
                 });
@@ -173,7 +174,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
             <Form form={form}>
                 <TableButton
                     disabled={disabled}
-                    columns={newColumns}
+                    columns={getColumns({ type, change_type })}
                     dataSource={dataSource}
                     setDataSource={setDataSource}
                     selectedRowKeys={selectedRowKeys}
@@ -184,6 +185,12 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
                 <Table
                     style={{ padding: '24px 12px 0 12px' }}
                     rowKey="settlement_code"
+                    components={{
+                        body: {
+                            row: EditableRowHook(form),
+                            cell: EditableCell,
+                        },
+                    }}
                     loading={loading}
                     columns={newColumns}
                     dataSource={dataSource}

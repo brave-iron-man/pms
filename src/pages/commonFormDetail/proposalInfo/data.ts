@@ -1,4 +1,4 @@
-import { numRe, negativeDecimalNumRe } from '@/utils/regular';
+import { numRe, negativeDecimalNumRe, decimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from "@/utils/tools";
 const cycleChange = (title: string) => {
     return [
@@ -27,7 +27,7 @@ const amountValidator = (value: number, msg: string) => {
 
 const getNumberProps = (placeholder: string, disabled = true) => {
     return {
-        min: 0,
+        // min: 0,
         step: 0.01,
         disabled,
         placeholder,
@@ -194,24 +194,20 @@ export const highThroughputData: ObjType[] = [
         }
     },
     {
-        // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man_id',
         component: 'userAllListByName',
         valuePropName: 'value',
-        // component: 'select',
         isSubmit: true,
         rules: [
             {
                 required: true,
-                message: '请输入技术支持'
-                // message: '请选择技术支持'
+                message: '请选择技术支持'
             }
         ],
         props: {
             // showSearch: true,
-            placeholder: '请输入技术支持',
-            // placeholder: '请选择技术支持',
+            placeholder: '请选择技术支持',
         }
     },
     {
@@ -252,10 +248,13 @@ export const highThroughputData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false),
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -367,8 +366,9 @@ export const onlyAnalyzeData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         // component: 'select',
         isSubmit: true,
         rules: [
@@ -422,10 +422,13 @@ export const onlyAnalyzeData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -552,8 +555,9 @@ export const onlyChargedData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         // component: 'select',
         isSubmit: true,
         rules: [
@@ -609,7 +613,10 @@ export const onlyChargedData: ObjType[] = [
                 validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -762,7 +769,10 @@ export const resettlementData: ObjType[] = [
         label: '增值金额',
         name: 'increment_amount',
         component: 'number',
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -898,9 +908,9 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
-        // component: 'select',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         rules: [
             {
@@ -955,7 +965,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
         props: getNumberProps('请输入增值金额')
@@ -1106,9 +1116,9 @@ export const outsourceProjectProposalData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
-        // component: 'select',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         rules: [
             {
@@ -1144,10 +1154,13 @@ export const outsourceProjectProposalData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -1326,7 +1339,7 @@ export const outsourceDataReturn: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
         props: getNumberProps('请输入增值金额')
@@ -1517,7 +1530,7 @@ export const analysisSelfhighThroughputData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
         props: getNumberProps('请输入增值金额')
@@ -1678,7 +1691,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
         props: getNumberProps('请输入增值金额')
@@ -1818,8 +1831,9 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     {
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
-        name: 'support_man',
-        component: 'input',
+        name: 'support_man_id',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         // component: 'select',
         rules: [
@@ -1871,7 +1885,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
         props: getNumberProps('请输入增值金额')
@@ -1982,7 +1996,8 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man',
-        component: 'input',
+        component: 'userAllListByName',
+        valuePropName: 'value',
         isSubmit: true,
         // component: 'select',
         rules: [
@@ -2034,7 +2049,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
         props: getNumberProps('请输入增值金额')
@@ -2218,7 +2233,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
         props: getNumberProps('请输入增值金额')
@@ -2381,10 +2396,13 @@ export const terminateOrderSettleSelfData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -2563,10 +2581,13 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -2757,10 +2778,13 @@ export const terminateHighThroughputData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -2920,10 +2944,13 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',
@@ -3066,23 +3093,18 @@ export const terminateOutsourceProposalData: ObjType[] = [
         }
     },
     {
-        // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man',
         component: 'input',
-        // component: 'select',
         rules: [
             {
                 required: true,
                 message: '请输入技术支持'
-                // message: '请选择技术支持'
             }
         ],
         props: {
             disabled: true,
-            // showSearch: true,
             placeholder: '请输入技术支持',
-            // placeholder: '请选择技术支持',
         }
     },
     {
@@ -3106,10 +3128,13 @@ export const terminateOutsourceProposalData: ObjType[] = [
         rules: [
             {
                 required: true,
-                validator: (rule: any, value: number) => amountValidator(value, '开题金额')
+                validator: (rule: any, value: number) => amountValidator(value, '增值金额')
             }
         ],
-        props: getNumberProps('请输入增值金额', false)
+        props: {
+            min: 0,
+            ...getNumberProps('请输入增值金额', false),
+        },
     },
     {
         label: '信用金额 ',

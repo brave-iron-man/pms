@@ -30,6 +30,8 @@ interface Props {
     list?: () => void;
 }
 
+const amounts = ['total_proposal_amount', 'actual_proposal_amount', 'actual_total_proposal_amount'];
+
 const Index = ({
     form,
     id,
@@ -65,10 +67,13 @@ const Index = ({
         });
         proposalData.forEach((item: ObjType) => {
             if (item.isSubmit) {
+                proposalTask[item.name] = value[item.name];
                 if (item.name === 'support_man_id') {
                     proposalTask.support_man = supportManLabel;
                 }
-                proposalTask[item.name] = value[item.name];
+                if (amounts.includes(item.name) && typeof value[item.name] === 'string') {
+                    proposalTask[item.name] = Number(value[item.name].replaceAll(',', ''));
+                }
             }
         });
         analysisData.forEach((item: ObjType) => {
@@ -126,6 +131,7 @@ const Index = ({
                 });
             }
         );
+
         return { type: submitTypeMap[type], proposalTask, proposalAnalysis, projectList };
     };
     // 提交

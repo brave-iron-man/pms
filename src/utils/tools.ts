@@ -1,5 +1,3 @@
-import addValueApplyDetail from "@/pages/addedValueManage/addValueApplyDetail";
-
 export const isFunction = (fn: unknown): boolean => {
   return typeof fn === "function";
 };

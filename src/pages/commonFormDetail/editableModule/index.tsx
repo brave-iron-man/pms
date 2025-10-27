@@ -1,18 +1,22 @@
 import React, { useContext, useEffect, useRef } from 'react';
 import type { GetRef, InputRef } from 'antd';
 import { Form, Input, TableProps, SelectProps, Select, InputNumber } from 'antd';
-import { decimalNumRe } from '@/utils/regular';
+import { decimalNumRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import './index.scss';
 
-const amountChange = (title: string) => {
+const getMin = (dataIndex: string) => {
+    return dataIndex.includes('proposal_amount') ? {} : { min: 0 };
+};
+const amountChange = (title: string, dataIndex: string) => {
     return [
         {
             required: true,
             validator: (rule: any, value: number) => {
+                const re = dataIndex.includes('proposal_amount') ? negativeDecimalNumRe : decimalNumRe;
                 if (!value && value !== 0) {
                     return Promise.reject(`请输入${title}`);
-                } else if (!decimalNumRe.test(value.toString())) {
+                } else if (!re.test(value.toString())) {
                     return Promise.reject(`请输入正确的${title}`);
                 }
                 return Promise.resolve();
@@ -102,15 +106,15 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
             <Form.Item
                 style={{ margin: 0 }}
                 name={dataIndex}
-                rules={rules || amountChange(title as string)}
+                rules={rules || amountChange(title as string, dataIndex)}
                 initialValue={record[alias]}
                 preserve={false}
             >
                 <InputNumber
+                    {...getMin(dataIndex)}
                     formatter={(value) => getAmountThousandth({ value })}
                     parser={(value: string = '') => Number(value.replace(/,/g, ''))}
                     style={{ width: '100%' }}
-                    min={0}
                     step={0.01}
                     onPressEnter={save}
                     onBlur={save}
