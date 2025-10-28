@@ -18,6 +18,7 @@ import request, { apiMap } from "@/server";
 import ContractCodeModal from "./contractCodeModal";
 import InvoiceCodeModal from "./invoiceCodeModal";
 import WriteOffCodeModal from "./writeOffCodeModal";
+import { getItem } from "@/utils/tools";
 import dayjs from "dayjs";
 import { observer } from "mobx-react-lite";
 
@@ -27,7 +28,7 @@ const Index: React.FC = () => {
   const [isRedo, setIsRedo] = useState<number>(0);
   const [codes, setCodes] = useState<string>("");
   const [saleName, setSaleName] = useState<string>("");
-
+  const [userOptions, setUserOptions] = useState<OptionsType[]>([]);
   // 待提交 详情预览
   const detailData = async () => {
     try {
@@ -36,28 +37,31 @@ const Index: React.FC = () => {
       );
       const values = data.result[0];
       if (values) {
-        setSaleName(values.p_cancelverification.sale_name);
-        setCodes(values.contract2.contract_code);
+        // 使用可选链和空值合并操作符进行判空处理
+        setSaleName(values.p_cancelverification?.sale_name || "");
+        setCodes(values.contract2?.contract_code || "");
         form.setFieldsValue({
-          application_code: values.p_cancelverification.application_code,
-          sale_name: values.p_cancelverification.sale_name,
-          dept_name: values.p_cancelverification.dept_name,
-          verification_no: values.p_cancelverification.verification_no,
-          cancel_contract_code: values.m_contract.contract_code,
-          cancel_customer_name: values.m_customer.name_cn,
-          cancel_contact_name: values.m_contact.name_cn,
-          cancel_invoice_no: values.m_invoice.invoice_no,
-          cancel_receipt_no: values.m_verification.receipt_no,
-          verification_amount: values.m_verification.verification_amount,
-          verification_date: dayjs(values.m_verification.verification_date),
-          cancel_amount: values.p_cancelverification.cancel_amount,
-          reason: values.p_cancelverification.reason,
-          is_redo: values.p_cancelverification.is_redo,
-          redo_contract_code: values.contract2.contract_code,
-          redo_customer_name: values.m_customer.name_cn,
-          redo_contact_name: values.contact2.name_cn,
-          redo_invoice_no: values.invoice2.invoice_no,
-          redo_amount: values.p_cancelverification.redo_amount,
+          application_code: values.p_cancelverification?.application_code || "",
+          sale_name: values.p_cancelverification?.sale_name || "",
+          dept_name: values.p_cancelverification?.dept_name || "",
+          verification_no: values.p_cancelverification?.verification_no || "",
+          cancel_contract_code: values.m_contract?.contract_code || "",
+          cancel_customer_name: values.m_customer?.name_cn || "",
+          cancel_contact_name: values.m_contact?.name_cn || "",
+          cancel_invoice_no: values.m_invoice?.invoice_no || "",
+          cancel_receipt_no: values.m_verification?.receipt_no || "",
+          verification_amount: values.m_verification?.verification_amount || 0,
+          verification_date: values.m_verification?.verification_date
+            ? dayjs(values.m_verification.verification_date)
+            : null,
+          cancel_amount: values.p_cancelverification?.cancel_amount || 0,
+          reason: values.p_cancelverification?.reason || "",
+          is_redo: values.p_cancelverification?.is_redo ?? 0,
+          redo_contract_code: values.contract2?.contract_code || "",
+          redo_customer_name: values.m_customer?.name_cn || "",
+          redo_contact_name: values.contact2?.name_cn || "",
+          redo_invoice_no: values.invoice2?.invoice_no || "",
+          redo_amount: values.p_cancelverification?.redo_amount || 0,
         });
       }
     } catch (error) {
@@ -114,6 +118,24 @@ const Index: React.FC = () => {
     }
   };
 
+  const getUserList = async () => {
+    try {
+      const user = await getItem("userStore");
+      const { data } = await request.post(apiMap.userListByName, {
+        name: user.user_name,
+      });
+      const userOptions = data.map((item: ObjType) => {
+        return {
+          label: item.user_name,
+          value: item.user_name,
+        };
+      });
+      setUserOptions(userOptions);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
     if (reverseWriteOffApplyDetail.ids[0]) {
       detailData();
@@ -122,6 +144,7 @@ const Index: React.FC = () => {
       setCodes("");
       setSaleName("");
     }
+    getUserList();
   }, [reverseWriteOffApplyDetail.ids[0]]);
 
   return (
@@ -171,12 +194,13 @@ const Index: React.FC = () => {
             <Form.Item
               label="所属销售"
               name="sale_name"
-              rules={[{ required: true, message: "请输入所属销售" }]}
+              rules={[{ required: true, message: "请选择所属销售" }]}
             >
-              <Input
-                placeholder="请输入所属销售"
+              <Select
+                placeholder="请选择所属销售"
                 disabled={reverseWriteOffApplyDetail.type === "view"}
-                onChange={(e) => setSaleName(e.target.value)}
+                onChange={(value) => setSaleName(value)}
+                options={userOptions}
               />
             </Form.Item>
           </Col>
