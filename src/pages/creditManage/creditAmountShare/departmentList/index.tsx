@@ -15,7 +15,7 @@ const Index = () => {
   const [requestParams, setRequestParams] = useState<ObjType>({
     p_creditpool: {
       dept_level: {
-        value: 1,
+        value: 0,
         is_null: -1,
         is_precision: 1,
       },
@@ -35,7 +35,7 @@ const Index = () => {
     {
       title: "所属人",
       dataIndex: "apply_user",
-      width: 120,
+      width: 100,
       props: {
         tableName: "p_creditpool",
         singleSearch: true,
@@ -43,16 +43,16 @@ const Index = () => {
     },
     {
       title: "总开题信用金额",
-      dataIndex: "rest_proposal_credit_quota",
+      dataIndex: "init_proposal_credit_quota",
       props: {
         tableName: "p_creditpool",
         singleSearch: true,
       },
-      width: 130,
+      width: 150,
     },
     {
       title: "总分析结果释放信用金额",
-      dataIndex: "rest_analysis_credit_quota",
+      dataIndex: "init_analysis_credit_quota",
       props: {
         tableName: "p_creditpool",
         singleSearch: true,
@@ -61,7 +61,7 @@ const Index = () => {
     },
     {
       title: "总原始数据释放信用金额",
-      dataIndex: "rest_raw_credit_quota",
+      dataIndex: "init_raw_credit_quota",
       props: {
         tableName: "p_creditpool",
         singleSearch: true,
@@ -84,7 +84,7 @@ const Index = () => {
         tableName: "p_creditpool",
         singleSearch: true,
       },
-      width: 120,
+      width: 100,
     },
     {
       title: "操作时间",
@@ -108,9 +108,9 @@ const Index = () => {
       if (status.value === 200) {
         setListData(data);
         console.log(data);
-        const dataArr: ObjType[] = data.result.map((item: ObjType) => {
-          return item.p_creditpool;
-        });
+        const dataArr: ObjType[] = data.result.map(
+          (item: ObjType) => item.p_creditpool
+        );
         setDataSource(dataArr);
       }
     } catch (err) {
