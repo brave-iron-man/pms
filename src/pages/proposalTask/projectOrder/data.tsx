@@ -23,7 +23,16 @@ export const columns = [
     dataIndex: "is_receive",
     props: {
       tableName: "o_ordertask",
-      singleSearch: true,
+      checkboxOptions: [
+        {
+          label: "是",
+          value: 1,
+        },
+        {
+          label: "否",
+          value: -1,
+        },
+      ],
     },
     width: 150,
     render: (num: number) => {
@@ -123,15 +132,15 @@ export const columns = [
     },
     width: 170,
   },
-  // {
-  //   title: "销售区域",
-  //   dataIndex: "redo_invoice_no",
-  //   props: {
-  //     tableName: "p_cancelverification",
-  //     showTime: true,
-  //   },
-  //   width: 160,
-  // },
+  {
+    title: "销售区域",
+    dataIndex: "sale_area",
+    props: {
+      tableName: "l_sampleorder",
+      showTime: true,
+    },
+    width: 160,
+  },
   {
     title: "入库样本数量",
     dataIndex: "total_num",
@@ -219,6 +228,7 @@ export const columns = [
       showTime: true,
     },
     width: 150,
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "实验平台",
@@ -231,9 +241,9 @@ export const columns = [
   },
   {
     title: "测序策略",
-    dataIndex: "seq_type",
+    dataIndex: "seq_name",
     props: {
-      tableName: "m_product",
+      tableName: "o_ordertask",
       showTime: true,
     },
     width: 150,
@@ -255,6 +265,7 @@ export const columns = [
       showTime: true,
     },
     width: 150,
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "操作人员",

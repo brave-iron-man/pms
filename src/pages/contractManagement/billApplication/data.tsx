@@ -61,8 +61,8 @@ export const columns = (tab: string): any => {
     // todo 待替换
     {
       title: "课题组",
-      dataIndex: "primers_name",
       width: 120,
+      render: () => "待定",
     },
     {
       title: "课题组负责人",
@@ -76,12 +76,13 @@ export const columns = (tab: string): any => {
     // todo
     {
       title: "客户姓名",
-      dataIndex: "customer_name",
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
+      // dataIndex: "customer_name",
+      // props: {
+      //   tableName: "m_contract",
+      //   singleSearch: true,
+      // },
       width: 120,
+      render: () => "待定",
     },
     {
       title: "乙方单位名称",
@@ -109,17 +110,6 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 140,
-    },
-    // todo
-    {
-      title: "所属大区",
-      dataIndex: "purification_method",
-      width: 120,
-    },
-    {
-      title: "所属区域",
-      dataIndex: "od_tube",
-      width: 120,
     },
     {
       title: "合同金额",

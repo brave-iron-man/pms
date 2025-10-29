@@ -78,7 +78,7 @@ const Index: React.FC<IProps> = (props) => {
   const getStorageList = async () => {
     try {
       const { status, data } = await request.get(apiMap.getStorageCodeInfo, {
-        employee_id: "df8r4b65f75bf92hf75bf120hf72fh85",
+        employee_id: employee_id,
       });
       if (status.value === 200) {
         setDataSource(data.sampleOrderList);

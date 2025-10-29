@@ -15,7 +15,7 @@ const Index = () => {
   const [requestParams, setRequestParams] = useState<ObjType>({
     p_creditpool: {
       dept_level: {
-        value: 2,
+        value: 1,
         is_null: -1,
         is_precision: 1,
       },
@@ -25,16 +25,16 @@ const Index = () => {
   const column: any = [
     {
       title: "所属大区",
-      dataIndex: "primers_code",
+      dataIndex: "department",
       width: 140,
       props: {
-        tableName: "b_bindex",
+        tableName: "p_creditpool",
       },
     },
     {
       title: "所属人",
-      dataIndex: "apply_user",
-      width: 120,
+      dataIndex: "employee",
+      width: 100,
       props: {
         tableName: "p_creditpool",
         singleSearch: true,
@@ -42,7 +42,7 @@ const Index = () => {
     },
     {
       title: "总开题信用金额",
-      dataIndex: "rest_proposal_credit_quota",
+      dataIndex: "init_proposal_credit_quota",
       props: {
         tableName: "p_creditpool",
         singleSearch: true,
@@ -51,7 +51,7 @@ const Index = () => {
     },
     {
       title: "总分析结果释放信用金额",
-      dataIndex: "rest_analysis_credit_quota",
+      dataIndex: "init_analysis_credit_quota",
       props: {
         tableName: "p_creditpool",
         singleSearch: true,
@@ -60,7 +60,7 @@ const Index = () => {
     },
     {
       title: "总原始数据释放信用金额",
-      dataIndex: "rest_raw_credit_quota",
+      dataIndex: "init_raw_credit_quota",
       props: {
         tableName: "p_creditpool",
         singleSearch: true,

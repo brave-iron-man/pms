@@ -1,5 +1,3 @@
-import { tabsStore } from "@/stores";
-
 export const columns = (tab: "1" | "2") => {
   const waitReleaseColumn = [
     {
