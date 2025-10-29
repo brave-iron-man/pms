@@ -87,8 +87,8 @@ const Index: React.FC<IProps> = (props) => {
       dataIndex: "completed_amount",
     },
     {
-      title: "使用中分析结果释放信用金额",
-      dataIndex: "completed_amount",
+      title: "未核销分析结果释放信用金额",
+      dataIndex: "analysis_credit_amount",
     },
     {
       title: "增值总金额",
@@ -144,6 +144,7 @@ const Index: React.FC<IProps> = (props) => {
             total_collected_amount: item.m_contract.total_collected_amount,
             proposed_amount: item.m_contract.proposed_amount,
             completed_amount: item.m_contract.completed_amount,
+            analysis_credit_amount: item.m_contract.analysis_credit_amount,
             increment_amount: item.m_contract.increment_amount,
             incremented_amount: item.m_contract.incremented_amount,
             make_advances_amount: item.m_contract.make_advances_amount,

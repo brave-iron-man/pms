@@ -87,8 +87,8 @@ const Index: React.FC<IProps> = (props) => {
       dataIndex: "completed_amount",
     },
     {
-      title: "使用中开题信用金额",
-      dataIndex: "completed_amount",
+      title: "未核销开题信用金额",
+      dataIndex: "analysis_credit_amount",
     },
     {
       title: "增值总金额",
@@ -129,14 +129,28 @@ const Index: React.FC<IProps> = (props) => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.l_sampleorder.id,
-            contract_code: item.l_sampleorder.contract_code,
+            id: item.o_proposaltask.id,
+            contract_code: item.m_contract.contract_code,
             effective_date: item.m_contract.effective_date,
             group_name: item.m_group.name_cn,
+            group_director: item.m_group.group_director,
+            contact_name: item.m_contact.name_cn,
+            return_date: item.m_contract.return_date,
+            total_amount: item.m_contract.total_amount,
+            invoiced_amount: item.m_contract.invoiced_amount,
+            collected_amount: item.m_contract.collected_amount,
+            transfer_out_amount: item.m_contract.transfer_out_amount,
+            transfer_in_amount: item.m_contract.transfer_in_amount,
+            total_collected_amount: item.m_contract.total_collected_amount,
+            proposed_amount: item.m_contract.proposed_amount,
+            completed_amount: item.m_contract.completed_amount,
+            analysis_credit_amount: item.m_contract.analysis_credit_amount,
+            increment_amount: item.m_contract.increment_amount,
+            incremented_amount: item.m_contract.incremented_amount,
+            make_advances_amount: item.m_contract.make_advances_amount,
           };
         });
         setDataSource(dataArr);
-        console.log(data.result[0].l_sampleorder.id);
         setContractId(data.result[0].l_sampleorder.id);
       }
     } catch (err) {
