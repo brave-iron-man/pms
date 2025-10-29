@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { BaseTabs } from "@/uiComponents";
+import { BaseTabs, BaseButton } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
@@ -115,6 +115,14 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
+          <BaseButton
+            type={"cancel"}
+            icon={"icon-generate"}
+            style={{ marginRight: "10px" }}
+          >
+            提交
+          </BaseButton>
+
           <UpdateReleaseMethodButton
             selectedKeys={selectedRowKeys}
             refreshList={() => getReviewList()}

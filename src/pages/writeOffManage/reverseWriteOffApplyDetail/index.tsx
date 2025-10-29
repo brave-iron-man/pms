@@ -182,7 +182,7 @@ const Index: React.FC = () => {
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
-                placeholder="请输入申请单号"
+                placeholder="系统自动生成"
               />
             </Form.Item>
           </Col>
@@ -215,7 +215,7 @@ const Index: React.FC = () => {
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
-                placeholder="请输入用户部门"
+                placeholder="系统自动带出"
               />
             </Form.Item>
           </Col>
@@ -227,7 +227,7 @@ const Index: React.FC = () => {
             <Form.Item
               label="核销单号"
               name="verification_no"
-              rules={[{ required: true, message: "请输入核销单号" }]}
+              rules={[{ required: true, message: "请选择核销单号" }]}
             >
               <WriteOffCodeModal
                 sales={saleName}
@@ -246,7 +246,7 @@ const Index: React.FC = () => {
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
-                placeholder="请输入合同编号"
+                placeholder="系统自动带出"
               />
             </Form.Item>
           </Col>
@@ -258,7 +258,7 @@ const Index: React.FC = () => {
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
-                placeholder="请输入客户单位"
+                placeholder="系统自动带出"
               />
             </Form.Item>
           </Col>
@@ -273,7 +273,7 @@ const Index: React.FC = () => {
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
-                placeholder="请输入客户姓名"
+                placeholder="系统自动带出"
               />
             </Form.Item>
           </Col>
@@ -288,7 +288,7 @@ const Index: React.FC = () => {
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
-                placeholder="请输入发票号"
+                placeholder="系统自动带出"
               />
             </Form.Item>
           </Col>
@@ -303,7 +303,7 @@ const Index: React.FC = () => {
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
-                placeholder="请输入收款单号"
+                placeholder="系统自动带出"
               />
             </Form.Item>
           </Col>
@@ -313,8 +313,8 @@ const Index: React.FC = () => {
             offset={1}
           >
             <Form.Item
-              label="原核销金额"
-              name="verification_amount"
+              label={"原核销金额"}
+              name={"verification_amount"}
             >
               <Input
                 disabled={reverseWriteOffApplyDetail.type !== "add"}
@@ -430,7 +430,7 @@ const Index: React.FC = () => {
                 name={"redo_customer_name"}
               >
                 <Input
-                  placeholder="请输入客户单位"
+                  placeholder="系统自动带出"
                   disabled={reverseWriteOffApplyDetail.type === "view"}
                 />
               </Form.Item>
@@ -445,7 +445,7 @@ const Index: React.FC = () => {
                 name={"redo_contact_name"}
               >
                 <Input
-                  placeholder={"输入客户姓名"}
+                  placeholder={"系统自动带出"}
                   disabled={reverseWriteOffApplyDetail.type === "view"}
                 />
               </Form.Item>
@@ -476,7 +476,7 @@ const Index: React.FC = () => {
                 name="cancel_receipt_no"
               >
                 <Input
-                  placeholder="请输入收款单号"
+                  placeholder="系统自动带出"
                   disabled={reverseWriteOffApplyDetail.type === "view"}
                 />
               </Form.Item>
@@ -490,7 +490,7 @@ const Index: React.FC = () => {
               >
                 <InputNumber
                   disabled={reverseWriteOffApplyDetail.type === "view"}
-                  placeholder="请输入核销金额"
+                  placeholder={"请输入核销金额"}
                   style={{ width: "100%" }}
                 />
               </Form.Item>
