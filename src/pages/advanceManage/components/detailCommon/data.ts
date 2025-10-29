@@ -10,7 +10,7 @@ export const formItems = [
         }
     },
     {
-        type: 'input',
+        type: 'userAllListByName',
         label: '所属销售',
         name: 'sale_man',
         rules: [{ required: true, message: '请选择所属销售' }],

@@ -11,14 +11,14 @@ import { addValueManageStore, tabsStore } from '@/stores';
 import { columns, fieldsMap } from './data';
 
 const typeMap: Record<string, any> = {
-    reveiew: {
+    review: {
         title: '增值启用审核详情',
-        detail: detailMap.reveiew,
+        detail: detailMap.review,
         setData: addValueManageStore.setAddValueReview,
     },
-    changeReveiew: {
+    changeReview: {
         title: '增值变更审核详情',
-        detail: detailMap.changeReveiew,
+        detail: detailMap.changeReview,
         setData: addValueManageStore.setAddValueChangeReview,
     },
 };
