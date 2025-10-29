@@ -64,12 +64,13 @@ const Index = () => {
             productline_name: item.m_productline.name_cn,
             order_type: item.l_sampleorder.order_type,
             task_platform: item.o_ordertask.task_platform,
-            seq_type: item.m_product.seq_type,
+            seq_name: item.o_ordertask.seq_name,
             pms_proj_type: item.m_product.pms_proj_type,
             analysis_type: item.m_product.analysis_type,
             update_username: item.o_ordertask.update_username,
             remark: item.o_ordertask.remark,
             update_time: item.o_ordertask.update_time,
+            sale_area: item.l_sampleorder.sale_area,
           };
         });
         setDataSource(dataArr);
