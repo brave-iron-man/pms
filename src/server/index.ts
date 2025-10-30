@@ -15,7 +15,6 @@ enum ContentType {
   xml = "text/xml",
 }
 
-
 const defaultConfig = {
   timeout: 100000,
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -60,11 +59,11 @@ class Client {
     this.instance.interceptors.response.use(
       (response: AxiosResponse) => {
         if (response?.data?.status?.value === 300) {
-          // message.warning("登录失效，请重新登录！");
           window.sessionStorage.removeItem("userStore");
           if (import.meta.env.MODE !== "development") {
-            location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL
-              }/centre/login`;
+            location.href = `${
+              import.meta.env.VITE_WEBSITE_BASE_URL
+            }/centre/login`;
           }
         }
         return Promise.resolve(response.data);
@@ -92,10 +91,10 @@ class Client {
     const stringify = (obj: any) =>
       obj
         ? JSON.stringify(
-          Object.keys(obj)
-            .sort()
-            .map((k) => [k, obj[k]])
-        )
+            Object.keys(obj)
+              .sort()
+              .map((k) => [k, obj[k]])
+          )
         : "";
     return `${method}:${url}:${stringify(params)}:${stringify(data)}`;
   }

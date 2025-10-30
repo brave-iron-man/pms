@@ -62,9 +62,8 @@ const Index: React.FC<IProps> = (props) => {
   const saleChange = async (value: string) => {
     try {
       const user = employeeData.find((item) => item.user_name === value);
-      if (!user) {
-        return;
-      }
+      if (!user) return;
+
       setSelectedSale(user);
       const { data, status } = await request.get(apiMap.getDepartmentInfo, {
         depart_id: user.dept_id,
@@ -197,7 +196,6 @@ const Index: React.FC<IProps> = (props) => {
                 employee_id={selectedSale?.id}
                 disabled={creditAmountApplyDetail.type === "view"}
                 onChange={(value: string, id?: string) => {
-                  console.log(id);
                   setSelectedOrder((preValue: ObjType) => {
                     return { ...preValue, code: value, id };
                   });
