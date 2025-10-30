@@ -97,7 +97,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <Input
               disabled
-              placeholder="请输入申请单号"
+              placeholder="系统自动生成"
             />
           </Form.Item>
         </Col>
@@ -190,7 +190,7 @@ const Index: React.FC<IProps> = (props) => {
             <Form.Item
               label="入库单号"
               name="storage_code"
-              rules={[{ required: true, message: "请输入入库单号!" }]}
+              rules={[{ required: true, message: "请选择入库单号!" }]}
             >
               <StorageCodeModal
                 employee_id={selectedSale?.id}

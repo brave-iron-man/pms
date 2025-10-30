@@ -42,6 +42,8 @@ const Index = () => {
           return {
             id: item.m_contract.id,
             name_cn: item.m_contact.name_cn,
+            group_name: item.m_group.name_cn,
+            customer_name: item.m_customer.name_cn,
             group_director: item.m_group.group_director,
             contract_code: item.m_contract.contract_code,
             service_content: item.m_contract.service_content,

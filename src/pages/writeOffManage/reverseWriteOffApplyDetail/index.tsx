@@ -436,7 +436,7 @@ const Index: React.FC = () => {
           <Row>
             <Col span={4}>
               <Form.Item
-                label="合同编号"
+                label={"合同编号"}
                 name={"redo_contract_code"} // contract_code
                 rules={[{ required: true, message: "请选择合同编号!" }]}
               >
@@ -458,7 +458,7 @@ const Index: React.FC = () => {
               >
                 <Input
                   placeholder="系统自动带出"
-                  disabled={reverseWriteOffApplyDetail.type === "view"}
+                  disabled
                 />
               </Form.Item>
             </Col>
@@ -473,7 +473,7 @@ const Index: React.FC = () => {
               >
                 <Input
                   placeholder={"系统自动带出"}
-                  disabled={reverseWriteOffApplyDetail.type === "view"}
+                  disabled
                 />
               </Form.Item>
             </Col>
@@ -504,7 +504,7 @@ const Index: React.FC = () => {
               >
                 <Input
                   placeholder="系统自动带出"
-                  disabled={reverseWriteOffApplyDetail.type === "view"}
+                  disabled
                 />
               </Form.Item>
             </Col>
