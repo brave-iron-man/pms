@@ -107,8 +107,8 @@ const Index: React.FC<IProps> = (props) => {
           offset={1}
         >
           <Form.Item
-            label="所属销售"
-            name="apply_user"
+            label={"所属销售"}
+            name={"apply_user"}
             rules={[{ required: true, message: "请输入所属销售" }]}
           >
             <Select

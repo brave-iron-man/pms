@@ -53,6 +53,7 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "合同返还日期",
       dataIndex: "return_date",
+      render: () => "待定",
     },
     {
       title: "合同金额",
@@ -147,10 +148,10 @@ const Index: React.FC<IProps> = (props) => {
             increment_amount: item.m_contract.increment_amount,
             incremented_amount: item.m_contract.incremented_amount,
             make_advances_amount: item.m_contract.make_advances_amount,
+            part_a_company: item.m_customer.name_cn,
           };
         });
         setDataSource(dataArr);
-        console.log(data.result[0].l_sampleorder.id);
         setContractId(data.result[0].l_sampleorder.id);
       }
     } catch (err) {
