@@ -129,7 +129,7 @@ const Index: React.FC<IProps> = (props) => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.o_proposaltask.id,
+            id: item.l_sampleorder.id,
             contract_code: item.m_contract.contract_code,
             effective_date: item.m_contract.effective_date,
             group_name: item.m_group.name_cn,
@@ -144,7 +144,6 @@ const Index: React.FC<IProps> = (props) => {
             total_collected_amount: item.m_contract.total_collected_amount,
             proposed_amount: item.m_contract.proposed_amount,
             completed_amount: item.m_contract.completed_amount,
-            analysis_credit_amount: item.m_contract.analysis_credit_amount,
             increment_amount: item.m_contract.increment_amount,
             incremented_amount: item.m_contract.incremented_amount,
             make_advances_amount: item.m_contract.make_advances_amount,

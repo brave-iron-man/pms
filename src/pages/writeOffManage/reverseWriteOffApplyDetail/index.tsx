@@ -27,8 +27,9 @@ const Index: React.FC = () => {
   const { reverseWriteOffApplyDetail } = writeOffManageStore;
   const [isRedo, setIsRedo] = useState<number>(0);
   const [codes, setCodes] = useState<string>("");
-  const [saleName, setSaleName] = useState<string>("");
+  const [targetSale, setTargetSale] = useState<ObjType>();
   const [userOptions, setUserOptions] = useState<OptionsType[]>([]);
+  const [userData, setUserData] = useState<ObjType>([]);
   // 待提交 详情预览
   const detailData = async () => {
     try {
@@ -38,7 +39,10 @@ const Index: React.FC = () => {
       const values = data.result[0];
       if (values) {
         // 使用可选链和空值合并操作符进行判空处理
-        setSaleName(values.p_cancelverification?.sale_name || "");
+        setTargetSale({
+          id: targetSale?.id,
+          sale_name: values.p_cancelverification?.sale_name || "",
+        });
         setCodes(values.contract2?.contract_code || "");
         form.setFieldsValue({
           application_code: values.p_cancelverification?.application_code || "",
@@ -130,10 +134,29 @@ const Index: React.FC = () => {
           value: item.user_name,
         };
       });
+      setUserData(data);
       setUserOptions(userOptions);
     } catch (error) {
       console.log(error);
     }
+  };
+
+  const saleChange = (name: string) => {
+    const user = userData.find((item: ObjType) => item.user_name === name);
+    setTargetSale({
+      id: user.id,
+      sale_name: user.user_name,
+    });
+  };
+
+  const writeOffCodeChange = (code: string, info?: ObjType) => {
+    form.setFieldsValue({
+      cancel_contract_code: info?.contract_code,
+      cancel_customer_name: info?.customer_unit,
+      cancel_contact_name: info?.name_cn,
+      cancel_invoice_no: info?.invoice_no,
+      cancel_receipt_no: info?.receipt_no,
+    });
   };
 
   useEffect(() => {
@@ -141,8 +164,11 @@ const Index: React.FC = () => {
       detailData();
     } else {
       form.resetFields();
+      form.setFieldsValue({
+        is_redo: 0,
+      });
       setCodes("");
-      setSaleName("");
+      setTargetSale({});
     }
     getUserList();
   }, [reverseWriteOffApplyDetail.ids[0]]);
@@ -181,7 +207,7 @@ const Index: React.FC = () => {
               name="application_code"
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="系统自动生成"
               />
             </Form.Item>
@@ -192,14 +218,14 @@ const Index: React.FC = () => {
             offset={1}
           >
             <Form.Item
-              label="所属销售"
-              name="sale_name"
+              label={"所属销售"}
+              name={"sale_name"}
               rules={[{ required: true, message: "请选择所属销售" }]}
             >
               <Select
-                placeholder="请选择所属销售"
+                placeholder={"请选择所属销售"}
                 disabled={reverseWriteOffApplyDetail.type === "view"}
-                onChange={(value) => setSaleName(value)}
+                onChange={saleChange}
                 options={userOptions}
               />
             </Form.Item>
@@ -214,7 +240,7 @@ const Index: React.FC = () => {
               name="dept_name"
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="系统自动带出"
               />
             </Form.Item>
@@ -230,7 +256,8 @@ const Index: React.FC = () => {
               rules={[{ required: true, message: "请选择核销单号" }]}
             >
               <WriteOffCodeModal
-                sales={saleName}
+                sales={targetSale?.id}
+                onChange={writeOffCodeChange}
                 disabled={reverseWriteOffApplyDetail.type === "view"}
               />
             </Form.Item>
@@ -245,7 +272,7 @@ const Index: React.FC = () => {
               name="cancel_contract_code"
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="系统自动带出"
               />
             </Form.Item>
@@ -257,7 +284,7 @@ const Index: React.FC = () => {
               name="cancel_customer_name" // name_cn
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="系统自动带出"
               />
             </Form.Item>
@@ -272,7 +299,7 @@ const Index: React.FC = () => {
               name="cancel_contact_name" // name_cn
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="系统自动带出"
               />
             </Form.Item>
@@ -287,7 +314,7 @@ const Index: React.FC = () => {
               name="cancel_invoice_no"
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="系统自动带出"
               />
             </Form.Item>
@@ -302,7 +329,7 @@ const Index: React.FC = () => {
               name="cancel_receipt_no"
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="系统自动带出"
               />
             </Form.Item>
@@ -414,7 +441,7 @@ const Index: React.FC = () => {
                 rules={[{ required: true, message: "请选择合同编号!" }]}
               >
                 <ContractCodeModal
-                  sales={saleName}
+                  sales={targetSale?.sale_name}
                   onChange={(value: string) => setCodes(value)}
                   disabled={reverseWriteOffApplyDetail.type === "view"}
                 />

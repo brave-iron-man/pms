@@ -3,6 +3,7 @@ import { Form, Input, Select, Row, Col, InputNumber, message, Spin } from 'antd'
 import { BaseIcon } from '@/uiComponents';
 import HeaderDetail from '@/components/headerDetail';
 import FileLocalUpload from '@/components/filesLocalUpload';
+import UserAllListByName from '@/components/userAllListByName';
 import Button from './button';
 import ReceiptNoModal from './receiptNoModal';
 import ContractNoModal from './contractCodeModal';
@@ -18,6 +19,7 @@ const components: Record<string, any> = {
     inputNumber: InputNumber,
     textarea: Input.TextArea,
     select: Select,
+    userAllListByName: UserAllListByName,
 };
 
 interface Props {
