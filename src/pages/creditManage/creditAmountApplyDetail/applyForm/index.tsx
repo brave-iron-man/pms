@@ -16,6 +16,7 @@ import ProposalTaskCodeModal from "./proposaltaskCodeModal";
 import FilesLocalUpload from "@/components/filesLocalUpload";
 import request, { apiMap } from "@/server";
 import { getItem } from "@/utils/tools";
+import UserAllListByName from "@/components/userAllListByName";
 
 interface IProps {
   form: FormInstance;
@@ -59,20 +60,11 @@ const Index: React.FC<IProps> = (props) => {
       console.log(error);
     }
   };
-  const saleChange = async (value: string) => {
+  const saleChange = async (id: string, info?: ObjType) => {
     try {
-      const user = employeeData.find((item) => item.user_name === value);
-      if (!user) return;
-
-      setSelectedSale(user);
-      const { data, status } = await request.get(apiMap.getDepartmentInfo, {
-        depart_id: user.dept_id,
-      });
-      if (status.value === 200) {
-        const target = data.department[0];
-        if (target) {
-          form.setFieldValue("depart", target.name_cn);
-        }
+      setSelectedSale({ id, info });
+      if (info) {
+        form.setFieldValue("depart", info.dept_name);
       }
     } catch (error) {
       console.log(error);
@@ -111,13 +103,7 @@ const Index: React.FC<IProps> = (props) => {
             name={"apply_user"}
             rules={[{ required: true, message: "请输入所属销售" }]}
           >
-            <Select
-              showSearch
-              placeholder="选择人员"
-              disabled={creditAmountApplyDetail.type === "view"}
-              options={salesOption}
-              onChange={saleChange}
-            />
+            <UserAllListByName onChange={saleChange} />
           </Form.Item>
         </Col>
 

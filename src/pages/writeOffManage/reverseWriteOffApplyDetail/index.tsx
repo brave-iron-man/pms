@@ -21,6 +21,7 @@ import WriteOffCodeModal from "./writeOffCodeModal";
 import { getItem } from "@/utils/tools";
 import dayjs from "dayjs";
 import { observer } from "mobx-react-lite";
+import UserAllListByName from "@/components/userAllListByName";
 
 const Index: React.FC = () => {
   const [form] = Form.useForm();
@@ -28,9 +29,7 @@ const Index: React.FC = () => {
   const [isRedo, setIsRedo] = useState<number>(0);
   const [codes, setCodes] = useState<string>("");
   const [targetSale, setTargetSale] = useState<ObjType>();
-  const [userOptions, setUserOptions] = useState<OptionsType[]>([]);
-  const [userData, setUserData] = useState<ObjType>([]);
-  // 待提交 详情预览
+
   const detailData = async () => {
     try {
       const { data } = await request.get(
@@ -122,30 +121,10 @@ const Index: React.FC = () => {
     }
   };
 
-  const getUserList = async () => {
-    try {
-      const user = await getItem("userStore");
-      const { data } = await request.post(apiMap.userListByName, {
-        name: user.user_name,
-      });
-      const userOptions = data.map((item: ObjType) => {
-        return {
-          label: item.user_name,
-          value: item.user_name,
-        };
-      });
-      setUserData(data);
-      setUserOptions(userOptions);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const saleChange = (name: string) => {
-    const user = userData.find((item: ObjType) => item.user_name === name);
-    setTargetSale({
-      id: user.id,
-      sale_name: user.user_name,
+  const saleChange = (id: string, item?: ObjType) => {
+    setTargetSale(item);
+    form.setFieldsValue({
+      dept_name: item?.dept_name,
     });
   };
 
@@ -170,12 +149,11 @@ const Index: React.FC = () => {
       setCodes("");
       setTargetSale({});
     }
-    getUserList();
   }, [reverseWriteOffApplyDetail.ids[0]]);
 
   return (
     <div className="detail-container">
-      <DetailHeader text="对账单审核详情">
+      <DetailHeader text="反核销申请详情">
         <BaseButton
           type="success"
           icon="icon-save"
@@ -222,12 +200,7 @@ const Index: React.FC = () => {
               name={"sale_name"}
               rules={[{ required: true, message: "请选择所属销售" }]}
             >
-              <Select
-                placeholder={"请选择所属销售"}
-                disabled={reverseWriteOffApplyDetail.type === "view"}
-                onChange={saleChange}
-                options={userOptions}
-              />
+              <UserAllListByName onChange={saleChange} />
             </Form.Item>
           </Col>
 

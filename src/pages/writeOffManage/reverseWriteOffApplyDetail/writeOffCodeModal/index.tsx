@@ -167,7 +167,6 @@ const Index: React.FC<IProps> = (props) => {
         }
       );
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.m_verification.id,
