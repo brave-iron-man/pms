@@ -62,12 +62,12 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "所属大区",
-      dataIndex: "customer_unit",
+      dataIndex: "belong_region",
       editable: true,
     },
     {
       title: "所属区域",
-      dataIndex: "project_group",
+      dataIndex: "belong_area",
       editable: true,
     },
     {
@@ -107,7 +107,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "发票状态",
-      dataIndex: "contract_amount",
+      dataIndex: "invoice_status",
       editable: true,
     },
     {

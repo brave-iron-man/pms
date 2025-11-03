@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Popconfirm, Table, TableProps } from "antd";
+import { Table, TableProps } from "antd";
 import { BaseButton } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
@@ -106,7 +106,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "所属大区",
-      dataIndex: "belong_area",
+      dataIndex: "belong_region",
       editable: true,
     },
     {
@@ -187,11 +187,11 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "预收款金额",
       dataIndex: "pre_rec_amount",
-      editable: true,
+      editable: false,
     },
     {
       title: "备注",
-      dataIndex: "crm_remark",
+      dataIndex: "remark",
       editable: true,
     },
   ];

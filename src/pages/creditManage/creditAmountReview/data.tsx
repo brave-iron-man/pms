@@ -195,7 +195,7 @@ export const columns = (tab: string): any => {
       dataIndex: "apply_user",
       width: 120,
       props: {
-        tableName: "p_creditcontract",
+        tableName: "p_credittask",
         singleSearch: true,
       },
     },

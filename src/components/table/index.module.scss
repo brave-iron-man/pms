@@ -48,4 +48,37 @@
 
 .wraper {
   margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(300px, 1fr)
+  ); // 增加列宽，自动填充
+  gap: 12px 20px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 8px;
+
+  // 针对Ant Design的Checkbox组件进行样式优化
+  & .ant-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 4px 0;
+  }
+
+  // 确保复选框位置固定
+  & .ant-checkbox {
+    flex-shrink: 0;
+    margin-right: 8px;
+  }
+
+  // 让文字部分占据剩余空间，保持对齐
+  & .ant-checkbox + span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+    min-width: 0;
+  }
 }

@@ -135,12 +135,12 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "开题应收金额",
       dataIndex: "proposal_rec amount",
-      editable: true,
+      editable: false,
     },
     {
       title: "结题应收金额",
       dataIndex: "rec_closing_money",
-      editable: true,
+      editable: false,
     },
     {
       title: "应收账龄",

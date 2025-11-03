@@ -47,13 +47,13 @@ export const columns = (tab: string): any => {
         tableName: "m_contract",
         singleSearch: true,
       },
-      width: 150,
+      width: 200,
     },
     {
       title: "客户单位",
       dataIndex: "name_cn",
       props: {
-        tableName: "m_contract",
+        tableName: "m_contact",
         singleSearch: true,
       },
       width: 120,
