@@ -53,7 +53,6 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "合同返还日期",
       dataIndex: "return_date",
-      render: () => "待定",
     },
     {
       title: "合同金额",
@@ -88,7 +87,7 @@ const Index: React.FC<IProps> = (props) => {
       dataIndex: "completed_amount",
     },
     {
-      title: "使用中开题信用金额",
+      title: "未核销开题信用金额",
       dataIndex: "completed_amount",
     },
     {

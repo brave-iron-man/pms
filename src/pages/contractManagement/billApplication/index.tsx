@@ -46,7 +46,7 @@ const Index = () => {
             customer_name: item.m_customer.name_cn,
             group_director: item.m_group.group_director,
             contract_code: item.m_contract.contract_code,
-            service_content: item.m_contract.service_content,
+            contract_name: item.m_contract.name_cn,
             effective_date: item.m_contract.effective_date,
             sale_man: item.m_contract.sale_man,
             part_b_company: item.m_contract.part_b_company,

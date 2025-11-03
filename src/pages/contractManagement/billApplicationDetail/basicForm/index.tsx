@@ -120,6 +120,7 @@ const Index: React.FC<IProps> = (props) => {
           <Form.Item
             label="生成日期"
             name="build_date"
+            rules={[{ required: true, message: "请选择生成日期" }]}
           >
             <DatePicker
               placeholder="请选择生成日期"

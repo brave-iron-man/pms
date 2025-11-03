@@ -47,7 +47,8 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "发票申请单号",
       dataIndex: "apply_no",
-      width: 120,
+      width: 160,
+      fixed: "left",
       editable: true,
     },
     {
@@ -73,6 +74,7 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "发票号",
       dataIndex: "invoice_no",
+      width: 200,
       editable: true,
     },
     {
@@ -89,6 +91,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "发票类型",
       dataIndex: "type",
       editable: true,
+      width: 160,
     },
     {
       title: "税率",
@@ -214,7 +217,7 @@ const Index: React.FC<IProps> = (props) => {
         rowClassName={() => "editable-row"}
         bordered
         dataSource={dataSource}
-        scroll={{ x: 600 }}
+        scroll={{ x: 2000 }}
         rowKey={"id"}
         rowSelection={{
           selectedRowKeys: selectedRowKeys,

@@ -50,13 +50,15 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "序号",
       width: 50,
+      fixed: "left",
       render: (_: number, record: any, index: number) =>
         pagesObj?.size! * (pagesObj?.page! - 1) + index + 1,
     },
     {
       title: "合同编号",
       dataIndex: "contract_code",
-      width: 120,
+      width: 160,
+      fixed: "left",
       editable: true,
     },
     {
@@ -67,11 +69,13 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "合同服务内容",
       dataIndex: "service_content",
+      width: 180,
       editable: true,
     },
     {
       title: "客户单位",
       dataIndex: "name_cn",
+      width: 180,
       editable: true,
     },
     {
@@ -92,6 +96,7 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "乙方单位名称",
       dataIndex: "part_b_company",
+      width: 240,
       editable: true,
     },
     {
@@ -260,7 +265,7 @@ const Index: React.FC<IProps> = (props) => {
         rowClassName={() => "editable-row"}
         bordered
         dataSource={dataSource}
-        scroll={{ x: 600 }}
+        scroll={{ x: 3500 }}
         rowKey={"id"}
         rowSelection={{
           selectedRowKeys: selectedRowKeys,

@@ -39,8 +39,9 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_credittask",
-        showTime: true,
+        singleSearch: true,
       },
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "申请人员",
