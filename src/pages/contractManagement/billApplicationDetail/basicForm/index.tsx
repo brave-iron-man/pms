@@ -153,6 +153,11 @@ const Index: React.FC<IProps> = (props) => {
             label="对账起始日期"
             name="reconcile_start"
             rules={[{ required: true, message: "请选择对账起始日期" }]}
+            dependencies={["reconcile_end"]}
+            shouldUpdate={(prevValues: any, currentValues) =>
+              prevValues.reconcile_start !== currentValues.reconcile_start ||
+              prevValues.reconcile_end !== currentValues.reconcile_end
+            }
           >
             <DatePicker
               placeholder="请输入对账起始日期"
@@ -166,7 +171,31 @@ const Index: React.FC<IProps> = (props) => {
           <Form.Item
             label="对账截止日期"
             name="reconcile_end"
-            rules={[{ required: true, message: "请选择对账截止日期" }]}
+            dependencies={["reconcile_start"]}
+            shouldUpdate={(prevValues: any, currentValues) =>
+              prevValues.reconcile_end !== currentValues.reconcile_end ||
+              prevValues.reconcile_start !== currentValues.reconcile_start
+            }
+            rules={[
+              { required: true, message: "请选择对账截止日期" },
+              ({ getFieldValue }) => ({
+                validator(_, value) {
+                  const startDate = getFieldValue("reconcile_start");
+                  if (!value || !startDate) {
+                    return Promise.resolve();
+                  }
+                  if (
+                    value.isAfter(startDate) ||
+                    value.isSame(startDate, "day")
+                  ) {
+                    return Promise.resolve();
+                  }
+                  return Promise.reject(
+                    new Error("对账截止日期不能小于对账起始日期")
+                  );
+                },
+              }),
+            ]}
           >
             <DatePicker
               placeholder="请选择对账截止日期"
