@@ -42,6 +42,8 @@ const Index = () => {
           return {
             id: item.m_contract.id,
             name_cn: item.m_contact.name_cn,
+            group_name: item.m_group.name_cn,
+            customer_name: item.m_customer.name_cn,
             group_director: item.m_group.group_director,
             contract_code: item.m_contract.contract_code,
             service_content: item.m_contract.service_content,
@@ -60,6 +62,10 @@ const Index = () => {
             invoice_rec_amount: item.m_contract.invoice_rec_amount,
             pre_rec_amount: item.m_contract.pre_rec_amount,
             increment_amount: item.m_contract.increment_amount,
+            incremented_amount: item.m_contract.incremented_amount,
+            proposal_rec_amount: item.m_contract.proposal_rec_amount,
+            completed_rec_amount: item.m_contract.completed_rec_amount,
+            open_rec_amount: item.m_contract.open_rec_amount,
             open_increment_amount: item.m_contract.open_increment_amount,
           };
         });

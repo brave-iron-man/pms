@@ -47,42 +47,43 @@ export const columns = (tab: string): any => {
         tableName: "m_contract",
         singleSearch: true,
       },
-      width: 150,
+      width: 200,
     },
     {
       title: "客户单位",
       dataIndex: "name_cn",
       props: {
-        tableName: "m_contract",
+        tableName: "m_contact",
         singleSearch: true,
       },
       width: 120,
     },
-    // todo 待替换
     {
       title: "课题组",
+      dataIndex: "group_name", // name_cn
+      props: {
+        tableName: "m_group",
+        singleSearch: true,
+      },
       width: 120,
-      render: () => "待定",
     },
     {
       title: "课题组负责人",
       dataIndex: "group_director",
       props: {
-        tableName: "m_contract",
+        tableName: "m_group",
         singleSearch: true,
       },
       width: 150,
     },
-    // todo
     {
       title: "客户姓名",
-      // dataIndex: "customer_name",
-      // props: {
-      //   tableName: "m_contract",
-      //   singleSearch: true,
-      // },
+      dataIndex: "customer_name",
+      props: {
+        tableName: "m_customer",
+        singleSearch: true,
+      },
       width: 120,
-      render: () => "待定",
     },
     {
       title: "乙方单位名称",
