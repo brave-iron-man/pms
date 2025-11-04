@@ -225,7 +225,9 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   const handleOK = () => {
-    onChange?.(selectedRows[0].storage_code, selectedRows[0].id);
+    if (selectedRows && selectedRows.length > 0 && selectedRows[0]) {
+      onChange?.(selectedRows[0].storage_code, selectedRows[0].id);
+    }
     setOpen(false);
   };
 

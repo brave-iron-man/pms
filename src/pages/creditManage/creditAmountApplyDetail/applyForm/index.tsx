@@ -62,7 +62,7 @@ const Index: React.FC<IProps> = (props) => {
   };
   const saleChange = async (id: string, info?: ObjType) => {
     try {
-      setSelectedSale({ id, info });
+      setSelectedSale({ id, ...info });
       if (info) {
         form.setFieldValue("depart", info.dept_name);
       }
