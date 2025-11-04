@@ -42,6 +42,18 @@ const Index = (props: Props) => {
     const [invoiceOpen, setInvoiceOpen] = useState<boolean>(false);
     const [taskCodeOpen, setTaskCodeOpen] = useState<boolean>(false);
 
+// 处理所属销售变化的函数
+    const handleSaleManChange = (value: any, info?: ObjType) => {
+        if (info) {
+            // 直接将销售相关的完整信息设置到表单中
+            form.setFieldsValue({
+                sale_man_id: info.id,     // 销售用户ID
+                sale_dept: info.dept_name, // 用户部门字段
+                dept_id: info.dept_id,    // 部门ID
+            });
+        }
+    };
+
     useEffect(() => {
         if (props.type === 'receipt') {
             const { list, type, ...rest } = props;
@@ -81,6 +93,7 @@ const Index = (props: Props) => {
                 sale_man: data.advancesInfo.sale_man,
                 task_code: data.advancesInfo.task_code,
                 make_advances_amount: data.advancesInfo.make_advances_amount,
+                sale_dept: data.advancesInfo.sale_dept,
             });
         } else {
             message.error(msg);
@@ -105,6 +118,12 @@ const Index = (props: Props) => {
                             }
                             if (props.type === 'receipt' && rest.name === 'receipt_no') {
                                 customDisabled = props.type === 'receipt';
+                            }
+                            if (type === 'userAllListByName') {
+                                obj = {
+                                    ...obj,
+                                    onChange: handleSaleManChange
+                                };
                             }
                             if (enterButton) {
                                 obj = {

@@ -83,6 +83,9 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
                 invoice_no: rest.invoice_no,
                 task_code: rest.task_code,
                 sale_man: rest.sale_man,
+                sale_man_id: rest.sale_man_id, // 销售用户ID
+                sale_dept: rest.sale_dept,     // 销售部门名称
+                sale_dept_id: rest.dept_id,    // 销售部门ID
                 make_advances_amount: rest.make_advances_amount,
                 reason: rest.reason,
             },
