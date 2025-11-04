@@ -80,6 +80,7 @@ export const componentTabs: ObjType = {
   settlementTodoDetail: "结算待办-结算待办详情",
   settlementChangeApplyDetail: "结算待办-结算变更申请详情",
   settlementChangeReviewDetail: "结算待办-结算变更审核详情",
+  orderStore: "样品管理-订单库列表"
 };
 
 export const componentSet: ObjType = import.meta.glob([
@@ -103,5 +104,6 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/dataManagement/*/index.tsx",
   "@/pages/settlementTodoEnter/*/index.tsx",
   "@/pages/settleOrderUpdate/*/index.tsx",
-  "@/pages/home/*/index.tsx",
+  "@/pages/sampleManagement/*/index.tsx",
+  "@/pages/home/*/index.tsx"
 ]);
