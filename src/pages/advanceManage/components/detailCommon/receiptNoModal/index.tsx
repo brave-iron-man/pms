@@ -46,7 +46,7 @@ const Index = ({ open, setOpen, form }: Props) => {
         setOpen(false);
         form.setFieldsValue({
             ...form.getFieldsValue(),
-            name_cn: selectedRows[0].name_cn,
+            name_cn: selectedRows[0].customer_name,
             part_b_company: selectedRows[0].part_b_company,
             payment_date: selectedRows[0].payment_date,
             receipt_amount: selectedRows[0].receipt_amount,

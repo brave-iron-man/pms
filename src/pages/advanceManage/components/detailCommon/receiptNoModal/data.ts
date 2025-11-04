@@ -40,7 +40,7 @@ export const columns: ObjType[] = [
     },
     {
         title: '付款单位',
-        dataIndex: 'name_cn',
+        dataIndex: 'customer_name',
         width: 180,
     },
     {
