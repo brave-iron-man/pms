@@ -53,7 +53,6 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "合同返还日期",
       dataIndex: "return_date",
-      render: () => "待定",
     },
     {
       title: "合同金额",

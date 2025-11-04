@@ -44,6 +44,13 @@ const Index: React.FC<IProps> = (props) => {
 
   const defaultColumns: ObjType[] = [
     {
+      title: "开题单号",
+      dataIndex: "task_code",
+      fixed: "left",
+      width: 160,
+      editable: true,
+    },
+    {
       title: "项目状态",
       dataIndex: "project_status",
       width: 120,
@@ -67,11 +74,7 @@ const Index: React.FC<IProps> = (props) => {
       dataIndex: "sub_project_code",
       editable: true,
     },
-    {
-      title: "开题单号",
-      dataIndex: "task_code",
-      editable: true,
-    },
+
     {
       title: "开题单类型",
       dataIndex: "task_type",
@@ -235,7 +238,7 @@ const Index: React.FC<IProps> = (props) => {
         rowClassName={() => "editable-row"}
         bordered
         dataSource={dataSource}
-        scroll={{ x: 600 }}
+        scroll={{ x: 2500 }}
         rowKey={"id"}
         rowSelection={{
           selectedRowKeys: selectedRowKeys,

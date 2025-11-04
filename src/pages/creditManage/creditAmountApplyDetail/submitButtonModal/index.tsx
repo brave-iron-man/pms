@@ -45,7 +45,7 @@ const Index: React.FC<IProps> = (props) => {
             creditTask: {
               ...baseInfo,
               ...formValues,
-              id: id,
+              id: id || "",
               depart_id: selectedSale.dept_id,
               apply_user_id: selectedSale.id,
               detail_id: "",

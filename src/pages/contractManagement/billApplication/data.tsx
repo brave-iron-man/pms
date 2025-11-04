@@ -9,26 +9,10 @@ export const columns = (tab: string): any => {
       title: "合同编号",
       dataIndex: "contract_code",
       width: 150,
+      fixed: "left",
       props: {
         tableName: "m_contract",
         singleSearch: true,
-      },
-      render: (text: string, record: ObjType) => {
-        return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setBillApplicationDetail({
-                ids: [record.id],
-              });
-              setTimeout(() => {
-                addTabKeys("billApplicationDetail");
-              });
-            }}
-          >
-            {text}
-          </a>
-        );
       },
     },
     {
@@ -41,13 +25,13 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "合同服务内容",
-      dataIndex: "service_content",
+      title: "合同名称",
+      dataIndex: "contract_name",
       props: {
         tableName: "m_contract",
         singleSearch: true,
       },
-      width: 200,
+      width: 300,
     },
     {
       title: "客户单位",
@@ -65,7 +49,7 @@ export const columns = (tab: string): any => {
         tableName: "m_group",
         singleSearch: true,
       },
-      width: 120,
+      width: 300,
     },
     {
       title: "课题组负责人",
@@ -83,12 +67,12 @@ export const columns = (tab: string): any => {
         tableName: "m_customer",
         singleSearch: true,
       },
-      width: 120,
+      width: 300,
     },
     {
       title: "乙方单位名称",
       dataIndex: "part_b_company",
-      width: 150,
+      width: 300,
       props: {
         tableName: "m_contract",
         singleSearch: true,
@@ -263,6 +247,7 @@ export const columns = (tab: string): any => {
       title: "对账单编号",
       dataIndex: "statement_code",
       width: 150,
+      fixed: "left",
       props: {
         tableName: "p_statement",
         singleSearch: true,
@@ -316,7 +301,7 @@ export const columns = (tab: string): any => {
     {
       title: "客户姓名",
       dataIndex: "contact_name",
-      width: 150,
+      width: 300,
       props: {
         tableName: "p_statement",
         singleSearch: true,
@@ -437,6 +422,7 @@ export const columns = (tab: string): any => {
       title: "对账单编号",
       dataIndex: "statement_code",
       width: 150,
+      fixed: "left",
       props: {
         tableName: "p_statement",
         singleSearch: true,
@@ -490,7 +476,7 @@ export const columns = (tab: string): any => {
     {
       title: "客户姓名",
       dataIndex: "contact_name",
-      width: 150,
+      width: 300,
       props: {
         tableName: "p_statement",
         singleSearch: true,
@@ -620,6 +606,7 @@ export const columns = (tab: string): any => {
       title: "对账单编号",
       dataIndex: "statement_code",
       width: 150,
+      fixed: "left",
       props: {
         tableName: "p_statereportrecord",
         singleSearch: true,
@@ -673,7 +660,7 @@ export const columns = (tab: string): any => {
     {
       title: "客户姓名",
       dataIndex: "contact_name",
-      width: 150,
+      width: 300,
       props: {
         tableName: "p_statereportrecord",
         singleSearch: true,
