@@ -1,15 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Form,
-  Input,
-  Row,
-  Col,
-  DatePicker,
-  Select,
-  FormInstance,
-  Upload,
-  message,
-} from "antd";
+import { Form, Input, Row, Col, DatePicker, FormInstance, message } from "antd";
 import { creditManageStore } from "@/stores";
 import StorageCodeModal from "./storageCodeModal";
 import ProposalTaskCodeModal from "./proposaltaskCodeModal";
@@ -129,11 +119,21 @@ const Index: React.FC<IProps> = (props) => {
           <Form.Item
             label="开题金额"
             name="proposal_amount"
-            rules={[{ required: true, message: "请输入开题金额" }]}
+            rules={[
+              {
+                required: true,
+                message:
+                  credit_type === 0 ? "请输入开题金额" : "开题金额不能为空",
+              },
+            ]}
           >
             <Input
-              placeholder="请输入开题金额"
-              disabled={creditAmountApplyDetail.type === "view"}
+              placeholder={
+                credit_type === 0 ? "请输入开题金额" : "系统自动带出"
+              }
+              disabled={
+                creditAmountApplyDetail.type === "view" || credit_type !== 0
+              }
             />
           </Form.Item>
         </Col>

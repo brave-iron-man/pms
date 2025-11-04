@@ -38,7 +38,10 @@ const Index: React.FC<IProps> = (props) => {
 
   const saveForm = async () => {
     try {
-      const formValues = await form.validateFields();
+      // 当type为submit时进行表单校验，为save时直接获取表单值
+      const formValues =
+        type === "submit" ? await form.validateFields() : form.getFieldsValue();
+
       if (formValues) {
         const res = await request.post(apiMap.saveCreditTask, {
           datas: {
