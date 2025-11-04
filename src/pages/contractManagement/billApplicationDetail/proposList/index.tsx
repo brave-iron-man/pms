@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Table } from "antd";
-import { BaseButton } from "@/uiComponents";
+import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import ButtonModalPool from "../buttonModalPool";
 import "../styles/edittable.scss";
@@ -26,8 +26,15 @@ const Index: React.FC<IProps> = (props) => {
     page: 1,
     size: 10,
   });
+  const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const handleDelete = () => {
+    // 显示删除确认弹窗
+    setDeleteModalOpen(true);
+  };
+
+  const confirmDelete = () => {
+    // 执行删除逻辑
     const newData = dataSource.filter(
       (item) => !selectedRowKeys.includes(item.id)
     );
@@ -40,6 +47,8 @@ const Index: React.FC<IProps> = (props) => {
       ...resultList,
       proposalTaskInfo: newData,
     });
+    // 关闭弹窗
+    setDeleteModalOpen(false);
   };
 
   const defaultColumns: ObjType[] = [
@@ -228,6 +237,16 @@ const Index: React.FC<IProps> = (props) => {
       >
         删除
       </BaseButton>
+
+      <BaseModal
+        title="删除确认"
+        titleIcon="icon-del1"
+        open={deleteModalOpen}
+        onOk={confirmDelete}
+        onCancel={() => setDeleteModalOpen(false)}
+      >
+        <span>确认删除吗？</span>
+      </BaseModal>
       <Table<ObjType>
         components={{
           body: {

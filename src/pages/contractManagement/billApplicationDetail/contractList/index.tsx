@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Table, TableProps } from "antd";
-import { BaseButton } from "@/uiComponents";
+import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
@@ -24,7 +24,12 @@ const Index: React.FC<IProps> = (props) => {
     size: 10,
   });
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+  const [deleteModalOpen, setDeleteModalOpen] = useState<boolean>(false);
   const handleDelete = () => {
+    setDeleteModalOpen(true);
+  };
+
+  const confirmDelete = () => {
     const newContractList = dataSource.filter(
       (item) => !selectedRowKeys.includes(item.id)
     );
@@ -41,6 +46,7 @@ const Index: React.FC<IProps> = (props) => {
       invoiceInfo: newInvoiceList,
       proposalTaskInfo: newProposalList,
     });
+    setDeleteModalOpen(false);
   };
 
   const defaultColumns: (ColumnTypes[number] & {
@@ -255,6 +261,16 @@ const Index: React.FC<IProps> = (props) => {
       >
         删除
       </BaseButton>
+
+      <BaseModal
+        title="删除确认"
+        open={deleteModalOpen}
+        onOk={confirmDelete}
+        onCancel={() => setDeleteModalOpen(false)}
+        titleIcon="icon-del3"
+      >
+        <span>确认删除吗？</span>
+      </BaseModal>
       <Table<ObjType>
         components={{
           body: {
