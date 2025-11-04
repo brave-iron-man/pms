@@ -1,9 +1,11 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { Input, message, Table } from "antd";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { Input, message, Table, Button, Space } from "antd";
 import { BaseModal } from "@/uiComponents";
-import { PlusOutlined } from "@ant-design/icons";
+import { PlusOutlined, SearchOutlined } from "@ant-design/icons";
 import request, { apiMap } from "@/server";
 import { useLoading } from "@/hooks";
+import type { InputRef } from "antd";
+import type { FilterDropdownProps } from "antd/es/table/interface";
 
 interface IProps {
   value?: string;
@@ -19,19 +21,148 @@ const Index: React.FC<IProps> = (props) => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
   const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [loading, withLoading] = useLoading();
+  const [searchText, setSearchText] = useState("");
+  const [searchedColumn, setSearchedColumn] = useState("");
+  const searchInput = useRef<InputRef>(null);
 
-  const column = [
+  // 自定义高亮函数，替代Highlighter组件
+  const highlightText = (
+    text: string,
+    searchWords: string[]
+  ): React.ReactNode => {
+    if (!text || !searchWords || searchWords.length === 0) {
+      return text;
+    }
+
+    let highlightedText = text;
+    // 对每个搜索词进行高亮处理
+    searchWords.forEach((word) => {
+      if (word) {
+        const regex = new RegExp(`(${word})`, "gi");
+        highlightedText = highlightedText.replace(
+          regex,
+          '<mark style="background-color: #ffc069; padding: 0;">$1</mark>'
+        );
+      }
+    });
+
+    return <span dangerouslySetInnerHTML={{ __html: highlightedText }} />;
+  };
+
+  const getColumnSearchProps = (dataIndex: string) => ({
+    filterDropdown: ({
+      setSelectedKeys,
+      selectedKeys,
+      confirm,
+      clearFilters,
+    }: FilterDropdownProps) => (
+      <div
+        style={{ padding: 8 }}
+        onKeyDown={(e) => e.stopPropagation()}
+      >
+        <Input
+          ref={searchInput}
+          placeholder={`搜索${
+            dataIndex === "storage_code" ? "入库单号" : "合同编号"
+          }`}
+          value={selectedKeys[0]}
+          onChange={(e) =>
+            setSelectedKeys(e.target.value ? [e.target.value] : [])
+          }
+          onPressEnter={() => {
+            confirm();
+            setSearchText(selectedKeys[0] as string);
+            setSearchedColumn(dataIndex);
+            // 调用搜索接口
+            const params: { storage_code?: string; contract_number?: string } =
+              {};
+            if (dataIndex === "storage_code") {
+              params.storage_code = selectedKeys[0] as string;
+              params.contract_number = undefined;
+            } else if (dataIndex === "contract_code") {
+              params.contract_number = selectedKeys[0] as string;
+              params.storage_code = undefined;
+            }
+            withLoading(
+              getStorageList(params.storage_code, params.contract_number)
+            );
+          }}
+          style={{ marginBottom: 8, display: "block" }}
+        />
+        <Space>
+          <Button
+            type="primary"
+            onClick={() => {
+              confirm();
+              setSearchText(selectedKeys[0] as string);
+              setSearchedColumn(dataIndex);
+              // 调用搜索接口
+              const params: {
+                storage_code?: string;
+                contract_number?: string;
+              } = {};
+              if (dataIndex === "storage_code") {
+                params.storage_code = selectedKeys[0] as string;
+                params.contract_number = undefined;
+              } else if (dataIndex === "contract_code") {
+                params.contract_number = selectedKeys[0] as string;
+                params.storage_code = undefined;
+              }
+              withLoading(
+                getStorageList(params.storage_code, params.contract_number)
+              );
+            }}
+            icon={<SearchOutlined />}
+            size="small"
+            style={{ width: 90 }}
+          >
+            搜索
+          </Button>
+          <Button
+            onClick={() => {
+              clearFilters!();
+              setSearchText("");
+              // 清除搜索条件后重新加载
+              withLoading(getStorageList());
+            }}
+            size="small"
+            style={{ width: 90 }}
+          >
+            重置
+          </Button>
+        </Space>
+      </div>
+    ),
+    filterIcon: (filtered: boolean) => (
+      <SearchOutlined style={{ color: filtered ? "#1677ff" : undefined }} />
+    ),
+    onFilterDropdownVisibleChange: (visible: boolean) => {
+      if (visible) {
+        setTimeout(() => searchInput.current?.select(), 100);
+      }
+    },
+    render: (text: any) => {
+      const displayText = text || "-";
+      return searchedColumn === dataIndex
+        ? highlightText(displayText.toString(), [searchText])
+        : displayText;
+    },
+  });
+
+  const column: any = [
     {
       title: "入库单号",
       dataIndex: "storage_code",
       key: "storage_code",
       width: 120,
+      ...getColumnSearchProps("storage_code"),
     },
     {
       title: "合同编号",
       dataIndex: "contract_code",
       key: "contract_code",
       width: 150,
+      ...getColumnSearchProps("contract_code"),
     },
     {
       title: "客户单位",
@@ -75,10 +206,15 @@ const Index: React.FC<IProps> = (props) => {
     setOpen(true);
   }, [employee_id]);
 
-  const getStorageList = async () => {
+  const getStorageList = async (
+    storage_code?: string,
+    contract_number?: string
+  ) => {
     try {
       const { status, data } = await request.get(apiMap.getStorageCodeInfo, {
         employee_id: employee_id,
+        storage_code: storage_code || "",
+        contract_number: contract_number || "",
       });
       if (status.value === 200) {
         setDataSource(data.sampleOrderList);
@@ -104,6 +240,13 @@ const Index: React.FC<IProps> = (props) => {
       withLoading(getStorageList());
     }
   }, [open, employee_id]);
+
+  useEffect(() => {
+    return () => {
+      setSearchText("");
+      setSearchedColumn("");
+    };
+  }, []);
 
   return (
     <>

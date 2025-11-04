@@ -88,7 +88,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "未核销开题信用金额",
-      dataIndex: "analysis_credit_amount",
+      dataIndex: "proposal_credit_amount",
     },
     {
       title: "增值总金额",
