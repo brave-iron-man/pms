@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Form, Input, Row, Col, DatePicker, Select, FormInstance } from "antd";
 import request, { apiMap } from "@/server";
+import { contractManageStore } from "@/stores";
 import dayjs from "dayjs";
 
 interface ListDataType {
@@ -22,6 +23,7 @@ const dimOptions = [
 
 const Index: React.FC<IProps> = (props) => {
   const { form, resultList } = props;
+  const { billApplicationDetail } = contractManageStore;
   const getStatementCode = async () => {
     try {
       const { data, status } = await request.get(apiMap.getStatementCode);
@@ -37,8 +39,10 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   useEffect(() => {
-    getStatementCode();
-  }, []);
+    if (billApplicationDetail.type === "create") {
+      getStatementCode();
+    }
+  }, [billApplicationDetail]);
 
   useEffect(() => {
     const {
@@ -83,14 +87,14 @@ const Index: React.FC<IProps> = (props) => {
       }
     );
     form.setFieldsValue({
-      total_contract_money: totalContractMoney,
-      total_invoice_money: totalInvoiceMoney,
-      total_receive_money: totalReceiveMoney,
-      total_opening_money: totalOpeningMoney,
-      total_closed_money: totalClosedMoney,
-      receive_total_invoice_money: receiveTotalInvoiceMoney,
-      receive_total_opening_money: receiveTotalOpeningMoney,
-      receive_total_closing_money: receiveTotalClosingMoney,
+      total_contract_money: totalContractMoney || "",
+      total_invoice_money: totalInvoiceMoney || "",
+      total_receive_money: totalReceiveMoney || "",
+      total_opening_money: totalOpeningMoney || "",
+      total_closed_money: totalClosedMoney || "",
+      receive_total_invoice_money: receiveTotalInvoiceMoney || "",
+      receive_total_opening_money: receiveTotalOpeningMoney || "",
+      receive_total_closing_money: receiveTotalClosingMoney || "",
     });
   }, [resultList]);
 

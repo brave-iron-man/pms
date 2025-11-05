@@ -68,6 +68,8 @@ const Index = () => {
             completed_rec_amount: item.m_contract.completed_rec_amount,
             open_rec_amount: item.m_contract.open_rec_amount,
             open_increment_amount: item.m_contract.open_increment_amount,
+            mobile: item.m_contact.mobile,
+            email: item.m_contact.email,
           };
         });
         setDataSource(dataArr);
@@ -170,8 +172,8 @@ const Index = () => {
   }, []);
 
   const onSelectChange = (selectedRowKeys: any, rows: any[]) => {
-    setSelectedRowKeys(selectedRowKeys);
     setSelectedRows(rows);
+    setSelectedRowKeys(selectedRowKeys);
   };
 
   const createBillApply = useCallback(() => {
@@ -181,6 +183,7 @@ const Index = () => {
     }
     setBillApplicationDetail({
       ids: selectedRowKeys,
+      type: "create",
       listData: selectedRows,
     });
     setTimeout(() => {

@@ -5,14 +5,16 @@ interface DetailDataType {
   ids: string[];
 }
 
-interface BillApplicationDetail {
+interface BillApplicationType {
   ids: string[];
-  listData: ObjType[];
+  type?: "create" | "view";
+  listData?: ObjType[];
 }
+
 class ContractManageStore {
-  billApplicationDetail: BillApplicationDetail = {
+  billApplicationDetail: BillApplicationType = {
     ids: [],
-    listData: [],
+    type: "create",
   };
 
   billReviewDetail: DetailDataType = {
@@ -34,7 +36,7 @@ class ContractManageStore {
     });
   }
 
-  setBillApplicationDetail = (data: BillApplicationDetail) => {
+  setBillApplicationDetail = (data: BillApplicationType) => {
     this.billApplicationDetail = data;
   };
 

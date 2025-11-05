@@ -11,6 +11,8 @@ import { observer } from "mobx-react-lite";
 import SubmitButtonModal from "./submitButtonModal";
 import { contractManageStore } from "@/stores";
 import { getPermission } from "@/utils/tools";
+import dayjs from "dayjs";
+import { toJS } from "mobx";
 
 export interface ListDataType {
   invoiceInfo: ObjType[];
@@ -31,6 +33,8 @@ const Index = () => {
     proposalTaskInfo: [],
   });
   const { billApplicationDetail } = contractManageStore;
+
+  // 创建对账单
   const createBill = async () => {
     try {
       const { status, data } = await request.post(apiMap.createStatement, {
@@ -45,14 +49,65 @@ const Index = () => {
     }
   };
 
+  const getDetail = async () => {
+    try {
+      const { data, status } = await request.post(apiMap.getStatementDetail, {
+        ids: billApplicationDetail.ids,
+      });
+      if (status.value === 200) {
+        // 安全检查，确保data存在
+        if (!data) {
+          console.warn("获取到的数据为空");
+          return;
+        }
+
+        const { baseInfo, ...rest } = data;
+
+        // 安全检查，确保baseInfo存在
+        if (baseInfo) {
+          const {
+            build_date,
+            reconcile_start,
+            reconcile_end,
+            dimension,
+            ...params
+          } = baseInfo;
+
+          // 准备表单数据，集中处理日期转换
+          const formData: Record<string, any> = { ...params };
+
+          // 安全地转换日期字段
+          if (build_date) formData.build_date = dayjs(build_date);
+          if (reconcile_start)
+            formData.reconcile_start = dayjs(reconcile_start);
+          if (reconcile_end) formData.reconcile_end = dayjs(reconcile_end);
+
+          // 安全地处理dimension字段
+          if (dimension) formData.dimension = dimension.value;
+
+          form.setFieldsValue(formData);
+        }
+
+        setResultList(rest || {});
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   useEffect(() => {
-    createBill();
-    if (billApplicationDetail.listData.length === 1) {
-      // form.setFieldsValue({
-      //   contact_name:billApplicationDetail.listData[0].customer_name,
-      //   contact_mobile: billApplicationDetail.listData[0].contact_mobile,
-      //   contact_email: billApplicationDetail.listData[0].,
-      // })
+    const { type, listData } = billApplicationDetail;
+    if (type === "create") {
+      createBill();
+      form.setFieldsValue({
+        contact_name: listData![0].customer_name,
+        contact_mobile: listData![0].mobile,
+        contact_email: listData![0].email,
+        sale_name: listData![0].sale_man,
+      });
+    }
+    if (type === "view") {
+      getDetail();
     }
   }, [billApplicationDetail]);
 
