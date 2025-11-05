@@ -27,8 +27,10 @@ const Index: React.FC = () => {
   const [form] = Form.useForm();
   const { reverseWriteOffApplyDetail } = writeOffManageStore;
   const [isRedo, setIsRedo] = useState<number>(0);
-  const [codes, setCodes] = useState<string>("");
+  const [contractData, setContractData] = useState<ObjType>();
   const [targetSale, setTargetSale] = useState<ObjType>();
+
+  const cancel_amount_value = Form.useWatch("cancel_amount", form);
 
   const detailData = async () => {
     try {
@@ -42,7 +44,7 @@ const Index: React.FC = () => {
           id: targetSale?.id,
           sale_name: values.p_cancelverification?.sale_name || "",
         });
-        setCodes(values.contract2?.contract_code || "");
+        setContractData(values.contract2?.contract_code || "");
         form.setFieldsValue({
           application_code: values.p_cancelverification?.application_code || "",
           sale_name: values.p_cancelverification?.sale_name || "",
@@ -128,14 +130,25 @@ const Index: React.FC = () => {
     });
   };
 
+  const contractChange = (value: string, info?: ObjType) => {
+    setContractData(info);
+    form.setFieldValue("redo_customer_name", info?.customer_unit);
+    form.setFieldValue("redo_contact_name", info?.customer_name);
+  };
+
   const writeOffCodeChange = (code: string, info?: ObjType) => {
-    form.setFieldsValue({
-      cancel_contract_code: info?.contract_code,
-      cancel_customer_name: info?.customer_unit,
-      cancel_contact_name: info?.name_cn,
-      cancel_invoice_no: info?.invoice_no,
-      cancel_receipt_no: info?.receipt_no,
-    });
+    if (info) {
+      form.setFieldsValue({
+        cancel_contract_code: info.contract_code,
+        cancel_customer_name: info.customer_unit,
+        cancel_contact_name: info.name_cn,
+        cancel_invoice_no: info.invoice_no,
+        cancel_receipt_no: info.receipt_no,
+        verification_amount: info.verification_amount,
+        cancel_amount: info.verification_amount,
+        verification_date: dayjs(info.verification_date),
+      });
+    }
   };
 
   useEffect(() => {
@@ -146,10 +159,16 @@ const Index: React.FC = () => {
       form.setFieldsValue({
         is_redo: 0,
       });
-      setCodes("");
+      setContractData({});
       setTargetSale({});
     }
   }, [reverseWriteOffApplyDetail.ids[0]]);
+
+  useEffect(() => {
+    if (!isRedo) {
+      form.setFieldValue("redo_amount", cancel_amount_value);
+    }
+  }, [cancel_amount_value]);
 
   return (
     <div className="detail-container">
@@ -317,7 +336,7 @@ const Index: React.FC = () => {
               name={"verification_amount"}
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 placeholder="请输入核销金额"
               />
             </Form.Item>
@@ -329,7 +348,7 @@ const Index: React.FC = () => {
               name="verification_date"
             >
               <DatePicker
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled
                 style={{ width: "100%" }}
                 placeholder="请选择核销日期"
               />
@@ -414,8 +433,8 @@ const Index: React.FC = () => {
                 rules={[{ required: true, message: "请选择合同编号!" }]}
               >
                 <ContractCodeModal
-                  sales={targetSale?.sale_name}
-                  onChange={(value: string) => setCodes(value)}
+                  sales={targetSale?.user_name}
+                  onChange={contractChange}
                   disabled={reverseWriteOffApplyDetail.type === "view"}
                 />
               </Form.Item>
@@ -461,7 +480,7 @@ const Index: React.FC = () => {
                 rules={[{ required: true, message: "请输入发票号!" }]}
               >
                 <InvoiceCodeModal
-                  codes={codes}
+                  codes={contractData?.contract_code}
                   disabled={reverseWriteOffApplyDetail.type === "view"}
                 />
               </Form.Item>
@@ -490,7 +509,7 @@ const Index: React.FC = () => {
               >
                 <InputNumber
                   disabled={reverseWriteOffApplyDetail.type === "view"}
-                  placeholder={"请输入核销金额"}
+                  placeholder={"系统自动带出"}
                   style={{ width: "100%" }}
                 />
               </Form.Item>
