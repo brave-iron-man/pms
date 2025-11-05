@@ -57,6 +57,7 @@ const Index: React.FC<IProps> = (props) => {
               [selectedOrder.field]: selectedOrder.id,
               contract_id: contractId,
               credit_type: credit_type,
+              apply_user: selectedSale.user_name,
               apply_credit_amount: +formValues.apply_credit_amount,
               proposal_amount: +formValues.proposal_amount,
               verif_date: transTime(formValues.verif_date),

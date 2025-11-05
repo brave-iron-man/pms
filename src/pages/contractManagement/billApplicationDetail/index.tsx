@@ -47,6 +47,13 @@ const Index = () => {
 
   useEffect(() => {
     createBill();
+    if (billApplicationDetail.listData.length === 1) {
+      // form.setFieldsValue({
+      //   contact_name:billApplicationDetail.listData[0].customer_name,
+      //   contact_mobile: billApplicationDetail.listData[0].contact_mobile,
+      //   contact_email: billApplicationDetail.listData[0].,
+      // })
+    }
   }, [billApplicationDetail]);
 
   return (

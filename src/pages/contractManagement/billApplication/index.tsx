@@ -19,6 +19,7 @@ const Index = () => {
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 100,
@@ -168,9 +169,10 @@ const Index = () => {
     if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
   }, []);
 
-  const onSelectChange = useCallback((selectedRowKeys: any) => {
+  const onSelectChange = (selectedRowKeys: any, rows: any[]) => {
     setSelectedRowKeys(selectedRowKeys);
-  }, []);
+    setSelectedRows(rows);
+  };
 
   const createBillApply = useCallback(() => {
     if (selectedRowKeys.length < 1) {
@@ -179,6 +181,7 @@ const Index = () => {
     }
     setBillApplicationDetail({
       ids: selectedRowKeys,
+      listData: selectedRows,
     });
     setTimeout(() => {
       addTabKeys("billApplicationDetail");

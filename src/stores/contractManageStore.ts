@@ -4,9 +4,15 @@ import { makePersistable } from "mobx-persist-store";
 interface DetailDataType {
   ids: string[];
 }
+
+interface BillApplicationDetail {
+  ids: string[];
+  listData: ObjType[];
+}
 class ContractManageStore {
-  billApplicationDetail: DetailDataType = {
+  billApplicationDetail: BillApplicationDetail = {
     ids: [],
+    listData: [],
   };
 
   billReviewDetail: DetailDataType = {
@@ -22,16 +28,13 @@ class ContractManageStore {
     makeAutoObservable(this);
     makePersistable(this, {
       name: "contractManageStore",
-      properties: [
-        "billApplicationDetail",
-        "billReviewDetail",
-      ],
+      properties: ["billApplicationDetail", "billReviewDetail"],
       storage: window.sessionStorage,
       stringify: true,
     });
   }
 
-  setBillApplicationDetail = (data: DetailDataType) => {
+  setBillApplicationDetail = (data: BillApplicationDetail) => {
     this.billApplicationDetail = data;
   };
 
