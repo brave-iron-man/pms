@@ -1,6 +1,6 @@
-import React, { Fragment, useEffect, useState } from 'react';
-import { Form, Input, Select, Row, Col, InputNumber, message, Spin } from 'antd';
-import { BaseIcon } from '@/uiComponents';
+import React, {Fragment, useEffect, useState} from 'react';
+import {Form, Input, Select, Row, Col, InputNumber, message, Spin} from 'antd';
+import {BaseIcon} from '@/uiComponents';
 import HeaderDetail from '@/components/headerDetail';
 import FileLocalUpload from '@/components/filesLocalUpload';
 import UserAllListByName from '@/components/userAllListByName';
@@ -9,9 +9,9 @@ import ReceiptNoModal from './receiptNoModal';
 import ContractNoModal from './contractCodeModal';
 import InvoiceNoModal from './invoiceNoModal';
 import TaskCodeModal from './taskCodeModal';
-import request, { apiMap } from '@/server';
-import { getItem } from '@/utils/tools';
-import { formItems, headerStyle } from './data';
+import request, {apiMap} from '@/server';
+import {getItem} from '@/utils/tools';
+import {formItems, headerStyle} from './data';
 
 const components: Record<string, any> = {
     input: Input,
@@ -34,6 +34,7 @@ interface Props {
     disabled?: boolean;
     list?: () => void;
 }
+
 const Index = (props: Props) => {
     const [form] = Form.useForm();
     const [spinning, setSpinning] = useState<boolean>(false);
@@ -41,10 +42,25 @@ const Index = (props: Props) => {
     const [contractOpen, setContractOpen] = useState<boolean>(false);
     const [invoiceOpen, setInvoiceOpen] = useState<boolean>(false);
     const [taskCodeOpen, setTaskCodeOpen] = useState<boolean>(false);
+    const [saleManInfo, setSaleManInfo] = useState<ObjType>({}); // 新增：存储销售信息
+
+    // 处理所属销售变化的函数
+    const handleSaleManChange = (value: any, info?: ObjType) => {
+        if (info) {
+            setSaleManInfo(info); // 存储销售信息
+            // 直接将销售相关的完整信息设置到表单中
+            form.setFieldsValue({
+                sale_man: info.user_name,  // 用户名
+                sale_man_id: info.id,     // 销售用户ID
+                sale_dept: info.dept_name, // 用户部门字段
+                dept_id: info.dept_id,    // 部门ID
+            });
+        }
+    };
 
     useEffect(() => {
         if (props.type === 'receipt') {
-            const { list, type, ...rest } = props;
+            const {list, type, ...rest} = props;
             form.setFieldsValue({
                 ...form.getFieldsValue(),
                 ...rest,
@@ -65,7 +81,7 @@ const Index = (props: Props) => {
 
     // 获取垫款申请详情
     const getAdvanceApplyDetail = async () => {
-        const { data, status, msg } = await request.get(apiMap.getAdvanceApplyDetail + props.id);
+        const {data, status, msg} = await request.get(apiMap.getAdvanceApplyDetail + props.id);
         if (status.value === 200) {
             const snapshot_info = JSON.parse(data.snapshotInfo.snapshot_info);
             form.setFieldsValue({
@@ -81,6 +97,7 @@ const Index = (props: Props) => {
                 sale_man: data.advancesInfo.sale_man,
                 task_code: data.advancesInfo.task_code,
                 make_advances_amount: data.advancesInfo.make_advances_amount,
+                sale_dept: data.advancesInfo.sale_dept,
             });
         } else {
             message.error(msg);
@@ -90,13 +107,13 @@ const Index = (props: Props) => {
         <Spin spinning={spinning}>
             <div className="detail-container">
                 <HeaderDetail title="垫款认领申请详情" containerStyle={headerStyle}>
-                    <Button {...props} setSpinning={setSpinning} form={form} />
+                    <Button {...props} setSpinning={setSpinning} form={form} saleManInfo={saleManInfo}/>
                 </HeaderDetail>
-                <Form form={form} layout="vertical" wrapperCol={{ span: 22 }} style={{ padding: 16 }}>
+                <Form form={form} layout="vertical" wrapperCol={{span: 22}} style={{padding: 16}}>
                     <Row>
                         {formItems.map((item: Record<string, any>) => {
-                            const { type, componentProps, span, ...rest } = item;
-                            const { enterButton, disabled, ...comRest } = componentProps;
+                            const {type, componentProps, span, ...rest} = item;
+                            const {enterButton, disabled, ...comRest} = componentProps;
                             let obj: ObjType = {};
                             const Com = components[type];
                             let customDisabled = disabled || props.disabled;
@@ -105,6 +122,12 @@ const Index = (props: Props) => {
                             }
                             if (props.type === 'receipt' && rest.name === 'receipt_no') {
                                 customDisabled = props.type === 'receipt';
+                            }
+                            if (type === 'userAllListByName') {
+                                obj = {
+                                    ...obj,
+                                    onChange: handleSaleManChange
+                                };
                             }
                             if (enterButton) {
                                 obj = {
@@ -133,7 +156,7 @@ const Index = (props: Props) => {
                                     },
                                     enterButton: (
                                         <Fragment>
-                                            <BaseIcon icon="icon-choice" type="font" />
+                                            <BaseIcon icon="icon-choice" type="font"/>
                                             {enterButton}
                                         </Fragment>
                                     ),
@@ -146,7 +169,7 @@ const Index = (props: Props) => {
                                             {...obj}
                                             {...comRest}
                                             disabled={customDisabled}
-                                            style={{ width: '100%' }}
+                                            style={{width: '100%'}}
                                         />
                                     </Form.Item>
                                 </Col>
@@ -157,17 +180,17 @@ const Index = (props: Props) => {
                                 label="付款凭证"
                                 name="fileInfo"
                                 valuePropName="fileInfo"
-                                rules={[{ required: true, message: '请上传付款凭证' }]}
+                                rules={[{required: true, message: '请上传付款凭证'}]}
                             >
-                                <FileLocalUpload disabled={props.disabled} fileType="allFiles" />
+                                <FileLocalUpload disabled={props.disabled} fileType="allFiles"/>
                             </Form.Item>
                         </Col>
                     </Row>
                 </Form>
-                <ReceiptNoModal open={receiptOpen} setOpen={setReceiptOpen} form={form} />
-                <ContractNoModal open={contractOpen} setOpen={setContractOpen} form={form} />
-                <InvoiceNoModal open={invoiceOpen} setOpen={setInvoiceOpen} form={form} />
-                <TaskCodeModal open={taskCodeOpen} setOpen={setTaskCodeOpen} form={form} />
+                <ReceiptNoModal open={receiptOpen} setOpen={setReceiptOpen} form={form}/>
+                <ContractNoModal open={contractOpen} setOpen={setContractOpen} form={form}/>
+                <InvoiceNoModal open={invoiceOpen} setOpen={setInvoiceOpen} form={form}/>
+                <TaskCodeModal open={taskCodeOpen} setOpen={setTaskCodeOpen} form={form}/>
             </div>
         </Spin>
     );

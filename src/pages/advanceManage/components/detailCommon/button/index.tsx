@@ -36,8 +36,9 @@ type Appy = {
     disabled?: boolean;
     list?: () => void;
     setSpinning: (value: boolean) => void;
+    saleManInfo?: ObjType; // 新增：销售信息
 };
-const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
+const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo }: Appy) => {
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState(false);
     const [applyId, setApplyId] = useState(id);
@@ -74,6 +75,8 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
     const save = async (k: string, remark?: string) => {
         setSpinning(true);
         const { fileInfo, ...rest } = form.getFieldsValue();
+        // 使用从 props 传递的销售信息
+        const finalSaleManInfo = saleManInfo || {};
         const { data, status, msg } = await request.post(apis.save, {
             advances: {
                 id: applyId,
@@ -83,6 +86,9 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form }: Appy) => {
                 invoice_no: rest.invoice_no,
                 task_code: rest.task_code,
                 sale_man: rest.sale_man,
+                sale_man_id: finalSaleManInfo.sale_man_id, // 销售用户ID
+                sale_dept: rest.sale_dept,     // 销售部门名称
+                sale_dept_id: finalSaleManInfo.dept_id,    // 销售部门ID
                 make_advances_amount: rest.make_advances_amount,
                 reason: rest.reason,
             },

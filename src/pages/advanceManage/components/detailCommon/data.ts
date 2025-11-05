@@ -19,10 +19,9 @@ export const formItems = [
         }
     },
     {
-        // TODO：待定
         type: 'input',
         label: '用户部门',
-        name: 'department',
+        name: 'sale_dept',
         componentProps: {
             disabled: true,
             placeholder: '请选择用户部门',
@@ -124,35 +123,6 @@ export const formItems = [
             placeholder: '请输入客户姓名',
         }
     },
-    // {
-    //     type: 'input',
-    //     label: '乙方单位',
-    //     name: 'part_b_company',
-    //     componentProps: {
-    //         disabled: true,
-    //         placeholder: '请输入乙方单位',
-    //     }
-    // },
-    // {
-    //     // TODO：待定
-    //     type: 'input',
-    //     label: '乙方联系人',
-    //     name: 'sale_man',
-    //     componentProps: {
-    //         disabled: true,
-    //         placeholder: '请输入乙方联系人',
-    //     }
-    // },
-    // // TODO：待定
-    // {
-    //     type: 'input',
-    //     label: '用户部门',
-    //     name: 'department',
-    //     componentProps: {
-    //         disabled: true,
-    //         placeholder: '请输入用户部门',
-    //     }
-    // },
     {
         type: 'inputSearch',
         label: '发票号',
