@@ -54,8 +54,8 @@ const Index = ({ open, setOpen, list, data }: Props) => {
               <Select
                 placeholder="请选择返样方式"
                 options={[
-                  { label: "到付", value: "" },
-                  { label: "寄付", value: "" }
+                  { label: "到付", value: "到付" },
+                  { label: "寄付", value: "寄付" }
                 ]}
               />
             </Form.Item>
@@ -65,9 +65,9 @@ const Index = ({ open, setOpen, list, data }: Props) => {
               <Select
                 placeholder="请选择保存方式"
                 options={[
-                  { label: "常温", value: "" },
-                  { label: "冰袋", value: "" },
-                  { label: "干冰", value: "" }
+                  { label: "常温", value: "常温" },
+                  { label: "冰袋", value: "冰袋" },
+                  { label: "干冰", value: "干冰" }
                 ]}
               />
             </Form.Item>
@@ -77,16 +77,11 @@ const Index = ({ open, setOpen, list, data }: Props) => {
               <Select
                 placeholder="请选择返样类型"
                 options={[
-                  {
-                    label: "全部返还",
-                    value: ""
-                  },
-                  {
-                    label: "可修改原样",
-                    value: ""
-                  },
-                  { label: "核酸", value: "" },
-                  { label: "其他衍生物", value: "" }
+                  { label: "返原样", value: 1 },
+                  { label: "返核酸", value: 2 },
+                  { label: "返原样", value: 3 },
+                  { label: "返蛋白", value: 4 },
+                  { label: "返原样&返蛋白", value: 5 }
                 ]}
               />
             </Form.Item>
