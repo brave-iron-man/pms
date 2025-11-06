@@ -12,7 +12,6 @@ import SubmitButtonModal from "./submitButtonModal";
 import { contractManageStore } from "@/stores";
 import { getPermission } from "@/utils/tools";
 import dayjs from "dayjs";
-import { toJS } from "mobx";
 
 export interface ListDataType {
   invoiceInfo: ObjType[];
