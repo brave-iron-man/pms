@@ -306,23 +306,23 @@ export const proposalData: ObjType[] = [
             options: [
                 {
                     label: '干冰费',
-                    value: '干冰费',
+                    value: 1,
                 },
                 {
                     label: '快递费',
-                    value: '快递费',
-                },
-                {
-                    label: '延期半年',
-                    value: '延期半年',
-                },
-                {
-                    label: '延期一年',
-                    value: '延期一年',
+                    value: 2,
                 },
                 {
                     label: '干冰+快递费',
-                    value: '干冰+快递费',
+                    value: 3,
+                },
+                {
+                    label: '延期半年',
+                    value: 4,
+                },
+                {
+                    label: '延期一年',
+                    value: 5,
                 },
             ],
             showSearch: true,

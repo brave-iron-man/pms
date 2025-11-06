@@ -6,11 +6,11 @@ import request, { apiMap } from '@/server';
 import { getPermission } from '@/utils/tools';
 
 const TAB_DATAMAP: ObjType = {
-    sampleSettlement: {
+    sampleOperateSettlement: {
         icon: 'icon-receipt_data',
         label: '样品结算',
         color: '#2BBA25',
-        task_name: 'sampleSettlement',
+        task_name: 'sampleOperateSettlement',
     },
 };
 
@@ -48,7 +48,7 @@ const Index = () => {
         if (status.value === 200) {
             const dataset = [
                 {
-                    task_name: 'sampleSettlement',
+                    task_name: 'sampleOperateSettlement',
                 },
             ];
 

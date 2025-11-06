@@ -58,7 +58,7 @@ const Index = ({ id, proposalProjectInfo, supportManLabel, form, list }: IProps)
             remark,
         });
         if (status.value === 200) {
-            removeTabKeys('sampleSettlementDetail');
+            removeTabKeys('sampleOperateSettlementDetail');
             list?.();
         } else {
             message.error(msg);

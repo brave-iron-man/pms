@@ -55,7 +55,7 @@ export const columns = [
         dataIndex: 'flow_no',
         width: 150,
         props: {
-            tableName: 'l_handler',
+            tableName: 'p_archiveinfo',
             singleSearch: true,
         },
     },
@@ -134,20 +134,11 @@ export const columns = [
         },
     },
     {
-        title: '操作人',
-        dataIndex: 'operate_user_name',
-        width: 120,
-        props: {
-            tableName: 'rl_archiveoperaterecord',
-            singleSearch: true,
-        },
-    },
-    {
         title: '申请时间',
         dataIndex: 'operate_time',
         width: 180,
         props: {
-            tableName: 'rl_archiveoperaterecord',
+            tableName: 'pl_operaterecord',
             showTime: true,
         },
     },
@@ -156,11 +147,11 @@ export const columns = [
 export const columnsed = [
     {
         title: '入库单号',
-        dataIndex: 'storage_code',
+        dataIndex: 'storage_codes',
         width: 150,
         fixed: 'left',
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
@@ -175,28 +166,28 @@ export const columnsed = [
     },
     {
         title: '开题单号',
-        dataIndex: 'proposal_codes',
+        dataIndex: 'task_code',
         width: 150,
         props: {
-            tableName: 'o_ordertask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
     {
         title: '合同编号',
-        dataIndex: 'contract_code',
+        dataIndex: 'contract_num',
         width: 150,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
     {
         title: '子项目编号',
-        dataIndex: 'project_code',
+        dataIndex: 'sub_project_code',
         width: 160,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
@@ -205,16 +196,16 @@ export const columnsed = [
         dataIndex: 'customer_name',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
     {
         title: '销售姓名',
-        dataIndex: 'contractName',
+        dataIndex: 'sale_man',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
@@ -224,7 +215,7 @@ export const columnsed = [
         dataIndex: 'region_area',
         width: 150,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
@@ -239,10 +230,10 @@ export const columnsed = [
     },
     {
         title: '样品个数',
-        dataIndex: 'total_num',
+        dataIndex: 'sample_num',
         width: 120,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'o_proposaltask',
             singleSearch: true,
             serachValueType: 'number',
         },
@@ -252,7 +243,7 @@ export const columnsed = [
         dataIndex: 'operate_user_name',
         width: 120,
         props: {
-            tableName: 'rl_archiveoperaterecord',
+            tableName: 'pl_operaterecord',
             singleSearch: true,
         },
     },
@@ -261,16 +252,16 @@ export const columnsed = [
         dataIndex: 'operate_time',
         width: 180,
         props: {
-            tableName: 'rl_archiveoperaterecord',
+            tableName: 'pl_operaterecord',
             showTime: true,
         },
     },
     {
         title: '返样时间',
-        dataIndex: 'out_time',
+        dataIndex: 'update_time',
         width: 180,
         props: {
-            tableName: 'p_archiveinfo',
+            tableName: 'l_handler',
             showTime: true,
         },
     },
@@ -279,7 +270,7 @@ export const columnsed = [
         dataIndex: 'express_code',
         width: 180,
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'l_handler',
             singleSearch: true,
         },
     },

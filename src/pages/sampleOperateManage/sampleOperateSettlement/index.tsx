@@ -24,7 +24,7 @@ const Index = () => {
     });
 
     const [requestParams, setRequestParams] = useState<ObjType>({
-        o_ordertask: {},
+        // o_ordertask: {},
     });
 
     useEffect(() => {
@@ -42,11 +42,11 @@ const Index = () => {
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.o_ordertask.id };
+                let obj: ObjType = { id: activeKey === '1' ? item.o_ordertask.id : item.o_proposaltask.id };
                 columnsMap[activeKey].forEach((col: ObjType) => {
                     obj[col.dataIndex] = item[col.props.tableName][col.dataIndex];
-                    if (col.dataIndex === 'proposal_codes') {
-                        obj.proposal_codes = goDetail(item);
+                    if (col.dataIndex === 'task_code') {
+                        obj.task_code = goDetail(item);
                     }
                 });
                 arr.push(obj);
@@ -67,13 +67,13 @@ const Index = () => {
                 onClick={() => {
                     setSampleSettlement({
                         disabled: true,
-                        taskId: item.o_ordertask.id,
+                        taskId: item.o_proposaltask.id,
                         list: sampleSettlementList,
                     });
-                    addTabKeys('sampleSettlementDetail');
+                    addTabKeys('sampleOperateSettlementDetail');
                 }}
             >
-                {item.o_ordertask.proposal_codes}
+                {item.o_proposaltask.task_code}
             </span>
         );
     };

@@ -9,6 +9,7 @@ import SubprojectTable from './subprojectTable';
 import SampleList from './sampleList';
 import Button from './button';
 import request, { apiMap } from '@/server';
+import { sampleManageStore } from '@/stores';
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { headerStyle, collapseStyle, contractData, subProjectData, proposalData } from './data';
@@ -23,14 +24,9 @@ const componentMap: Record<string, React.FC> = {
     userAllListByName: UserAllListByName,
 };
 
-interface Props {
-    taskId?: string;
-    orderId?: React.Key[];
-    disabled?: boolean;
-    list: () => void;
-}
-
-const Index = ({ taskId = '', orderId = [], disabled, list }: Props) => {
+const Index = () => {
+    const { sampleSettlement } = sampleManageStore;
+    const { taskId = '', orderId = [], disabled, list } = sampleSettlement;
     const [form] = Form.useForm();
     const [id, setId] = useState<string>('');
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
@@ -43,12 +39,12 @@ const Index = ({ taskId = '', orderId = [], disabled, list }: Props) => {
         getDictList('proposal_task_type', setTaskType);
         getDictList('proposal_task_level', setTaskLevel);
         getDictList('proposal_charge_type', setChargeType);
-        if (!orderId.length) {
-            genProposalInfo();
-        } else {
+        if (taskId) {
             setId(taskId);
+        } else {
+            genProposalInfo();
         }
-    }, [taskId, orderId, disabled, list]);
+    }, [sampleSettlement]);
 
     useEffect(() => {
         id && getProposalInfo();
