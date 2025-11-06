@@ -26,6 +26,7 @@ const DeliveryMangement = lazy(() => import('@/pages/deliveryMangement'));
 const DataManagement = lazy(() => import('@/pages/dataManagement'));
 const SettlementConfirmation = lazy(() => import('@/pages/settlementTodoEnter/settlementConfirmation'));
 const TosComponent = lazy(() => import('@/pages/dataManagement/tos'));
+const SampleManage = lazy(() => import('@/pages/sampleManage'));
 
 const menuRouters = [
     {
@@ -201,6 +202,13 @@ const menuRouters = [
                 path: 'dataManagement',
                 label: '数据管理',
                 element: <DataManagement />,
+            },
+            {
+                code: 'pms_operation_data',
+                key: 'sampleManage',
+                path: 'sampleManage',
+                label: '样品管理',
+                element: <SampleManage />,
             },
         ],
     },

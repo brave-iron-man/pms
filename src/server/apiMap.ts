@@ -274,4 +274,9 @@ export const apiMap: ApisMap = {
   settleChange: "/pms/settlement/settleChange", // 结算待办-结算变更
   datamanageGetEmailInfo: "/pms/datamanage/release/getEmailInfo", // 数据释放-获取邮件信息
   datamanageEmailSend: "/pms/datamanage/release/send", // 数据释放-发送邮件
+
+  // 样品管理
+  sampleSettlementList: "/pms/sampleopr/settlement/list/", // /pms/sampleopr/settlement/list/{tag} 获取样品结算列表
+  sampleSettlementListExport: "/pms/sampleopr/settlement/export/", // /pms/sampleopr/settlement/export/{tag} 导出样品结算列表
+  sampleSettlementCancel: "/pms/sampleopr/cancel", // 取消结算
 };

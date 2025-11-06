@@ -72,12 +72,12 @@ export const getItem = (key: string) => {
 };
 
 // 处理请求参数-还原自定义请求字段名（虽然数据库表不同但字段相同，导致表格头只能自定义字段，但请求时要恢复原有字段）
-export const handleRequestParams = (requestParams: Record<string, any>, fieldsMap: Record<string, string>) => {
+export const handleRequestParams = (requestParams: Record<string, any>, aliasMap: Record<string, string> = {}) => {
   // const arr = Object.values(JSON.parse(JSON.stringify(requestParams)));
   const params = JSON.parse(JSON.stringify(requestParams));
   for (const m in params) {
     const n = Object.keys(params[m])[0];
-    const k = fieldsMap[n];
+    const k = aliasMap[n];
     if (k) {
       params[m][k] = {
         ...params[m][n]
