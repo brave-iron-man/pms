@@ -19,6 +19,7 @@ const Index = () => {
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 100,
@@ -42,9 +43,11 @@ const Index = () => {
           return {
             id: item.m_contract.id,
             name_cn: item.m_contact.name_cn,
+            group_name: item.m_group.name_cn,
+            customer_name: item.m_customer.name_cn,
             group_director: item.m_group.group_director,
             contract_code: item.m_contract.contract_code,
-            service_content: item.m_contract.service_content,
+            contract_name: item.m_contract.name_cn,
             effective_date: item.m_contract.effective_date,
             sale_man: item.m_contract.sale_man,
             part_b_company: item.m_contract.part_b_company,
@@ -60,7 +63,13 @@ const Index = () => {
             invoice_rec_amount: item.m_contract.invoice_rec_amount,
             pre_rec_amount: item.m_contract.pre_rec_amount,
             increment_amount: item.m_contract.increment_amount,
+            incremented_amount: item.m_contract.incremented_amount,
+            proposal_rec_amount: item.m_contract.proposal_rec_amount,
+            completed_rec_amount: item.m_contract.completed_rec_amount,
+            open_rec_amount: item.m_contract.open_rec_amount,
             open_increment_amount: item.m_contract.open_increment_amount,
+            mobile: item.m_contact.mobile,
+            email: item.m_contact.email,
           };
         });
         setDataSource(dataArr);
@@ -162,9 +171,10 @@ const Index = () => {
     if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
   }, []);
 
-  const onSelectChange = useCallback((selectedRowKeys: any) => {
+  const onSelectChange = (selectedRowKeys: any, rows: any[]) => {
+    setSelectedRows(rows);
     setSelectedRowKeys(selectedRowKeys);
-  }, []);
+  };
 
   const createBillApply = useCallback(() => {
     if (selectedRowKeys.length < 1) {
@@ -173,6 +183,8 @@ const Index = () => {
     }
     setBillApplicationDetail({
       ids: selectedRowKeys,
+      type: "create",
+      listData: selectedRows,
     });
     setTimeout(() => {
       addTabKeys("billApplicationDetail");

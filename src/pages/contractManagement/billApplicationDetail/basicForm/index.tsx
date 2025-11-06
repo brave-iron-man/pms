@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Form, Input, Row, Col, DatePicker, Select, FormInstance } from "antd";
 import request, { apiMap } from "@/server";
+import { contractManageStore } from "@/stores";
 import dayjs from "dayjs";
 
 interface ListDataType {
@@ -22,6 +23,7 @@ const dimOptions = [
 
 const Index: React.FC<IProps> = (props) => {
   const { form, resultList } = props;
+  const { billApplicationDetail } = contractManageStore;
   const getStatementCode = async () => {
     try {
       const { data, status } = await request.get(apiMap.getStatementCode);
@@ -37,8 +39,10 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   useEffect(() => {
-    getStatementCode();
-  }, []);
+    if (billApplicationDetail.type === "create") {
+      getStatementCode();
+    }
+  }, [billApplicationDetail]);
 
   useEffect(() => {
     const {
@@ -83,14 +87,14 @@ const Index: React.FC<IProps> = (props) => {
       }
     );
     form.setFieldsValue({
-      total_contract_money: totalContractMoney,
-      total_invoice_money: totalInvoiceMoney,
-      total_receive_money: totalReceiveMoney,
-      total_opening_money: totalOpeningMoney,
-      total_closed_money: totalClosedMoney,
-      receive_total_invoice_money: receiveTotalInvoiceMoney,
-      receive_total_opening_money: receiveTotalOpeningMoney,
-      receive_total_closing_money: receiveTotalClosingMoney,
+      total_contract_money: totalContractMoney || "",
+      total_invoice_money: totalInvoiceMoney || "",
+      total_receive_money: totalReceiveMoney || "",
+      total_opening_money: totalOpeningMoney || "",
+      total_closed_money: totalClosedMoney || "",
+      receive_total_invoice_money: receiveTotalInvoiceMoney || "",
+      receive_total_opening_money: receiveTotalOpeningMoney || "",
+      receive_total_closing_money: receiveTotalClosingMoney || "",
     });
   }, [resultList]);
 
@@ -120,6 +124,7 @@ const Index: React.FC<IProps> = (props) => {
           <Form.Item
             label="生成日期"
             name="build_date"
+            rules={[{ required: true, message: "请选择生成日期" }]}
           >
             <DatePicker
               placeholder="请选择生成日期"
@@ -153,6 +158,11 @@ const Index: React.FC<IProps> = (props) => {
             label="对账起始日期"
             name="reconcile_start"
             rules={[{ required: true, message: "请选择对账起始日期" }]}
+            dependencies={["reconcile_end"]}
+            shouldUpdate={(prevValues: any, currentValues) =>
+              prevValues.reconcile_start !== currentValues.reconcile_start ||
+              prevValues.reconcile_end !== currentValues.reconcile_end
+            }
           >
             <DatePicker
               placeholder="请输入对账起始日期"
@@ -166,7 +176,31 @@ const Index: React.FC<IProps> = (props) => {
           <Form.Item
             label="对账截止日期"
             name="reconcile_end"
-            rules={[{ required: true, message: "请选择对账截止日期" }]}
+            dependencies={["reconcile_start"]}
+            shouldUpdate={(prevValues: any, currentValues) =>
+              prevValues.reconcile_end !== currentValues.reconcile_end ||
+              prevValues.reconcile_start !== currentValues.reconcile_start
+            }
+            rules={[
+              { required: true, message: "请选择对账截止日期" },
+              ({ getFieldValue }) => ({
+                validator(_, value) {
+                  const startDate = getFieldValue("reconcile_start");
+                  if (!value || !startDate) {
+                    return Promise.resolve();
+                  }
+                  if (
+                    value.isAfter(startDate) ||
+                    value.isSame(startDate, "day")
+                  ) {
+                    return Promise.resolve();
+                  }
+                  return Promise.reject(
+                    new Error("对账截止日期不能小于对账起始日期")
+                  );
+                },
+              }),
+            ]}
           >
             <DatePicker
               placeholder="请选择对账截止日期"

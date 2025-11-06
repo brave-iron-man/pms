@@ -24,9 +24,11 @@ const SettlementOrderSummary = lazy(() => import('@/pages/settlementOrderSummary
 const SettleOrderUpdate = lazy(() => import('@/pages/settleOrderUpdate'));
 const DeliveryMangement = lazy(() => import('@/pages/deliveryMangement'));
 const DataManagement = lazy(() => import('@/pages/dataManagement'));
+const SampleManagement = lazy(() => import('@/pages/sampleManagement'));
+const SampleOperateManage = lazy(() => import('@/pages/sampleOperateManage'));
+
 const SettlementConfirmation = lazy(() => import('@/pages/settlementTodoEnter/settlementConfirmation'));
 const TosComponent = lazy(() => import('@/pages/dataManagement/tos'));
-const SampleManage = lazy(() => import('@/pages/sampleManage'));
 
 const menuRouters = [
     {
@@ -204,11 +206,29 @@ const menuRouters = [
                 element: <DataManagement />,
             },
             {
+                // TODO：待定
                 code: 'pms_operation_data',
-                key: 'sampleManage',
-                path: 'sampleManage',
+                key: 'sampleOperateManage',
+                path: 'sampleOperateManage',
                 label: '样品管理',
-                element: <SampleManage />,
+                element: <SampleOperateManage />,
+            },
+        ],
+    },
+    {
+        // TODO：待定
+        code: 'pms_operation',
+        key: 'saleCenter',
+        label: '销售中心',
+        icon: <SettingOutlined />,
+        children: [
+            {
+                // TODO：待定
+                code: 'pms_operation_settlement_terminate_todo',
+                key: 'sampleManagement',
+                path: 'sampleManagement',
+                label: '样品管理',
+                element: <SampleManagement />,
             },
         ],
     },

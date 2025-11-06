@@ -8,7 +8,7 @@ import { useLoading } from "@/hooks";
 
 interface IProps {
   value?: string;
-  onChange?: (value: string) => void;
+  onChange?: (value: string, data?: ObjType) => void;
   disabled?: boolean;
   sales: string;
 }
@@ -151,7 +151,9 @@ const Index: React.FC<IProps> = (props) => {
   }, [requestData]);
 
   const handleOK = () => {
-    onChange?.(selectedRows[0].contract_code);
+    if (selectedRows && selectedRows.length > 0 && selectedRows[0]) {
+      onChange?.(selectedRows[0].contract_code, selectedRows[0]);
+    }
     setOpen(false);
   };
 

@@ -8,7 +8,7 @@ import { useLoading } from "@/hooks";
 
 interface IProps {
   value?: string;
-  onChange?: (value: string) => void;
+  onChange?: (value: string, data?: ObjType) => void;
   disabled?: boolean;
   sales: string;
 }
@@ -24,7 +24,17 @@ const Index: React.FC<IProps> = (props) => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    m_verification: {
+      own_userid: {
+        value: sales,
+        is_null: -1,
+        is_precision: -1,
+        order_type: "DESC",
+      },
+    },
+  });
   const [loading, withLoading] = useLoading();
 
   const column = [
@@ -144,7 +154,7 @@ const Index: React.FC<IProps> = (props) => {
       delete values.m_customer.customer_unit;
     }
     return values;
-  }, [requestParams]);
+  }, [requestParams, sales]);
 
   const getInvoiceList = async () => {
     try {
@@ -157,7 +167,6 @@ const Index: React.FC<IProps> = (props) => {
         }
       );
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.m_verification.id,
@@ -180,21 +189,11 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   const handleOK = () => {
-    onChange?.(selectedRows[0].verification_no);
+    onChange?.(selectedRows[0].verification_no, selectedRows[0]);
     setOpen(false);
   };
 
   const handleClose = () => {
-    setRequestParams({
-      m_contract: {
-        sale_man: {
-          value: sales,
-          is_null: -1,
-          is_precision: -1,
-          order_type: "DESC",
-        },
-      },
-    });
     setSelectedRowKeys([]);
     setSelectedRows([]);
   };
@@ -207,8 +206,8 @@ const Index: React.FC<IProps> = (props) => {
 
   useEffect(() => {
     setRequestParams({
-      m_contract: {
-        sale_man: {
+      m_verification: {
+        own_userid: {
           value: sales,
           is_null: -1,
           is_precision: -1,

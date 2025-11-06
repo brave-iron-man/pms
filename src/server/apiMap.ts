@@ -279,4 +279,14 @@ export const apiMap: ApisMap = {
   sampleSettlementList: "/pms/sampleopr/settlement/list/", // /pms/sampleopr/settlement/list/{tag} 获取样品结算列表
   sampleSettlementListExport: "/pms/sampleopr/settlement/export/", // /pms/sampleopr/settlement/export/{tag} 导出样品结算列表
   sampleSettlementCancel: "/pms/sampleopr/cancel", // 取消结算
+
+  // ===========================销售中心=============================
+  // 样品管理
+  getSaleOrderList: "/pms/samplesale/order/list/", // {tag} 获取订单库列表
+  saleOrderExport: "/pms/samplesale/order/export/", // {tag} 导出订单库列表
+  reliefSubmit: "/pms/samplesale/order/relief/submit", // 提交费用减免申请单
+  reliefDetail: "/pms/samplesale/order/relief/detail", // 获取费用减免申请单
+  returnSample: "/sample/sampleLib/returnSample", // 返样, 部分返样(样本中心，销售中心)
+  destroySample: "/sample/sampleLib/destroySample", // 销毁(样本中心，销售中心)
+  delaySample: "/sample/sampleLib/delaySample" // 延期保存(销售中心)
 };

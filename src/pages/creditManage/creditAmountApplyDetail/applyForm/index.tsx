@@ -1,21 +1,12 @@
 import React, { useEffect, useState } from "react";
-import {
-  Form,
-  Input,
-  Row,
-  Col,
-  DatePicker,
-  Select,
-  FormInstance,
-  Upload,
-  message,
-} from "antd";
+import { Form, Input, Row, Col, DatePicker, FormInstance, message } from "antd";
 import { creditManageStore } from "@/stores";
 import StorageCodeModal from "./storageCodeModal";
 import ProposalTaskCodeModal from "./proposaltaskCodeModal";
 import FilesLocalUpload from "@/components/filesLocalUpload";
 import request, { apiMap } from "@/server";
 import { getItem } from "@/utils/tools";
+import UserAllListByName from "@/components/userAllListByName";
 
 interface IProps {
   form: FormInstance;
@@ -59,21 +50,11 @@ const Index: React.FC<IProps> = (props) => {
       console.log(error);
     }
   };
-  const saleChange = async (value: string) => {
+  const saleChange = async (id: string, info?: ObjType) => {
     try {
-      const user = employeeData.find((item) => item.user_name === value);
-      if (!user) {
-        return;
-      }
-      setSelectedSale(user);
-      const { data, status } = await request.get(apiMap.getDepartmentInfo, {
-        depart_id: user.dept_id,
-      });
-      if (status.value === 200) {
-        const target = data.department[0];
-        if (target) {
-          form.setFieldValue("depart", target.name_cn);
-        }
+      setSelectedSale({ id, ...info });
+      if (info) {
+        form.setFieldValue("depart", info.dept_name);
       }
     } catch (error) {
       console.log(error);
@@ -98,7 +79,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <Input
               disabled
-              placeholder="请输入申请单号"
+              placeholder="系统自动生成"
             />
           </Form.Item>
         </Col>
@@ -108,17 +89,11 @@ const Index: React.FC<IProps> = (props) => {
           offset={1}
         >
           <Form.Item
-            label="所属销售"
-            name="apply_user"
+            label={"所属销售"}
+            name={"apply_user"}
             rules={[{ required: true, message: "请输入所属销售" }]}
           >
-            <Select
-              showSearch
-              placeholder="选择人员"
-              disabled={creditAmountApplyDetail.type === "view"}
-              options={salesOption}
-              onChange={saleChange}
-            />
+            <UserAllListByName onChange={saleChange} />
           </Form.Item>
         </Col>
 
@@ -144,11 +119,21 @@ const Index: React.FC<IProps> = (props) => {
           <Form.Item
             label="开题金额"
             name="proposal_amount"
-            rules={[{ required: true, message: "请输入开题金额" }]}
+            rules={[
+              {
+                required: true,
+                message:
+                  credit_type === 0 ? "请输入开题金额" : "开题金额不能为空",
+              },
+            ]}
           >
             <Input
-              placeholder="请输入开题金额"
-              disabled={creditAmountApplyDetail.type === "view"}
+              placeholder={
+                credit_type === 0 ? "请输入开题金额" : "系统自动带出"
+              }
+              disabled={
+                creditAmountApplyDetail.type === "view" || credit_type !== 0
+              }
             />
           </Form.Item>
         </Col>
@@ -191,13 +176,12 @@ const Index: React.FC<IProps> = (props) => {
             <Form.Item
               label="入库单号"
               name="storage_code"
-              rules={[{ required: true, message: "请输入入库单号!" }]}
+              rules={[{ required: true, message: "请选择入库单号!" }]}
             >
               <StorageCodeModal
                 employee_id={selectedSale?.id}
                 disabled={creditAmountApplyDetail.type === "view"}
                 onChange={(value: string, id?: string) => {
-                  console.log(id);
                   setSelectedOrder((preValue: ObjType) => {
                     return { ...preValue, code: value, id };
                   });

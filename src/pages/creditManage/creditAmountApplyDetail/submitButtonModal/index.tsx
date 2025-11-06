@@ -38,14 +38,17 @@ const Index: React.FC<IProps> = (props) => {
 
   const saveForm = async () => {
     try {
-      const formValues = await form.validateFields();
+      // 当type为submit时进行表单校验，为save时直接获取表单值
+      const formValues =
+        type === "submit" ? await form.validateFields() : form.getFieldsValue();
+
       if (formValues) {
         const res = await request.post(apiMap.saveCreditTask, {
           datas: {
             creditTask: {
               ...baseInfo,
               ...formValues,
-              id: id,
+              id: id || "",
               depart_id: selectedSale.dept_id,
               apply_user_id: selectedSale.id,
               detail_id: "",
@@ -54,6 +57,7 @@ const Index: React.FC<IProps> = (props) => {
               [selectedOrder.field]: selectedOrder.id,
               contract_id: contractId,
               credit_type: credit_type,
+              apply_user: selectedSale.user_name,
               apply_credit_amount: +formValues.apply_credit_amount,
               proposal_amount: +formValues.proposal_amount,
               verif_date: transTime(formValues.verif_date),
