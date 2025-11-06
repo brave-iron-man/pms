@@ -33,24 +33,40 @@ const Index = ({ open, setOpen, list, data }: Props) => {
       onOk={handleOk}
     >
       <Form form={form} layout="vertical" clearOnDestroy={true}>
-        <Row>
+        <Row gutter={20}>
           <Col span={12}>
-            <Form.Item name="return_contact" label="返样联系人" required>
+            <Form.Item
+              name="return_contact"
+              label="返样联系人"
+              rules={[{ required: true, message: "请填写返样联系人" }]}
+            >
               <Input />
             </Form.Item>
           </Col>
           <Col span={12}>
-            <Form.Item name="return_phone" label="联系方式" required>
+            <Form.Item
+              name="return_phone"
+              label="联系方式"
+              rules={[{ required: true, message: "请填写联系方式" }]}
+            >
               <Input />
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item name="return_address" label="返样地址">
+            <Form.Item
+              name="return_address"
+              label="返样地址"
+              rules={[{ required: true, message: "请填写返样地址" }]}
+            >
               <Input.TextArea />
             </Form.Item>
           </Col>
           <Col span={12}>
-            <Form.Item name="send_type" label="返样方式" required>
+            <Form.Item
+              name="send_type"
+              label="返样方式"
+              rules={[{ required: true, message: "请填写返样方式" }]}
+            >
               <Select
                 placeholder="请选择返样方式"
                 options={[
@@ -61,7 +77,11 @@ const Index = ({ open, setOpen, list, data }: Props) => {
             </Form.Item>
           </Col>
           <Col span={12}>
-            <Form.Item name="transport" label="保存方式" required>
+            <Form.Item
+              name="transport"
+              label="保存方式"
+              rules={[{ required: true, message: "请填写保存方式" }]}
+            >
               <Select
                 placeholder="请选择保存方式"
                 options={[
@@ -73,7 +93,11 @@ const Index = ({ open, setOpen, list, data }: Props) => {
             </Form.Item>
           </Col>
           <Col span={12}>
-            <Form.Item name="return_type" label="返样类型" required>
+            <Form.Item
+              name="return_type"
+              label="返样类型"
+              rules={[{ required: true, message: "请填写返样类型" }]}
+            >
               <Select
                 placeholder="请选择返样类型"
                 options={[

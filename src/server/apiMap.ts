@@ -277,6 +277,7 @@ export const apiMap: ApisMap = {
   // ===========================销售中心=============================
   // 样品管理
   getSaleOrderList: "/pms/samplesale/order/list/", // {tag} 获取订单库列表
+  saleOrderExport: "/pms/samplesale/order/export/", // {tag} 导出订单库列表
   reliefSubmit: "/pms/samplesale/order/relief/submit", // 提交费用减免申请单
   reliefDetail: "/pms/samplesale/order/relief/detail", // 获取费用减免申请单
   returnSample: "/sample/sampleLib/returnSample", // 返样, 部分返样(样本中心，销售中心)
