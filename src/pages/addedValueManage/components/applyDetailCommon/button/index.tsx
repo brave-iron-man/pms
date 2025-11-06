@@ -19,6 +19,7 @@ interface IProps {
   setSpinning: (value: boolean) => void;
   setIncrementInfoRest: (value: Record<string, any>) => void;
   list?: () => void;
+  addValueApplyDetail?: (id?: string) => void;
 }
 
 const Index = ({
@@ -30,6 +31,7 @@ const Index = ({
   setSpinning,
   setIncrementInfoRest,
   list,
+  addValueApplyDetail,
 }: IProps) => {
   const { removeTabKeys } = tabsStore;
   const [open, setOpen] = useState(false);
@@ -52,6 +54,7 @@ const Index = ({
     if (status.value === 200) {
       // 防止保存或提交时上传文件失败或提交失败，次数申请单id已经生成当再次保存或提交要把id传入
       setIncrementInfoRest({ ...incrementInfoRest, id: data.id });
+      addValueApplyDetail?.(data.id);
       if (fileInfo.length) {
         uploadFiles({
           fileInfo,

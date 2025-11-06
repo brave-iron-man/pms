@@ -49,7 +49,7 @@ const Index = (props: Props) => {
   useEffect(() => {
     // 非增值数据进入调取接口
     if (props.type !== "data") {
-      addValueApplyDetail();
+      addValueApplyDetail(props.id);
     }
   }, [props]);
 
@@ -100,9 +100,9 @@ const Index = (props: Props) => {
   };
 
   // 获取保存的申请单信息
-  const addValueApplyDetail = async () => {
+  const addValueApplyDetail = async (id?: string) => {
     const { data, status, msg } = await request.get(
-      apiMap.addValueApplyDetail + props.id
+      apiMap.addValueApplyDetail + id
     );
     if (status.value === 200) {
       const { fileInfo, incrementInfo, snapshotInfo } = data;
@@ -123,6 +123,7 @@ const Index = (props: Props) => {
         increment_ratio: incrementInfo.increment_ratio,
         increment_amount: incrementInfo.increment_amount,
         insert_username: incrementInfo.insert_username,
+        part: incrementInfo.part,
         old_increment_ratio: incrementInfo.increment_ratio,
         old_increment_amount: incrementInfo.increment_amount,
       });
@@ -143,6 +144,7 @@ const Index = (props: Props) => {
             {...props}
             form={form}
             snapshotInfo={data}
+            addValueApplyDetail={addValueApplyDetail}
             setSpinning={setSpinning}
             incrementInfoRest={incrementInfoRest}
             setIncrementInfoRest={setIncrementInfoRest}
