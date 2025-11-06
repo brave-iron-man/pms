@@ -18,7 +18,7 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "l_sampleorder",
-              showTime: true
+              singleSearch: true
             }
           },
           {
@@ -28,16 +28,7 @@ export const getColumns = (activeKey: string = "0") => {
             render: (data: ObjType) => data?.label,
             props: {
               tableName: "l_sampleorder",
-              checkboxOptions: [
-                {
-                  label: "销毁",
-                  value: 0
-                },
-                {
-                  label: "返样",
-                  value: 1
-                }
-              ]
+              singleSearch: true
             }
           },
           {
@@ -88,8 +79,7 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "",
-              singleSearch: true,
-              searchValueType: "number"
+              singleSearch: true
             }
           },
           {
@@ -97,7 +87,8 @@ export const getColumns = (activeKey: string = "0") => {
             dataIndex: "storage_code",
             width: 180,
             props: {
-              tableName: "l_sampleorder"
+              tableName: "l_sampleorder",
+              singleSearch: true
             }
           },
           {
@@ -228,7 +219,8 @@ export const getColumns = (activeKey: string = "0") => {
                   dataIndex: "total_day",
                   width: 120,
                   props: {
-                    tableName: ""
+                    tableName: "",
+                    singleSearch: true
                   }
                 },
                 {
@@ -263,7 +255,7 @@ export const getColumns = (activeKey: string = "0") => {
                   render: (data: ObjType) => data?.label,
                   props: {
                     tableName: "p_archiveinfo",
-                    showTime: true
+                    singleSearch: true
                   }
                 }
               ]
@@ -285,7 +277,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             render: (data: ObjType) => data?.label,
             props: {
-              tableName: "p_archiveinfo"
+              tableName: "p_archiveinfo",
+              singleSearch: true
             }
           },
           {
@@ -304,7 +297,7 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "l_sampleorder",
-              showTime: true
+              singleSearch: true
             }
           },
 
@@ -323,7 +316,8 @@ export const getColumns = (activeKey: string = "0") => {
             dataIndex: "storage_code",
             width: 180,
             props: {
-              tableName: "l_sampleorder"
+              tableName: "l_sampleorder",
+              singleSearch: true
             }
           },
           {
@@ -331,7 +325,8 @@ export const getColumns = (activeKey: string = "0") => {
             dataIndex: "flow_no",
             width: 180,
             props: {
-              tableName: "l_handler"
+              tableName: "l_handler",
+              singleSearch: true
             }
           },
           {
