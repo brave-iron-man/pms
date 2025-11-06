@@ -104,7 +104,7 @@ const Index = ({ type }: Props) => {
   };
   // 去详情
   const goDetail = (id: string, contract_code: string) => {
-    if (["review", "changeReview"].includes(type)) {
+    if (["review", "changeReview"].includes(type) && id) {
       typeMap[type].setData({
         id,
         type,
@@ -113,7 +113,7 @@ const Index = ({ type }: Props) => {
         list: applyPage,
         title: typeMap[type].title,
       });
-      addTabKeys(typeMap[type]?.detail);
+      setTimeout(() => addTabKeys(typeMap[type]?.detail));
     }
   };
   const tabChange = (key: string) => {
