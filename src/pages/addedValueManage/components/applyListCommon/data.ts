@@ -132,7 +132,27 @@ export const columns = [
     },
   },
   {
-    title: "申请增值启用比例",
+    title: "原增值比例",
+    dataIndex: "old_increment_ratio",
+    width: 180,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+      searchValueType: "number",
+    },
+  },
+  {
+    title: "原增值金额",
+    dataIndex: "old_increment_amount",
+    width: 180,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+      searchValueType: "number",
+    },
+  },
+  {
+    title: "申请变更增值比例",
     dataIndex: "increment_ratio",
     width: 180,
     props: {
@@ -142,7 +162,7 @@ export const columns = [
     },
   },
   {
-    title: "申请增值启用金额",
+    title: "申请变更增值金额",
     dataIndex: "increment_amount",
     width: 180,
     props: {
