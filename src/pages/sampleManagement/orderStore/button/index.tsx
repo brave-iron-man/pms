@@ -1,11 +1,11 @@
 import React, { useState, Fragment } from "react";
 import { BaseButton, BaseModal } from "@/uiComponents";
-import { receivableManageStore, tabsStore } from "@/stores";
 import { message, Select } from "antd";
 import ButtonRemarkModal from "@/components/buttonRemarkModal";
 import FreeReductionSubmitModal from "../modal/freeReductionSubmitModal";
 import ReturnSubmitModal from "../modal/returnSubmitModal";
 import request, { apiMap } from "@/server";
+import SubmitButton from "../sumbitButton";
 
 type Props = {
   activeKey: string;
@@ -40,7 +40,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
       // 需要设置表单默认值
       setReturnFormData({ ...selectedRows[0] });
       setReturnFormOpen(true);
-    } else message.warning("请先选择数据！");
+    } else message.warning("请选择操作内容！");
   };
 
   // 点击 返样申请提示-确认
@@ -116,7 +116,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
   const modalClick = (
     setState: React.Dispatch<React.SetStateAction<boolean>>
   ) => {
-    if (selectedRowKeys.length === 0) message.warning("请先选择数据！");
+    if (selectedRowKeys.length === 0) message.warning("请选择操作内容！");
     else setState(true);
   };
 
@@ -137,9 +137,9 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
   };
 
   // 点击 费用减免申请
-  const reliefClick = async () => {
+  const reliefClick = async (type?: string) => {
     if (selectedRowKeys.length === 0) {
-      message.warning("请先选择数据！");
+      message.warning("请选择操作内容！");
       return;
     }
     const { status, data, msg } = await request.post(apiMap.reliefDetail, {
@@ -155,6 +155,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
         close_amount
       });
       setReliefOpen(true);
+      setReliefType(type || "");
     } else {
       message.error(msg);
     }
@@ -178,10 +179,9 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
   return (
     <Fragment>
       <BaseButton
-        type="primary"
         style={{ marginRight: 16 }}
-        iconType="font"
-        icon="icon-urge_ticket"
+        type="cancel"
+        icon="icon-return_apply"
         onClick={checkReturn}
       >
         返样申请
@@ -190,7 +190,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
       <ButtonRemarkModal
         text="销毁处理"
         type="danger"
-        icon="icon-back1-copy"
+        icon="icon-destroy2"
         title="确认提示"
         content="是否确定销毁该订单样品？"
         titleIcon="icon-c_back-copy"
@@ -200,17 +200,15 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
       />
 
       <BaseButton
-        type="cancel"
+        type="warning"
         style={{ marginRight: 16 }}
-        icon="icon-urge_playback"
+        icon="icon-postpone"
         onClick={() => modalClick(setDelayModal)}
       >
         延期保存
       </BaseButton>
 
-      <BaseButton type="cancel" icon="icon-urge_playback" onClick={reliefClick}>
-        费用减免申请
-      </BaseButton>
+      <SubmitButton style={{ marginRight: 16 }} onClick={reliefClick} />
 
       <BaseModal
         title="返样提交提示"
@@ -248,6 +246,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
       />
 
       <FreeReductionSubmitModal
+        type={reliefType}
         open={reliefOpen}
         setOpen={setReliefOpen}
         data={reliefData}
