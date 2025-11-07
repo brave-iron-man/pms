@@ -35,6 +35,7 @@ export const columns = [
       tableName: "m_contract",
       singleSearch: true,
     },
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "客户单位",

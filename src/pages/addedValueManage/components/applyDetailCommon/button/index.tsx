@@ -19,6 +19,7 @@ interface IProps {
   setSpinning: (value: boolean) => void;
   setIncrementInfoRest: (value: Record<string, any>) => void;
   list?: () => void;
+  addValueApplyDetail?: (id?: string) => void;
 }
 
 const Index = ({
@@ -30,10 +31,10 @@ const Index = ({
   setSpinning,
   setIncrementInfoRest,
   list,
+  addValueApplyDetail,
 }: IProps) => {
   const { removeTabKeys } = tabsStore;
   const [open, setOpen] = useState(false);
-
   // 保存接口
   const addValueApplySave = async (k: string, remark?: string) => {
     setSpinning(true);
@@ -52,6 +53,7 @@ const Index = ({
     if (status.value === 200) {
       // 防止保存或提交时上传文件失败或提交失败，次数申请单id已经生成当再次保存或提交要把id传入
       setIncrementInfoRest({ ...incrementInfoRest, id: data.id });
+      addValueApplyDetail?.(data.id);
       if (fileInfo.length) {
         uploadFiles({
           fileInfo,
@@ -131,17 +133,17 @@ const Index = ({
   return (
     <Fragment>
       <BaseButton
-        type="cancel"
+        type={"cancel"}
         icon="icon-zengzhishenhe"
         disabled={type !== "data" && activeKey === "0"}
         style={{ marginRight: 16 }}
         onClick={() => addValueApplySave("save")}
       >
-        审核通过
+        {type === "apply" ? "保存" : "审核通过"}
       </BaseButton>
       <BaseButton
-        type="danger"
-        icon="icon-back1-copy"
+        type={type === "apply" ? "cancel" : "danger"}
+        icon={type === "apply" ? "icon-tijaio" : "icon-back1-copy"}
         title="确定要把单据提交到下一个页面"
         onClick={() => {
           form.validateFields().then(() => {
@@ -149,7 +151,7 @@ const Index = ({
           });
         }}
       >
-        退回
+        {type === "apply" ? "提交" : "退回"}
       </BaseButton>
       <RemarkModal
         open={open}
