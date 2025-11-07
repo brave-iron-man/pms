@@ -66,7 +66,7 @@ const Index: React.FC<IProps> = ({ ids, list }) => {
 
     // 更改挂链项目接口
     const changeProject = async () => {
-        const { status } = await request.post(apiMap.changeProject, {
+        const { status, msg } = await request.post(apiMap.changeProject, {
             id: ids[0],
             contract_code: selectedRows[0].contract_code,
             project_code: selectedRows[0].project_code,
@@ -75,6 +75,8 @@ const Index: React.FC<IProps> = ({ ids, list }) => {
             message.success('更改挂链项目成功！');
             list();
             setOpen(false);
+        } else {
+            message.error(msg);
         }
     };
 

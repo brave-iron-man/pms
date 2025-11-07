@@ -44,7 +44,7 @@ const Index = ({ selectedRows, selectedRowKeys, list }: Props) => {
             orderId: selectedRowKeys,
             list,
         });
-        addTabKeys('sampleSettlementDetail');
+        addTabKeys('sampleOperateSettlementDetail');
     };
 
     return (
