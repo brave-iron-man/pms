@@ -20,18 +20,18 @@ const Index = ({ id, proposalProjectInfo, supportManLabel, form, list }: IProps)
     const [open, setOpen] = useState(false);
     const getSubmitData = () => {
         const projectList: ObjType[] = [];
-        const proposalAnalysis: ObjType = { id, proposal_type: 9, web_operate_type: 6 };
+        const proposalTask: ObjType = { id, proposal_type: 9, web_operate_type: 6 };
         const data = form.getFieldsValue();
 
         proposalData.forEach((item: ObjType) => {
-            proposalAnalysis[item.name] = data[item.name];
+            proposalTask[item.name] = data[item.name];
             if (item.name === 'support_man_id') {
-                proposalAnalysis.support_man = supportManLabel;
+                proposalTask.support_man = supportManLabel;
             } else if (item.name === 'proposal_time') {
-                proposalAnalysis[item.name] = dayjs(data[item.name]).format('YYYY-MM-DD HH:mm:ss');
+                proposalTask[item.name] = dayjs(data[item.name]).format('YYYY-MM-DD HH:mm:ss');
             }
             if (amounts.includes(item.name) && typeof data[item.name] === 'string') {
-                proposalAnalysis[item.name] = Number(data[item.name].replaceAll(',', ''));
+                proposalTask[item.name] = Number(data[item.name].replaceAll(',', ''));
             }
         });
 
@@ -47,7 +47,7 @@ const Index = ({ id, proposalProjectInfo, supportManLabel, form, list }: IProps)
             }
         );
 
-        return { type: 5, proposalAnalysis, projectList };
+        return { type: 5, proposalTask, projectList, proposalAnalysis: {} };
     };
     // 提交
     const submitProposal = async (remark: string) => {
