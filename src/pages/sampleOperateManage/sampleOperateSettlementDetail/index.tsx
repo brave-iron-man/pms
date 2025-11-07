@@ -1,6 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Form, Row, Col, Input, InputNumber, Select, SelectProps, DatePicker, message } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
+import { observer } from 'mobx-react-lite';
 import Big from 'big.js';
 import HeaderDetail from '@/components/headerDetail';
 import UserAllListByName from '@/components/userAllListByName';
@@ -286,4 +287,4 @@ const Index = () => {
         </div>
     );
 };
-export default Index;
+export default observer(Index);
