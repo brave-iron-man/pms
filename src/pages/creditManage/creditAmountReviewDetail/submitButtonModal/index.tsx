@@ -40,7 +40,7 @@ const Index: React.FC<IProps> = (props) => {
       };
 
       const { status } = await request.post(URL_MAP[type], {
-        ids: id,
+        ids: [id],
         datas: {
           node: "approval",
           remark: inputValue,
