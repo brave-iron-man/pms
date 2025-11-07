@@ -113,7 +113,7 @@ const Index = () => {
                 onRefresh={sampleSettlementList}
                 onDownload={downloadChange({
                     api: apiMap.sampleSettlementListExport + tagMap[activeKey],
-                    databaseTable: activeKey === '1' ? 'l_sampleorder' : 'o_ordertask',
+                    databaseTable: activeKey === '1' ? 'o_ordertask' : 'o_proposaltask',
                     ids: selectedRowKeys,
                     pagination: pagesObj,
                     requestParams: handleRequestParams(requestParams),
