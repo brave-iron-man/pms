@@ -10,6 +10,7 @@ const typeTooltip: Record<string, string> = {
   save: "保存成功！",
   submit: "提交成功！",
 };
+
 interface IProps {
   form: any;
   type: string;
