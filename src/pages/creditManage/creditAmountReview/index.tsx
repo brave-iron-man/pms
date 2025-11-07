@@ -50,7 +50,6 @@ const Index = () => {
       const { status, data } = res;
       if (status.value === 200) {
         setListData(data);
-        console.log(res);
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.p_credittask.id,
@@ -215,7 +214,7 @@ const Index = () => {
                 }}
                 refreshList={getWaitReviewList}
                 selectedKeys={selectedRowKeys}
-                operateText={"提交"}
+                operateText={"退回"}
                 resetKeys={() => setSelectedRowKeys([])}
               />
             )}
