@@ -15,6 +15,7 @@ type Props = {
 };
 
 const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
+  const [days, setDays] = useState("");
   const [delayModal, setDelayModal] = useState<boolean>(false);
   // 返样申请
   const [returnTipsOpen, setReturnTipsOpen] = useState<boolean>(false);
@@ -91,25 +92,23 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
       list();
       message.success("提交成功！");
     } else {
-      message.error("提交失败！");
+      message.error(msg);
     }
     setReliefOpen(false);
   };
 
   // 点击 销毁处理-确认
-  const destroyOk = () => {
-    return async () => {
-      const { status, msg } = await request.post(apiMap.destroySample, {
-        ids: selectedRowKeys,
-        from: 2 // 销售
-      });
-      if (status.value === 200) {
-        list();
-        message.success("销毁处理成功！");
-      } else {
-        message.error(msg);
-      }
-    };
+  const destroyOk = async () => {
+    const { status, msg } = await request.post(apiMap.destroySample, {
+      ids: selectedRowKeys,
+      from: 2 // 销售中心
+    });
+    if (status.value === 200) {
+      list();
+      message.success("销毁处理成功！");
+    } else {
+      message.error(msg);
+    }
   };
 
   // 点击 延期保存
@@ -122,10 +121,10 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
 
   // 点击 延期保存-确认
   const delayOk = async () => {
-    // 未确认 接口 - 名称、参数、返回体
     const { status, data, msg } = await request.post(apiMap.delaySample, {
       ids: selectedRowKeys,
-      days: ""
+      days: days,
+      from: 2 // 销售中心
     });
     if (status.value === 200) {
       list();
@@ -146,9 +145,9 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
       ids: selectedRowKeys
     });
     if (status.value === 200) {
-      const { proposal_amount, close_amount } = data;
+      const { proposal_amount, close_amount, sample_bath } = data;
       setReliefData({
-        sample_bath: selectedRows.map(node => node.sample_bath).join(";"),
+        sample_bath: sample_bath,
         customer_name: selectedRows.map(node => node.customer_name).join(";"),
         customer_unit: selectedRows.map(node => node.customer_unit).join(";"),
         proposal_amount,
@@ -230,10 +229,12 @@ const Index = ({ selectedRowKeys, selectedRows, list }: Props) => {
         <span>请选择延期保存的期限： </span>
         <Select
           style={{ width: 200 }}
+          value={days}
+          onChange={value => setDays(value)}
           placeholder="请选择延期保存的期限"
           options={[
-            { label: "6个月", value: "" },
-            { label: "12个月", value: "" }
+            { label: "6个月", value: "180" },
+            { label: "12个月", value: "360" }
           ]}
         />
       </BaseModal>

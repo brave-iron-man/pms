@@ -45,7 +45,7 @@ const Index = ({ open, setOpen, list, data, type }: Props) => {
       onOk={handleOk}
     >
       <Form form={form} layout="vertical" clearOnDestroy={true}>
-        <Row>
+        <Row gutter={20}>
           <Col span={12}>
             <Form.Item name="user_name" label="申请人">
               <Input disabled />
@@ -72,7 +72,7 @@ const Index = ({ open, setOpen, list, data, type }: Props) => {
           </Col>
           <Col span={24}>
             <Form.Item name="sample_bath" label="订单号">
-              <Input />
+              <Input disabled />
             </Form.Item>
           </Col>
           <Col span={12}>
@@ -80,31 +80,35 @@ const Index = ({ open, setOpen, list, data, type }: Props) => {
               name=""
               label={type === "返样费" ? "返样批次号" : "申请批次号"}
             >
-              <Input />
+              <Input disabled />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item name="proposal_amount" label="开题单总金额">
-              <Input />
+              <Input disabled />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item name="close_amount" label="结题总金额">
-              <Input />
+              <Input disabled />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item name="customer_name" label="客户姓名">
-              <Input />
+              <Input disabled />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item name="customer_unit" label="客户单位">
-              <Input />
+              <Input disabled />
             </Form.Item>
           </Col>
           <Col span={24}>
-            <Form.Item name="reason" label="申请理由" required>
+            <Form.Item
+              name="reason"
+              label="申请理由"
+              rules={[{ required: true, message: "请填写申请理由" }]}
+            >
               <Input.TextArea />
             </Form.Item>
           </Col>

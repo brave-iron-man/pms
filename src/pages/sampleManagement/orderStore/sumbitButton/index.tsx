@@ -51,6 +51,7 @@ const SubmitButton: React.FC<Props> = props => {
       icon: button.icon,
       onClick: () => {
         button.onClick();
+        setOpen(false);
       }
     };
   });

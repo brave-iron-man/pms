@@ -1,278 +1,279 @@
-import { lazy } from "react";
-import { MailOutlined, SettingOutlined } from "@ant-design/icons";
-import { Navigate, useRoutes } from "react-router-dom";
-import { getPermission } from "@/utils/tools";
+import { lazy } from 'react';
+import { MailOutlined, SettingOutlined } from '@ant-design/icons';
+import { Navigate, useRoutes } from 'react-router-dom';
+import { getPermission } from '@/utils/tools';
 
-const Home = lazy(() => import("@/pages/home"));
-const BussinessLedger = lazy(() => import("@/pages/bussinessLedger"));
-const ContractManagement = lazy(() => import("@/pages/contractManagement"));
-const NotFind = lazy(() => import("@/pages/notFind"));
-const AddedValueManage = lazy(() => import("@/pages/addedValueManage"));
-const CreditManage = lazy(() => import("@/pages/creditManage"));
-const WriteOffManage = lazy(() => import("@/pages/writeOffManage"));
-const AdvanceManage = lazy(() => import("@/pages/advanceManage"));
-const ReceivableManage = lazy(() => import("@/pages/receivableManage"));
-const ProposalTask = lazy(() => import("@/pages/proposalTask"));
-const OutsourceOrder = lazy(() => import("@/pages/outsourceOrder"));
-const OutsourceProposalTask = lazy(
-  () => import("@/pages/outsourceProposalTask")
-);
-const OutsourceData = lazy(() => import("@/pages/outsourceData"));
-const AnalyzeTodo = lazy(() => import("@/pages/analyzeTodo"));
-const ExceptHanding = lazy(() => import("@/pages/exceptHanding"));
-const TerminateSettleAgency = lazy(
-  () => import("@/pages/terminateSettleAgency")
-);
-const SettlementTodo = lazy(
-  () => import("@/pages/settlementTodoEnter/settlementTodo")
-);
-const SettlementOrderSummary = lazy(
-  () => import("@/pages/settlementOrderSummary")
-);
-const SettleOrderUpdate = lazy(() => import("@/pages/settleOrderUpdate"));
-const DeliveryMangement = lazy(() => import("@/pages/deliveryMangement"));
-const DataManagement = lazy(() => import("@/pages/dataManagement"));
-const SampleManagement = lazy(() => import("@/pages/sampleManagement"));
+const Home = lazy(() => import('@/pages/home'));
+const BussinessLedger = lazy(() => import('@/pages/bussinessLedger'));
+const ContractManagement = lazy(() => import('@/pages/contractManagement'));
+const NotFind = lazy(() => import('@/pages/notFind'));
+const AddedValueManage = lazy(() => import('@/pages/addedValueManage'));
+const CreditManage = lazy(() => import('@/pages/creditManage'));
+const WriteOffManage = lazy(() => import('@/pages/writeOffManage'));
+const AdvanceManage = lazy(() => import('@/pages/advanceManage'));
+const ReceivableManage = lazy(() => import('@/pages/receivableManage'));
+const ProposalTask = lazy(() => import('@/pages/proposalTask'));
+const OutsourceOrder = lazy(() => import('@/pages/outsourceOrder'));
+const OutsourceProposalTask = lazy(() => import('@/pages/outsourceProposalTask'));
+const OutsourceData = lazy(() => import('@/pages/outsourceData'));
+const AnalyzeTodo = lazy(() => import('@/pages/analyzeTodo'));
+const ExceptHanding = lazy(() => import('@/pages/exceptHanding'));
+const TerminateSettleAgency = lazy(() => import('@/pages/terminateSettleAgency'));
+const SettlementTodo = lazy(() => import('@/pages/settlementTodoEnter/settlementTodo'));
+const SettlementOrderSummary = lazy(() => import('@/pages/settlementOrderSummary'));
+const SettleOrderUpdate = lazy(() => import('@/pages/settleOrderUpdate'));
+const DeliveryMangement = lazy(() => import('@/pages/deliveryMangement'));
+const DataManagement = lazy(() => import('@/pages/dataManagement'));
+const SampleManagement = lazy(() => import('@/pages/sampleManagement'));
+const SampleOperateManage = lazy(() => import('@/pages/sampleOperateManage'));
 
-const SettlementConfirmation = lazy(
-  () => import("@/pages/settlementTodoEnter/settlementConfirmation")
-);
-const TosComponent = lazy(() => import("@/pages/dataManagement/tos"));
+const SettlementConfirmation = lazy(() => import('@/pages/settlementTodoEnter/settlementConfirmation'));
+const TosComponent = lazy(() => import('@/pages/dataManagement/tos'));
 
 const menuRouters = [
-  {
-    code: "pms_business",
-    key: "businessCenter",
-    label: "商务中心",
-    icon: <MailOutlined />,
-    children: [
-      {
-        code: "pms_business_contract",
-        key: "contractManagement",
-        path: "contractManagement",
-        label: "合同管理",
-        element: <ContractManagement />
-      },
-      {
-        code: "pms_business_value",
-        key: "addedValueManage",
-        path: "addedValueManage",
-        label: "增值管理",
-        element: <AddedValueManage />
-      },
-      {
-        code: "pms_business_credit",
-        key: "creditManage",
-        path: "creditManage",
-        label: "信用管理",
-        element: <CreditManage />
-      },
-      {
-        code: "pms_business_verification",
-        key: "writeOffManage",
-        path: "writeOffManage",
-        label: "核销管理",
-        element: <WriteOffManage />
-      },
-      {
-        code: "pms_business_advance",
-        key: "advanceManage",
-        path: "advanceManage",
-        label: "预收管理",
-        element: <AdvanceManage />
-      },
-      {
-        code: "pms_business_receivable",
-        key: "receivableManage",
-        path: "receivableManage",
-        label: "应收管理",
-        element: <ReceivableManage />
-      }
-      // {
-      //     key: 'bussinessLedger',
-      //     path: 'bussinessLedger',
-      //     label: '商务台账',
-      //     element: <BussinessLedger />,
-      // },
-    ]
-  },
-  {
-    code: "pms_operation",
-    key: "operationCenter",
-    label: "运营中心",
-    icon: <SettingOutlined />,
-    children: [
-      {
-        code: "pms_operation_proposal",
-        key: "proposalManage",
-        label: "开题管理",
+    {
+        code: 'pms_business',
+        key: 'businessCenter',
+        label: '商务中心',
+        icon: <MailOutlined />,
         children: [
-          {
-            code: "pms_operation_proposal_task",
-            key: "openingTask",
-            path: "openingTask",
-            label: "开题任务",
-            element: <ProposalTask />
-          },
-          {
-            code: "pms_operation_proposal_exception",
-            key: "exceptHanding",
-            path: "exceptHanding",
-            label: "异常处理",
-            element: <ExceptHanding />
-          }
-        ]
-      },
-      {
-        code: "pms_operation_outsourcing",
-        key: "outsourceManage",
-        label: "委外管理",
+            {
+                code: 'pms_business_contract',
+                key: 'contractManagement',
+                path: 'contractManagement',
+                label: '合同管理',
+                element: <ContractManagement />,
+            },
+            {
+                code: 'pms_business_value',
+                key: 'addedValueManage',
+                path: 'addedValueManage',
+                label: '增值管理',
+                element: <AddedValueManage />,
+            },
+            {
+                code: 'pms_business_credit',
+                key: 'creditManage',
+                path: 'creditManage',
+                label: '信用管理',
+                element: <CreditManage />,
+            },
+            {
+                code: 'pms_business_verification',
+                key: 'writeOffManage',
+                path: 'writeOffManage',
+                label: '核销管理',
+                element: <WriteOffManage />,
+            },
+            {
+                code: 'pms_business_advance',
+                key: 'advanceManage',
+                path: 'advanceManage',
+                label: '预收管理',
+                element: <AdvanceManage />,
+            },
+            {
+                code: 'pms_business_receivable',
+                key: 'receivableManage',
+                path: 'receivableManage',
+                label: '应收管理',
+                element: <ReceivableManage />,
+            },
+            // {
+            //     key: 'bussinessLedger',
+            //     path: 'bussinessLedger',
+            //     label: '商务台账',
+            //     element: <BussinessLedger />,
+            // },
+        ],
+    },
+    {
+        code: 'pms_operation',
+        key: 'operationCenter',
+        label: '运营中心',
+        icon: <SettingOutlined />,
         children: [
-          {
-            code: "pms_operation_outsourcing_order",
-            key: "outsourceOrder",
-            path: "outsourceOrder",
-            label: "委外订单",
-            element: <OutsourceOrder />
-          },
-          {
-            code: "pms_operation_outsourcing_task",
-            key: "outsourceProposalTask",
-            path: "outsourceProposalTask",
-            label: "委外开题任务",
-            element: <OutsourceProposalTask />
-          },
-          {
-            code: "pms_operation_outsourcing_data",
-            key: "outsourceData",
-            path: "outsourceData",
-            label: "委外数据",
-            element: <OutsourceData />
-          }
-        ]
-      },
-      {
-        code: "pms_operation_analysis",
-        key: "analyzeManage",
-        label: "分析管理",
+            {
+                code: 'pms_operation_proposal',
+                key: 'proposalManage',
+                label: '开题管理',
+                children: [
+                    {
+                        code: 'pms_operation_proposal_task',
+                        key: 'openingTask',
+                        path: 'openingTask',
+                        label: '开题任务',
+                        element: <ProposalTask />,
+                    },
+                    {
+                        code: 'pms_operation_proposal_exception',
+                        key: 'exceptHanding',
+                        path: 'exceptHanding',
+                        label: '异常处理',
+                        element: <ExceptHanding />,
+                    },
+                ],
+            },
+            {
+                code: 'pms_operation_outsourcing',
+                key: 'outsourceManage',
+                label: '委外管理',
+                children: [
+                    {
+                        code: 'pms_operation_outsourcing_order',
+                        key: 'outsourceOrder',
+                        path: 'outsourceOrder',
+                        label: '委外订单',
+                        element: <OutsourceOrder />,
+                    },
+                    {
+                        code: 'pms_operation_outsourcing_task',
+                        key: 'outsourceProposalTask',
+                        path: 'outsourceProposalTask',
+                        label: '委外开题任务',
+                        element: <OutsourceProposalTask />,
+                    },
+                    {
+                        code: 'pms_operation_outsourcing_data',
+                        key: 'outsourceData',
+                        path: 'outsourceData',
+                        label: '委外数据',
+                        element: <OutsourceData />,
+                    },
+                ],
+            },
+            {
+                code: 'pms_operation_analysis',
+                key: 'analyzeManage',
+                label: '分析管理',
+                children: [
+                    {
+                        code: 'pms_operation_analysis_todo',
+                        key: 'analyzeTodo',
+                        path: 'analyzeTodo',
+                        label: '分析待办',
+                        element: <AnalyzeTodo />,
+                    },
+                ],
+            },
+            {
+                code: 'pms_operation_settlement',
+                key: 'settlementManage',
+                label: '结算管理',
+                children: [
+                    {
+                        code: 'pms_operation_settlement_terminate_todo',
+                        key: 'terminateSettleAgency',
+                        path: 'terminateSettleAgency',
+                        label: '终止结算待办',
+                        element: <TerminateSettleAgency />,
+                    },
+                    {
+                        code: 'pms_operation_settlement_todo',
+                        key: 'settlementTodo',
+                        path: 'settlementTodo',
+                        label: '结算待办',
+                        element: <SettlementTodo />,
+                    },
+                    {
+                        code: 'pms_operation_settlement_summary',
+                        key: 'settlementOrderSummary',
+                        path: 'settlementOrderSummary',
+                        label: '结算单汇总',
+                        element: <SettlementOrderSummary />,
+                    },
+                    {
+                        code: 'pms_operation_settlement_change',
+                        key: 'settleOrderUpdate',
+                        path: 'settleOrderUpdate',
+                        label: '结算单变更',
+                        element: <SettleOrderUpdate />,
+                    },
+                ],
+            },
+            {
+                code: 'pms_operation_delivery',
+                key: 'deliveryMangement',
+                path: 'deliveryMangement',
+                label: '交付管理',
+                element: <DeliveryMangement />,
+            },
+            {
+                code: 'pms_operation_data',
+                key: 'dataManagement',
+                path: 'dataManagement',
+                label: '数据管理',
+                element: <DataManagement />,
+            },
+            {
+                // TODO：待定
+                code: 'pms_operation_data',
+                key: 'sampleOperateManage',
+                path: 'sampleOperateManage',
+                label: '样品管理',
+                element: <SampleOperateManage />,
+            },
+        ],
+    },
+    {
+        // TODO：待定
+        code: 'pms_operation',
+        key: 'saleCenter',
+        label: '销售中心',
+        icon: <SettingOutlined />,
         children: [
-          {
-            code: "pms_operation_analysis_todo",
-            key: "analyzeTodo",
-            path: "analyzeTodo",
-            label: "分析待办",
-            element: <AnalyzeTodo />
-          }
-        ]
-      },
-      {
-        code: "pms_operation_settlement",
-        key: "settlementManage",
-        label: "结算管理",
-        children: [
-          {
-            code: "pms_operation_settlement_terminate_todo",
-            key: "terminateSettleAgency",
-            path: "terminateSettleAgency",
-            label: "终止结算待办",
-            element: <TerminateSettleAgency />
-          },
-          {
-            code: "pms_operation_settlement_todo",
-            key: "settlementTodo",
-            path: "settlementTodo",
-            label: "结算待办",
-            element: <SettlementTodo />
-          },
-          {
-            code: "pms_operation_settlement_summary",
-            key: "settlementOrderSummary",
-            path: "settlementOrderSummary",
-            label: "结算单汇总",
-            element: <SettlementOrderSummary />
-          },
-          {
-            code: "pms_operation_settlement_change",
-            key: "settleOrderUpdate",
-            path: "settleOrderUpdate",
-            label: "结算单变更",
-            element: <SettleOrderUpdate />
-          }
-        ]
-      },
-      {
-        code: "pms_operation_delivery",
-        key: "deliveryMangement",
-        path: "deliveryMangement",
-        label: "交付管理",
-        element: <DeliveryMangement />
-      },
-      {
-        code: "pms_operation_data",
-        key: "dataManagement",
-        path: "dataManagement",
-        label: "数据管理",
-        element: <DataManagement />
-      }
-    ]
-  },
-  {
-    code: "pms_sale",
-    key: "saleCenter",
-    label: "销售中心",
-    icon: <SettingOutlined />,
-    children: [
-      {
-        code: "pms_sale_sample",
-        key: "sampleManagement",
-        path: "sampleManagement",
-        label: "样品管理",
-        element: <SampleManagement />
-      }
-    ]
-  }
+            {
+                // TODO：待定
+                code: 'pms_operation_settlement_terminate_todo',
+                key: 'sampleManagement',
+                path: 'sampleManagement',
+                label: '样品管理',
+                element: <SampleManagement />,
+            },
+        ],
+    },
 ];
 
 const getRouters = (arr: ObjType[] = []) => {
-  arr.forEach((item, i) => {
-    if (getPermission(item.code)) {
-      if (item.children) {
-        getRouters(item.children);
-      }
-    } else {
-      arr.splice(i, 1);
-    }
-  });
+    arr.forEach((item, i) => {
+        if (getPermission(item.code)) {
+            if (item.children) {
+                getRouters(item.children);
+            }
+        } else {
+            arr.splice(i, 1);
+        }
+    });
 };
 getRouters(menuRouters);
 
 export const routers: IRouterModule[] = [
-  {
-    key: "pms",
-    path: "/pms",
-    element: <Home />,
-    children: menuRouters
-  },
-  {
-    path: "/pms/settlementConfirmation/:id/:action",
-    element: <SettlementConfirmation />
-  },
-  {
-    path: "/pms/tos",
-    element: <TosComponent />
-  },
-  {
-    path: "/pms",
-    element: <Navigate to="/pms/contractManagement" />
-  },
-  {
-    path: "/pms/*",
-    element: <NotFind />
-  }
+    {
+        key: 'pms',
+        path: '/pms',
+        element: <Home />,
+        children: menuRouters,
+    },
+    {
+        path: '/pms/settlementConfirmation/:id/:action',
+        element: <SettlementConfirmation />,
+    },
+    {
+        path: '/pms/tos',
+        element: <TosComponent />,
+    },
+    {
+        path: '/pms',
+        element: <Navigate to="/pms/contractManagement" />,
+    },
+    {
+        path: '/pms/*',
+        element: <NotFind />,
+    },
 ];
 
 const RouterComponent = (): React.ReactElement | null => {
-  return useRoutes(routers);
+    return useRoutes(routers);
 };
 
 export default RouterComponent;

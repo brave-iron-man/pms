@@ -40,12 +40,20 @@ const Index = () => {
     );
     const arr: ObjType[] = [];
     if (status.value === 200) {
+      console.log(data.result);
+
       data.result.forEach((item: ObjType) => {
         let obj: ObjType = { id: item.l_sampleorder.id };
         const col = getColumns(activeKey);
-        col.forEach((subItem: ObjType) => {
-          obj[subItem.dataIndex] =
-            item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+        col.forEach((node: ObjType) => {
+          const { dataIndex } = node;
+          if (dataIndex !== "")
+            obj[dataIndex] =
+              (item[node.props.tableName] &&
+                item[node.props.tableName][dataIndex]) ||
+              "";
+          if (dataIndex === "residue_day" || dataIndex === "total_day")
+            obj[dataIndex] = item[dataIndex];
         });
         arr.push(obj);
       });
@@ -92,7 +100,7 @@ const Index = () => {
         }}
         onRefresh={getSaleOrderList}
         onDownload={downloadChange({
-          api: apiMap.getSaleOrderListExport + activeKey,
+          api: apiMap.saleOrderExport + (Number(activeKey) + 300),
           databaseTable: "l_sampleorder",
           ids: selectedRowKeys,
           pagination: pagesObj,

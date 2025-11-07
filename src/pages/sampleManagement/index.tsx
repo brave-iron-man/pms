@@ -4,9 +4,9 @@ import { message, TabsProps, Tabs } from "antd";
 
 const TAB_DATAMAP: ObjType = {
   orderStore: {
-    icon: "icon-datenfreigabe",
+    icon: "icon-sample_management",
     label: "订单库列表",
-    color: "#FF6666",
+    color: "#4099FF",
     task_name: "orderStore"
   }
 };

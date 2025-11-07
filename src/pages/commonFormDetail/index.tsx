@@ -24,7 +24,6 @@ import {
 } from './data';
 import { getProposalData, excludeProposalFields } from './proposalInfo/data';
 import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
-import { set } from 'mobx';
 
 /**
  * 页面开题单类型
