@@ -187,6 +187,8 @@ export const getColumns = (activeKey: string = "0") => {
                   title: "申请类型",
                   dataIndex: "apply_type",
                   width: 120,
+                  render: (value: any) =>
+                    value === 1 ? "返样" : value === 2 ? "延期保存" : "",
                   props: {
                     tableName: "p_archiveinfo",
                     singleSearch: true
@@ -273,11 +275,12 @@ export const getColumns = (activeKey: string = "0") => {
 
           {
             title: "申请类型",
-            dataIndex: "apply_type",
+            dataIndex: activeKey === "2" ? "apply_type" : "type",
             width: 150,
-            render: (data: ObjType) => data?.label,
+            render: (value: any) =>
+              value === 1 ? "返样" : value === 2 ? "延期保存" : "",
             props: {
-              tableName: "p_archiveinfo",
+              tableName: activeKey === "2" ? "p_archiveinfo" : "p_relief",
               singleSearch: true
             }
           },
