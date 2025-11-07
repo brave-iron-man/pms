@@ -52,7 +52,7 @@ const Index = ({ id, proposalProjectInfo, supportManLabel, form, list }: IProps)
     // 提交
     const submitProposal = async (remark: string) => {
         const { status, msg } = await request.post(apiMap.submitProposal, {
-            ...getSubmitData,
+            ...getSubmitData(),
             remark,
         });
         if (status.value === 200) {
