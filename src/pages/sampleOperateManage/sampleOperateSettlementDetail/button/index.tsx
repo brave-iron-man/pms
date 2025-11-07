@@ -24,16 +24,14 @@ const Index = ({ id, proposalProjectInfo, supportManLabel, form, list }: IProps)
         const data = form.getFieldsValue();
 
         proposalData.forEach((item: ObjType) => {
-            if (item.isSubmit) {
-                proposalTask[item.name] = data[item.name];
-                if (item.name === 'support_man_id') {
-                    proposalTask.support_man = supportManLabel;
-                } else if (item.name === 'proposal_time') {
-                    proposalTask[item.name] = dayjs(data[item.name]).format('YYYY-MM-DD HH:mm:ss');
-                }
-                if (amounts.includes(item.name) && typeof data[item.name] === 'string') {
-                    proposalTask[item.name] = Number(data[item.name].replaceAll(',', ''));
-                }
+            proposalTask[item.name] = data[item.name];
+            if (item.name === 'support_man_id') {
+                proposalTask.support_man = supportManLabel;
+            } else if (item.name === 'proposal_time') {
+                proposalTask[item.name] = dayjs(data[item.name]).format('YYYY-MM-DD HH:mm:ss');
+            }
+            if (amounts.includes(item.name) && typeof data[item.name] === 'string') {
+                proposalTask[item.name] = Number(data[item.name].replaceAll(',', ''));
             }
         });
 
