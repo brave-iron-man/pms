@@ -27,7 +27,7 @@ const componentMap: Record<string, React.FC> = {
 
 const Index = () => {
     const { sampleSettlement } = sampleManageStore;
-    const { taskId = '', orderId = [], disabled, list } = sampleSettlement;
+    const { taskId = '', orderId = [], disabled, project_code, list } = sampleSettlement;
     const [form] = Form.useForm();
     const [id, setId] = useState<string>('');
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
@@ -75,6 +75,7 @@ const Index = () => {
     const genProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
             ids: orderId,
+            project_code,
         });
         if (status.value === 200) {
             setId(data.id);
