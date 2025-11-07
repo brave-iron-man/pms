@@ -35,7 +35,6 @@ const Index = ({
 }: IProps) => {
   const { removeTabKeys } = tabsStore;
   const [open, setOpen] = useState(false);
-
   // 保存接口
   const addValueApplySave = async (k: string, remark?: string) => {
     setSpinning(true);
@@ -134,17 +133,17 @@ const Index = ({
   return (
     <Fragment>
       <BaseButton
-        type="cancel"
+        type={"cancel"}
         icon="icon-zengzhishenhe"
         disabled={type !== "data" && activeKey === "0"}
         style={{ marginRight: 16 }}
         onClick={() => addValueApplySave("save")}
       >
-        审核通过
+        {type === "apply" ? "保存" : "审核通过"}
       </BaseButton>
       <BaseButton
-        type="danger"
-        icon="icon-back1-copy"
+        type={type === "apply" ? "cancel" : "danger"}
+        icon={type === "apply" ? "icon-tijaio" : "icon-back1-copy"}
         title="确定要把单据提交到下一个页面"
         onClick={() => {
           form.validateFields().then(() => {
@@ -152,7 +151,7 @@ const Index = ({
           });
         }}
       >
-        退回
+        {type === "apply" ? "提交" : "退回"}
       </BaseButton>
       <RemarkModal
         open={open}
