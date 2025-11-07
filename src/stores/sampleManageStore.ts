@@ -7,6 +7,7 @@ interface SampleSettlement {
     orderId?: React.Key[];
     taskId?: string;
     disabled?: boolean
+    project_code?: string,
     list?: () => void;
 }
 

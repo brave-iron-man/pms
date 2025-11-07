@@ -24,7 +24,11 @@ const Index = () => {
     });
 
     const [requestParams, setRequestParams] = useState<ObjType>({
-        // o_ordertask: {},
+        pl_operaterecord: {
+            operate_time: {
+                order_type: 'DESC',
+            },
+        },
     });
 
     useEffect(() => {

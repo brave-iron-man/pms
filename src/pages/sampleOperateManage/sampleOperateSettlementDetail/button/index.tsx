@@ -20,20 +20,18 @@ const Index = ({ id, proposalProjectInfo, supportManLabel, form, list }: IProps)
     const [open, setOpen] = useState(false);
     const getSubmitData = () => {
         const projectList: ObjType[] = [];
-        const proposalTask: ObjType = { id, proposal_type: 9, web_operate_type: 6 };
+        const proposalAnalysis: ObjType = { id, proposal_type: 9, web_operate_type: 6 };
         const data = form.getFieldsValue();
 
         proposalData.forEach((item: ObjType) => {
-            if (item.isSubmit) {
-                proposalTask[item.name] = data[item.name];
-                if (item.name === 'support_man_id') {
-                    proposalTask.support_man = supportManLabel;
-                } else if (item.name === 'proposal_time') {
-                    proposalTask[item.name] = dayjs(data[item.name]).format('YYYY-MM-DD HH:mm:ss');
-                }
-                if (amounts.includes(item.name) && typeof data[item.name] === 'string') {
-                    proposalTask[item.name] = Number(data[item.name].replaceAll(',', ''));
-                }
+            proposalAnalysis[item.name] = data[item.name];
+            if (item.name === 'support_man_id') {
+                proposalAnalysis.support_man = supportManLabel;
+            } else if (item.name === 'proposal_time') {
+                proposalAnalysis[item.name] = dayjs(data[item.name]).format('YYYY-MM-DD HH:mm:ss');
+            }
+            if (amounts.includes(item.name) && typeof data[item.name] === 'string') {
+                proposalAnalysis[item.name] = Number(data[item.name].replaceAll(',', ''));
             }
         });
 
@@ -49,12 +47,12 @@ const Index = ({ id, proposalProjectInfo, supportManLabel, form, list }: IProps)
             }
         );
 
-        return { type: 5, proposalTask, projectList };
+        return { type: 5, proposalAnalysis, projectList };
     };
     // 提交
     const submitProposal = async (remark: string) => {
         const { status, msg } = await request.post(apiMap.submitProposal, {
-            ...getSubmitData,
+            ...getSubmitData(),
             remark,
         });
         if (status.value === 200) {

@@ -1,6 +1,7 @@
 import React, { Fragment, useState, useEffect } from 'react';
 import { Form, Row, Col, Input, InputNumber, Select, SelectProps, DatePicker, message } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
+import { observer } from 'mobx-react-lite';
 import Big from 'big.js';
 import HeaderDetail from '@/components/headerDetail';
 import UserAllListByName from '@/components/userAllListByName';
@@ -26,7 +27,7 @@ const componentMap: Record<string, React.FC> = {
 
 const Index = () => {
     const { sampleSettlement } = sampleManageStore;
-    const { taskId = '', orderId = [], disabled, list } = sampleSettlement;
+    const { taskId = '', orderId = [], disabled, project_code, list } = sampleSettlement;
     const [form] = Form.useForm();
     const [id, setId] = useState<string>('');
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
@@ -74,6 +75,7 @@ const Index = () => {
     const genProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
             ids: orderId,
+            project_code,
         });
         if (status.value === 200) {
             setId(data.id);
@@ -286,4 +288,4 @@ const Index = () => {
         </div>
     );
 };
-export default Index;
+export default observer(Index);

@@ -4,17 +4,17 @@ export const columns = [
         dataIndex: 'apply_type',
         width: 120,
         fixed: 'left',
-        render: (data: ObjType) => data?.label,
+        render: (text: number) => text === 1 ? '返样' : '延期保存',
         props: {
             tableName: 'p_archiveinfo',
             checkboxOptions: [
                 {
                     label: "返样",
-                    value: 0
+                    value: 1
                 },
                 {
                     label: "延期保存",
-                    value: 1
+                    value: 2
                 },
             ],
         },
@@ -97,7 +97,7 @@ export const columns = [
     },
     {
         title: '销售姓名',
-        dataIndex: 'contractName',
+        dataIndex: 'sale_name',
         width: 120,
         props: {
             tableName: 'l_sampleorder',
