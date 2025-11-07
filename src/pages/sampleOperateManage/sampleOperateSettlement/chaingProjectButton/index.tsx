@@ -66,6 +66,10 @@ const Index: React.FC<IProps> = ({ ids, list }) => {
 
     // 更改挂链项目接口
     const changeProject = async () => {
+        if (!selectedRowKeys.length) {
+            message.warning('请选择要操作的数据！');
+            return;
+        }
         const { status, msg } = await request.post(apiMap.changeProject, {
             id: ids[0],
             contract_code: selectedRows[0].contract_code,
