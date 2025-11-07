@@ -278,7 +278,7 @@ export const apiMap: ApisMap = {
   // 样品管理
   sampleSettlementList: "/pms/sampleopr/settlement/list/", // /pms/sampleopr/settlement/list/{tag} 获取样品结算列表
   sampleSettlementListExport: "/pms/sampleopr/settlement/export/", // /pms/sampleopr/settlement/export/{tag} 导出样品结算列表
-  sampleSettlementCancel: "/pms/sampleopr/cancel", // 取消结算
+  sampleSettlementCancel: "/pms/sampleopr/settlement/cancel", // 取消结算
 
   // ===========================销售中心=============================
   // 样品管理
