@@ -92,7 +92,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
       },
     } as const;
 
-    let newRequestParams: ObjType = { ...requestParams };
+    let newRequestParams: ObjType = JSON.parse(JSON.stringify(requestParams));
 
     if (sorter?.field && sorter?.order && sortMap[sorter.order]) {
       const tableName = sorter?.column?.title?.props?.tableName;
@@ -102,22 +102,24 @@ const Index: React.FC<BaseTableProps> = (props) => {
         fieldName: sorter.field,
       });
 
-      requestParams[tableName] = requestParams[tableName] || {
-        [tableName]: {},
-      };
-
+      if (!newRequestParams.hasOwnProperty(tableName)) {
+        newRequestParams[tableName] = {
+          [tableName]: {},
+        };
+      }
       newRequestParams = {
-        ...requestParams,
+        ...newRequestParams,
         [tableName]: {
+          ...newRequestParams[tableName],
           [sorter.field]: {
-            ...requestParams[tableName][sorter.field],
+            ...newRequestParams[tableName][sorter.field],
             ...sortMap[sorter.order],
           },
         },
       };
     } else if (sortField?.tableName && sortField?.fieldName) {
       const { tableName, fieldName } = sortField;
-      delete requestParams[tableName][fieldName].order_type;
+      delete newRequestParams[tableName][fieldName].order_type;
     }
     setRequestParams(newRequestParams);
     setPagesObj?.({
