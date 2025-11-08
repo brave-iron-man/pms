@@ -37,7 +37,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_credittask",
-        showTime: true,
+        singleSearch: true,
       },
       render: (data: ObjType) => data?.label,
     },
@@ -194,7 +194,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_credittask",
-        showTime: true,
+        singleSearch: true,
       },
       render: (data: ObjType) => data?.label,
     },
@@ -213,7 +213,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_credittask",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {
@@ -222,7 +222,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_creditcontract",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {

@@ -49,14 +49,6 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "所属大区",
-      width: 120,
-    },
-    {
-      title: "所属区域",
-      width: 120,
-    },
-    {
       title: "反核销合同编号",
       dataIndex: "contract_code",
       props: {
@@ -118,6 +110,13 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 150,
+      render: (num: number) => {
+        const NUM_MAP: ObjType = {
+          "1": "是",
+          "-1": "否",
+        };
+        return NUM_MAP[num];
+      },
     },
     {
       title: "再核销合同编号",
@@ -260,14 +259,6 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "所属大区",
-      width: 120,
-    },
-    {
-      title: "所属区域",
-      width: 120,
-    },
-    {
       title: "反核销合同编号",
       dataIndex: "cancel_contract_code",
       props: {
@@ -329,6 +320,13 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 150,
+      render: (num: number) => {
+        const NUM_MAP: ObjType = {
+          "1": "是",
+          "-1": "否",
+        };
+        return NUM_MAP[num];
+      },
     },
     {
       title: "再核销合同编号",
