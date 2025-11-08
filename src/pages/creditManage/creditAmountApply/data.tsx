@@ -52,9 +52,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "合同编号",
-      dataIndex: "contract_code",
+      dataIndex: "flow_no",
       props: {
-        tableName: "m_contract",
+        tableName: "p_credittask",
         singleSearch: true,
       },
       width: 120,
@@ -186,6 +186,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "信用额度类型",
@@ -208,10 +209,10 @@ export const columns = (tab: string): any => {
     },
     {
       title: "合同编号",
-      dataIndex: "contract_code",
+      dataIndex: "flow_no",
       width: 150,
       props: {
-        tableName: "p_creditcontract",
+        tableName: "p_credittask",
         showTime: true,
       },
     },

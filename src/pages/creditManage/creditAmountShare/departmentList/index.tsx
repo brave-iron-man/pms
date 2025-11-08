@@ -97,7 +97,7 @@ const Index = () => {
     },
   ];
 
-  const getDepartmentList = useCallback(async () => {
+  const getDepartmentList = async () => {
     try {
       const res = await request.post(apiMap.getCreditPoolInfo, {
         page: pagesObj.page,
@@ -107,7 +107,6 @@ const Index = () => {
       const { status, data } = res;
       if (status.value === 200) {
         setListData(data);
-        console.log(data);
         const dataArr: ObjType[] = data.result.map(
           (item: ObjType) => item.p_creditpool
         );
@@ -116,7 +115,7 @@ const Index = () => {
     } catch (err) {
       console.log(err);
     }
-  }, [pagesObj, requestParams]);
+  };
 
   useEffect(() => {
     withLoading(getDepartmentList());

@@ -106,7 +106,6 @@ const Index = () => {
       const { status, data } = res;
       if (status.value === 200) {
         setListData(data);
-        console.log(data);
         const dataArr: ObjType[] = data.result.map((item: ObjType) => {
           return item.p_creditpool;
         });

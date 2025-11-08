@@ -151,7 +151,7 @@ const Index: React.FC<IProps> = (props) => {
           };
         });
         setDataSource(dataArr);
-        setContractId(data.result[0].l_sampleorder.id);
+        setContractId(data.result[0].m_contract.id);
       }
     } catch (err) {
       console.log(err);
