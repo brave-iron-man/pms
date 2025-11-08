@@ -43,7 +43,7 @@ const Index = ({ selectedRows, selectedRowKeys, list }: Props) => {
         setSampleSettlement({
             list,
             orderId: selectedRowKeys,
-            project_code: selectedRows[0].project_code,
+            // project_code: selectedRows[0].project_code,
         });
         addTabKeys('sampleOperateSettlementDetail');
     };

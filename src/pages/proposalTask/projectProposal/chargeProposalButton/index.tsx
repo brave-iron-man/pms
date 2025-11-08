@@ -99,7 +99,7 @@ const Index: React.FC<IProps> = (props) => {
             list: refreshList,
             ordertaskIds: [],
             proposalType: 7,
-            project_code: selectedRows[0].project_code,
+            // project_code: selectedRows[0].project_code,
         });
         addTabKeys('projectProposalDetail');
     };
