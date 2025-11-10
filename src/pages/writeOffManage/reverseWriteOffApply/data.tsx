@@ -1,4 +1,5 @@
 import { tabsStore, writeOffManageStore } from "@/stores";
+import { render } from "react-dom";
 
 const { addTabKeys } = tabsStore;
 const { setReverseWriteOffApplyDetail } = writeOffManageStore;
@@ -8,7 +9,7 @@ export const columns = (tab: string): any => {
     {
       title: "申请单号",
       dataIndex: "application_code",
-      width: 120,
+      width: 160,
       props: {
         tableName: "p_cancelverification",
         singleSearch: true,
@@ -33,7 +34,7 @@ export const columns = (tab: string): any => {
     {
       title: "所属销售",
       dataIndex: "sale_name",
-      width: 120,
+      width: 160,
       props: {
         tableName: "p_cancelverification",
         singleSearch: true,
@@ -113,7 +114,7 @@ export const columns = (tab: string): any => {
       render: (num: number) => {
         const NUM_MAP: ObjType = {
           "1": "是",
-          "-1": "否",
+          "0": "否",
         };
         return NUM_MAP[num];
       },
@@ -238,7 +239,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "审核状态",
+      dataIndex: "tab_status",
       width: 120,
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "所属销售",
@@ -402,9 +405,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "operate_remark",
       props: {
-        tableName: "p_cancelverification",
+        tableName: "pl_operaterecord",
         singleSearch: true,
       },
       width: 120,

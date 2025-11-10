@@ -18,7 +18,6 @@ import request, { apiMap } from "@/server";
 import ContractCodeModal from "./contractCodeModal";
 import InvoiceCodeModal from "./invoiceCodeModal";
 import WriteOffCodeModal from "./writeOffCodeModal";
-import { getItem } from "@/utils/tools";
 import dayjs from "dayjs";
 import { observer } from "mobx-react-lite";
 import UserAllListByName from "@/components/userAllListByName";
@@ -26,17 +25,15 @@ import UserAllListByName from "@/components/userAllListByName";
 const Index: React.FC = () => {
   const [form] = Form.useForm();
   const { reverseWriteOffApplyDetail } = writeOffManageStore;
-  const [isRedo, setIsRedo] = useState<number>(0);
   const [contractData, setContractData] = useState<ObjType>();
   const [targetSale, setTargetSale] = useState<ObjType>();
 
   const cancel_amount_value = Form.useWatch("cancel_amount", form);
-
+  const isRedo = Form.useWatch("is_redo", form);
   const detailData = async () => {
     try {
-      const { data } = await request.get(
-        apiMap.getWriteOffDetail + reverseWriteOffApplyDetail.ids[0]
-      );
+      const { ids, type } = reverseWriteOffApplyDetail;
+      const { data } = await request.get(apiMap.getWriteOffDetail + ids[0]);
       const values = data.result[0];
       if (values) {
         // 使用可选链和空值合并操作符进行判空处理
@@ -44,30 +41,44 @@ const Index: React.FC = () => {
           id: targetSale?.id,
           sale_name: values.p_cancelverification?.sale_name || "",
         });
-        setContractData(values.contract2?.contract_code || "");
-        form.setFieldsValue({
-          application_code: values.p_cancelverification?.application_code || "",
-          sale_name: values.p_cancelverification?.sale_name || "",
-          dept_name: values.p_cancelverification?.dept_name || "",
-          verification_no: values.p_cancelverification?.verification_no || "",
-          cancel_contract_code: values.m_contract?.contract_code || "",
-          cancel_customer_name: values.m_customer?.name_cn || "",
-          cancel_contact_name: values.m_contact?.name_cn || "",
-          cancel_invoice_no: values.m_invoice?.invoice_no || "",
-          cancel_receipt_no: values.m_verification?.receipt_no || "",
-          verification_amount: values.m_verification?.verification_amount || 0,
-          verification_date: values.m_verification?.verification_date
-            ? dayjs(values.m_verification.verification_date)
-            : null,
-          cancel_amount: values.p_cancelverification?.cancel_amount || 0,
-          reason: values.p_cancelverification?.reason || "",
-          is_redo: values.p_cancelverification?.is_redo ?? 0,
-          redo_contract_code: values.contract2?.contract_code || "",
-          redo_customer_name: values.m_customer?.name_cn || "",
-          redo_contact_name: values.contact2?.name_cn || "",
-          redo_invoice_no: values.invoice2?.invoice_no || "",
-          redo_amount: values.p_cancelverification?.redo_amount || 0,
-        });
+        if (type === "edit") {
+          setContractData(values.contract2?.contract_code || "");
+          form.setFieldsValue({
+            application_code:
+              values.p_cancelverification?.application_code || "",
+            sale_id: values.p_cancelverification?.sale_id || "",
+            dept_name: values.p_cancelverification?.dept_name || "",
+            verification_no: values.p_cancelverification?.verification_no || "",
+            cancel_contract_code: values.m_contract?.contract_code || "",
+            cancel_customer_name: values.m_customer?.name_cn || "",
+            cancel_contact_name: values.m_contact?.name_cn || "",
+            cancel_invoice_no: values.m_invoice?.invoice_no || "",
+            cancel_receipt_no: values.m_verification?.receipt_no || "",
+            verification_amount:
+              values.m_verification?.verification_amount || 0,
+            verification_date: values.m_verification?.verification_date
+              ? dayjs(values.m_verification.verification_date)
+              : null,
+            cancel_amount: values.p_cancelverification?.cancel_amount || 0,
+            reason: values.p_cancelverification?.reason || "",
+            is_redo: values.p_cancelverification?.is_redo ?? 0,
+            redo_contract_code: values.contract2?.contract_code || "",
+            redo_customer_name: values.m_customer?.name_cn || "",
+            redo_contact_name: values.contact2?.name_cn || "",
+            redo_invoice_no: values.invoice2?.invoice_no || "",
+            redo_amount: values.p_cancelverification?.redo_amount || 0,
+          });
+        }
+        if (type === "view") {
+          setContractData(values.p_cancelverification.cancel_contract_code);
+          form.setFieldsValue({
+            ...values.p_cancelverification,
+            ...values.pl_operaterecord,
+            verification_date: values.p_cancelverification?.verification_date
+              ? dayjs(values.p_cancelverification.verification_date)
+              : null,
+          });
+        }
       }
     } catch (error) {
       console.log(error);
@@ -168,7 +179,7 @@ const Index: React.FC = () => {
     if (!isRedo) {
       form.setFieldValue("redo_amount", cancel_amount_value);
     }
-  }, [cancel_amount_value]);
+  }, [isRedo, cancel_amount_value]);
 
   return (
     <div className="detail-container">
@@ -216,7 +227,7 @@ const Index: React.FC = () => {
           >
             <Form.Item
               label={"所属销售"}
-              name={"sale_name"}
+              name={"sale_id"}
               rules={[{ required: true, message: "请选择所属销售" }]}
             >
               <UserAllListByName onChange={saleChange} />
@@ -408,7 +419,6 @@ const Index: React.FC = () => {
               <Select
                 style={{ width: "100%" }}
                 disabled={reverseWriteOffApplyDetail.type === "view"}
-                onChange={(value) => setIsRedo(value)}
                 placeholder="请选择"
                 options={[
                   {
