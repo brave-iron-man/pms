@@ -23,6 +23,7 @@ export const columns = (tab: string): any => {
               subNode: "pending",
               node: "apply",
               credit_type: record.credit_type?.value || 0,
+              tab: 1,
             });
             setTimeout(() => addTabKeys("creditAmountApplyDetail"));
           }}
@@ -37,7 +38,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_credittask",
-        showTime: true,
+        singleSearch: true,
       },
       render: (data: ObjType) => data?.label,
     },
@@ -170,6 +171,7 @@ export const columns = (tab: string): any => {
               subNode: "processed",
               node: "apply",
               credit_type: record.credit_type?.value || 0,
+              tab: 2,
             });
             setTimeout(() => addTabKeys("creditAmountApplyDetail"));
           }}
@@ -194,7 +196,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_credittask",
-        showTime: true,
+        singleSearch: true,
       },
       render: (data: ObjType) => data?.label,
     },
@@ -213,7 +215,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_credittask",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {
@@ -222,7 +224,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_creditcontract",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {

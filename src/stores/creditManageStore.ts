@@ -7,6 +7,7 @@ interface DetailDataType {
   subNode: "pending" | "processed";
   node?: "apply" | "approval";
   credit_type: 0 | 1 | 2;
+  tab?: 1 | 2;
 }
 
 class CreditManageStore {

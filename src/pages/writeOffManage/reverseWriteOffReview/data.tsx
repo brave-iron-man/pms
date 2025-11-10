@@ -42,20 +42,8 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_cancelverification",
-        showTime: true,
+        singleSearch: true,
       },
-    },
-    {
-      title: "所属部门",
-      width: 120,
-    },
-    {
-      title: "所属大区",
-      width: 120,
-    },
-    {
-      title: "所属区域",
-      width: 120,
     },
     {
       title: "反核销合同编号",
@@ -134,7 +122,7 @@ export const columns = (tab: string): any => {
       dataIndex: "redo_customer_name",
       props: {
         tableName: "p_cancelverification",
-        showTime: true,
+        singleSearch: true,
       },
       width: 170,
     },
@@ -148,7 +136,7 @@ export const columns = (tab: string): any => {
       dataIndex: "redo_contact_name",
       props: {
         tableName: "p_cancelverification",
-        showTime: true,
+        singleSearch: true,
       },
       width: 170,
     },
@@ -157,7 +145,7 @@ export const columns = (tab: string): any => {
       dataIndex: "redo_invoice_no",
       props: {
         tableName: "p_cancelverification",
-        showTime: true,
+        singleSearch: true,
       },
       width: 160,
     },
@@ -166,7 +154,7 @@ export const columns = (tab: string): any => {
       dataIndex: "redo_amount",
       props: {
         tableName: "p_cancelverification",
-        showTime: true,
+        singleSearch: true,
       },
       width: 150,
     },
@@ -175,7 +163,7 @@ export const columns = (tab: string): any => {
       dataIndex: "reason",
       props: {
         tableName: "p_cancelverification",
-        showTime: true,
+        singleSearch: true,
       },
       width: 150,
     },
@@ -184,7 +172,7 @@ export const columns = (tab: string): any => {
       dataIndex: "operate_user_name",
       props: {
         tableName: "pl_operaterecord",
-        showTime: true,
+        singleSearch: true,
       },
       width: 150,
     },
@@ -193,7 +181,7 @@ export const columns = (tab: string): any => {
       dataIndex: "remark",
       props: {
         tableName: "p_cancelverification",
-        showTime: true,
+        singleSearch: true,
       },
       width: 120,
     },

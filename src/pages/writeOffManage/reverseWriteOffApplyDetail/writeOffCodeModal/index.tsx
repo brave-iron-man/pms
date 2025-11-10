@@ -79,16 +79,6 @@ const Index: React.FC<IProps> = (props) => {
       },
     },
     {
-      title: "合同编号",
-      dataIndex: "contract_code",
-      key: "contract_code",
-      width: 120,
-      props: {
-        tableName: "m_contract",
-        singleSearch: true,
-      },
-    },
-    {
       title: "客户单位",
       dataIndex: "customer_unit",
       key: "customer_unit",
