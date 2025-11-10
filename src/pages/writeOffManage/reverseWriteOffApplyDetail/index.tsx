@@ -38,7 +38,7 @@ const Index: React.FC = () => {
       if (values) {
         // 使用可选链和空值合并操作符进行判空处理
         setTargetSale({
-          id: targetSale?.id,
+          id: values.p_cancelverification.sale_id,
           sale_name: values.p_cancelverification?.sale_name || "",
         });
         if (type === "edit") {
@@ -443,7 +443,7 @@ const Index: React.FC = () => {
                 rules={[{ required: true, message: "请选择合同编号!" }]}
               >
                 <ContractCodeModal
-                  sales={targetSale?.user_name}
+                  sales={targetSale?.id}
                   onChange={contractChange}
                   disabled={reverseWriteOffApplyDetail.type === "view"}
                 />
