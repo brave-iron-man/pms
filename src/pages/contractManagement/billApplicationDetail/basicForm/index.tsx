@@ -1,5 +1,14 @@
 import React, { useEffect } from "react";
-import { Form, Input, Row, Col, DatePicker, Select, FormInstance } from "antd";
+import {
+  Form,
+  Input,
+  Row,
+  Col,
+  DatePicker,
+  Select,
+  FormInstance,
+  InputNumber,
+} from "antd";
 import request, { apiMap } from "@/server";
 import { contractManageStore } from "@/stores";
 import dayjs from "dayjs";
@@ -87,14 +96,14 @@ const Index: React.FC<IProps> = (props) => {
       }
     );
     form.setFieldsValue({
-      total_contract_money: totalContractMoney || "",
-      total_invoice_money: totalInvoiceMoney || "",
-      total_receive_money: totalReceiveMoney || "",
-      total_opening_money: totalOpeningMoney || "",
-      total_closed_money: totalClosedMoney || "",
-      receive_total_invoice_money: receiveTotalInvoiceMoney || "",
-      receive_total_opening_money: receiveTotalOpeningMoney || "",
-      receive_total_closing_money: receiveTotalClosingMoney || "",
+      total_contract_money: +totalContractMoney || "",
+      total_invoice_money: +totalInvoiceMoney || "",
+      total_receive_money: +totalReceiveMoney || "",
+      total_opening_money: +totalOpeningMoney || "",
+      total_closed_money: +totalClosedMoney || "",
+      receive_total_invoice_money: +receiveTotalInvoiceMoney || "",
+      receive_total_opening_money: +receiveTotalOpeningMoney || "",
+      receive_total_closing_money: +receiveTotalClosingMoney || "",
     });
   }, [resultList]);
 
@@ -267,7 +276,10 @@ const Index: React.FC<IProps> = (props) => {
             label="合同总金额"
             name="total_contract_money"
           >
-            <Input placeholder="请输入销售总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入销售总金额"
+            />
           </Form.Item>
         </Col>
         <Col
@@ -278,7 +290,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开票总金额"
             name="total_invoice_money"
           >
-            <Input placeholder="请输入开票总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入开票总金额"
+            />
           </Form.Item>
         </Col>
         <Col
@@ -289,7 +304,10 @@ const Index: React.FC<IProps> = (props) => {
             label="收款总金额"
             name="total_receive_money"
           >
-            <Input placeholder="请输入收款总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入收款总金额"
+            />
           </Form.Item>
         </Col>
 
@@ -298,7 +316,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开题总金额"
             name="total_opening_money"
           >
-            <Input placeholder="请输入开题总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入开题总金额"
+            />
           </Form.Item>
         </Col>
 
@@ -310,7 +331,10 @@ const Index: React.FC<IProps> = (props) => {
             label="结题总金额"
             name="total_closed_money"
           >
-            <Input placeholder="请输入结题总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入结题总金额"
+            />
           </Form.Item>
         </Col>
         <Col
@@ -321,7 +345,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开票应收总金额"
             name="receive_total_invoice_money"
           >
-            <Input placeholder="请输入开票应收总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入开票应收总金额"
+            />
           </Form.Item>
         </Col>
         <Col
@@ -332,7 +359,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开题应收总金额"
             name="receive_total_opening_money"
           >
-            <Input placeholder="请输入开题应收总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入开题应收总金额"
+            />
           </Form.Item>
         </Col>
         <Col span={5}>
@@ -340,7 +370,10 @@ const Index: React.FC<IProps> = (props) => {
             label="结题应收总金额"
             name="receive_total_closing_money"
           >
-            <Input placeholder="请输入结题应收总金额" />
+            <InputNumber
+              style={{ width: "100%" }}
+              placeholder="请输入结题应收总金额"
+            />
           </Form.Item>
         </Col>
       </Row>

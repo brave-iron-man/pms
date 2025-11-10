@@ -35,12 +35,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "客户单位",
-      dataIndex: "name_cn",
+      dataIndex: "customer_name",
       props: {
-        tableName: "m_contact",
+        tableName: "m_customer",
         singleSearch: true,
       },
-      width: 120,
+      width: 300,
     },
     {
       title: "课题组",
@@ -62,12 +62,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "客户姓名",
-      dataIndex: "customer_name",
+      dataIndex: "name_cn",
       props: {
-        tableName: "m_customer",
+        tableName: "m_contact",
         singleSearch: true,
       },
-      width: 300,
+      width: 120,
     },
     {
       title: "乙方单位名称",

@@ -11,6 +11,8 @@ import request, { apiMap } from "@/server";
 import dayjs from "dayjs";
 import SubmitButtonModal from "./submitButtonModal";
 import { observer } from "mobx-react-lite";
+import { getPermission } from "@/utils/tools";
+import BaseModalButton from "@/components/baseModalButton";
 
 const CREDIT_DETAIL_NAME = {
   0: "开题信用金额明细",
@@ -103,28 +105,48 @@ const Index = () => {
   return (
     <div className="detail-container">
       <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
-        <SubmitButtonModal
-          type={"save"}
-          form={form}
-          node={"apply"}
-          selectedOrder={selectedOrder}
-          selectedSale={selectedSale}
-          baseInfo={detailValues.baseInfo}
-          credit_type={credit_type}
-          contractId={contractId}
-          id={ids[0]}
-        />
-        <SubmitButtonModal
-          type={"submit"}
-          form={form}
-          node={"apply"}
-          selectedOrder={selectedOrder}
-          selectedSale={selectedSale}
-          baseInfo={detailValues.baseInfo}
-          credit_type={credit_type}
-          contractId={contractId}
-          id={ids[0]}
-        />
+        {creditAmountApplyDetail.tab === 1 && (
+          <SubmitButtonModal
+            type={"save"}
+            form={form}
+            node={"apply"}
+            selectedOrder={selectedOrder}
+            selectedSale={selectedSale}
+            baseInfo={detailValues.baseInfo}
+            credit_type={credit_type}
+            contractId={contractId}
+            id={ids[0]}
+          />
+        )}
+        {creditAmountApplyDetail.tab === 1 && (
+          <SubmitButtonModal
+            type={"submit"}
+            form={form}
+            node={"apply"}
+            selectedOrder={selectedOrder}
+            selectedSale={selectedSale}
+            baseInfo={detailValues.baseInfo}
+            credit_type={credit_type}
+            contractId={contractId}
+            id={ids[0]}
+          />
+        )}
+        {creditAmountApplyDetail.tab === 2 && (
+          <BaseModalButton
+            buttonType={"cancel"}
+            buttonName={"撤回"}
+            buttonIcon={"icon-statement_submit"}
+            modalTitleIcon={"icon-statement_submit"}
+            modalTitle={"撤回操作"}
+            modalText={"确定要把单据撤回吗？"}
+            requestUrl={apiMap.creditRetract}
+            otherParams={{ node: "apply" }}
+            is_remark={true}
+            inputField={"remark"}
+            selectedKeys={creditAmountApplyDetail.ids}
+            operateText={"撤回"}
+          />
+        )}
       </DetailHeader>
       <SubTitle title={"申请内容"} />
       <ApplyForm
