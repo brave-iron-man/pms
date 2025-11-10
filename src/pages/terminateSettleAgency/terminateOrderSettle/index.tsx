@@ -211,7 +211,7 @@ const Index = () => {
             storageCodes,
             ordertaskIds,
             web_operate_type: 4,
-            project_code: selectedRows[0].project_code,
+            // project_code: selectedRows[0].project_code,
             list: getSummaryList,
         });
         addTabKeys('terminateOrderSettleDetail');

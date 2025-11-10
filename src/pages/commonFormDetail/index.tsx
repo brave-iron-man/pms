@@ -47,7 +47,7 @@ import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
  */
 interface Props {
     type: string; // 页面类型
-    project_code?: string; // 项目编号
+    // project_code?: string; // 项目编号
     disabled?: boolean; // true-已提交、false-待提交
     ordertaskIds?: string[]; // 订单任务id（入库单）
     storageCodes?: string[]; // 入库单编号
@@ -61,7 +61,7 @@ interface Props {
 
 const Index = ({
     type = 'projectProposal',
-    project_code,
+    // project_code,
     ordertaskIds = [],
     storageCodes = [],
     disabled = false,
@@ -84,6 +84,7 @@ const Index = ({
     const [proposalAnalysisId, setProposalAnalysisId] = useState<string>(''); // 开题分析id
     const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-是否委外
     const [supportManLabel, setSupportManLabel] = useState<string>(''); // 支持人-名称
+    const [openProposalCreditAmt, setOpenProposalCreditAmt] = useState<number>(0); // 可开题信用金额
 
     useEffect(() => {
         if (
@@ -105,7 +106,7 @@ const Index = ({
     const genProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
             ids: ordertaskIds,
-            project_code,
+            // project_code,
         });
         if (status.value === 200) {
             setId(data.id);
@@ -210,6 +211,7 @@ const Index = ({
             setPooledAnalysisIds(data.proposalAnalysis?.pooled_analysis_ids || '');
             setIsNeedGroup(data.proposalAnalysis?.need_group === 1);
             setIsCloud(data.proposalAnalysis?.is_cloud === 1);
+            setOpenProposalCreditAmt(data.contractInfo.open_proposal_credit_amt ?? 0);
 
             form.setFieldsValue({
                 ...obj,
@@ -349,6 +351,7 @@ const Index = ({
                                     analyzeTodoType={analyzeTodoType}
                                     proposalProjectInfo={proposalProjectInfo}
                                     setSupportManLabel={setSupportManLabel}
+                                    openProposalCreditAmt={openProposalCreditAmt}
                                 />
                             ),
                         },

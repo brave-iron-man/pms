@@ -30,6 +30,7 @@ interface Props {
     disabled: boolean;
     isRedo: boolean;
     analyzeTodoType: number;
+    openProposalCreditAmt: number;
     isOrderOutsource: boolean;
     proposalProjectInfo: ObjType[];
     setSupportManLabel: (value: string) => void;
@@ -44,6 +45,7 @@ const Index = ({
     analyzeTodoType,
     isOrderOutsource,
     proposalProjectInfo,
+    openProposalCreditAmt,
     setSupportManLabel,
 }: Props) => {
     const [open, setOpen] = useState<boolean>(false);
@@ -239,6 +241,7 @@ const Index = ({
         const value = e.target.value.replaceAll(',', '');
         const proposalAmount: number[] = [];
         const incrementAmount: number[] = [];
+        const open_proposal_amt = Number(form.getFieldValue('open_proposal_amt') ?? 0);
         const proposal_amount = negativeDecimalNumRe.test(value) ? value : 0;
         const increment_amount = form.getFieldValue('increment_amount') || 0;
         proposalProjectInfo.forEach((item) => {
@@ -252,8 +255,17 @@ const Index = ({
         const actual_total_proposal_amount = [...proposalAmount, ...incrementAmount]
             .reduce((pre, cur) => pre.plus(cur), new Big('0'))
             .toString();
+        const diffValue = new Big(`${proposal_amount}`).minus(`${open_proposal_amt}`).toString();
+        const credit_amount =
+            open_proposal_amt < proposal_amount && proposal_amount > 0
+                ? diffValue > openProposalCreditAmt
+                    ? openProposalCreditAmt
+                    : diffValue
+                : 0;
+
         form.setFieldsValue({
             ...form.getFieldsValue(),
+            credit_amount: getAmountThousandth({ value: credit_amount }),
             total_proposal_amount: getAmountThousandth({ value: total_proposal_amount }),
             actual_proposal_amount: getAmountThousandth({ value: actual_proposal_amount }),
             actual_total_proposal_amount: getAmountThousandth({ value: actual_total_proposal_amount }),
@@ -264,7 +276,7 @@ const Index = ({
     const incrementAmountChange = (e: any) => {
         const amountArr = [];
         const value = e.target.value.replaceAll(',', '');
-        const increment_amount = negativeDecimalNumRe.test(value) ? value : 0;
+        const increment_amount = negativeDecimalNumRe.test(value) ? 0 : value;
         const proposal_amount = form.getFieldValue('proposal_amount') || 0;
         proposalProjectInfo.forEach((item) => {
             amountArr.push(item.proposal_amount || 0, item.increment_amount || 0);
