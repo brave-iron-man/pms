@@ -45,13 +45,13 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
 
     // 提交
     const settleChangeSubmit = async () => {
-        const userInfo = getItem('userStore');
+        const { userInfo } = getItem('userStore');
         const { status, msg } = await request.post(apiMap.settleChangeSubmit, {
             datas: {
                 detail: dataSource,
                 change_type,
                 settlement_id: id,
-                business_id: userInfo?.user_id,
+                business_id: userInfo?.id,
                 business_name: userInfo?.user_name,
             },
         });

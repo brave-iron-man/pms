@@ -17,11 +17,11 @@ interface LogoutResult {
 }
 
 const Index = () => {
-    const { user_id } = userStore;
+    const { userInfo } = userStore;
     const handleClick: MenuClick['onClick'] = async (data) => {
         try {
-            if (data.key === '1' && user_id) {
-                const { status, msg } = await request.get<LogoutResult>(apiMap.logout + user_id);
+            if (data.key === '1' && userInfo?.id) {
+                const { status, msg } = await request?.get<LogoutResult>(apiMap.logout + userInfo?.id);
                 if (status.value !== 200) {
                     message.error(msg);
                     return;
@@ -52,7 +52,7 @@ const Index = () => {
         <Dropdown menu={{ items, onClick: handleClick }} className={style.dropdownStyle}>
             <Space>
                 <Avatar size={32} icon={<UserOutlined />} className={style.avatorStyle} />
-                <span className={style.iconStyle}>{userStore.user_name}</span>
+                <span className={style.iconStyle}>{userInfo?.user_name || userInfo.account}</span>
                 <DownOutlined className={style.iconStyle} />
             </Space>
         </Dropdown>

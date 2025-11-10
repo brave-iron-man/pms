@@ -2,20 +2,22 @@ import { makeAutoObservable } from "mobx";
 import { makePersistable } from "mobx-persist-store";
 import { parseUrlParams, getItem } from "@/utils/tools";
 
-const urlParams = parseUrlParams(window.location.href);
+const urlParams = JSON.parse(parseUrlParams(window.location.href)?.userStore || '{}');
 
 class UserStore {
+  permissions: string[] = urlParams?.permissions || getItem("userStore")?.permissions || [];
+  deptList: ObjType[] = urlParams?.deptList || getItem("userStore")?.deptList || [];
+  postList: ObjType[] = urlParams?.postList || getItem("userStore")?.postList || [];
+  roleList: ObjType[] = urlParams?.roleList || getItem("userStore")?.roleList || [];
+  userInfo: ObjType = urlParams?.userInfo || getItem("userStore")?.userInfo || {};
   token: string = urlParams?.token || getItem("userStore")?.token;
-  user_name: string = urlParams?.user_name || getItem("userStore")?.user_name;
-  user_id: string = urlParams?.user_id || getItem("userStore")?.user_id;
   isAdmin: boolean = JSON.parse(urlParams?.isAdmin || getItem("userStore")?.isAdmin || null);
-  permList: string[] = JSON.parse(urlParams?.permList || null) || getItem("userStore")?.permList || [];
 
   constructor() {
     makeAutoObservable(this);
     makePersistable(this, {
       name: "userStore",
-      properties: ["token", "user_name", "user_id", "isAdmin", "permList"],
+      properties: ["permissions", "deptList", "postList", "roleList", "userInfo", "token", "isAdmin"],
       storage: window.sessionStorage,
       stringify: true,
     });

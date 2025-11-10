@@ -115,8 +115,8 @@ export const getNumThousandth = ({
 
 export const getPermission = (k: string) => {
   // 本地开发环境第一次登录跳转时userStore无值，所以用urlParams
-  const urlParams = parseUrlParams(window.location.href);
+  const urlParams = JSON.parse(parseUrlParams(window.location.href)?.userStore || '{}');
   const userStore = getItem("userStore");
-  const data = new Set(userStore?.permList || JSON.parse(urlParams?.permList || "[]"));
+  const data = new Set(userStore?.permissions || urlParams?.permissions || []);
   return data.has(k) || userStore?.isAdmin || JSON.parse(urlParams?.isAdmin || "false");
 };

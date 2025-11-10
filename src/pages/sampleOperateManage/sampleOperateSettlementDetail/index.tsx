@@ -75,7 +75,7 @@ const Index = () => {
     const genProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
             ids: orderId,
-            project_code,
+            // project_code, // 后端自己获取
         });
         if (status.value === 200) {
             setId(data.id);

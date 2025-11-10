@@ -27,7 +27,7 @@ const Index = ({ selectedRowKeys, list }: Props) => {
         }
         setOpen(true);
         form.setFieldsValue({
-            return_confirm_username: getItem('userStore')?.user_name,
+            return_confirm_username: getItem('userStore')?.userInfo?.user_name,
             return_date: dayjs(),
             return_remark: '',
         });

@@ -241,6 +241,7 @@ const Index = ({
         const value = e.target.value.replaceAll(',', '');
         const proposalAmount: number[] = [];
         const incrementAmount: number[] = [];
+        // 子项目的可开题金额
         const open_proposal_amt = Number(form.getFieldValue('open_proposal_amt') ?? 0);
         const proposal_amount = negativeDecimalNumRe.test(value) ? value : 0;
         const increment_amount = form.getFieldValue('increment_amount') || 0;
