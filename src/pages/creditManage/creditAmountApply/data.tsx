@@ -241,7 +241,7 @@ export const columns = (tab: string): any => {
       dataIndex: "contact_name",
       width: 150,
       props: {
-        tableName: "p_creditcontract",
+        tableName: "m_contact",
         singleSearch: true,
       },
     },
