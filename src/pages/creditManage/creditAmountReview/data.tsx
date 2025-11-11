@@ -81,12 +81,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "客户姓名",
-      dataIndex: "contact_name",
+      dataIndex: "name_cn",
+      width: 150,
       props: {
-        tableName: "p_creditcontract",
+        tableName: "m_contact",
         singleSearch: true,
       },
-      width: 120,
     },
     {
       title: "申请信用金额",
@@ -229,10 +229,10 @@ export const columns = (tab: string): any => {
     },
     {
       title: "客户姓名",
-      dataIndex: "contact_name",
+      dataIndex: "name_cn",
       width: 150,
       props: {
-        tableName: "p_creditcontract",
+        tableName: "m_contact",
         singleSearch: true,
       },
     },
