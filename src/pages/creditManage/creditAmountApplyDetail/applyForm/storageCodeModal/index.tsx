@@ -166,8 +166,8 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "客户单位",
-      dataIndex: "verification_date",
-      key: "verification_date",
+      dataIndex: "company_name",
+      key: "company_name",
       width: 120,
     },
     {
