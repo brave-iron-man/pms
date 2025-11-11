@@ -16,6 +16,7 @@ const Index: React.FC = () => {
       subNode: "pending",
       node: "apply",
       credit_type: type,
+      tab: 1,
     });
     setTimeout(() => addTabKeys(key));
   }, []);
