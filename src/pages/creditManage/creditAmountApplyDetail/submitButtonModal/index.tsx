@@ -15,6 +15,7 @@ interface IProps {
   credit_type: 0 | 1 | 2;
   id?: string;
   contractId?: string;
+  getDetailData?: (ids: string[]) => void;
 }
 
 const Index: React.FC<IProps> = (props) => {
@@ -27,10 +28,12 @@ const Index: React.FC<IProps> = (props) => {
     selectedOrder,
     credit_type,
     contractId,
+    getDetailData,
     id,
   } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
+  const [targetId, setTargetId] = useState<string>(id || "");
 
   const transTime = (val: Date) => {
     return dayjs(val).format("YYYY-MM-DD");
@@ -48,7 +51,7 @@ const Index: React.FC<IProps> = (props) => {
             creditTask: {
               ...baseInfo,
               ...formValues,
-              id: id || "",
+              id: targetId,
               depart_id: selectedSale.dept_id,
               apply_user_id: selectedSale.id,
               detail_id: "",
@@ -67,10 +70,13 @@ const Index: React.FC<IProps> = (props) => {
             flag: type === "submit" ? true : false,
           },
         });
-        const { status } = res;
-        console.log(res);
+        const { status, msg } = res;
         if (status.value === 200) {
           message.success(type === "submit" ? "提交成功" : "保存成功");
+          if (type === "save") {
+            setTargetId(msg);
+            getDetailData?.([msg]);
+          }
           setOpen(false);
         } else {
           message.error(type === "submit" ? "提交失败" : "保存失败");

@@ -97,7 +97,7 @@ const Index = () => {
             contract_code: item.p_creditcontract.contract_code,
             part_a_company: item.p_creditcontract.part_a_company,
             group_name: item.p_creditcontract.group_name,
-            contact_name: item.p_creditcontract.contact_name,
+            name_cn: item.m_contact.name_cn,
             apply_credit_amount: item.p_credittask.apply_credit_amount,
             storage_code: item.p_creditcontract.storage_code,
             task_code: item.p_creditcontract.task_code,

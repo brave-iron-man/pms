@@ -17,7 +17,7 @@ const Index = () => {
 
   const column: any = [
     {
-      title: "引物编号",
+      title: "课题组",
       dataIndex: "primers_code",
       width: 140,
       props: {
@@ -26,9 +26,9 @@ const Index = () => {
       },
     },
     {
-      title: "库存状态",
+      title: "使用中开题信用金额",
       dataIndex: "inventory_status",
-      width: 120,
+      width: 200,
       props: {
         tableName: "b_bindex",
         singleSearch: true,
@@ -36,88 +36,64 @@ const Index = () => {
       render: (data: ObjType) => data?.label || "-",
     },
     {
-      title: "基因名称",
+      title: "未逾期开题信用金额",
       dataIndex: "gene_name",
       props: {
         tableName: "b_bindex",
         singleSearch: true,
       },
-      width: 120,
+      width: 200,
     },
     {
-      title: "前/后/其他",
+      title: "已逾期开题信用金额",
       dataIndex: "primers_type",
-      width: 120,
+      width: 200,
       render: (data: ObjType) => data?.label || "-",
     },
     {
-      title: "引物名称",
+      title: "开题信用金额平均核销周期/天",
       dataIndex: "primers_name",
-      width: 120,
+      width: 250,
     },
     {
-      title: "引物序列",
+      title: "使用中分析结果释放信用金额",
       dataIndex: "primers_sequence",
-      width: 160,
+      width: 250,
     },
     {
-      title: "片段长度",
+      title: "未逾期分析结果释放信用金额",
       dataIndex: "fragment_length",
-      width: 160,
+      width: 250,
     },
     {
-      title: "入库单号",
+      title: "已逾期分析结果释放信用金额",
       dataIndex: "storage_code",
-      width: 120,
-      props: {
-        tableName: "l_sampleorder",
-        singleSearch: true,
-      },
+      width: 250,
     },
     {
-      title: "客户名称",
+      title: "分析结果释放信用金额平均核销周期/天",
       dataIndex: "customer_name",
-      width: 120,
+      width: 350,
     },
     {
-      title: "碱基数",
+      title: "使用中原始数据释放信用金额",
       dataIndex: "base_num",
-      width: 120,
+      width: 250,
     },
     {
-      title: "纯化方法",
+      title: "未逾期原始数据释放信用金额",
       dataIndex: "purification_method",
-      width: 120,
+      width: 250,
     },
     {
-      title: "OD/管",
+      title: "已逾期原始数据释放信用金额",
       dataIndex: "od_tube",
-      width: 120,
+      width: 250,
     },
     {
-      title: "分装管数",
+      title: "原始数据释放信用金额平均核销周期/天",
       dataIndex: "split_tube_num",
-      width: 120,
-    },
-    {
-      title: "5'修饰",
-      dataIndex: "embellish_5",
-      width: 120,
-    },
-    {
-      title: "3'修饰",
-      dataIndex: "embellish_3",
-      width: 120,
-    },
-    {
-      title: "中间修饰",
-      dataIndex: "embellish_mid",
-      width: 120,
-    },
-    {
-      title: "备注",
-      dataIndex: "remark",
-      width: 120,
+      width: 350,
     },
   ];
 
@@ -164,7 +140,7 @@ const Index = () => {
         paginationPosition={"default"}
         dataSource={dataSource}
         setPagesObj={setPagesObj}
-        scroll={{ x: 1800 }}
+        scroll={{ x: 2000 }}
       />
     </Container>
   );

@@ -40,7 +40,7 @@ const Index = () => {
     creditInfo: {},
   });
 
-  const getDetailData = async () => {
+  const getDetailData = async (ids: string[]) => {
     try {
       const { data, msg, status } = await request.post(
         apiMap.getTaskDetailInfo,
@@ -92,7 +92,7 @@ const Index = () => {
 
   useEffect(() => {
     if (creditAmountApplyDetail.ids[0]) {
-      getDetailData();
+      getDetailData(ids);
     }
   }, [creditAmountApplyDetail.ids]);
 
@@ -113,6 +113,7 @@ const Index = () => {
             selectedOrder={selectedOrder}
             selectedSale={selectedSale}
             baseInfo={detailValues.baseInfo}
+            getDetailData={getDetailData}
             credit_type={credit_type}
             contractId={contractId}
             id={ids[0]}
@@ -126,6 +127,7 @@ const Index = () => {
             selectedOrder={selectedOrder}
             selectedSale={selectedSale}
             baseInfo={detailValues.baseInfo}
+            getDetailData={getDetailData}
             credit_type={credit_type}
             contractId={contractId}
             id={ids[0]}

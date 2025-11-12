@@ -34,7 +34,7 @@ const Index = () => {
     },
     {
       title: "所属人",
-      dataIndex: "apply_user",
+      dataIndex: "employee",
       width: 100,
       props: {
         tableName: "p_creditpool",

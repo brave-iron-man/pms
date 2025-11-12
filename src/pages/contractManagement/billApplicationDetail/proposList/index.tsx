@@ -86,7 +86,7 @@ const Index: React.FC<IProps> = (props) => {
 
     {
       title: "开题单类型",
-      dataIndex: "task_type",
+      dataIndex: "proposal_type",
       editable: true,
     },
     {
@@ -96,7 +96,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "开题金额",
-      dataIndex: "opening_money",
+      dataIndex: "proposal_amount",
       editable: true,
     },
     {
@@ -126,7 +126,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "开题金额",
-      dataIndex: "opening_money",
+      dataIndex: "total_proposal_amount",
       editable: true,
     },
     {
@@ -146,7 +146,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "开题应收金额",
-      dataIndex: "proposal_rec amount",
+      dataIndex: "rec_amt",
       editable: false,
     },
     {
