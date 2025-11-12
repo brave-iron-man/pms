@@ -15,7 +15,6 @@ const getDisabled = (page: string, activeKey: string) => {
 };
 
 type Props = {
-    form: FormInstance;
     totalAmount: number;
     activeKey: string;
     page: string;
@@ -23,51 +22,51 @@ type Props = {
     setSaleManRest: (data: ObjType) => void;
 };
 
-const Index = ({ page, totalAmount, activeKey, form, setSaleManRest, incrementInfoRest }: Props) => {
-    const [saleDept, setSaleDept] = useState<ObjType[]>([]);
+const Index = ({ page, totalAmount, activeKey, setSaleManRest, incrementInfoRest }: Props) => {
+    // const [saleDept, setSaleDept] = useState<ObjType[]>([]);
 
-    useEffect(() => {
-        form.getFieldValue('sale_man_id') && getEmployeeInfo();
-    }, [form.getFieldValue('sale_man_id')]);
-    const getEmployeeInfo = async () => {
-        const { data, status, msg } = await request.post(apiMap.getEmployeeInfo, {
-            id: form.getFieldValue('sale_man_id'),
-        });
-        if (status.value === 200) {
-            const arr: ObjType[] = [];
-            data.forEach((item: ObjType) => {
-                arr.push({
-                    ...item,
-                    label: item.dept_name,
-                    value: item.dept_id,
-                });
-            });
+    // useEffect(() => {
+    //     form.getFieldValue('sale_man_id') && getEmployeeInfo();
+    // }, [form.getFieldValue('sale_man_id')]);
+    // const getEmployeeInfo = async () => {
+    //     const { data, status, msg } = await request.post(apiMap.getEmployeeInfo, {
+    //         id: form.getFieldValue('sale_man_id'),
+    //     });
+    //     if (status.value === 200) {
+    //         const arr: ObjType[] = [];
+    //         data.forEach((item: ObjType) => {
+    //             arr.push({
+    //                 ...item,
+    //                 label: item.dept_name,
+    //                 value: item.dept_id,
+    //             });
+    //         });
 
-            setSaleDept(arr);
-            // 防止从增值管理进入详情时销售可能有多个部门，这个时候部门只能手动选择
-            if (data.length && data.length < 2) {
-                form.setFieldsValue({
-                    ...form.getFieldsValue(),
-                    sale_dept_id: data[0].dept_id,
-                });
-                setSaleManRest({
-                    sale_man: data[0].user_name,
-                    sale_dept: data[0].dept_name,
-                });
-            }
-        } else {
-            message.error(msg);
-        }
-    };
+    //         setSaleDept(arr);
+    //         // 防止从增值管理进入详情时销售可能有多个部门，这个时候部门只能手动选择
+    //         if (data.length && data.length < 2) {
+    //             form.setFieldsValue({
+    //                 ...form.getFieldsValue(),
+    //                 sale_dept_id: data[0].dept_id,
+    //             });
+    //             setSaleManRest({
+    //                 sale_man: data[0].user_name,
+    //                 sale_dept: data[0].dept_name,
+    //             });
+    //         }
+    //     } else {
+    //         message.error(msg);
+    //     }
+    // };
 
-    // 部门事件
-    const onchange = (value: string) => {
-        const item = saleDept.find((item) => item.value === value);
-        setSaleManRest({
-            sale_man: item?.user_name,
-            sale_dept: item?.dept_name,
-        });
-    };
+    // // 部门事件
+    // const onchange = (value: string) => {
+    //     const item = saleDept.find((item) => item.value === value);
+    //     setSaleManRest({
+    //         sale_man: item?.user_name,
+    //         sale_dept: item?.dept_name,
+    //     });
+    // };
 
     return (
         <Row>
@@ -82,22 +81,24 @@ const Index = ({ page, totalAmount, activeKey, form, setSaleManRest, incrementIn
                 </Form.Item>
             </Col>
             <Col span={6}>
+                {/* 代表申请人所属部门 */}
                 <Form.Item
                     label="所属部门"
-                    name="sale_dept_id"
-                    rules={[
-                        {
-                            required: true,
-                            message: '请选择所属部门',
-                        },
-                    ]}
+                    name="insert_dept"
+                    // rules={[
+                    //     {
+                    //         required: true,
+                    //         message: '请选择所属部门',
+                    //     },
+                    // ]}
                 >
-                    <Select
+                    <Input placeholder="所属部门" disabled />
+                    {/* <Select
                         options={saleDept}
                         placeholder="所属部门"
                         disabled={getDisabled(page, activeKey)}
                         onChange={onchange}
-                    />
+                    /> */}
                 </Form.Item>
             </Col>
             <Col span={6}>

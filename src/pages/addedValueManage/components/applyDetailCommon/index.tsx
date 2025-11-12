@@ -54,24 +54,21 @@ const Index = (props: Props) => {
         if (status.value === 200) {
             setData(data);
             if (props.page === 'data') {
-                const { userInfo } = getItem('userStore');
+                const { userInfo, deptList } = getItem('userStore');
                 const { id, contract_code, page, activeKey, sub_type, increment_ratio, increment_amount } = props;
                 form.setFieldsValue({
                     fileInfo: [],
                     reason: '',
                     flow_no: '',
-                    sale_man: props.sale_man,
                     sale_man_id: props.sale_man_id,
+                    insert_username: userInfo?.user_name,
+                    insert_dept: deptList?.length > 1 ? undefined : deptList?.[0]?.name_cn,
                     old_increment_ratio: increment_ratio ?? data.contractInfo[0]?.increment_ratio,
                     increment_ratio: increment_ratio ?? data.contractInfo[0]?.increment_ratio,
-                    old_increment_amount: getAmountThousandth({
-                        value: increment_amount ?? data.contractInfo[0]?.increment_amount,
-                    }),
-                    increment_amount: getAmountThousandth({
-                        value: increment_amount ?? data.contractInfo[0]?.increment_amount,
-                    }),
-                    insert_username: userInfo?.user_name,
+                    old_increment_amount: getAmountThousandth({ value: increment_amount }), // 产品要求重列表获取
+                    increment_amount: getAmountThousandth({ value: increment_amount }), // 产品要求重列表获取
                 });
+
                 setIncrementInfoRest({
                     id,
                     contract_code,
@@ -149,7 +146,6 @@ const Index = (props: Props) => {
                             children: (
                                 <Form form={form} wrapperCol={{ span: 22 }} layout="vertical">
                                     <ApplyContent
-                                        form={form}
                                         page={props.page}
                                         incrementInfoRest={incrementInfoRest}
                                         activeKey={props.activeKey}
