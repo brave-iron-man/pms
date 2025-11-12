@@ -155,123 +155,112 @@ const Index = () => {
     setSelectedRowKeys(selectedRowKeys);
   }, []);
 
-  const tabItems = useMemo(() => {
-    return [
-      {
-        key: "1",
-        label: "待提交",
-        children: (
-          <Table
-            columns={columns("1")}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getWaitSubmitList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-            rowSelection={{
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-          >
-            {getPermission("pms_business_credit_apply_create") && (
-              <CreateApplyButton />
-            )}
-            {getPermission("pms_business_credit_apply_submit") && (
-              <BaseModalButton
-                buttonType={"cancel"}
-                buttonName={"提交"}
-                buttonIcon={"icon-statement_submit"}
-                modalTitleIcon={"icon-statement_submit"}
-                modalTitle={"提交操作"}
-                modalText={"确定要把单据提交到下一个页面吗？"}
-                requestUrl={apiMap.submitCreditTask}
-                is_remark={true}
-                inputField={"remark"}
-                refreshList={getWaitSubmitList}
-                selectedKeys={selectedRowKeys}
-                operateText={"提交"}
-                resetKeys={() => setSelectedRowKeys([])}
-              />
-            )}
-            {getPermission("pms_business_credit_apply_delete") && (
-              <BaseModalButton
-                buttonType={"danger"}
-                buttonName={"删除"}
-                buttonIcon={"icon-del1"}
-                modalTitleIcon={"icon-del1"}
-                modalTitle={"删除操作"}
-                modalText={"确定要删除此单据吗？"}
-                requestUrl={apiMap.delCreditTask}
-                is_remark={true}
-                inputField={"remark"}
-                refreshList={getWaitSubmitList}
-                selectedKeys={selectedRowKeys}
-                operateText={"删除"}
-                resetKeys={() => setSelectedRowKeys([])}
-              />
-            )}
-          </Table>
-        ),
-      },
-      {
-        key: "2",
-        label: "已提交",
-        children: (
-          <Table
-            columns={columns("2")}
-            loading={loading}
-            listData={listData}
-            pageSize={pagesObj}
-            onRefresh={getSubmitedList}
-            requestParams={requestParams}
-            setRequestParams={setRequestParams}
-            paginationPosition={"bottom"}
-            dataSource={dataSource}
-            rowSelection={{
-              type: "radio",
-              selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
-            }}
-            setPagesObj={setPagesObj}
-            scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-          >
-            {getPermission("pms_business_credit_apply_withdraw") && (
-              <BaseModalButton
-                buttonType={"cancel"}
-                buttonName={"撤回"}
-                buttonIcon={"icon-statement_submit"}
-                modalTitleIcon={"icon-statement_submit"}
-                modalTitle={"撤回操作"}
-                modalText={"确定要把单据撤回吗？"}
-                requestUrl={apiMap.creditRetract}
-                otherParams={{ node: "apply" }}
-                is_remark={true}
-                inputField={"remark"}
-                refreshList={getSubmitedList}
-                selectedKeys={selectedRowKeys}
-                operateText={"撤回"}
-                resetKeys={() => setSelectedRowKeys([])}
-              />
-            )}
-          </Table>
-        ),
-      },
-    ];
-  }, [
-    dataSource,
-    columns,
-    loading,
-    setPagesObj,
-    getWaitSubmitList,
-    selectedRowKeys,
-    pagesObj,
-    listData,
-  ]);
+  const tabItems = [
+    {
+      key: "1",
+      label: "待提交",
+      children: (
+        <Table
+          columns={columns("1")}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getWaitSubmitList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+        >
+          {getPermission("pms_business_credit_apply_create") && (
+            <CreateApplyButton />
+          )}
+          {getPermission("pms_business_credit_apply_submit") && (
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"提交"}
+              buttonIcon={"icon-statement_submit"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"提交操作"}
+              modalText={"确定要把单据提交到下一个页面吗？"}
+              requestUrl={apiMap.submitCreditTask}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getWaitSubmitList}
+              selectedKeys={selectedRowKeys}
+              operateText={"提交"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+          {getPermission("pms_business_credit_apply_delete") && (
+            <BaseModalButton
+              buttonType={"danger"}
+              buttonName={"删除"}
+              buttonIcon={"icon-del1"}
+              modalTitleIcon={"icon-del1"}
+              modalTitle={"删除操作"}
+              modalText={"确定要删除此单据吗？"}
+              requestUrl={apiMap.delCreditTask}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getWaitSubmitList}
+              selectedKeys={selectedRowKeys}
+              operateText={"删除"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+        </Table>
+      ),
+    },
+    {
+      key: "2",
+      label: "已提交",
+      children: (
+        <Table
+          columns={columns("2")}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getSubmitedList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          rowSelection={{
+            type: "radio",
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+        >
+          {getPermission("pms_business_credit_apply_withdraw") && (
+            <BaseModalButton
+              buttonType={"cancel"}
+              buttonName={"撤回"}
+              buttonIcon={"icon-statement_submit"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"撤回操作"}
+              modalText={"确定要把单据撤回吗？"}
+              requestUrl={apiMap.creditRetract}
+              otherParams={{ node: "apply" }}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getSubmitedList}
+              selectedKeys={selectedRowKeys}
+              operateText={"撤回"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+        </Table>
+      ),
+    },
+  ];
 
   const getTableList = () => {
     const DATA_MAP: Record<string, () => Promise<void>> = {
