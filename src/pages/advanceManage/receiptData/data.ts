@@ -8,6 +8,8 @@ const checkboxOptions = [
         value: -1
     },
 ];
+
+// 未核销/未认领收款单
 export const columns = [
     {
         title: '收款单号',
@@ -180,6 +182,7 @@ export const columns = [
     },
 ];
 
+// 已认领收款单
 export const claimColumns = [
     {
         title: '收款单号',
@@ -276,26 +279,26 @@ export const claimColumns = [
             singleSearch: true,
         },
     },
-    {
-        // TODO：待定
-        title: '所属大区',
-        dataIndex: 'region',
-        width: 120,
-        props: {
-            tableName: 'm_receipt',
-            singleSearch: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: '所属区域',
-        dataIndex: 'area',
-        width: 120,
-        props: {
-            tableName: 'm_receipt',
-            singleSearch: true,
-        },
-    },
+    // {
+    //     // TODO：待定
+    //     title: '所属大区',
+    //     dataIndex: 'region',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'm_receipt',
+    //         singleSearch: true,
+    //     },
+    // },
+    // {
+    //     // TODO：待定
+    //     title: '所属区域',
+    //     dataIndex: 'area',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'm_receipt',
+    //         singleSearch: true,
+    //     },
+    // },
     {
         // TODO：待定
         title: '合同编号',
@@ -422,6 +425,8 @@ export const claimColumns = [
     },
 ];
 
+
+// 已核销收款单
 export const writeOffColumns = [
     {
         title: '收款单号',
@@ -509,26 +514,26 @@ export const writeOffColumns = [
             singleSearch: true,
         },
     },
-    {
-        // TODO：待定
-        title: '所属大区',
-        dataIndex: 'region',
-        width: 120,
-        props: {
-            tableName: 'm_receipt',
-            singleSearch: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: '所属区域',
-        dataIndex: 'area',
-        width: 120,
-        props: {
-            tableName: 'm_receipt',
-            singleSearch: true,
-        },
-    },
+    // {
+    //     // TODO：待定
+    //     title: '所属大区',
+    //     dataIndex: 'region',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'm_receipt',
+    //         singleSearch: true,
+    //     },
+    // },
+    // {
+    //     // TODO：待定
+    //     title: '所属区域',
+    //     dataIndex: 'area',
+    //     width: 120,
+    //     props: {
+    //         tableName: 'm_receipt',
+    //         singleSearch: true,
+    //     },
+    // },
     {
         title: '币别',
         dataIndex: 'functional_currency',

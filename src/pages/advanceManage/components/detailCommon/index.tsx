@@ -15,7 +15,7 @@ import { formItems, headerStyle } from './data';
 
 const components: Record<string, any> = {
     input: Input,
-    inputSearch: Input.Search,
+    search: Input.Search,
     inputNumber: InputNumber,
     textarea: Input.TextArea,
     select: Select,
@@ -30,6 +30,7 @@ interface Props {
     receipt_amount?: string; // 收款金额
     un_verification_amount?: string; // 未核销金额
     receipt_no?: React.Key; // 未核销金额
+    remark?: string; // 收款单备注
     id?: string; // 申请单id
     disabled?: boolean;
     list?: () => void;
@@ -66,14 +67,14 @@ const Index = (props: Props) => {
                 ...rest,
             });
         }
-    }, [props]);
 
-    useEffect(() => {
         if (props.type === 'create') {
-            form.setFieldValue('sale_man', getItem('userStore')?.userInfo?.user_name);
+            form.setFieldsValue({
+                ...form.getFieldsValue(),
+                sale_man_id: getItem('userStore')?.userInfo?.id,
+            });
         }
-    }, [props]);
-    useEffect(() => {
+
         if (props.type === 'apply' || props.type === 'review') {
             getAdvanceApplyDetail();
         }
@@ -109,8 +110,8 @@ const Index = (props: Props) => {
                 <HeaderDetail title="垫款认领申请详情" containerStyle={headerStyle}>
                     <Button {...props} setSpinning={setSpinning} form={form} saleManInfo={saleManInfo} />
                 </HeaderDetail>
-                <Form form={form} layout="vertical" wrapperCol={{ span: 22 }} style={{ padding: 16 }}>
-                    <Row>
+                <Form form={form} layout="vertical" wrapperCol={{ span: 24 }} style={{ padding: '0 16px' }}>
+                    <Row gutter={16}>
                         {formItems.map((item: Record<string, any>) => {
                             const { type, componentProps, span, ...rest } = item;
                             const { enterButton, disabled, ...comRest } = componentProps;
@@ -175,7 +176,7 @@ const Index = (props: Props) => {
                                 </Col>
                             );
                         })}
-                        <Col span={24}>
+                        <Col span={23}>
                             <Form.Item
                                 label="付款凭证"
                                 name="fileInfo"

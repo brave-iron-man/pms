@@ -4,8 +4,8 @@ import ApplyDetailCommon from '@/pages/addedValueManage/components/applyDetailCo
 import { addValueManageStore } from '@/stores';
 
 const Index = () => {
-    const { addValueChangeApply } = addValueManageStore;
-    return <ApplyDetailCommon {...addValueChangeApply} />;
+    const { addValueChangeReview } = addValueManageStore;
+    return <ApplyDetailCommon {...addValueChangeReview} />;
 };
 
 export default observer(Index);

@@ -23,7 +23,6 @@ const Index = ({ open, setOpen, form }: Props) => {
     const getAdvanceIPData = async () => {
         setLoading(true);
         const { data, status, msg } = await request.post(apiMap.getAdvanceIPData, {
-            // contractCode: ['YF20212876'],
             contractCode: [form.getFieldValue('contract_code')],
         });
         if (status.value !== 200) {

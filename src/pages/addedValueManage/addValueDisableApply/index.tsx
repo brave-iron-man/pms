@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import ApplyCommon from '@/pages/addedValueManage/components/applyListCommon';
 
 const Index = () => {
-    return <ApplyCommon type="disabledApply" />;
+    return <ApplyCommon page="disabledApply" />;
 };
 
 export default Index;

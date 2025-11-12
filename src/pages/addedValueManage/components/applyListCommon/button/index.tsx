@@ -27,17 +27,17 @@ const apis: Record<string, string> = {
     retract: apiMap.addValueApplyRetract,
 };
 type Props = {
-    type: string;
+    page: string;
     activeKey: string;
     selectedRowKeys: React.Key[];
     list: () => void;
 };
 
-const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
+const Index = ({ page, activeKey, selectedRowKeys, list }: Props) => {
     // 提交、删除、撤回
-    const onChange = (type: string) => {
+    const onChange = (page: string) => {
         return async (remark?: string) => {
-            const { status, msg } = await request.post(apis[type], {
+            const { status, msg } = await request.post(apis[page], {
                 remark,
                 ids: selectedRowKeys,
             });
@@ -51,7 +51,7 @@ const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
 
     return activeKey === '-1' ? (
         <Fragment>
-            {getPermission(codesMap[type].submit) && (
+            {getPermission(codesMap[page].submit) && (
                 <ButtonRemarkModal
                     text="提交"
                     type="cancel"
@@ -62,7 +62,7 @@ const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
                     list={onChange('submit')}
                 />
             )}
-            {getPermission(codesMap[type].delete) && (
+            {getPermission(codesMap[page].delete) && (
                 <ButtonRemarkModal
                     text="删除"
                     type="danger"
@@ -75,7 +75,7 @@ const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
             )}
         </Fragment>
     ) : (
-        getPermission(codesMap[type].withdraw) && (
+        getPermission(codesMap[page].withdraw) && (
             <ButtonRemarkModal
                 text="撤回"
                 type="cancel"

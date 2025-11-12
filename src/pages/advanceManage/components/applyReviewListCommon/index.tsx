@@ -63,7 +63,7 @@ const Index = ({ type }: Props) => {
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.p_advances.id };
-                columnsMap[activeKey].forEach((subItem: ObjType) => {
+                columnsMap[type][activeKey].forEach((subItem: ObjType) => {
                     if (subItem.dataIndex === 'flow_no') {
                         obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
@@ -111,7 +111,7 @@ const Index = ({ type }: Props) => {
         return (
             <Table
                 style={{ marginTop: '20px' }}
-                columns={columnsMap[activeKey]}
+                columns={columnsMap[type][activeKey]}
                 loading={loading}
                 listData={listData}
                 pageSize={pagesObj}

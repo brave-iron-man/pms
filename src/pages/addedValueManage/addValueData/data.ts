@@ -1,3 +1,4 @@
+// 增值活动管理、预增值管理
 export const columns = [
   {
     title: "合同编号",
@@ -181,6 +182,7 @@ export const columns = [
   },
 ];
 
+// 增值启用管理
 export const invocationColumns = [
   {
     title: "合同编号",
@@ -363,6 +365,7 @@ export const invocationColumns = [
   },
 ];
 
+// 增值禁用管理
 export const disabledColumns = [
   {
     title: "合同编号",
@@ -499,7 +502,6 @@ export const disabledColumns = [
     },
   },
   {
-    // TODO：待定-有多次如何展示
     title: "申请禁用原因",
     dataIndex: "disabled_reason",
     width: 160,
