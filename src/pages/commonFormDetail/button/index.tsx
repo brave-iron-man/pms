@@ -135,7 +135,7 @@ const Index = ({
                     proposal_amount,
                     increment_amount,
                     actual_proposal_amount,
-                    credit_amount: Number(credit_amount),
+                    credit_amount,
                 });
             }
         );

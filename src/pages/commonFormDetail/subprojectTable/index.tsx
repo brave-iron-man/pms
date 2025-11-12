@@ -209,7 +209,7 @@ const Index = ({
                             ? item.open_proposal_credit_amt
                             : diffValue
                         : 0;
-                item.credit_amount = credit_amount;
+                item.credit_amount = Number(credit_amount);
             }
             const actual_proposal_amount = new Big(`${item.proposal_amount}`)
                 .plus(`${item.increment_amount}`)
