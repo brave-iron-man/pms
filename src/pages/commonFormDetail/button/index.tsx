@@ -121,13 +121,21 @@ const Index = ({
 
         const projectList: ObjType[] = [];
         proposalProjectInfo.forEach(
-            ({ contract_code, project_code, proposal_amount, increment_amount, actual_proposal_amount }: ObjType) => {
+            ({
+                contract_code,
+                project_code,
+                proposal_amount,
+                increment_amount,
+                actual_proposal_amount,
+                credit_amount,
+            }: ObjType) => {
                 projectList.push({
                     contract_code,
                     project_code,
                     proposal_amount,
                     increment_amount,
                     actual_proposal_amount,
+                    credit_amount,
                 });
             }
         );
