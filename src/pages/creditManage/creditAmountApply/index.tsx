@@ -39,25 +39,31 @@ const Index = () => {
       const { status, data } = res;
       if (status.value === 200) {
         console.log(data);
-        const dataArr = data.result.map((item: ObjType) => {
-          return {
-            id: item.p_credittask.id,
-            flow_no: item.p_credittask.flow_no,
-            credit_type: item.p_credittask.credit_type,
-            apply_user: item.p_credittask.apply_user,
-            contract_code: item.m_contract.contract_code,
-            name_cn: item.m_contact.name_cn,
-            group_name: item.m_group.group_name,
-            customer_name: item.m_customer.name_cn,
-            apply_credit_amount: item.p_credittask.apply_credit_amount,
-            storage_code: item.l_sampleorder.storage_code,
-            task_code: item.o_proposaltask.task_code,
-            apply_reason: item.p_credittask.apply_reason,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_remark: item.pl_operaterecord.operate_remark,
-            operate_time: item.pl_operaterecord.operate_time,
-          };
-        });
+        // 安全检查：确保data和data.result存在且为数组
+        const dataArr =
+          data && Array.isArray(data.result)
+            ? data.result.map((item: ObjType) => {
+                return {
+                  id: item?.p_credittask?.id || "",
+                  flow_no: item?.p_credittask?.flow_no || "",
+                  credit_type: item?.p_credittask?.credit_type || "",
+                  apply_user: item?.p_credittask?.apply_user || "",
+                  contract_code: item?.m_contract?.contract_code || "",
+                  name_cn: item?.m_contact?.name_cn || "",
+                  group_name: item?.m_group?.group_name || "",
+                  customer_name: item?.m_customer?.name_cn || "",
+                  apply_credit_amount:
+                    item?.p_credittask?.apply_credit_amount || 0,
+                  storage_code: item?.l_sampleorder?.storage_code || "",
+                  task_code: item?.o_proposaltask?.task_code || "",
+                  apply_reason: item?.p_credittask?.apply_reason || "",
+                  operate_user_name:
+                    item?.pl_operaterecord?.operate_user_name || "",
+                  operate_remark: item?.pl_operaterecord?.operate_remark || "",
+                  operate_time: item?.pl_operaterecord?.operate_time || "",
+                };
+              })
+            : [];
         setListData(data);
         setDataSource(dataArr);
       }
@@ -76,29 +82,34 @@ const Index = () => {
       });
       const { status, data } = res;
       if (status.value === 200) {
-        console.log(data);
         setListData(data);
-        const dataArr: ObjType[] = data.result.map((item: any) => {
-          return {
-            id: item.p_credittask.id,
-            flow_no: item.p_credittask.flow_no,
-            approval_state: item.p_credittask.approval_state,
-            credit_type: item.p_credittask.credit_type,
-            apply_user: item.p_credittask.apply_user,
-            contract_code: item.p_creditcontract.contract_code,
-            part_a_company: item.p_creditcontract.part_a_company,
-            group_name: item.p_creditcontract.group_name,
-            contact_name: item.p_creditcontract.contact_name,
-            apply_credit_amount: item.p_credittask.apply_credit_amount,
-            storage_code: item.p_creditcontract.storage_code,
-            task_code: item.p_creditcontract.task_code,
-            apply_reason: item.p_credittask.apply_reason,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_remark: item.pl_operaterecord.operate_remark,
-            operate_time: item.pl_operaterecord.operate_time,
-            name_cn: item.m_contract.name_cn,
-          };
-        });
+        // 安全检查：确保data和data.result存在且为数组
+        const dataArr: ObjType[] =
+          data && Array.isArray(data.result)
+            ? data.result.map((item: any) => {
+                return {
+                  id: item?.p_credittask?.id || "",
+                  flow_no: item?.p_credittask?.flow_no || "",
+                  approval_state: item?.p_credittask?.approval_state || "",
+                  credit_type: item?.p_credittask?.credit_type || "",
+                  apply_user: item?.p_credittask?.apply_user || "",
+                  contract_code: item?.p_creditcontract?.contract_code || "",
+                  part_a_company: item?.p_creditcontract?.part_a_company || "",
+                  group_name: item?.p_creditcontract?.group_name || "",
+                  contact_name: item?.p_creditcontract?.contact_name || "",
+                  apply_credit_amount:
+                    item?.p_credittask?.apply_credit_amount || 0,
+                  storage_code: item?.p_creditcontract?.storage_code || "",
+                  task_code: item?.p_creditcontract?.task_code || "",
+                  apply_reason: item?.p_credittask?.apply_reason || "",
+                  operate_user_name:
+                    item?.pl_operaterecord?.operate_user_name || "",
+                  operate_remark: item?.pl_operaterecord?.operate_remark || "",
+                  operate_time: item?.pl_operaterecord?.operate_time || "",
+                  name_cn: item?.m_contract?.name_cn || "",
+                };
+              })
+            : [];
         setDataSource(dataArr);
       }
     } catch (error) {
