@@ -279,6 +279,7 @@ export const columns = (tab: string): any => {
         tableName: "p_statement",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "生成日期",
@@ -297,6 +298,7 @@ export const columns = (tab: string): any => {
         tableName: "p_statement",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "对账起始日期",
