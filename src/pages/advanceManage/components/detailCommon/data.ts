@@ -12,7 +12,7 @@ export const formItems = [
     {
         type: 'userAllListByName',
         label: '所属销售',
-        name: 'sale_man',
+        name: 'sale_man_id',
         rules: [{ required: true, message: '请选择所属销售' }],
         componentProps: {
             placeholder: '请选择所属销售',
@@ -21,14 +21,14 @@ export const formItems = [
     {
         type: 'input',
         label: '用户部门',
-        name: 'sale_dept',
+        name: 'sale_dept_id',
         componentProps: {
             disabled: true,
             placeholder: '请选择用户部门',
         }
     },
     {
-        type: 'inputSearch',
+        type: 'search',
         label: '收款单号',
         name: 'receipt_no',
         rules: [{ required: true, message: '请选择收款单号' }],
@@ -84,7 +84,6 @@ export const formItems = [
         }
     },
     {
-        // TODO：待定
         type: 'textarea',
         label: '收款单备注',
         name: 'remark',
@@ -95,7 +94,7 @@ export const formItems = [
         }
     },
     {
-        type: 'inputSearch',
+        type: 'search',
         label: '合同编号',
         name: 'contract_code',
         rules: [{ required: true, message: '请选择合同编号' }],
@@ -124,7 +123,7 @@ export const formItems = [
         }
     },
     {
-        type: 'inputSearch',
+        type: 'search',
         label: '发票号',
         name: 'invoice_no',
         // rules: [{ required: true, message: '请选择发票号' }],
@@ -135,7 +134,7 @@ export const formItems = [
         }
     },
     {
-        type: 'inputSearch',
+        type: 'search',
         label: '开题单号',
         name: 'task_code',
         // rules: [{ required: true, message: '请选择开题单号' }],

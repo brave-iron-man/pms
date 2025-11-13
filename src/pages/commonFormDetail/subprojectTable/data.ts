@@ -30,7 +30,7 @@ export const columns: ObjType[] = [
     },
     {
         title: '可开题金额',
-        dataIndex: 'open_proposal_amount',
+        dataIndex: 'open_proposal_amt',
         align: 'right',
         render: (value: number) => getAmountThousandth({ value }),
     },

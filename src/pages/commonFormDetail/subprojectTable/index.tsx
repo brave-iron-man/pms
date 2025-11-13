@@ -1,5 +1,5 @@
 import React, { useState, Fragment, useEffect } from 'react';
-import { message, Table } from 'antd';
+import { message, Table, FormInstance } from 'antd';
 import Big from 'big.js';
 import TableComponent from '@/components/table';
 import { BaseButton, BaseModal } from '@/uiComponents';
@@ -11,6 +11,7 @@ import { columns, addColumns, editFields, fieldsMap } from './data';
 import styles from './index.module.scss';
 
 interface ButtonTableProps {
+    form: FormInstance;
     disabled: boolean;
     proposalProjectInfoRowKeys: React.Key[];
     setProposalProjectInfoRowKeys: (data: React.Key[]) => void;
@@ -18,6 +19,7 @@ interface ButtonTableProps {
     setProposalProjectInfo: (data: ObjType[]) => void;
 }
 const ButtonTable = ({
+    form,
     disabled,
     proposalProjectInfoRowKeys,
     setProposalProjectInfoRowKeys,
@@ -58,6 +60,8 @@ const ButtonTable = ({
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 const obj: ObjType = {
+                    open_proposal_amt: item.m_project.open_proposal_amt || 0,
+                    open_proposal_credit_amt: item.m_contract.open_proposal_credit_amt || 0,
                     proposed_amount: item.m_contract.proposed_amount || 0,
                     open_proposal_amount: item.m_contract.open_proposal_amount || 0,
                     credit_amount: item.m_contract.credit_amount || 0,
@@ -113,12 +117,40 @@ const ButtonTable = ({
             message.warning('请选择要操作的数据！');
             return;
         }
+
         const data = proposalProjectInfo.filter(
             (item: ObjType) => !proposalProjectInfoRowKeys.includes(item.project_code)
         );
         const keys = data.map((item: ObjType) => item.project_code);
+
+        const proposalAmount = [];
+        const incrementAmount = [];
+        const proposal_amount = form.getFieldValue('proposal_amount') || 0;
+        const increment_amount = form.getFieldValue('increment_amount') || 0;
+        data.forEach((item: ObjType, index: number) => {
+            const actual_proposal_amount = new Big(`${item.proposal_amount}`)
+                .plus(`${item.increment_amount}`)
+                .toString();
+            item.actual_proposal_amount = Number(actual_proposal_amount);
+            proposalAmount.push(item.proposal_amount || 0);
+            incrementAmount.push(item.increment_amount || 0);
+        });
+        proposalAmount.push(proposal_amount);
+        incrementAmount.push(increment_amount);
+        const total_proposal_amount = proposalAmount.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
+        const actual_proposal_amount = new Big(`${proposal_amount}`).plus(`${increment_amount}`).toString();
+        const actual_total_proposal_amount = [...proposalAmount, ...incrementAmount]
+            .reduce((pre, cur) => pre.plus(cur), new Big('0'))
+            .toString();
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            total_proposal_amount: getAmountThousandth({ value: total_proposal_amount }),
+            actual_proposal_amount: getAmountThousandth({ value: actual_proposal_amount }),
+            actual_total_proposal_amount: getAmountThousandth({ value: actual_total_proposal_amount }),
+        });
+
         setProposalProjectInfo(data);
-        setProposalProjectInfoRowKeys(keys);
+        setProposalProjectInfoRowKeys([]);
     };
 
     const handleCancel = () => {
@@ -192,12 +224,23 @@ const Index = ({
         const proposal_amount = form.getFieldValue('proposal_amount') || 0;
         const increment_amount = form.getFieldValue('increment_amount') || 0;
         proposalProjectInfo.forEach((item: ObjType, index: number) => {
-            editFields.forEach((k) => {
-                const key = k + '_' + index;
-                if (keys.includes(key)) {
-                    item[k] = row[key];
-                }
-            });
+            if (item.project_code === row.project_code) {
+                editFields.forEach((k) => {
+                    const key = k + '_' + index;
+                    if (keys.includes(key)) {
+                        item[k] = row[key];
+                    }
+                });
+                const diffValue = new Big(`${item.proposal_amount}`).minus(`${item.open_proposal_amt}`).toString();
+
+                const credit_amount =
+                    item.open_proposal_amt < item.proposal_amount && item.proposal_amount > 0
+                        ? diffValue > item.open_proposal_credit_amt
+                            ? item.open_proposal_credit_amt
+                            : diffValue
+                        : 0;
+                item.credit_amount = Number(credit_amount);
+            }
             const actual_proposal_amount = new Big(`${item.proposal_amount}`)
                 .plus(`${item.increment_amount}`)
                 .toString();
@@ -261,6 +304,7 @@ const Index = ({
             <div className={styles.title}>合并扣费子项目列表</div>
             {getSubprojectBtn({ type, proposal_type, isRedo }) && (
                 <ButtonTable
+                    form={form}
                     disabled={disabled}
                     proposalProjectInfoRowKeys={selectedRowKeys}
                     setProposalProjectInfoRowKeys={setSelectedRowKeys}

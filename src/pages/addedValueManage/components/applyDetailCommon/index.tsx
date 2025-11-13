@@ -11,15 +11,16 @@ import { contractColumns, writeOffColumns, proposalColumns, marginBottom } from 
 
 interface Props {
     id?: string; // 申请单id
-    type: string; // 从哪个列表进入的类型
+    page: string; // 从哪个列表进入的类型
     title: string; // 详情标题
     activeKey: string;
     sale_man?: string;
+    sale_man_id?: string;
     contract_id?: string; // 合同订单id
     contract_code: string; // 合同号
     increment_ratio?: number; // 增值启用比例
     increment_amount?: number; // 增值启用金额
-    isAdvance?: boolean; // false-启用，true-提前启用
+    sub_type?: number; // 0-提前启用，1-启用
     list?: () => void; // 列表接口
 }
 const Index = (props: Props) => {
@@ -28,18 +29,20 @@ const Index = (props: Props) => {
     const [totalAmount, setTotalAmount] = useState<number>(0);
     const [incrementInfoRest, setIncrementInfoRest] = useState<Record<string, any>>({});
     const [data, setData] = useState<Record<string, any>>({});
+    const [saleManRest, setSaleManRest] = useState<ObjType>({});
 
     useEffect(() => {
         // 从增值数据和增值启用申请-待提交进来才可以调用该接口
-        if (props.type === 'data' || (props.type === 'apply' && props.activeKey === '-1')) {
+        if (
+            props.page === 'data' ||
+            ((props.page === 'apply' || props.page === 'changeApply') && props.activeKey === '-1')
+        ) {
             getContractData();
         }
-    }, [props]);
 
-    useEffect(() => {
         // 非增值数据进入调取接口
-        if (props.type !== 'data') {
-            addValueApplyDetail(props.id);
+        if (props.page !== 'data') {
+            addValueApplyDetail(props.id!);
         }
     }, [props]);
 
@@ -50,29 +53,30 @@ const Index = (props: Props) => {
         });
         if (status.value === 200) {
             setData(data);
-            if (props.type === 'data') {
-                const { id, contract_code, type, activeKey, isAdvance, increment_ratio, increment_amount } = props;
-                setIncrementInfoRest({
-                    id,
-                    contract_code,
-                    ...getTypeAll({
-                        type,
-                        activeKey,
-                        isAdvance,
-                    }),
-                });
+            if (props.page === 'data') {
+                const { userInfo, deptList } = getItem('userStore');
+                const { id, contract_code, page, activeKey, sub_type, increment_ratio, increment_amount } = props;
                 form.setFieldsValue({
                     fileInfo: [],
                     reason: '',
                     flow_no: '',
-                    sale_man: props.sale_man,
-                    increment_ratio: getNumThousandth({
-                        value: increment_ratio ?? data.contractInfo[0]?.increment_ratio,
+                    sale_man_id: props.sale_man_id,
+                    insert_username: userInfo?.user_name,
+                    insert_dept: deptList?.length > 1 ? undefined : deptList?.[0]?.name_cn,
+                    old_increment_ratio: increment_ratio ?? data.contractInfo[0]?.increment_ratio,
+                    increment_ratio: increment_ratio ?? data.contractInfo[0]?.increment_ratio,
+                    old_increment_amount: getAmountThousandth({ value: increment_amount }), // 产品要求重列表获取
+                    increment_amount: getAmountThousandth({ value: increment_amount }), // 产品要求重列表获取
+                });
+
+                setIncrementInfoRest({
+                    id,
+                    contract_code,
+                    ...getTypeAll({
+                        page,
+                        activeKey,
+                        sub_type,
                     }),
-                    increment_amount: getAmountThousandth({
-                        value: increment_amount ?? data.contractInfo[0]?.increment_amount,
-                    }),
-                    insert_username: getItem('userStore')?.userInfo?.user_name,
                 });
                 setTotalAmount(data.contractInfo[0]?.total_amount);
             }
@@ -82,31 +86,35 @@ const Index = (props: Props) => {
     };
 
     // 获取保存的申请单信息
-    const addValueApplyDetail = async (id?: string) => {
+    const addValueApplyDetail = async (id: string) => {
         const { data, status, msg } = await request.get(apiMap.addValueApplyDetail + id);
         if (status.value === 200) {
             const { fileInfo, incrementInfo, snapshotInfo } = data;
             const snapshot_info = snapshotInfo ? JSON.parse(snapshotInfo.snapshot_info) : {};
+            form.setFieldsValue({
+                fileInfo,
+                reason: incrementInfo.reason,
+                flow_no: incrementInfo.flow_no,
+                sale_man_id: incrementInfo.sale_man_id,
+                increment_ratio: incrementInfo.increment_ratio,
+                increment_amount: incrementInfo.increment_amount,
+                insert_username: incrementInfo.insert_username,
+                sale_dept_id: incrementInfo.sale_dept_id,
+                old_increment_ratio: incrementInfo.increment_ratio,
+                old_increment_amount: incrementInfo.increment_amount,
+            });
+            setSaleManRest({
+                sale_man: incrementInfo.sale_man,
+                sale_dept: incrementInfo.sale_dept,
+            });
             setIncrementInfoRest({
                 id: incrementInfo.id,
                 type: incrementInfo.type,
                 sub_type: incrementInfo.sub_type,
                 contract_code: incrementInfo.contract_code,
             });
-            form.setFieldsValue({
-                fileInfo,
-                reason: incrementInfo.reason,
-                flow_no: incrementInfo.flow_no,
-                sale_man: incrementInfo.sale_man,
-                increment_ratio: incrementInfo.increment_ratio,
-                increment_amount: incrementInfo.increment_amount,
-                insert_username: incrementInfo.insert_username,
-                part: incrementInfo.part,
-                old_increment_ratio: incrementInfo.increment_ratio,
-                old_increment_amount: incrementInfo.increment_amount,
-            });
             setTotalAmount(snapshot_info?.contractInfo?.[0]?.total_amount);
-            if (!(props.type === 'apply' && props.activeKey === '-1')) {
+            if (!((props.page === 'apply' || props.page === 'changeApply') && props.activeKey === '-1')) {
                 setData(snapshot_info);
             }
         } else {
@@ -121,10 +129,11 @@ const Index = (props: Props) => {
                     <Button
                         {...props}
                         form={form}
+                        saleManRest={saleManRest}
                         snapshotInfo={data}
-                        addValueApplyDetail={addValueApplyDetail}
                         setSpinning={setSpinning}
                         incrementInfoRest={incrementInfoRest}
+                        addValueApplyDetail={addValueApplyDetail}
                         setIncrementInfoRest={setIncrementInfoRest}
                     />
                 </HeaderDetial>
@@ -135,13 +144,15 @@ const Index = (props: Props) => {
                             key: '1',
                             label: '申请内容',
                             children: (
-                                <ApplyContent
-                                    form={form}
-                                    type={props.type}
-                                    isAdvance={props.isAdvance}
-                                    activeKey={props.activeKey}
-                                    totalAmount={totalAmount}
-                                />
+                                <Form form={form} wrapperCol={{ span: 22 }} layout="vertical">
+                                    <ApplyContent
+                                        page={props.page}
+                                        incrementInfoRest={incrementInfoRest}
+                                        activeKey={props.activeKey}
+                                        totalAmount={totalAmount}
+                                        setSaleManRest={setSaleManRest}
+                                    />
+                                </Form>
                             ),
                             style: marginBottom,
                         },

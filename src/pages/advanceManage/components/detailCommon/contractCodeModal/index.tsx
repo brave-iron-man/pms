@@ -23,7 +23,6 @@ const Index = ({ open, setOpen, form }: Props) => {
     const getAdvanceContractData = async () => {
         setLoading(true);
         const { data, status, msg } = await request.post(apiMap.getAdvanceContractData, {
-            // sale_man: ['任可'],
             sale_man_id: [form.getFieldValue('sale_man_id')],
         });
         if (status.value !== 200) {

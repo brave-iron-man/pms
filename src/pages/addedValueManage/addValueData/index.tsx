@@ -49,7 +49,7 @@ const Index = () => {
         const columnsData = activeKey === '1' ? invocationColumns : activeKey === '2' ? disabledColumns : columns;
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.m_contract.id };
+                let obj: ObjType = { id: item.m_contract.id, sale_man_id: item.m_contract.sale_man_id };
                 columnsData.forEach((subItem: ObjType) => {
                     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                 });

@@ -3,7 +3,7 @@ import { makePersistable } from "mobx-persist-store";
 
 interface AddValueDataActivity {
   // 公用
-  type: string; // 从哪个入口进入详情的类型
+  page: string; // 从哪个入口进入详情的类型
   title: string; // 标题
   activeKey: string;
   contract_code: string; // 合同号
@@ -12,16 +12,15 @@ interface AddValueDataActivity {
   // 申请用到
   contract_id?: string; // 合同id
   sale_man?: string; // 销售
-  isAdvance?: boolean;  // false-采购申请单  true-合同
+  sub_type?: number; //0：提前启用；1：启用；
 
 }
 class AddValueManageStore {
   addValueDataActivity: AddValueDataActivity = {
     contract_id: '',
-    isAdvance: true,
     contract_code: '',
     sale_man: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'
@@ -29,10 +28,9 @@ class AddValueManageStore {
 
   addValueDataPreview: AddValueDataActivity = {
     contract_id: '',
-    isAdvance: true,
     contract_code: '',
     sale_man: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'
@@ -40,10 +38,9 @@ class AddValueManageStore {
 
   addValueDataInvocation: AddValueDataActivity = {
     contract_id: '',
-    isAdvance: true,
     contract_code: '',
     sale_man: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'
@@ -51,10 +48,9 @@ class AddValueManageStore {
 
   addValueDataDisabled: AddValueDataActivity = {
     contract_id: '',
-    isAdvance: true,
     contract_code: '',
     sale_man: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'
@@ -62,9 +58,8 @@ class AddValueManageStore {
 
   addValueApply: AddValueDataActivity = {
     contract_id: '',
-    isAdvance: true,
     contract_code: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'
@@ -72,9 +67,8 @@ class AddValueManageStore {
 
   addValueChangeApply: AddValueDataActivity = {
     contract_id: '',
-    isAdvance: true,
     contract_code: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'
@@ -82,7 +76,7 @@ class AddValueManageStore {
 
   addValueReview: AddValueDataActivity = {
     contract_code: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'
@@ -90,7 +84,7 @@ class AddValueManageStore {
 
   addValueChangeReview: AddValueDataActivity = {
     contract_code: '',
-    type: '',
+    page: '',
     id: '',
     title: '',
     activeKey: '-1'

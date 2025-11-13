@@ -55,24 +55,25 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
     };
 
     // 去申请详情
-    const onChange = ({ type, title, isAdvance }: Record<string, any>) => {
+    const onChange = ({ tab, title, sub_type }: Record<string, any>) => {
         if (!selectedRowKeys.length) {
             message.warning('请选择操作的数据！');
             return;
         }
-        typeMap[type].setData({
+        typeMap[tab].setData({
             list,
             title,
-            isAdvance,
+            sub_type,
             activeKey,
-            type: 'data',
+            page: 'data',
             sale_man: selectedRows[0].sale_man,
+            sale_man_id: selectedRows[0].sale_man_id,
             contract_id: selectedRows[0].id,
             contract_code: selectedRows[0].contract_code,
             increment_ratio: selectedRows[0].increment_ratio,
             increment_amount: selectedRows[0].increment_amount,
         });
-        addTabKeys(typeMap[type].detail);
+        addTabKeys(typeMap[tab].detail);
     };
 
     if (activeKey === '-1') {
@@ -85,8 +86,8 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         icon="icon-tiqinqiyong-copy"
                         onClick={() =>
                             onChange({
-                                isAdvance: true,
-                                type: 'activity',
+                                sub_type: 0,
+                                tab: 'activity',
                                 title: '增值提前启用申请详情',
                             })
                         }
@@ -119,8 +120,8 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         style={marginRight}
                         onClick={() =>
                             onChange({
-                                isAdvance: true,
-                                type: 'preview',
+                                sub_type: 0,
+                                tab: 'preview',
                                 title: '增值提前启用申请详情',
                             })
                         }
@@ -135,8 +136,8 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         style={marginRight}
                         onClick={() =>
                             onChange({
-                                isAdvance: false,
-                                type: 'preview',
+                                sub_type: 1,
+                                tab: 'preview',
                                 title: '增值启用申请详情',
                             })
                         }
@@ -169,8 +170,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         style={marginRight}
                         onClick={() =>
                             onChange({
-                                isAdvance: true,
-                                type: 'invocation',
+                                tab: 'invocation',
                                 title: '增值变更申请详情',
                             })
                         }
@@ -201,9 +201,9 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 icon="icon-enable1"
                 onClick={() =>
                     onChange({
-                        isAdvance: false,
-                        type: 'disabled',
-                        title: '增值禁止申请详情',
+                        sub_type: 1,
+                        tab: 'disabled',
+                        title: '增值申启用请详情',
                     })
                 }
             >
