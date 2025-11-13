@@ -90,7 +90,12 @@ const Index = ({ type }: Props) => {
     };
 
     const goDetail = (id: string) => {
-        typeMap[type].setData({ id, type, disabled: activeKey === '0', list: getAdvanceList });
+        typeMap[type].setData({
+            id,
+            type,
+            activeKey,
+            list: getAdvanceList,
+        });
         addTabKeys(typeMap[type].detail);
     };
 

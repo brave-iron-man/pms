@@ -86,7 +86,7 @@ export const columns = [
         title: '增值比例',
         dataIndex: 'increment_ratio',
         width: 150,
-        render: (text: number) => `${text || text === 0 ? text + '%' : text}`,
+        render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -209,25 +209,16 @@ export const columns = [
             singleSearch: true,
         },
     },
-    // TODO：待定
-    // {
-    //     title: '所属大区',
-    //     dataIndex: 'remark',
-    //     width: 120,
-    //     props: {
-    //         tableName: 'l_genetask',
-    //         singleSearch: true,
-    //     },
-    // },
-    // {
-    //     title: '所属区域',
-    //     dataIndex: 'remark',
-    //     width: 120,
-    //     props: {
-    //         tableName: 'l_genetask',
-    //         singleSearch: true,
-    //     },
-    // },
+    {
+        title: '销售部门',
+        dataIndex: 'sale_dept',
+        width: 150,
+        sorter: false,
+        // props: {
+        //     tableName: 'm_contract',
+        //     singleSearch: true,
+        // },
+    },
     {
         title: '邮寄日期',
         dataIndex: 'post_date',
@@ -511,7 +502,7 @@ export const columns = [
         title: '首付比例',
         dataIndex: 'down_payment_ratio',
         width: 120,
-        render: (text: number) => `${text || text === 0 ? text + '%' : text}`,
+        render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -522,7 +513,7 @@ export const columns = [
         title: '尾款比例',
         dataIndex: 'final_payment_ratio',
         width: 120,
-        render: (text: number) => `${text || text === 0 ? text + '%' : text}`,
+        render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
         props: {
             tableName: 'm_contract',
             singleSearch: true,

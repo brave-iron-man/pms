@@ -30,35 +30,14 @@ export const applyColumns = [
         },
     },
     {
-        // TODO：待定
         title: '所属部门',
-        dataIndex: 'department',
-        width: 180,
+        dataIndex: 'sale_dept',
+        width: 200,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
         },
     },
-    // {
-    //     // TODO：待定
-    //     title: '所属大区',
-    //     dataIndex: 'region',
-    //     width: 120,
-    //     props: {
-    //         tableName: 'p_advances',
-    //         singleSearch: true,
-    //     },
-    // },
-    // {
-    //     // TODO：待定
-    //     title: '所属区域',
-    //     dataIndex: 'area',
-    //     width: 150,
-    //     props: {
-    //         tableName: 'p_advances',
-    //         singleSearch: true,
-    //     },
-    // },
     {
         title: '合同编号',
         dataIndex: 'contract_code',
@@ -72,7 +51,7 @@ export const applyColumns = [
         title: '客户单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 160,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -91,7 +70,7 @@ export const applyColumns = [
     {
         title: '发票号',
         dataIndex: 'invoice_no',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
@@ -119,7 +98,7 @@ export const applyColumns = [
         title: '收款单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 160,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -128,7 +107,7 @@ export const applyColumns = [
     {
         title: '付款单位',
         dataIndex: 'part_b_company',
-        width: 160,
+        width: 300,
         props: {
             tableName: 'm_receipt',
             singleSearch: true,
@@ -137,7 +116,7 @@ export const applyColumns = [
     {
         title: '付款日期',
         dataIndex: 'payment_date',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_receipt',
             showTime: true,
@@ -214,35 +193,14 @@ export const reviewColumns = [
         },
     },
     {
-        // TODO：待定
         title: '所属部门',
-        dataIndex: 'department',
-        width: 180,
+        dataIndex: 'sale_dept',
+        width: 200,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
         },
     },
-    // {
-    //     // TODO：待定
-    //     title: '所属大区',
-    //     dataIndex: 'region',
-    //     width: 120,
-    //     props: {
-    //         tableName: 'p_advances',
-    //         singleSearch: true,
-    //     },
-    // },
-    // {
-    //     // TODO：待定
-    //     title: '所属区域',
-    //     dataIndex: 'area',
-    //     width: 150,
-    //     props: {
-    //         tableName: 'p_advances',
-    //         singleSearch: true,
-    //     },
-    // },
     {
         title: '合同编号',
         dataIndex: 'contract_code',
@@ -256,7 +214,7 @@ export const reviewColumns = [
         title: '客户单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 160,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -275,7 +233,7 @@ export const reviewColumns = [
     {
         title: '发票号',
         dataIndex: 'invoice_no',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
@@ -303,7 +261,7 @@ export const reviewColumns = [
         title: '收款单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 160,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -312,7 +270,7 @@ export const reviewColumns = [
     {
         title: '付款单位',
         dataIndex: 'part_b_company',
-        width: 160,
+        width: 300,
         props: {
             tableName: 'm_receipt',
             singleSearch: true,
@@ -321,7 +279,7 @@ export const reviewColumns = [
     {
         title: '付款日期',
         dataIndex: 'payment_date',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_receipt',
             showTime: true,
@@ -355,13 +313,12 @@ export const reviewColumns = [
             singleSearch: true,
         },
     },
-    // TODO：待定
     {
         title: '申请时间',
-        dataIndex: 'operate_time',
+        dataIndex: 'insert_time',
         width: 150,
         props: {
-            tableName: 'pl_operaterecord',
+            tableName: 'p_advances',
             showTime: true,
         },
     },
@@ -431,35 +388,14 @@ export const reviewColumnsed = [
         },
     },
     {
-        // TODO：待定
         title: '所属部门',
-        dataIndex: 'department',
-        width: 180,
+        dataIndex: 'sale_dept',
+        width: 200,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
         },
     },
-    // {
-    //     // TODO：待定
-    //     title: '所属大区',
-    //     dataIndex: 'region',
-    //     width: 120,
-    //     props: {
-    //         tableName: 'p_advances',
-    //         singleSearch: true,
-    //     },
-    // },
-    // {
-    //     // TODO：待定
-    //     title: '所属区域',
-    //     dataIndex: 'area',
-    //     width: 150,
-    //     props: {
-    //         tableName: 'p_advances',
-    //         singleSearch: true,
-    //     },
-    // },
     {
         title: '合同编号',
         dataIndex: 'contract_code',
@@ -473,7 +409,7 @@ export const reviewColumnsed = [
         title: '客户单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 160,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -492,7 +428,7 @@ export const reviewColumnsed = [
     {
         title: '发票号',
         dataIndex: 'invoice_no',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
@@ -520,7 +456,7 @@ export const reviewColumnsed = [
         title: '收款单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 180,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -529,7 +465,7 @@ export const reviewColumnsed = [
     {
         title: '付款单位',
         dataIndex: 'part_b_company',
-        width: 180,
+        width: 300,
         props: {
             tableName: 'm_receipt',
             singleSearch: true,
@@ -538,7 +474,7 @@ export const reviewColumnsed = [
     {
         title: '付款日期',
         dataIndex: 'payment_date',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_receipt',
             showTime: true,
@@ -572,13 +508,12 @@ export const reviewColumnsed = [
             singleSearch: true,
         },
     },
-    // TODO：待定
     {
         title: '申请时间',
-        dataIndex: 'operate_time',
+        dataIndex: 'insert_time',
         width: 150,
         props: {
-            tableName: 'pl_operaterecord',
+            tableName: 'p_advances',
             showTime: true,
         },
     },

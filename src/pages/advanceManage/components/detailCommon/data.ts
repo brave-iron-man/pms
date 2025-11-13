@@ -6,7 +6,7 @@ export const formItems = [
         name: 'flow_no',
         componentProps: {
             disabled: true,
-            placeholder: '请输入申请单号',
+            placeholder: '系统自动生成',
         }
     },
     {
@@ -21,10 +21,10 @@ export const formItems = [
     {
         type: 'input',
         label: '用户部门',
-        name: 'sale_dept_id',
+        name: 'sale_dept',
         componentProps: {
             disabled: true,
-            placeholder: '请选择用户部门',
+            placeholder: '用户部门',
         }
     },
     {
@@ -44,7 +44,7 @@ export const formItems = [
         name: 'part_b_company',
         componentProps: {
             disabled: true,
-            placeholder: '请输入收款单位',
+            placeholder: '收款单位',
         }
     },
     {
@@ -53,7 +53,7 @@ export const formItems = [
         name: 'name_cn',
         componentProps: {
             disabled: true,
-            placeholder: '请输入付款单位',
+            placeholder: '付款单位',
         }
     },
     {
@@ -62,7 +62,7 @@ export const formItems = [
         name: 'payment_date',
         componentProps: {
             disabled: true,
-            placeholder: '请选择付款日期',
+            placeholder: '付款日期',
         }
     },
     {
@@ -71,7 +71,7 @@ export const formItems = [
         name: 'receipt_amount',
         componentProps: {
             disabled: true,
-            placeholder: '请输入收款金额',
+            placeholder: '收款金额',
         }
     },
     {
@@ -80,7 +80,7 @@ export const formItems = [
         name: 'un_verification_amount',
         componentProps: {
             disabled: true,
-            placeholder: '请输入未核销金额',
+            placeholder: '未核销金额',
         }
     },
     {
@@ -90,7 +90,7 @@ export const formItems = [
         span: 24,
         componentProps: {
             disabled: true,
-            placeholder: '请输入收款单备注',
+            placeholder: '收款单备注',
         }
     },
     {
@@ -110,7 +110,7 @@ export const formItems = [
         name: 'customer_name',
         componentProps: {
             disabled: true,
-            placeholder: '请输入客户单位',
+            placeholder: '客户单位',
         }
     },
     {
@@ -119,7 +119,7 @@ export const formItems = [
         name: 'contact',
         componentProps: {
             disabled: true,
-            placeholder: '请输入客户姓名',
+            placeholder: '客户姓名',
         }
     },
     {

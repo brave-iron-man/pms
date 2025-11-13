@@ -55,7 +55,7 @@ export const reviewColumns = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -65,7 +65,7 @@ export const reviewColumns = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -74,7 +74,7 @@ export const reviewColumns = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -120,7 +120,7 @@ export const reviewColumns = [
   },
   {
     title: "所属部门",
-    dataIndex: "sale_dept",
+    dataIndex: "insert_dept",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -131,6 +131,7 @@ export const reviewColumns = [
     title: "申请增值启用比例",
     dataIndex: "increment_ratio",
     width: 200,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -265,7 +266,7 @@ export const reviewColumnsed = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -275,7 +276,7 @@ export const reviewColumnsed = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -284,7 +285,7 @@ export const reviewColumnsed = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -330,7 +331,7 @@ export const reviewColumnsed = [
   },
   {
     title: "所属部门",
-    dataIndex: "sale_dept",
+    dataIndex: "insert_dept",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -341,6 +342,7 @@ export const reviewColumnsed = [
     title: "申请增值启用比例",
     dataIndex: "increment_ratio",
     width: 200,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -453,7 +455,7 @@ export const changeReviewColumns = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -463,7 +465,7 @@ export const changeReviewColumns = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -472,7 +474,7 @@ export const changeReviewColumns = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -518,7 +520,7 @@ export const changeReviewColumns = [
   },
   {
     title: "所属部门",
-    dataIndex: "sale_dept",
+    dataIndex: "insert_dept",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -529,6 +531,7 @@ export const changeReviewColumns = [
     title: "原增值比例",
     dataIndex: "old_increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -549,6 +552,7 @@ export const changeReviewColumns = [
     title: "申请变更增值比例",
     dataIndex: "increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -683,7 +687,7 @@ export const changeReviewColumnsed = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -693,7 +697,7 @@ export const changeReviewColumnsed = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -702,7 +706,7 @@ export const changeReviewColumnsed = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -748,7 +752,7 @@ export const changeReviewColumnsed = [
   },
   {
     title: "所属部门",
-    dataIndex: "sale_dept",
+    dataIndex: "insert_dept",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -759,6 +763,7 @@ export const changeReviewColumnsed = [
     title: "原增值比例",
     dataIndex: "old_increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -779,6 +784,7 @@ export const changeReviewColumnsed = [
     title: "申请变更增值比例",
     dataIndex: "increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -890,7 +896,7 @@ export const disabledReviewColumns = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -900,7 +906,7 @@ export const disabledReviewColumns = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -909,7 +915,7 @@ export const disabledReviewColumns = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -1071,7 +1077,7 @@ export const disabledReviewColumnsed = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -1081,7 +1087,7 @@ export const disabledReviewColumnsed = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -1090,7 +1096,7 @@ export const disabledReviewColumnsed = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,

@@ -5,7 +5,7 @@ import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import SubmitModal from './../submitModal';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
-import { getPermission } from '@/utils/tools';
+import { getPermission, getItem } from '@/utils/tools';
 
 const typeMap: Record<string, string> = {
     receipt: 'receiptDataDetail',
@@ -33,12 +33,13 @@ type Appy = {
     un_verification_amount?: string; // 未核销金额
     receipt_no?: React.Key; // 未核销金额
     id?: string; // 申请单id
-    disabled?: boolean;
+    activeKey?: string;
     list?: () => void;
     setSpinning: (value: boolean) => void;
-    saleManInfo?: ObjType; // 新增：销售信息
+    saleManInfo: ObjType; // 销售信息
+    getAdvanceApplyDetail: (id: string) => void;
 };
-const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo }: Appy) => {
+const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo, getAdvanceApplyDetail }: Appy) => {
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState(false);
     const [applyId, setApplyId] = useState(id);
@@ -51,7 +52,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
     const uploadFiles = async ({ k, id, remark, fileInfo }: Record<string, any>) => {
         const files = fileInfo.filter((item: ObjType) => !item.down_url);
         if (!files.length) {
-            saveSubmitCommon({ k, remark });
+            saveSubmitCommon({ k, remark, id });
         } else {
             const formData = new FormData();
             formData.append('id', id);
@@ -63,7 +64,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
             });
 
             if (status.value === 200) {
-                saveSubmitCommon({ k, remark });
+                saveSubmitCommon({ k, remark, id });
             } else {
                 message.error(msg);
                 setSpinning(false);
@@ -74,9 +75,9 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
     // 保存接口
     const save = async (k: string, remark?: string) => {
         setSpinning(true);
-        const { fileInfo, ...rest } = form.getFieldsValue();
+        const { fileInfo = [], ...rest } = form.getFieldsValue();
+        const fileArr = fileInfo.filter((item: any) => item instanceof File);
         // 使用从 props 传递的销售信息
-        const finalSaleManInfo = saleManInfo || {};
         const { data, status, msg } = await request.post(apis.save, {
             advances: {
                 id: applyId,
@@ -85,10 +86,10 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
                 contract_code: rest.contract_code,
                 invoice_no: rest.invoice_no,
                 task_code: rest.task_code,
-                sale_man: rest.sale_man,
-                sale_man_id: finalSaleManInfo.id, // 销售用户ID
-                sale_dept: rest.sale_dept,     // 销售部门名称
-                sale_dept_id: finalSaleManInfo.dept_id,    // 销售部门ID
+                sale_man_id: rest.sale_man_id,
+                sale_dept: rest.sale_dept,
+                sale_man: saleManInfo.user_name,
+                sale_dept_id: saleManInfo.dept_id,
                 make_advances_amount: rest.make_advances_amount,
                 reason: rest.reason,
             },
@@ -112,7 +113,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
             uploadFiles({
                 k,
                 remark,
-                fileInfo,
+                fileInfo: fileArr,
                 id: data.id,
             });
         } else {
@@ -136,10 +137,11 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
         setSpinning(false);
     };
 
-    const saveSubmitCommon = ({ k, remark }: ObjType) => {
+    const saveSubmitCommon = ({ k, remark, id }: ObjType) => {
         if (k === 'save') {
             list?.();
             setSpinning(false);
+            getAdvanceApplyDetail(id);
             // removeTabKeys(typeMap[type]);
         } else {
             submit({ id, remark });
@@ -163,7 +165,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
         };
     };
 
-    return disabled ? (
+    return activeKey === '0' ? (
         <ButtonRemarkModal
             text="撤回"
             type="cancel"
@@ -187,7 +189,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
             >
                 提交
             </BaseButton>
-            {type !== 'create' && (
+            {type === 'apply' && (
                 <ButtonRemarkModal
                     text="删除"
                     type="danger"
@@ -202,7 +204,7 @@ const ApplyButton = ({ type, disabled, id, list, setSpinning, form, saleManInfo 
     );
 };
 
-const ReviewButton = ({ list, id, disabled }: Appy) => {
+const ReviewButton = ({ list, id, activeKey }: Appy) => {
     // 审核通过、退回
     const checkBack = (k: string) => {
         return async (remark?: string) => {
@@ -219,7 +221,7 @@ const ReviewButton = ({ list, id, disabled }: Appy) => {
         };
     };
     return (
-        !disabled && (
+        activeKey === '-1' && (
             <Fragment>
                 {getPermission('pms_business_advance_claim_audit_approve') && (
                     <ButtonRemarkModal

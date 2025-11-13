@@ -12,7 +12,8 @@ interface ApplyData {
     receipt_no?: React.Key; // 收款单号
     remark?: string; // 收款单备注
     id?: string; // 申请单id
-    disabled?: boolean
+    // disabled?: boolean
+    activeKey?: string;
     type: string; // receipt-收款创建、create-创建、apply-申请、review-审核
     list?: () => void;
 }
@@ -28,16 +29,17 @@ class AdvanceManage {
         un_verification_amount: '',
         receipt_no: '',
         remark: '',
+        activeKey: "-1",
     };
     advanceClaimApply: ApplyData = {
         id: '',
         type: 'apply',
-        disabled: false,
+        activeKey: "-1",
     };
     advanceClaimReview: ApplyData = {
         id: '',
         type: 'review',
-        disabled: false
+        activeKey: "-1",
     };
 
     constructor() {
