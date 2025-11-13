@@ -189,26 +189,26 @@ export const columns = [
             singleSearch: true,
         },
     },
-    {
-        // TODO：待定
-        title: '所属大区',
-        dataIndex: 'region',
-        width: 150,
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: '所属区域',
-        dataIndex: 'area',
-        width: 150,
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-    },
+    // {
+    //     // TODO：待定
+    //     title: '所属大区',
+    //     dataIndex: 'region',
+    //     width: 150,
+    //     props: {
+    //         tableName: 'm_contract',
+    //         singleSearch: true,
+    //     },
+    // },
+    // {
+    //     // TODO：待定
+    //     title: '所属区域',
+    //     dataIndex: 'area',
+    //     width: 150,
+    //     props: {
+    //         tableName: 'm_contract',
+    //         singleSearch: true,
+    //     },
+    // },
     {
         title: '是否返还',
         dataIndex: 'return_status',

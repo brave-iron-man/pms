@@ -25,7 +25,7 @@ const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
 
     const createChange = () => {
         addTabKeys('advanceClaimApplyDetail');
-        setAdvanceClaimApply({ type: 'create', disabled: false, list });
+        setAdvanceClaimApply({ type: 'create', activeKey, list });
     };
 
     // 提交、删除、撤回
