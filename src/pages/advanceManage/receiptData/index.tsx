@@ -7,7 +7,7 @@ import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams, getPermission } from '@/utils/tools';
 import { tabsStore, advanceManageStore } from '@/stores';
-import { columns, claimColumns, writeOffColumns } from './data';
+import { columns } from './data';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
@@ -269,12 +269,12 @@ const Index = () => {
                     {
                         key: '1',
                         label: '已认领收款单',
-                        children: tableItem(claimColumns),
+                        children: tableItem(columns),
                     },
                     {
                         key: '2',
                         label: '已核销收款单',
-                        children: tableItem(writeOffColumns),
+                        children: tableItem(columns),
                     },
                 ]}
             />

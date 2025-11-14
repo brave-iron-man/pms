@@ -7,23 +7,12 @@ interface Props {
     disabled?: boolean;
     mode?: 'multiple' | 'tags';
     isUseId?: boolean; // 老的项目只要用户中文名
-    setLabel?: (value: SelectProps['value'] | SelectProps['value'][]) => void; // 获取用户中文名
     setUserInfo?: (value: ObjType | ObjType[]) => void; // 获取用户剩余信息（isUseId为true时获取的是用户名、部门名以及部门id，否则获取的是用户id、部门名以及部门id）
     onChange?: (value: SelectProps['value']) => void;
-    callback?: (value: ObjType | ObjType[]) => void; // 不适合使用setUserInfo和setLabel时使用
+    callback?: (value: ObjType | ObjType[]) => void; // 不适合使用setUserInfo时使用
     containerStyle?: React.CSSProperties;
 }
-const Index = ({
-    value,
-    onChange,
-    containerStyle,
-    mode,
-    disabled,
-    setLabel,
-    setUserInfo,
-    callback,
-    isUseId = true,
-}: Props) => {
+const Index = ({ value, onChange, containerStyle, mode, disabled, setUserInfo, callback, isUseId = true }: Props) => {
     const [options, setOptions] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
@@ -79,7 +68,6 @@ const Index = ({
                             });
                         }
                     });
-                    setLabel?.(arr);
                     setUserInfo?.(userInfo);
                     callback?.(userInfo);
                 } else {
@@ -90,7 +78,6 @@ const Index = ({
                         dept_name: item.dept_name,
                         dept_id: item.dept_id,
                     };
-                    setLabel?.(item.user_name);
                     setUserInfo?.(userInfo);
                     callback?.(userInfo);
                 }

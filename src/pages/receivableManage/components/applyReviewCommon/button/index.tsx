@@ -49,7 +49,7 @@ const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
                         setBadDebtApply({
                             list,
                             type: 'create',
-                            disabled: false,
+                            activeKey,
                         });
                         addTabKeys('badDebtApplyDetail');
                     }}

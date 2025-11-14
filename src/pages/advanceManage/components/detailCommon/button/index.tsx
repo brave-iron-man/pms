@@ -157,8 +157,9 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
                     remark,
                 },
             });
-            if (status === 200) {
+            if (status.value === 200) {
                 list?.();
+                removeTabKeys(typeMap[type]);
             } else {
                 message.error(msg);
             }
@@ -204,7 +205,8 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
     );
 };
 
-const ReviewButton = ({ list, id, activeKey }: Appy) => {
+const ReviewButton = ({ list, id, activeKey, type }: Appy) => {
+    const { removeTabKeys } = tabsStore;
     // 审核通过、退回
     const checkBack = (k: string) => {
         return async (remark?: string) => {
@@ -215,6 +217,7 @@ const ReviewButton = ({ list, id, activeKey }: Appy) => {
 
             if (status.value === 200) {
                 list?.();
+                removeTabKeys(typeMap[type]);
             } else {
                 message.error(msg);
             }

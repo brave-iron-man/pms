@@ -11,6 +11,15 @@ export const applyColumns = [
     },
   },
   {
+    title: "申请人员",
+    dataIndex: "insert_username",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
     title: "合同编号",
     dataIndex: "contract_code",
     width: 150,
@@ -91,11 +100,20 @@ export const applyColumns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
       tableName: "m_contract",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "insert_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -105,25 +123,6 @@ export const applyColumns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "insert_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -192,6 +191,38 @@ export const applyColumnsed = [
     title: "申请单号",
     dataIndex: "flow_no",
     fixed: "left",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: "待提交",
+          value: -1,
+        },
+        {
+          label: "待审核",
+          value: 0,
+        },
+        {
+          label: "已审核",
+          value: 1,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -302,11 +333,20 @@ export const applyColumnsed = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
       tableName: "m_contract",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "insert_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -316,25 +356,6 @@ export const applyColumnsed = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "insert_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -397,13 +418,21 @@ export const applyColumnsed = [
   },
 ];
 
-
 // 增值变更申请-待提交
 export const changeApplyColumns = [
   {
     title: "申请单号",
     dataIndex: "flow_no",
     fixed: "left",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -491,11 +520,20 @@ export const changeApplyColumns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
       tableName: "m_contract",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "insert_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -505,25 +543,6 @@ export const changeApplyColumns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "insert_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -620,6 +639,38 @@ export const changeApplyColumnsed = [
     },
   },
   {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: "待提交",
+          value: -1,
+        },
+        {
+          label: "待审核",
+          value: 0,
+        },
+        {
+          label: "已审核",
+          value: 1,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
     title: "合同编号",
     dataIndex: "contract_code",
     width: 150,
@@ -723,11 +774,20 @@ export const changeApplyColumnsed = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
       tableName: "m_contract",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "insert_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -737,25 +797,6 @@ export const changeApplyColumnsed = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "insert_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -852,6 +893,15 @@ export const disabledApplyColumns = [
     },
   },
   {
+    title: "申请人员",
+    dataIndex: "insert_username",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
     title: "合同编号",
     dataIndex: "contract_code",
     width: 150,
@@ -932,11 +982,20 @@ export const disabledApplyColumns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
       tableName: "m_contract",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "insert_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -949,16 +1008,6 @@ export const disabledApplyColumns = [
       singleSearch: true,
     },
   },
-  // {
-  //   title: "所属销售",
-  //   dataIndex: "saleMan",
-  //   alias: "sale_man",
-  //   width: 120,
-  //   props: {
-  //     tableName: "p_increment",
-  //     singleSearch: true,
-  //   },
-  // },
   {
     title: "申请原因",
     dataIndex: "reason",
@@ -997,11 +1046,44 @@ export const disabledApplyColumns = [
   },
 ];
 
+// 禁用申请-已提交
 export const disabledApplyColumnsed = [
   {
     title: "申请单号",
     dataIndex: "flow_no",
     fixed: "left",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: "待提交",
+          value: -1,
+        },
+        {
+          label: "待审核",
+          value: 0,
+        },
+        {
+          label: "已审核",
+          value: 1,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -1112,11 +1194,20 @@ export const disabledApplyColumnsed = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
       tableName: "m_contract",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "insert_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -1185,5 +1276,4 @@ export const fieldsMap: Record<string, string> = {
   customerName: "name_cn",
   groupName: "name_cn",
   contactName: "name_cn",
-  saleMan: "sale_man",
 };

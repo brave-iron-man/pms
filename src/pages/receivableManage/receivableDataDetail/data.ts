@@ -366,7 +366,7 @@ export const invoiceColumns = [
         },
     },
     {
-        title: '应收余额',
+        title: '开票应收金额',
         dataIndex: 'rec_amount',
         width: 150,
         props: {

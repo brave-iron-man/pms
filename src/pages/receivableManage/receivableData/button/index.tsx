@@ -33,7 +33,7 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
                     return item.proposal_invoice_amount > 0;
                 });
                 if (!isAllProposalInvoiceAmount) {
-                    message.warning(`合同编号号为${arr.join(',')}的开题应开票金额不能小于0`);
+                    message.warning(`合同编号为${arr.join(',')}的开题应开票金额不能小于0`);
                     return;
                 }
             } else if (type === 'invoice') {
@@ -49,7 +49,7 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
                     return item.invoice_rec_amount > 0 || item.proposal_rec_amount > 0 || item.completed_rec_amount > 0;
                 });
                 if (!isreceivableAmount) {
-                    message.warning(`合同编号号为${arr.join(',')}的应收金额不能小于0`);
+                    message.warning(`合同编号为${arr.join(',')}的应收金额不能小于0`);
                     return;
                 }
             }

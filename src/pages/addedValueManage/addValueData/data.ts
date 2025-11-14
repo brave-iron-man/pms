@@ -89,7 +89,7 @@ export const columns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 150,
     props: {
@@ -273,7 +273,7 @@ export const invocationColumns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
@@ -457,7 +457,7 @@ export const disabledColumns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {

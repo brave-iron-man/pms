@@ -10,7 +10,7 @@ interface ReceivableData {
 
 interface BadDebtApply {
     id?: string;
-    disabled: boolean
+    activeKey: string
     type: string; // create-创建、apply-申请、review-审核
     list?: () => void;
 }
@@ -25,13 +25,13 @@ class ReceivableManage {
     badDebtApply: BadDebtApply = {
         id: '',
         type: 'apply',
-        disabled: false,
+        activeKey: '0'
     };
 
     badDebtReview: BadDebtApply = {
         id: '',
         type: 'review',
-        disabled: false,
+        activeKey: '0'
     };
 
     constructor() {
