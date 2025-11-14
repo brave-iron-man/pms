@@ -51,7 +51,14 @@ const ApplyButton = ({
             return;
         }
         setSpinning(true);
-        const { fileInfo, increment_ratio, increment_amount, ...other } = form.getFieldsValue();
+        const { fileInfo, increment_amount, old_increment_amount, ...other } = form.getFieldsValue();
+        const incrementAmount =
+            typeof increment_amount === 'string' ? Number(increment_amount.replace(/,/g, '')) : increment_amount;
+        const oldIncrementAmount =
+            typeof old_increment_amount === 'string'
+                ? Number(old_increment_amount.replace(/,/g, ''))
+                : old_increment_amount;
+
         const fileArr = fileInfo.filter((item: any) => item instanceof File);
         const { data, status, msg } = await request.post(apiMap.addValueApplySave, {
             increment: {
@@ -60,8 +67,8 @@ const ApplyButton = ({
                 sale_man: saleManInfo.user_name,
                 sale_dept: saleManInfo.dept_name,
                 sale_dept_id: saleManInfo.dept_id,
-                increment_ratio: Number(increment_ratio),
-                increment_amount: Number(increment_amount),
+                increment_amount: incrementAmount,
+                old_increment_amount: oldIncrementAmount,
             },
             snapshotInfo,
         });

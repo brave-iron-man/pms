@@ -19,10 +19,9 @@ type Props = {
     activeKey: string;
     page: string;
     incrementInfoRest: ObjType;
-    setSaleManInfo: (data: ObjType) => void;
 };
 
-const Index = ({ page, totalAmount, activeKey, setSaleManInfo, incrementInfoRest }: Props) => {
+const Index = ({ page, totalAmount, activeKey, incrementInfoRest }: Props) => {
     return (
         <Row>
             <Col span={6}>
@@ -55,14 +54,14 @@ const Index = ({ page, totalAmount, activeKey, setSaleManInfo, incrementInfoRest
                     label="合同所属销售"
                     name="sale_man_id"
                     valuePropName="value"
-                    rules={[
-                        {
-                            required: true,
-                            message: '请选择合同所属销售',
-                        },
-                    ]}
+                    // rules={[
+                    //     {
+                    //         required: true,
+                    //         message: '请选择合同所属销售',
+                    //     },
+                    // ]}
                 >
-                    <UserAllListByName setUserInfo={setSaleManInfo} disabled={getDisabled(page, activeKey)} />
+                    <UserAllListByName disabled />
                 </Form.Item>
             </Col>
             {((page === 'data' && activeKey !== '1') || page == 'apply' || page === 'review') && (

@@ -40,9 +40,13 @@ const Index = () => {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.m_contract.id };
                 columns.forEach((subItem: ObjType) => {
-                    obj[subItem.dataIndex] = subItem.props?.tableName
-                        ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
-                        : item[subItem.dataIndex];
+                    if (subItem.name === 'remark') {
+                        obj.remark = item.m_contract.crm_remark;
+                    } else {
+                        obj[subItem.dataIndex] = subItem.props?.tableName
+                            ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
+                            : item[subItem.dataIndex];
+                    }
                 });
                 arr.push(obj);
             });
@@ -87,7 +91,7 @@ const Index = () => {
                     requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
-                <Button selectedRowKeys={selectedRowKeys} list={contractList} />
+                {/* <Button selectedRowKeys={selectedRowKeys} list={contractList} /> */}
             </Table>
         </div>
     );

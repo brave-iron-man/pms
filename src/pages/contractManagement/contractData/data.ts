@@ -120,7 +120,7 @@ export const columns = [
         title: '合同名称',
         dataIndex: 'contractName',
         alias: 'name_cn',
-        width: 180,
+        width: 300,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -130,7 +130,7 @@ export const columns = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 180,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -148,7 +148,7 @@ export const columns = [
     {
         title: '课题组负责人',
         dataIndex: 'group_director',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_group',
             singleSearch: true,
@@ -167,7 +167,7 @@ export const columns = [
     {
         title: '客户电话',
         dataIndex: 'mobile',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contact',
             singleSearch: true,
@@ -185,7 +185,7 @@ export const columns = [
     {
         title: '客户地址',
         dataIndex: 'address',
-        width: 200,
+        width: 300,
         props: {
             tableName: 'm_contact',
             singleSearch: true,
@@ -194,7 +194,7 @@ export const columns = [
     {
         title: '乙方单位名称',
         dataIndex: 'part_b_company',
-        width: 200,
+        width: 300,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -203,7 +203,7 @@ export const columns = [
     {
         title: '乙方联系人',
         dataIndex: 'sale_man',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -263,7 +263,7 @@ export const columns = [
     {
         title: '合同签约人',
         dataIndex: 'sign_username',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -282,7 +282,7 @@ export const columns = [
     {
         title: '已开票金额',
         dataIndex: 'invoiced_amount',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -292,7 +292,7 @@ export const columns = [
     {
         title: '已收款金额',
         dataIndex: 'collected_amount',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -322,7 +322,7 @@ export const columns = [
     {
         title: '总收款金额',
         dataIndex: 'total_collected_amount',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -332,7 +332,7 @@ export const columns = [
     {
         title: '已开题金额',
         dataIndex: 'proposed_amount',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -342,7 +342,7 @@ export const columns = [
     {
         title: '已结题金额',
         dataIndex: 'completed_amount',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -352,7 +352,7 @@ export const columns = [
     {
         title: '可开题金额',
         dataIndex: 'open_proposal_amount',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -362,7 +362,7 @@ export const columns = [
     {
         title: '开票应收金额',
         dataIndex: 'invoice_rec_amount',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -372,7 +372,7 @@ export const columns = [
     {
         title: '开题应收金额',
         dataIndex: 'proposal_rec_amount',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -382,7 +382,7 @@ export const columns = [
     {
         title: '结题应收金额',
         dataIndex: 'completed_rec_amount',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -392,7 +392,7 @@ export const columns = [
     {
         title: '开题应开票金额',
         dataIndex: 'proposal_invoice_amount',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -402,7 +402,7 @@ export const columns = [
     {
         title: '预收款金额',
         dataIndex: 'pre_rec_amount',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -521,9 +521,11 @@ export const columns = [
         },
     },
     {
+        // 因使用crm_remark这个字段导致表格右边滚动出现空白   
         title: '备注',
-        dataIndex: 'crm_remark',
-        width: 200,
+        dataIndex: 'remark',
+        // dataIndex: 'crm_remark',
+        width: 400,
         props: {
             tableName: 'm_contract',
             singleSearch: true,

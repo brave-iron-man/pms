@@ -380,11 +380,11 @@ export const proposalColumns: ObjType[] = [
     title: "开题样本数量",
     dataIndex: "sample_num",
     width: 180,
-    align: 'center',
-    props: {
-      singleSearch: true,
-      searchValueType: "number",
-    },
+    // align: 'center',
+    // props: {
+    //   singleSearch: true,
+    //   // searchValueType: "number",
+    // },
   },
   {
     title: "入库单号",

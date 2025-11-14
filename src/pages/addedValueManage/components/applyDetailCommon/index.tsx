@@ -178,7 +178,6 @@ const Index = (props: Props) => {
                                         incrementInfoRest={incrementInfoRest}
                                         activeKey={props.activeKey}
                                         totalAmount={totalAmount}
-                                        setSaleManInfo={setSaleManInfo}
                                     />
                                 </Form>
                             ),
