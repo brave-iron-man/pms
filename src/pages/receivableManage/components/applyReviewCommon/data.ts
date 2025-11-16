@@ -691,10 +691,10 @@ export const activeKeyMap: Record<string, any> = {
 export const labelMap: Record<string, any> = {
     apply: {
         submit: '待提交',
-        submited: '已提交'
+        submitted: '已提交'
     },
     review: {
         submit: '待审核',
-        submited: '已审核'
+        submitted: '已审核'
     }
 };

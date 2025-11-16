@@ -369,3 +369,14 @@ export const operateType: Record<string, number> = {
     review: 1051
 };
 
+export const labelMap: Record<string, any> = {
+    apply: {
+        submit: '待提交',
+        submitted: '已提交'
+    },
+    review: {
+        submit: '待审核',
+        submitted: '已审核'
+    }
+};
+
