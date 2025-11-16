@@ -44,7 +44,7 @@ const Index: React.FC = () => {
           id: values.p_cancelverification.sale_id,
           sale_name: values.p_cancelverification?.sale_name || "",
         });
-        if (type === "edit") {
+        if (["edit", "add"].includes(type)) {
           setContractData(values.contract2?.contract_code || "");
           form.setFieldsValue({
             application_code:
@@ -95,7 +95,6 @@ const Index: React.FC = () => {
   const saveForm = async () => {
     try {
       const values = await form.validateFields();
-      console.log(values);
       const { status, data } = await request.post(apiMap.writeOffDetailSave, {
         datas: {
           p_cancelverification: {
