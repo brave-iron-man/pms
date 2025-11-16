@@ -521,11 +521,10 @@ export const columns = [
         },
     },
     {
-        // 因使用crm_remark这个字段导致表格右边滚动出现空白   
         title: '备注',
-        dataIndex: 'remark',
-        // dataIndex: 'crm_remark',
-        width: 400,
+        dataIndex: 'crm_remark',
+        width: 200,
+        ellipsis: true,
         props: {
             tableName: 'm_contract',
             singleSearch: true,

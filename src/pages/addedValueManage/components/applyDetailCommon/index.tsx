@@ -127,8 +127,8 @@ const Index = (props: Props) => {
                 increment_amount: incrementInfo.increment_amount,
                 insert_username: incrementInfo.insert_username,
                 sale_dept_id: incrementInfo.sale_dept_id,
-                old_increment_ratio: incrementInfo.increment_ratio,
-                old_increment_amount: incrementInfo.increment_amount,
+                old_increment_ratio: incrementInfo.old_increment_ratio,
+                old_increment_amount: incrementInfo.old_increment_amount,
             });
             setSaleManInfo({
                 user_name: incrementInfo.sale_man,

@@ -400,6 +400,7 @@ export const proposalColumns: ObjType[] = [
     dataIndex: "receive_time",
     width: 150,
     align: 'center',
+    render: (text: string) => text?.slice(0, -8),
     props: {
       showTime: true,
     },
@@ -409,6 +410,7 @@ export const proposalColumns: ObjType[] = [
     dataIndex: "proposal_time",
     width: 180,
     align: 'center',
+    render: (text: string) => text?.slice(0, -8),
     props: {
       showTime: true,
     },
@@ -418,6 +420,7 @@ export const proposalColumns: ObjType[] = [
     dataIndex: "completion_time",
     width: 180,
     align: 'center',
+    render: (text: string) => text?.slice(0, -8),
     props: {
       showTime: true,
     },

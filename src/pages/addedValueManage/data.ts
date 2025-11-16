@@ -18,8 +18,13 @@ export const detailMap: Record<string, string> = {
 
 // 增值数据-增值活动管理、预增值管理、增值启用管理、增值禁用管理详情页名称
 export const detailDataMap: Record<string, string> = {
-    '-1': 'addValueDataActivityDetail',
-    0: 'addValueDataPreviewDetail',
-    1: 'addValueDataInvocationDetail',
-    2: 'addValueDataDisabledDetail',
+    // '-1': 'addValueDataActivityDetail',
+    // 0: 'addValueDataPreviewDetail',
+    // 1: 'addValueDataInvocationDetail',
+    // 2: 'addValueDataDisabledDetail',
+    0: 'addValueDataActivityDetail',
+    1: 'addValueDataPreviewAdvanceEnableDetail',
+    2: 'addValueDataPreviewEnableDetail',
+    3: 'addValueDataInvocationDetail',
+    4: 'addValueDataDisabledDetail'
 };

@@ -104,13 +104,13 @@ export const reviewColumns = [
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contract",
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
   {
     title: "销售部门",
-    dataIndex: "insert_dept",
+    dataIndex: "sale_dept",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -291,13 +291,13 @@ export const changeReviewColumns = [
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contract",
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
   {
     title: "销售部门",
-    dataIndex: "insert_dept",
+    dataIndex: "sale_dept",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -494,6 +494,7 @@ export const disabledReviewColumns = [
       singleSearch: true,
     },
   },
+  // TODO：因没有详情，所有销售只能从合同表获取
   {
     title: "销售姓名",
     dataIndex: "sale_man",
@@ -503,15 +504,16 @@ export const disabledReviewColumns = [
       singleSearch: true,
     },
   },
-  {
-    title: "销售部门",
-    dataIndex: "insert_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
+  // TODO：因没有详情所以后端不能通过详情去获取销售部门，如果需要只能单独处理
+  // {
+  //   title: "销售部门",
+  //   dataIndex: "sale_dept",
+  //   width: 150,
+  //   props: {
+  //     tableName: "m_contract",
+  //     singleSearch: true,
+  //   },
+  // },
   {
     title: "增值活动类型",
     dataIndex: "increment_type",

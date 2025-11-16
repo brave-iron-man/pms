@@ -17,6 +17,7 @@ interface IProps {
     form: any;
     page: string;
     activeKey: string;
+    subActiveKey?: string;
     saleManInfo: ObjType;
     incrementInfoRest: Record<string, any>;
     snapshotInfo: Record<string, any>;
@@ -31,6 +32,7 @@ const ApplyButton = ({
     page,
     saleManInfo,
     activeKey,
+    subActiveKey,
     snapshotInfo,
     incrementInfoRest,
     setSpinning,
@@ -133,7 +135,8 @@ const ApplyButton = ({
     const successChange = (k: string) => {
         list?.();
         message.success(typeTooltip[k]);
-        k === 'submit' && removeTabKeys(page === 'data' ? detailDataMap[activeKey] : detailMap[page]);
+        console.log(subActiveKey, detailDataMap[subActiveKey!]);
+        k === 'submit' && removeTabKeys(page === 'data' ? detailDataMap[subActiveKey!] : detailMap[page]);
     };
 
     return (
@@ -166,6 +169,7 @@ const Index = ({
     form,
     page,
     activeKey,
+    subActiveKey,
     saleManInfo,
     incrementInfoRest,
     snapshotInfo,
@@ -191,6 +195,7 @@ const Index = ({
             page={page}
             saleManInfo={saleManInfo}
             activeKey={activeKey}
+            subActiveKey={subActiveKey}
             incrementInfoRest={incrementInfoRest}
             snapshotInfo={snapshotInfo}
             setSpinning={setSpinning}

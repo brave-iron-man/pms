@@ -4,25 +4,34 @@ import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { tabsStore, addValueManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
-import { detailDataMap } from '@/pages/addedValueManage/data';
 import { getPermission } from '@/utils/tools';
+import { detailDataMap } from '../../data';
 
 const marginRight = { marginRight: 16 };
 const typeMap: Record<string, any> = {
-    activity: {
-        detail: detailDataMap['-1'],
+    // 增值活动管理-提前启用
+    0: {
+        detail: detailDataMap[0],
         setData: addValueManageStore.setAddValueDataActivity,
     },
-    preview: {
-        detail: detailDataMap[0],
-        setData: addValueManageStore.setAddValueDataPreview,
-    },
-    invocation: {
+    // 预增值管理-提前启用
+    1: {
         detail: detailDataMap[1],
+        setData: addValueManageStore.setAddValueDataPreviewAdvanceEnable,
+    },
+    // 预增值管理-启用
+    2: {
+        detail: detailDataMap[2],
+        setData: addValueManageStore.setAddValueDataPreviewEnable,
+    },
+    // 增值启用管理-变更
+    3: {
+        detail: detailDataMap[3],
         setData: addValueManageStore.setAddValueDataInvocation,
     },
-    disabled: {
-        detail: detailDataMap[2],
+    // 增值禁用管理-启用
+    4: {
+        detail: detailDataMap[4],
         setData: addValueManageStore.setAddValueDataDisabled,
     },
 };
@@ -66,6 +75,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
             sub_type,
             activeKey,
             page: 'data',
+            subActiveKey: tab,
             sale_man: selectedRows[0].sale_man,
             sale_man_id: selectedRows[0].sale_man_id,
             contract_id: selectedRows[0].id,
@@ -87,7 +97,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         onClick={() =>
                             onChange({
                                 sub_type: 0,
-                                tab: 'activity',
+                                tab: '0',
                                 title: '增值提前启用申请详情',
                             })
                         }
@@ -121,7 +131,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         onClick={() =>
                             onChange({
                                 sub_type: 0,
-                                tab: 'preview',
+                                tab: '1',
                                 title: '增值提前启用申请详情',
                             })
                         }
@@ -137,7 +147,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         onClick={() =>
                             onChange({
                                 sub_type: 1,
-                                tab: 'preview',
+                                tab: '2',
                                 title: '增值启用申请详情',
                             })
                         }
@@ -170,7 +180,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                         style={marginRight}
                         onClick={() =>
                             onChange({
-                                tab: 'invocation',
+                                tab: '3',
                                 title: '增值变更申请详情',
                             })
                         }
@@ -202,7 +212,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 onClick={() =>
                     onChange({
                         sub_type: 1,
-                        tab: 'disabled',
+                        tab: '4',
                         title: '增值申启用请详情',
                     })
                 }
