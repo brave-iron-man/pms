@@ -127,6 +127,7 @@ const ApplyButton = ({
         if (status.value === 200) {
             list?.();
             removeTabKeys(typeMap[type]);
+            message.success('提交成功！');
         } else {
             message.error(msg);
         }
@@ -138,6 +139,7 @@ const ApplyButton = ({
             list?.();
             setSpinning(false);
             badDebtApplyDetail(id);
+            message.success('保存成功！');
             // removeTabKeys(typeMap[type]);
         } else {
             submit({ id, remark, rest });
@@ -256,6 +258,7 @@ const ReviewButton = ({ type, activeKey, id, list, form, setSpinning, contractDa
         if (status.value === 200) {
             list?.();
             removeTabKeys(typeMap[type]);
+            message.success(`${formData ? '通过' : '退回'}成功！`);
         } else {
             message.error(msg);
         }

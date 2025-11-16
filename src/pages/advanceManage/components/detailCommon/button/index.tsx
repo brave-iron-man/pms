@@ -143,6 +143,7 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
         if (status.value === 200) {
             list?.();
             removeTabKeys(typeMap[type]);
+            message.success('提交成功！');
         } else {
             message.error(msg);
         }
@@ -155,6 +156,7 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
             setSpinning(false);
             getAdvanceApplyDetail(id);
             // removeTabKeys(typeMap[type]);
+            message.success('保存成功！');
         } else {
             submit({ id, remark });
         }
