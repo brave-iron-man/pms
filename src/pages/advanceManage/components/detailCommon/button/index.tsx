@@ -77,6 +77,18 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
         setSpinning(true);
         const { fileInfo = [], ...rest } = form.getFieldsValue();
         const fileArr = fileInfo.filter((item: any) => item instanceof File);
+        const make_advances_amount =
+            typeof rest.make_advances_amount === 'string'
+                ? Number(rest.make_advances_amount.replace(/,/g, ''))
+                : rest.make_advances_amount;
+        const receipt_amount =
+            typeof rest.receipt_amount === 'string'
+                ? Number(rest.receipt_amount.replace(/,/g, ''))
+                : rest.receipt_amount;
+        const un_verification_amount =
+            typeof rest.un_verification_amount === 'string'
+                ? Number(rest.un_verification_amount.replace(/,/g, ''))
+                : rest.un_verification_amount;
         // 使用从 props 传递的销售信息
         const { data, status, msg } = await request.post(apis.save, {
             advances: {
@@ -90,17 +102,17 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
                 sale_dept: rest.sale_dept,
                 sale_man: saleManInfo.user_name,
                 sale_dept_id: saleManInfo.dept_id,
-                make_advances_amount: rest.make_advances_amount,
                 reason: rest.reason,
+                make_advances_amount,
             },
             snapshotInfo: {
                 receiptInfo: {
                     name_cn: rest.name_cn,
                     part_b_company: rest.part_b_company,
                     payment_date: rest.payment_date,
-                    receipt_amount: rest.receipt_amount,
-                    un_verification_amount: rest.un_verification_amount,
                     remark: rest.remark,
+                    un_verification_amount,
+                    receipt_amount,
                 },
                 contractInfo: {
                     customer_name: rest.customer_name,

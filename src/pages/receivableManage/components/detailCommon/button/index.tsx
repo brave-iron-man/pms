@@ -77,14 +77,17 @@ const ApplyButton = ({
 
     // 保存接口
     const save = async (k: string, remark?: string) => {
-        setSpinning(true);
+        // setSpinning(true);
         const formValues = form.getFieldsValue();
-        const { fileInfo, ...rest } = formValues;
+        const { fileInfo, bad_debt_amount, ...rest } = formValues;
+        const badDebtAmount =
+            typeof bad_debt_amount === 'string' ? Number(bad_debt_amount.replace(/,/g, '')) : bad_debt_amount;
         const { data, status, msg } = await request.post(apiMap.badDebtApplySave, {
             datas: {
                 p_baddebt: {
                     id: applyId,
                     ...rest,
+                    bad_debt_amount: badDebtAmount,
                     sale_name: saleNameInfo.user_name,
                     dept_id: saleNameInfo.dept_id,
                 },

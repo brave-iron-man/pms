@@ -1,4 +1,5 @@
 import { decimalNumRe } from '@/utils/regular';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 export const formItems = [
     {
         type: 'input',
@@ -66,21 +67,25 @@ export const formItems = [
         }
     },
     {
-        type: 'input',
+        type: 'inputNumber',
         label: '收款金额',
         name: 'receipt_amount',
         componentProps: {
             disabled: true,
             placeholder: '收款金额',
+            formatter: (value: number) => getAmountThousandth({ value, isDefaultValue: false }),
+            parser: (value: string = '') => Number(value.replace(/,/g, '')),
         }
     },
     {
-        type: 'input',
+        type: 'inputNumber',
         label: '未核销金额',
         name: 'un_verification_amount',
         componentProps: {
             disabled: true,
             placeholder: '未核销金额',
+            formatter: (value: number) => getAmountThousandth({ value, isDefaultValue: false }),
+            parser: (value: string = '') => Number(value.replace(/,/g, '')),
         }
     },
     {
@@ -149,12 +154,13 @@ export const formItems = [
         label: '垫款金额',
         name: 'make_advances_amount',
         rules: [{
-            required: true, validator: (rule: any, value: number) => {
-                if (!value && value !== 0) {
+            required: true,
+            validator: (rule: any, value: string | number) => {
+                const v =
+                    typeof value === 'string' ? value.replace(/,/g, '') : value?.toString();
+                if (!v) {
                     return Promise.reject('请输入垫款金额');
-                } else if (value < 0) {
-                    return Promise.reject('垫款金额不能小于0');
-                } else if (!decimalNumRe.test(value.toString())) {
+                } else if (!decimalNumRe.test(v)) {
                     return Promise.reject('垫款金额必须为数字');
                 }
                 return Promise.resolve();
@@ -164,6 +170,8 @@ export const formItems = [
             min: 0,
             step: 0.01,
             placeholder: '请输入垫款金额',
+            formatter: (value: number) => getAmountThousandth({ value }),
+            parser: (value: string = '') => Number(value.replace(/,/g, '')),
         }
     },
     {
