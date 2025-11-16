@@ -987,7 +987,7 @@ export const disabledApplyColumns = [
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contact",
+      tableName: "m_contract",
       singleSearch: true,
     },
   },
@@ -997,7 +997,7 @@ export const disabledApplyColumns = [
   //   dataIndex: "sale_dept",
   //   width: 150,
   //   props: {
-  //     tableName: "m_contact",
+  //     tableName: "m_contract",
   //     singleSearch: true,
   //   },
   // },
@@ -1201,7 +1201,7 @@ export const disabledApplyColumnsed = [
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contact",
+      tableName: "m_contract",
       singleSearch: true,
     },
   },
