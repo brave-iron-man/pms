@@ -135,7 +135,6 @@ const ApplyButton = ({
     const successChange = (k: string) => {
         list?.();
         message.success(typeTooltip[k]);
-        console.log(subActiveKey, detailDataMap[subActiveKey!]);
         k === 'submit' && removeTabKeys(page === 'data' ? detailDataMap[subActiveKey!] : detailMap[page]);
     };
 

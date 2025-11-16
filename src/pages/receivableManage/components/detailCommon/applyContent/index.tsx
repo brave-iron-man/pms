@@ -2,6 +2,7 @@ import { Form, Row, Col, Input, InputNumber, FormInstance } from 'antd';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import UserAllListByUserDeptForm from '@/components/userAllListByUserDeptForm';
 import { decimalNumRe } from '@/utils/regular';
+import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import React from 'react';
 
 const getDisabled = (type: string, activeKey: string) => {
@@ -78,15 +79,22 @@ const Index = ({
                             {
                                 required: true,
                                 validator: (rule, value) => {
-                                    if (!value && value !== 0) {
+                                    const v = typeof value === 'string' ? value.replace(/,/g, '') : value?.toString();
+                                    if (!v) {
                                         return Promise.reject('请输入申请坏账金额');
+                                    } else if (!decimalNumRe.test(v)) {
+                                        return Promise.reject('请输入正确格式的申请坏账金额');
                                     }
-                                    // else if (value < 0) {
-                                    //     return Promise.reject('申请坏账金额不能小于0');
-                                    // } else if (!decimalNumRe.test(value.toString())) {
-                                    //     return Promise.reject('请输入正确格式的请输入申请坏账金额');
-                                    // }
                                     return Promise.resolve();
+                                    // if (!value && value !== 0) {
+                                    //     return Promise.reject('请输入申请坏账金额');
+                                    // }
+                                    // // else if (value < 0) {
+                                    // //     return Promise.reject('申请坏账金额不能小于0');
+                                    // // } else if (!decimalNumRe.test(value.toString())) {
+                                    // //     return Promise.reject('请输入正确格式的申请坏账金额');
+                                    // // }
+                                    // return Promise.resolve();
                                 },
                             },
                         ]}
@@ -97,6 +105,8 @@ const Index = ({
                             disabled={getDisabled(type, activeKey)}
                             style={{ width: '100%' }}
                             placeholder="请输入申请坏账金额"
+                            formatter={(value) => getAmountThousandth({ value })}
+                            parser={(value: string = '') => Number(value.replace(/,/g, ''))}
                         />
                     </Form.Item>
                 </Col>
