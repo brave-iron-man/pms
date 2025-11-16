@@ -398,7 +398,7 @@ export const disabledColumns = [
   },
   {
     title: "增值比例",
-    dataIndex: "increment ratio",
+    dataIndex: "increment_ratio",
     width: 150,
     render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
@@ -506,10 +506,10 @@ export const disabledColumns = [
   },
   {
     title: "申请禁用原因",
-    dataIndex: "disabled_reason",
+    dataIndex: "reason",
     width: 180,
     props: {
-      tableName: "m_contract",
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
