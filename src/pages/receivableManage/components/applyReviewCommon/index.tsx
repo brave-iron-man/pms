@@ -154,7 +154,7 @@ const Index = ({ type }: IProps) => {
                     },
                     {
                         key: '1',
-                        label: labelMap[type].submited,
+                        label: labelMap[type].submitted,
                         children: tableItem,
                     },
                 ]}

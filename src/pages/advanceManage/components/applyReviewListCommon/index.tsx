@@ -7,7 +7,7 @@ import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
 import { advanceManageStore, tabsStore } from '@/stores';
-import { fieldsMap, columnsMap, operateType } from './data';
+import { fieldsMap, columnsMap, operateType, labelMap } from './data';
 
 interface Props {
     type: string;
@@ -152,12 +152,12 @@ const Index = ({ type }: Props) => {
                 items={[
                     {
                         key: '-1',
-                        label: '待提交',
+                        label: labelMap[type].submit,
                         children: tableItem,
                     },
                     {
                         key: '0',
-                        label: '已提交',
+                        label: labelMap[type].submitted,
                         children: tableItem,
                     },
                 ]}
