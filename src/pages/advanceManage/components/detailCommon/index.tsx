@@ -3,15 +3,18 @@ import { Form, Input, Select, Row, Col, InputNumber, message, Spin } from 'antd'
 import { BaseIcon } from '@/uiComponents';
 import HeaderDetail from '@/components/headerDetail';
 import FileLocalUpload from '@/components/filesLocalUpload';
-import UserAllListByName from '@/components/userAllListByName';
+import UserAllListByName from '@/components/userAllListByUserDeptForm';
 import Button from './button';
 import ReceiptNoModal from './receiptNoModal';
 import ContractNoModal from './contractCodeModal';
 import InvoiceNoModal from './invoiceNoModal';
 import TaskCodeModal from './taskCodeModal';
 import request, { apiMap } from '@/server';
-import { getItem } from '@/utils/tools';
 import { formItems, headerStyle } from './data';
+
+const getDisabled = (type: string, activeKey: string = '-1') => {
+    return type === 'review' ? true : activeKey === '0';
+};
 
 const components: Record<string, any> = {
     input: Input,
@@ -32,7 +35,7 @@ interface Props {
     receipt_no?: React.Key; // 未核销金额
     remark?: string; // 收款单备注
     id?: string; // 申请单id
-    disabled?: boolean;
+    activeKey?: string;
     list?: () => void;
 }
 
@@ -43,23 +46,10 @@ const Index = (props: Props) => {
     const [contractOpen, setContractOpen] = useState<boolean>(false);
     const [invoiceOpen, setInvoiceOpen] = useState<boolean>(false);
     const [taskCodeOpen, setTaskCodeOpen] = useState<boolean>(false);
-    const [saleManInfo, setSaleManInfo] = useState<ObjType>({}); // 新增：存储销售信息
-
-    // 处理所属销售变化的函数
-    const handleSaleManChange = (value: any, info?: ObjType) => {
-        if (info) {
-            setSaleManInfo(info); // 存储销售信息
-            // 直接将销售相关的完整信息设置到表单中
-            form.setFieldsValue({
-                sale_man: info.user_name, // 用户名
-                sale_man_id: info.id, // 销售用户ID
-                sale_dept: info.dept_name, // 用户部门字段
-                dept_id: info.dept_id, // 部门ID
-            });
-        }
-    };
+    const [saleManInfo, setSaleManInfo] = useState<ObjType>({}); // 存储销售信息
 
     useEffect(() => {
+        // 收款创建
         if (props.type === 'receipt') {
             const { list, type, ...rest } = props;
             form.setFieldsValue({
@@ -68,21 +58,20 @@ const Index = (props: Props) => {
             });
         }
 
+        // 垫款创建
         if (props.type === 'create') {
-            form.setFieldsValue({
-                ...form.getFieldsValue(),
-                sale_man_id: getItem('userStore')?.userInfo?.id,
-            });
+            form.resetFields();
         }
 
+        // 申请和审核列表
         if (props.type === 'apply' || props.type === 'review') {
-            getAdvanceApplyDetail();
+            getAdvanceApplyDetail(props.id);
         }
     }, [props]);
 
     // 获取垫款申请详情
-    const getAdvanceApplyDetail = async () => {
-        const { data, status, msg } = await request.get(apiMap.getAdvanceApplyDetail + props.id);
+    const getAdvanceApplyDetail = async (id: string = '') => {
+        const { data, status, msg } = await request.get(apiMap.getAdvanceApplyDetail + id);
         if (status.value === 200) {
             const snapshot_info = JSON.parse(data.snapshotInfo.snapshot_info);
             form.setFieldsValue({
@@ -95,29 +84,57 @@ const Index = (props: Props) => {
                 reason: data.advancesInfo.reason,
                 receipt_no: data.advancesInfo.receipt_no,
                 remark: data.advancesInfo.remark,
-                sale_man: data.advancesInfo.sale_man,
+                sale_man_id: data.advancesInfo.sale_man_id,
                 task_code: data.advancesInfo.task_code,
                 make_advances_amount: data.advancesInfo.make_advances_amount,
                 sale_dept: data.advancesInfo.sale_dept,
+            });
+            setSaleManInfo({
+                user_name: data.advancesInfo.sale_man,
+                dept_id: data.advancesInfo.sale_dept_id,
             });
         } else {
             message.error(msg);
         }
     };
+
+    // 切换销售时获取信息
+    const saleManInfoChange = (info: ObjType) => {
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            sale_dept: info.dept_name,
+            contract_code: '',
+            customer_name: '',
+            contact: '',
+            invoice_no: '',
+            task_code: '',
+        });
+        setSaleManInfo({
+            user_name: info.user_name,
+            dept_id: info.dept_id,
+        });
+    };
+
     return (
         <Spin spinning={spinning}>
             <div className="detail-container">
                 <HeaderDetail title="垫款认领申请详情" containerStyle={headerStyle}>
-                    <Button {...props} setSpinning={setSpinning} form={form} saleManInfo={saleManInfo} />
+                    <Button
+                        {...props}
+                        setSpinning={setSpinning}
+                        form={form}
+                        saleManInfo={saleManInfo}
+                        getAdvanceApplyDetail={getAdvanceApplyDetail}
+                    />
                 </HeaderDetail>
-                <Form form={form} layout="vertical" wrapperCol={{ span: 24 }} style={{ padding: '0 16px' }}>
+                <Form form={form} layout="vertical" wrapperCol={{ span: 24 }} style={{ padding: '16px 16px 0 16px' }}>
                     <Row gutter={16}>
                         {formItems.map((item: Record<string, any>) => {
                             const { type, componentProps, span, ...rest } = item;
                             const { enterButton, disabled, ...comRest } = componentProps;
                             let obj: ObjType = {};
                             const Com = components[type];
-                            let customDisabled = disabled || props.disabled;
+                            let customDisabled = disabled || getDisabled(props.type, props.activeKey);
                             if (props.type !== 'receipt' && rest.name === 'sale_man') {
                                 customDisabled = true;
                             }
@@ -127,7 +144,7 @@ const Index = (props: Props) => {
                             if (type === 'userAllListByName') {
                                 obj = {
                                     ...obj,
-                                    onChange: handleSaleManChange,
+                                    callback: saleManInfoChange,
                                 };
                             }
                             if (enterButton) {
@@ -136,7 +153,7 @@ const Index = (props: Props) => {
                                         if (rest.name === 'receipt_no') {
                                             setReceiptOpen(true);
                                         } else if (rest.name === 'contract_code') {
-                                            if (!form.getFieldValue('sale_man')) {
+                                            if (!form.getFieldValue('sale_man_id')) {
                                                 message.warning('请选择所属销售！');
                                                 return;
                                             }
@@ -183,7 +200,10 @@ const Index = (props: Props) => {
                                 valuePropName="fileInfo"
                                 rules={[{ required: true, message: '请上传付款凭证' }]}
                             >
-                                <FileLocalUpload disabled={props.disabled} fileType="allFiles" />
+                                <FileLocalUpload
+                                    disabled={getDisabled(props.type, props.activeKey)}
+                                    fileType="allFiles"
+                                />
                             </Form.Item>
                         </Col>
                     </Row>

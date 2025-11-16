@@ -71,7 +71,7 @@ const Index = ({ page }: Props) => {
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.p_increment.id };
-                columsMap[page][activeKey].forEach((subItem: ObjType) => {
+                columsMap[page].forEach((subItem: ObjType) => {
                     if (page !== 'disabledReview' && subItem.dataIndex === 'flow_no') {
                         obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
@@ -131,7 +131,7 @@ const Index = ({ page }: Props) => {
         return (
             <Table
                 style={{ marginTop: '20px' }}
-                columns={columsMap[page][activeKey]}
+                columns={columsMap[page]}
                 loading={loading}
                 listData={listData}
                 pageSize={pagesObj}

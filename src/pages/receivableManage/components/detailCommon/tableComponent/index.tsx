@@ -11,8 +11,7 @@ interface Props {
     form: FormInstance;
     type: string;
     tableType: string;
-    disabled: boolean;
-    sale_name?: string;
+    activeKey: string;
     selectedRowKeys: React.Key[];
     contractData: ObjType[];
     invoiceData: ObjType[];
@@ -26,9 +25,8 @@ const Index = ({
     form,
     scroll,
     type,
-    sale_name,
     tableType,
-    disabled,
+    activeKey,
     contractData,
     invoiceData,
     setContractData,
@@ -41,23 +39,6 @@ const Index = ({
     const handleSave = (row: ObjType) => {
         console.log(row);
         const keys = Object.keys(row);
-        // contractData.forEach((item, index) => {
-        //     contractEditFields.forEach((k) => {
-        //         const key = k + '_' + index;
-        //         if (keys.includes(key)) {
-        //             item[k] = row[key];
-        //         }
-        //     });
-        // });
-        // invoiceData.forEach((item, index) => {
-        //     invoiceEditFields.forEach((k) => {
-        //         const key = k + '_' + index;
-        //         if (keys.includes(key)) {
-        //             item[k] = row[key];
-        //         }
-        //     });
-        // });
-
         const newContractData = [...contractData];
         const newInvoiceData = [...invoiceData];
         newContractData.forEach((item, index) => {
@@ -81,7 +62,7 @@ const Index = ({
     };
 
     const newColumns = columnsMap[tableType].map(({ editable, ...rest }: ObjType) => {
-        if (type !== 'review' || (type === 'review' && disabled)) {
+        if (type !== 'review' || (type === 'review' && activeKey === '1')) {
             return rest;
         }
 
@@ -106,8 +87,8 @@ const Index = ({
     });
 
     const addChange = () => {
-        if (tableType === 'project' && !sale_name) {
-            message.error('请选择销售人员！');
+        if (tableType === 'project' && !form.getFieldValue('sale_id')) {
+            message.warning('请选择销售人员！');
             return;
         }
         setOpen(true);
@@ -134,7 +115,7 @@ const Index = ({
                 icon="icon-add_print-copy"
                 iconType="font"
                 style={{ marginRight: 16 }}
-                disabled={type === 'review' ? true : disabled}
+                disabled={type === 'review' ? true : activeKey === '1'}
                 onClick={addChange}
             >
                 添加
@@ -142,7 +123,7 @@ const Index = ({
             <BaseButton
                 type="danger"
                 icon="icon-del1"
-                disabled={type === 'review' ? true : disabled}
+                disabled={type === 'review' ? true : activeKey === '1'}
                 onClick={deleteChange}
             >
                 删除
@@ -168,7 +149,7 @@ const Index = ({
             />
             {tableType === 'project' ? (
                 <ContractList
-                    sale_name={sale_name}
+                    sale_id={form.getFieldValue('sale_id')}
                     tableData={contractData}
                     setTableData={setContractData}
                     open={open}

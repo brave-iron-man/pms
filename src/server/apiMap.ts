@@ -134,7 +134,7 @@ export const apiMap: ApisMap = {
   getAdvanceApplyDelete: "/pms/advances/delete", // 预收管理-删除垫款认领申请单
   getAdvanceApplyRetract: "/pms/advances/retract", // 预收管理-撤回垫款认领申请单
   getAdvanceApplyCheck: "/pms/advances/check", // 预收管理-审核垫款认领申请单
-  getAdvanceApplyBack: "/pms/increment/back", // 预收管理-退回垫款认领申请单
+  getAdvanceApplyBack: "/pms/advances/back", // 预收管理-退回垫款认领申请单
   getAdvanceApplyDetail: "/pms/advances/detail/", // /pms/advances/detail/{id} 预收管理-获取保存的垫款认领申请单
   // ===========================开题任务=============================
   getOrderList: "/pms/proposal/getOrderList", // 项目订单-数据列查询

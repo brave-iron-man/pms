@@ -50,6 +50,8 @@ const Index = ({ open, setOpen, form }: Props) => {
             contract_code: selectedRows[0].contract_code,
             customer_name: selectedRows[0].customer_name,
             contact: selectedRows[0].contact,
+            invoice_no: '',
+            task_code: '',
         });
     };
 
@@ -61,7 +63,7 @@ const Index = ({ open, setOpen, form }: Props) => {
                 columns={columns}
                 loading={loading}
                 dataSource={dataSource}
-                scroll={{ x: 1400, y: 600 }}
+                scroll={{ x: 1600, y: 600 }}
                 rowSelection={{
                     type: 'radio',
                     selectedRowKeys: selectedRowKeys,

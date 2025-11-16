@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { act, Fragment, useEffect, useState } from 'react';
 import { FormInstance, message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
@@ -15,13 +15,15 @@ const typeMap: Record<string, string> = {
 
 interface Apply {
     type: string;
-    disabled: boolean;
+    activeKey: string;
     id?: string;
     list?: () => void;
     form: FormInstance;
     contractData: ObjType[];
     invoiceData: ObjType[];
     setSpinning: (value: boolean) => void;
+    saleNameInfo: ObjType;
+    badDebtApplyDetail: (id: string) => void;
 }
 
 const deleteWithdrawApis: Record<string, string> = {
@@ -29,7 +31,18 @@ const deleteWithdrawApis: Record<string, string> = {
     withdraw: apiMap.badDebtApplyListWithdraw,
 };
 
-const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData, invoiceData }: Apply) => {
+const ApplyButton = ({
+    type,
+    activeKey,
+    id,
+    list,
+    form,
+    setSpinning,
+    contractData,
+    invoiceData,
+    saleNameInfo,
+    badDebtApplyDetail,
+}: Apply) => {
     const { removeTabKeys } = tabsStore;
     const [applyId, setApplyId] = useState(id);
     const [open, setOpen] = useState(false);
@@ -39,13 +52,14 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
     }, [id]);
     // 多文件上传
     const uploadFiles = async ({ k, id, remark, formValues }: Record<string, any>) => {
-        const { fileInfo, ...rest } = formValues;
-        if (!fileInfo.length) {
-            saveSubmitCommon({ k, remark, rest });
+        const { fileInfo = [], ...rest } = formValues;
+        const fileArr = fileInfo.filter((item: any) => item instanceof File);
+        if (!fileArr.length) {
+            saveSubmitCommon({ k, remark, rest, id });
         } else {
             const formData = new FormData();
             formData.append('id', id);
-            fileInfo.forEach((item: File) => {
+            fileArr.forEach((item: File) => {
                 formData.append('files', item);
             });
             const { status, msg } = await request.post(apiMap.uploadFiles + 'pms.receivable.baddebt', formData, {
@@ -53,7 +67,7 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
             });
 
             if (status.value === 200) {
-                saveSubmitCommon({ k, remark, rest });
+                saveSubmitCommon({ k, remark, rest, id });
             } else {
                 message.error(msg);
                 setSpinning(false);
@@ -66,13 +80,13 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
         setSpinning(true);
         const formValues = form.getFieldsValue();
         const { fileInfo, ...rest } = formValues;
-        const user = await getItem('userStore');
         const { data, status, msg } = await request.post(apiMap.badDebtApplySave, {
             datas: {
                 p_baddebt: {
                     id: applyId,
                     ...rest,
-                    sale_id: user?.userInfo?.id,
+                    sale_name: saleNameInfo.user_name,
+                    dept_id: saleNameInfo.dept_id,
                 },
                 p_baddebt_contract: contractData,
                 p_baddebt_invoice: invoiceData,
@@ -94,14 +108,14 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
 
     // 提交接口
     const submit = async ({ id, remark, rest }: ObjType) => {
-        const user = await getItem('userStore');
         const { status, msg } = await request.post(apiMap.badDebtApplySubmit, {
             datas: {
                 remark,
                 p_baddebt: {
                     id,
                     ...rest,
-                    sale_id: user?.userInfo?.id,
+                    sale_name: saleNameInfo.user_name,
+                    dept_id: saleNameInfo.dept_id,
                 },
                 p_baddebt_contract: contractData,
                 p_baddebt_invoice: invoiceData,
@@ -116,10 +130,11 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
         setSpinning(false);
     };
 
-    const saveSubmitCommon = ({ k, remark, rest }: ObjType) => {
+    const saveSubmitCommon = ({ k, remark, rest, id }: ObjType) => {
         if (k === 'save') {
             list?.();
             setSpinning(false);
+            badDebtApplyDetail(id);
             // removeTabKeys(typeMap[type]);
         } else {
             submit({ id, remark, rest });
@@ -135,20 +150,21 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
                     remark,
                 },
             });
-            if (status === 200) {
+            if (status.value === 200) {
                 list?.();
+                removeTabKeys(typeMap[type]);
             } else {
                 message.error(msg);
             }
         };
     };
 
-    return disabled ? (
+    return activeKey === '1' ? (
         <ButtonRemarkModal
             text="撤回"
-            type="primary"
+            type="cancel"
             icon="icon-bad_debt_back"
-            title="icon-bad_debt_back"
+            title="确定要把已提交的单据撤回"
             list={deleteWithdraw('withdraw')}
         />
     ) : (
@@ -187,20 +203,21 @@ const ApplyButton = ({ type, disabled, id, list, form, setSpinning, contractData
     );
 };
 
-const ReviewButton = ({ type, disabled, id, list, form, setSpinning, contractData, invoiceData }: Apply) => {
+const ReviewButton = ({ type, activeKey, id, list, form, setSpinning, contractData, invoiceData }: Apply) => {
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState<boolean>(false);
     const [formValues, setFormValues] = useState<ObjType>({});
     // 多文件上传
     const uploadFiles = async (remark?: string) => {
         setSpinning(true);
-        const { fileInfo, ...rest } = formValues;
-        if (!fileInfo.length) {
+        const { fileInfo = [], ...rest } = formValues;
+        const fileArr = fileInfo.filter((item: any) => item instanceof File);
+        if (!fileArr.length) {
             badDebtAuditDetail(remark, rest);
         } else {
             const formData = new FormData();
             formData.append('id', id!);
-            fileInfo.forEach((item: File) => {
+            fileArr.forEach((item: File) => {
                 formData.append('files', item);
             });
             const { status, msg } = await request.post(apiMap.uploadFiles + 'pms.receivable.baddebt', formData, {
@@ -249,7 +266,7 @@ const ReviewButton = ({ type, disabled, id, list, form, setSpinning, contractDat
         });
     };
     return (
-        !disabled && (
+        activeKey === '0' && (
             <Fragment>
                 {getPermission('pms_business_receivable_bad_debt_audit_approve') && (
                     <BaseButton

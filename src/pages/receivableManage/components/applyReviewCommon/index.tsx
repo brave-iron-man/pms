@@ -29,7 +29,6 @@ const Index = ({ type }: IProps) => {
     const [activeKey, setActiveKey] = useState<string>('0');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-    const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
     const [pagesObj, setPagesObj] = useState<any>({
@@ -49,13 +48,12 @@ const Index = ({ type }: IProps) => {
             page: pagesObj.page,
             page_size: pagesObj.size,
             data_params: requestParams,
-            // data_params: handleRequestParams(requestParams, fieldsMap),
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = { id: item.p_baddebt.id };
-                columnsMap[type].forEach((subItem: ObjType) => {
+                columnsMap[type][activeKey].forEach((subItem: ObjType) => {
                     if (subItem.dataIndex === 'application_code') {
                         obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
                     } else {
@@ -85,30 +83,32 @@ const Index = ({ type }: IProps) => {
         typeStoreMap[type].setData({
             id,
             type,
+            activeKey,
             list: badDebtApplyAuditList,
-            disabled: activeKey === '1',
         });
         addTabKeys(typeStoreMap[type].detail);
     };
 
     const tabChange = (key: string) => {
-        // const params = JSON.parse(JSON.stringify(requestParams));
-        // params.m_contract.return_status.value = Number(key);
         setActiveKey(key);
-        // setRequestParams(params);
+        setLoading(false);
+        setListData(undefined);
+        setRequestParams({});
+        setPagesObj({ page: 1, size: 100 });
+        setDataSource([]);
+        setSelectedRowKeys([]);
     };
 
     // 复选框事件
-    const onSelectChange = useCallback((selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
+    const onSelectChange = useCallback((selectedRowKeys: React.Key[]) => {
         setSelectedRowKeys(selectedRowKeys);
-        setSelectedRows(selectedRows);
     }, []);
 
     const tableItem = useMemo(() => {
         return (
             <Table
                 style={{ marginTop: '20px' }}
-                columns={columnsMap[type]}
+                columns={columnsMap[type][activeKey]}
                 loading={loading}
                 listData={listData}
                 pageSize={pagesObj}
@@ -129,7 +129,6 @@ const Index = ({ type }: IProps) => {
                     ids: selectedRowKeys,
                     pagination: pagesObj,
                     requestParams,
-                    //    requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
                 <Button

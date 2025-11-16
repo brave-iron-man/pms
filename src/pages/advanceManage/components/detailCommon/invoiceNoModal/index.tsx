@@ -59,7 +59,7 @@ const Index = ({ open, setOpen, form }: Props) => {
                 columns={columns}
                 loading={loading}
                 dataSource={dataSource}
-                scroll={{ x: 1000, y: 600 }}
+                scroll={{ x: 1100, y: 600 }}
                 rowSelection={{
                     type: 'radio',
                     selectedRowKeys: selectedRowKeys,

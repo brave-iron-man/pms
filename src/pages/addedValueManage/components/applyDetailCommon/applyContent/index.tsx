@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { FormInstance, Form, Row, Col, Input, InputNumber, Select, message } from 'antd';
 import FilesUpload from '@/components/filesLocalUpload';
-import UserAllListByName from '../userAllListByName';
+import UserAllListByName from '@/components/userAllListByUserDeptForm';
 import { decimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import request, { apiMap } from '@/server';
@@ -19,86 +19,34 @@ type Props = {
     activeKey: string;
     page: string;
     incrementInfoRest: ObjType;
-    setSaleManRest: (data: ObjType) => void;
 };
 
-const Index = ({ page, totalAmount, activeKey, setSaleManRest, incrementInfoRest }: Props) => {
-    // const [saleDept, setSaleDept] = useState<ObjType[]>([]);
-
-    // useEffect(() => {
-    //     form.getFieldValue('sale_man_id') && getEmployeeInfo();
-    // }, [form.getFieldValue('sale_man_id')]);
-    // const getEmployeeInfo = async () => {
-    //     const { data, status, msg } = await request.post(apiMap.getEmployeeInfo, {
-    //         id: form.getFieldValue('sale_man_id'),
-    //     });
-    //     if (status.value === 200) {
-    //         const arr: ObjType[] = [];
-    //         data.forEach((item: ObjType) => {
-    //             arr.push({
-    //                 ...item,
-    //                 label: item.dept_name,
-    //                 value: item.dept_id,
-    //             });
-    //         });
-
-    //         setSaleDept(arr);
-    //         // 防止从增值管理进入详情时销售可能有多个部门，这个时候部门只能手动选择
-    //         if (data.length && data.length < 2) {
-    //             form.setFieldsValue({
-    //                 ...form.getFieldsValue(),
-    //                 sale_dept_id: data[0].dept_id,
-    //             });
-    //             setSaleManRest({
-    //                 sale_man: data[0].user_name,
-    //                 sale_dept: data[0].dept_name,
-    //             });
-    //         }
-    //     } else {
-    //         message.error(msg);
-    //     }
-    // };
-
-    // // 部门事件
-    // const onchange = (value: string) => {
-    //     const item = saleDept.find((item) => item.value === value);
-    //     setSaleManRest({
-    //         sale_man: item?.user_name,
-    //         sale_dept: item?.dept_name,
-    //     });
-    // };
-
+const Index = ({ page, totalAmount, activeKey, incrementInfoRest }: Props) => {
     return (
         <Row>
             <Col span={6}>
                 <Form.Item label="申请单号" name="flow_no">
-                    <Input placeholder="自动生成" disabled />
+                    <Input placeholder="系统自动生成" disabled />
                 </Form.Item>
             </Col>
             <Col span={6}>
-                <Form.Item label="申请人员" name="insert_username" dependencies={['sale_man_id']}>
+                <Form.Item
+                    label="申请人员"
+                    name="insert_username"
+                    rules={[
+                        {
+                            required: true,
+                            message: '申请人员',
+                        },
+                    ]}
+                >
                     <Input placeholder="申请人员" disabled />
                 </Form.Item>
             </Col>
             <Col span={6}>
                 {/* 代表申请人所属部门 */}
-                <Form.Item
-                    label="所属部门"
-                    name="insert_dept"
-                    // rules={[
-                    //     {
-                    //         required: true,
-                    //         message: '请选择所属部门',
-                    //     },
-                    // ]}
-                >
+                <Form.Item label="所属部门" name="insert_dept">
                     <Input placeholder="所属部门" disabled />
-                    {/* <Select
-                        options={saleDept}
-                        placeholder="所属部门"
-                        disabled={getDisabled(page, activeKey)}
-                        onChange={onchange}
-                    /> */}
                 </Form.Item>
             </Col>
             <Col span={6}>
@@ -106,14 +54,14 @@ const Index = ({ page, totalAmount, activeKey, setSaleManRest, incrementInfoRest
                     label="合同所属销售"
                     name="sale_man_id"
                     valuePropName="value"
-                    rules={[
-                        {
-                            required: true,
-                            message: '请选择合同所属销售',
-                        },
-                    ]}
+                    // rules={[
+                    //     {
+                    //         required: true,
+                    //         message: '请选择合同所属销售',
+                    //     },
+                    // ]}
                 >
-                    <UserAllListByName setData={setSaleManRest} disabled={getDisabled(page, activeKey)} />
+                    <UserAllListByName disabled />
                 </Form.Item>
             </Col>
             {((page === 'data' && activeKey !== '1') || page == 'apply' || page === 'review') && (
@@ -128,10 +76,6 @@ const Index = ({ page, totalAmount, activeKey, setSaleManRest, incrementInfoRest
                                     validator: (rule, value) => {
                                         if (!value && value !== 0) {
                                             return Promise.reject('请输入申请增值比例');
-                                            // } else if (value < 0) {
-                                            //     return Promise.reject('申请增值比例不能小于0');
-                                            // } else if (value > 100) {
-                                            //     return Promise.reject('申请增值比例不能大于100');
                                         } else if (!decimalNumRe.test(value.toString())) {
                                             return Promise.reject('请输入正确的申请增值比例');
                                         }
@@ -163,13 +107,13 @@ const Index = ({ page, totalAmount, activeKey, setSaleManRest, incrementInfoRest
                                 {
                                     required: true,
                                     validator: (rule, value) => {
-                                        if (!value && value !== 0) {
+                                        const v =
+                                            typeof value === 'string' ? value.replace(/,/g, '') : value?.toString();
+                                        if (!v) {
                                             return Promise.reject('请输入申请增值金额');
-                                            // } else if (value < 0) {
-                                            //     return Promise.reject('申请增值金额不能小于0');
-                                        } else if (value > totalAmount) {
+                                        } else if (v > totalAmount) {
                                             return Promise.reject('申请增值金额不能大于合同金额');
-                                        } else if (!decimalNumRe.test(value)) {
+                                        } else if (!decimalNumRe.test(v)) {
                                             return Promise.reject('请输入正确格式的申请增值金额');
                                         }
                                         return Promise.resolve();
@@ -213,10 +157,6 @@ const Index = ({ page, totalAmount, activeKey, setSaleManRest, incrementInfoRest
                                     validator: (rule, value) => {
                                         if (!value && value !== 0) {
                                             return Promise.reject('请输入申请增值变更比例');
-                                            // } else if (value < 0) {
-                                            //     return Promise.reject('申请增值变更比例不能小于0');
-                                            // } else if (value > 100) {
-                                            //     return Promise.reject('申请增值变更比例不能大于100');
                                         } else if (!decimalNumRe.test(value)) {
                                             return Promise.reject('请输入正确的申请增值变更比例');
                                         }
@@ -244,13 +184,13 @@ const Index = ({ page, totalAmount, activeKey, setSaleManRest, incrementInfoRest
                                 {
                                     required: true,
                                     validator: (rule, value) => {
-                                        if (!value && value !== 0) {
+                                        const v =
+                                            typeof value === 'string' ? value.replace(/,/g, '') : value?.toString();
+                                        if (!v) {
                                             return Promise.reject('请输入申请增值变更金额');
-                                            // } else if (value < 0) {
-                                            //     return Promise.reject('申请增值变更金额不能小于0');
-                                        } else if (value > totalAmount) {
+                                        } else if (v > totalAmount) {
                                             return Promise.reject('申请增值变更金额不能大于合同金额');
-                                        } else if (!decimalNumRe.test(value)) {
+                                        } else if (!decimalNumRe.test(v)) {
                                             return Promise.reject('请输入正确格式的申请增值变更金额');
                                         }
                                         return Promise.resolve();

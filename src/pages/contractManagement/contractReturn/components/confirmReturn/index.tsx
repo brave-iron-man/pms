@@ -1,10 +1,13 @@
 import React, { Fragment, useState } from 'react';
 import { Form, DatePicker, Input, message } from 'antd';
 import dayjs from 'dayjs';
+import type { GetProps } from 'antd';
 import { BaseModal, BaseButton } from '@/uiComponents';
 import Testers from '@/components/testers';
 import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
+
+type RangePickerProps = GetProps<typeof DatePicker.RangePicker>;
 
 type List = {
     return_confirm_username: string;
@@ -48,6 +51,10 @@ const Index = ({ selectedRowKeys, list }: Props) => {
         });
     };
 
+    const disabledDate: RangePickerProps['disabledDate'] = (current) => {
+        return current && current > dayjs().endOf('day');
+    };
+
     return (
         <Fragment>
             <BaseButton type="cancel" onClick={showModal} icon="icon-confirm_return" style={{ marginRight: 16 }}>
@@ -75,7 +82,12 @@ const Index = ({ selectedRowKeys, list }: Props) => {
                         name="return_date"
                         rules={[{ required: true, message: '请选择返还日期' }]}
                     >
-                        <DatePicker placeholder="请选择返还日期" format="YYYY-MM-DD" style={{ width: '100%' }} />
+                        <DatePicker
+                            disabledDate={disabledDate}
+                            placeholder="请选择返还日期"
+                            format="YYYY-MM-DD"
+                            style={{ width: '100%' }}
+                        />
                     </Form.Item>
                     <Form.Item label="备注" name="return_remark" rules={[{ required: false, message: '请输入备注' }]}>
                         <Input.TextArea placeholder="请输入备注" />

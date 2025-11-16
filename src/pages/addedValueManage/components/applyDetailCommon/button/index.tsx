@@ -5,6 +5,7 @@ import RemarkModal from './../remarkModal';
 import ReviewButton from '../../reviewCommon/button';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
+import { getItem } from '@/utils/tools';
 import { detailMap, detailDataMap } from '@/pages/addedValueManage/data';
 
 const typeTooltip: Record<string, string> = {
@@ -16,7 +17,8 @@ interface IProps {
     form: any;
     page: string;
     activeKey: string;
-    saleManRest: ObjType;
+    subActiveKey?: string;
+    saleManInfo: ObjType;
     incrementInfoRest: Record<string, any>;
     snapshotInfo: Record<string, any>;
     setSpinning: (value: boolean) => void;
@@ -28,8 +30,9 @@ interface IProps {
 const ApplyButton = ({
     form,
     page,
-    saleManRest,
+    saleManInfo,
     activeKey,
+    subActiveKey,
     snapshotInfo,
     incrementInfoRest,
     setSpinning,
@@ -41,16 +44,33 @@ const ApplyButton = ({
     const [open, setOpen] = useState(false);
     // 保存接口
     const addValueApplySave = async (k: string, remark?: string) => {
+        const { deptList } = getItem('userStore');
+        if (deptList?.length > 1) {
+            message.warning('申请人不能有多个部门！');
+            return;
+        } else if (!Object.keys(saleManInfo).length || !saleManInfo.user_name) {
+            message.warning('销售信息不能为空或销售存在多个部门！');
+            return;
+        }
         setSpinning(true);
-        const { fileInfo, increment_ratio, increment_amount, ...other } = form.getFieldsValue();
+        const { fileInfo, increment_amount, old_increment_amount, ...other } = form.getFieldsValue();
+        const incrementAmount =
+            typeof increment_amount === 'string' ? Number(increment_amount.replace(/,/g, '')) : increment_amount;
+        const oldIncrementAmount =
+            typeof old_increment_amount === 'string'
+                ? Number(old_increment_amount.replace(/,/g, ''))
+                : old_increment_amount;
+
         const fileArr = fileInfo.filter((item: any) => item instanceof File);
         const { data, status, msg } = await request.post(apiMap.addValueApplySave, {
             increment: {
                 ...other,
-                ...saleManRest,
                 ...incrementInfoRest,
-                increment_ratio: Number(increment_ratio),
-                increment_amount: Number(increment_amount),
+                sale_man: saleManInfo.user_name,
+                sale_dept: saleManInfo.dept_name,
+                sale_dept_id: saleManInfo.dept_id,
+                increment_amount: incrementAmount,
+                old_increment_amount: oldIncrementAmount,
             },
             snapshotInfo,
         });
@@ -115,7 +135,8 @@ const ApplyButton = ({
     const successChange = (k: string) => {
         list?.();
         message.success(typeTooltip[k]);
-        k === 'submit' && removeTabKeys(page === 'data' ? detailDataMap[activeKey] : detailMap[page]);
+        console.log(subActiveKey, detailDataMap[subActiveKey!]);
+        k === 'submit' && removeTabKeys(page === 'data' ? detailDataMap[subActiveKey!] : detailMap[page]);
     };
 
     return (
@@ -148,7 +169,8 @@ const Index = ({
     form,
     page,
     activeKey,
-    saleManRest,
+    subActiveKey,
+    saleManInfo,
     incrementInfoRest,
     snapshotInfo,
     setSpinning,
@@ -171,8 +193,9 @@ const Index = ({
         <ApplyButton
             form={form}
             page={page}
-            saleManRest={saleManRest}
+            saleManInfo={saleManInfo}
             activeKey={activeKey}
+            subActiveKey={subActiveKey}
             incrementInfoRest={incrementInfoRest}
             snapshotInfo={snapshotInfo}
             setSpinning={setSpinning}

@@ -8,13 +8,13 @@ import { handleRequestParams } from '@/utils/tools';
 import { projectColumns, fieldsMap, contractStatus } from '../data';
 
 interface Props {
-    sale_name?: string;
+    sale_id?: string;
     tableData: ObjType[];
     setTableData: (value: ObjType[]) => void;
     open: boolean;
     setOpen: (value: boolean) => void;
 }
-const Index = ({ open, setOpen, sale_name, tableData, setTableData }: Props) => {
+const Index = ({ open, setOpen, sale_id, tableData, setTableData }: Props) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
@@ -29,8 +29,8 @@ const Index = ({ open, setOpen, sale_name, tableData, setTableData }: Props) => 
         if (!open) return;
         setRequestParams({
             m_contract: {
-                sale_man: {
-                    value: sale_name,
+                sale_man_id: {
+                    value: sale_id,
                     is_null: -1,
                     is_precision: -1,
                     order_type: 'DESC',
@@ -54,9 +54,12 @@ const Index = ({ open, setOpen, sale_name, tableData, setTableData }: Props) => 
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.m_contract.id };
+                let obj: ObjType = {};
+                // let obj: ObjType = { id: item.m_contract.id };
                 projectColumns.slice(1, -4).forEach((subItem: ObjType) => {
-                    const value = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+                    const value = subItem?.props?.tableName
+                        ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
+                        : item[subItem.dataIndex];
                     obj[subItem.dataIndex] = contractStatus.includes(subItem.dataIndex) ? value?.value : value;
                 });
                 arr.push(obj);
@@ -79,7 +82,7 @@ const Index = ({ open, setOpen, sale_name, tableData, setTableData }: Props) => 
 
     const handleOk = () => {
         if (!selectedRows.length) {
-            message.error('请选择要操作的数据！');
+            message.warning('请选择要操作的数据！');
             return;
         }
         const arr: ObjType[] = [];

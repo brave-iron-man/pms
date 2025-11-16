@@ -4,7 +4,7 @@ import ApplyDetailCommon from '@/pages/addedValueManage/components/applyDetailCo
 import { addValueManageStore } from '@/stores';
 
 const Index = () => {
-    const { addValueDataPreview } = addValueManageStore;
-    return <ApplyDetailCommon {...addValueDataPreview} />;
+    const { addValueDataPreviewEnable } = addValueManageStore;
+    return <ApplyDetailCommon {...addValueDataPreviewEnable} />;
 };
 export default observer(Index);

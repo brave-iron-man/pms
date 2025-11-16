@@ -35,6 +35,12 @@ const Index = () => {
             : receivableData.activeKey === '1'
             ? [
                   {
+                      key: '1',
+                      label: '合同列表',
+                      children: <Table tableType="contract" />,
+                      style: marginBottom,
+                  },
+                  {
                       key: '2',
                       label: '发票列表',
                       children: <Table tableType="invoice" />,
@@ -42,6 +48,12 @@ const Index = () => {
                   },
               ]
             : [
+                  {
+                      key: '1',
+                      label: '合同列表',
+                      children: <Table tableType="contract" />,
+                      style: marginBottom,
+                  },
                   {
                       key: '3',
                       label: '项目应收',

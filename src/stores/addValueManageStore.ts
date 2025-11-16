@@ -6,6 +6,7 @@ interface AddValueDataActivity {
   page: string; // 从哪个入口进入详情的类型
   title: string; // 标题
   activeKey: string;
+  subActiveKey?: string;
   contract_code: string; // 合同号
   // 申请列表和审核列表用到
   id?: string; // 申请单id
@@ -26,7 +27,17 @@ class AddValueManageStore {
     activeKey: '-1'
   };
 
-  addValueDataPreview: AddValueDataActivity = {
+  addValueDataPreviewAdvanceEnable: AddValueDataActivity = {
+    contract_id: '',
+    contract_code: '',
+    sale_man: '',
+    page: '',
+    id: '',
+    title: '',
+    activeKey: '-1'
+  };
+
+  addValueDataPreviewEnable: AddValueDataActivity = {
     contract_id: '',
     contract_code: '',
     sale_man: '',
@@ -96,7 +107,8 @@ class AddValueManageStore {
       name: "addValueManageStore",
       properties: [
         "addValueDataActivity",
-        "addValueDataPreview",
+        "addValueDataPreviewAdvanceEnable",
+        "addValueDataPreviewEnable",
         "addValueDataInvocation",
         "addValueDataDisabled",
         "addValueApply",
@@ -113,8 +125,11 @@ class AddValueManageStore {
     this.addValueDataActivity = data;
   };
 
-  setAddValueDataPreview = (data: AddValueDataActivity) => {
-    this.addValueDataPreview = data;
+  setAddValueDataPreviewAdvanceEnable = (data: AddValueDataActivity) => {
+    this.addValueDataPreviewAdvanceEnable = data;
+  };
+  setAddValueDataPreviewEnable = (data: AddValueDataActivity) => {
+    this.addValueDataPreviewEnable = data;
   };
 
   setAddValueDataInvocation = (data: AddValueDataActivity) => {

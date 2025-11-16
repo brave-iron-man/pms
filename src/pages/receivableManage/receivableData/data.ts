@@ -58,7 +58,7 @@ export const columns = [
         title: '合同名称',
         dataIndex: 'contractName',
         alias: 'name_cn',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -67,7 +67,7 @@ export const columns = [
     {
         title: '增值活动类型',
         dataIndex: 'increment_type',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -77,6 +77,7 @@ export const columns = [
         title: '增值比例',
         dataIndex: 'increment_ratio',
         width: 150,
+        render: (text: number) => text || text === 0 ? `${text}%` : text,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -110,7 +111,7 @@ export const columns = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 180,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -119,7 +120,7 @@ export const columns = [
     {
         title: '客户单位类型',
         dataIndex: 'cus_type',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -128,7 +129,7 @@ export const columns = [
     {
         title: '课题组负责人',
         dataIndex: 'group_director',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_group',
             singleSearch: true,
@@ -156,7 +157,7 @@ export const columns = [
     {
         title: '客户邮箱',
         dataIndex: 'email',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'm_contact',
             singleSearch: true,
@@ -165,7 +166,7 @@ export const columns = [
     {
         title: '客户地址',
         dataIndex: 'address',
-        width: 180,
+        width: 300,
         props: {
             tableName: 'm_contact',
             singleSearch: true,
@@ -174,7 +175,7 @@ export const columns = [
     {
         title: "乙方单位",
         dataIndex: "part_b_company",
-        width: 180,
+        width: 300,
         props: {
             tableName: "m_contract",
             singleSearch: true,
@@ -189,26 +190,26 @@ export const columns = [
             singleSearch: true,
         },
     },
-    {
-        // TODO：待定
-        title: '所属大区',
-        dataIndex: 'region',
-        width: 150,
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: '所属区域',
-        dataIndex: 'area',
-        width: 150,
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-    },
+    // {
+    //     // TODO：待定
+    //     title: '所属大区',
+    //     dataIndex: 'region',
+    //     width: 150,
+    //     props: {
+    //         tableName: 'm_contract',
+    //         singleSearch: true,
+    //     },
+    // },
+    // {
+    //     // TODO：待定
+    //     title: '所属区域',
+    //     dataIndex: 'area',
+    //     width: 150,
+    //     props: {
+    //         tableName: 'm_contract',
+    //         singleSearch: true,
+    //     },
+    // },
     {
         title: '是否返还',
         dataIndex: 'return_status',
@@ -248,7 +249,7 @@ export const columns = [
     {
         title: '合同返还日期',
         dataIndex: 'return_date',
-        width: 180,
+        width: 200,
         props: {
             tableName: 'm_contract',
             showTime: true,
@@ -257,7 +258,7 @@ export const columns = [
     {
         title: '合同创建人',
         dataIndex: 'insert_username',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -275,7 +276,7 @@ export const columns = [
     {
         title: '合同签约人',
         dataIndex: 'sign_username',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -514,6 +515,7 @@ export const columns = [
         title: '首付比例',
         dataIndex: 'down_payment_ratio',
         width: 150,
+        render: (text: number) => text || text === 0 ? `${text}%` : text,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -524,6 +526,7 @@ export const columns = [
         title: '尾款比例',
         dataIndex: 'final_payment_ratio',
         width: 150,
+        render: (text: number) => text || text === 0 ? `${text}%` : text,
         props: {
             tableName: 'm_contract',
             singleSearch: true,

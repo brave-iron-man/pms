@@ -11,6 +11,15 @@ export const applyColumns = [
     },
   },
   {
+    title: "申请人员",
+    dataIndex: "insert_username",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
     title: "合同编号",
     dataIndex: "contract_code",
     width: 150,
@@ -22,7 +31,7 @@ export const applyColumns = [
   {
     title: "合同生效日期",
     dataIndex: "effective_date",
-    width: 180,
+    width: 200,
     props: {
       tableName: "m_contract",
       showTime: true,
@@ -55,7 +64,7 @@ export const applyColumns = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -65,7 +74,7 @@ export const applyColumns = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -74,7 +83,7 @@ export const applyColumns = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -91,11 +100,20 @@ export const applyColumns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contract",
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "sale_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -109,28 +127,10 @@ export const applyColumns = [
     },
   },
   {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "sale_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
     title: "申请增值启用比例",
     dataIndex: "increment_ratio",
     width: 200,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -198,6 +198,38 @@ export const applyColumnsed = [
     },
   },
   {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: "待提交",
+          value: -1,
+        },
+        {
+          label: "待审核",
+          value: 0,
+        },
+        {
+          label: "已审核",
+          value: 1,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
     title: "合同编号",
     dataIndex: "contract_code",
     width: 150,
@@ -265,7 +297,7 @@ export const applyColumnsed = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -275,7 +307,7 @@ export const applyColumnsed = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -284,7 +316,7 @@ export const applyColumnsed = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -301,11 +333,20 @@ export const applyColumnsed = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contract",
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "sale_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -319,28 +360,10 @@ export const applyColumnsed = [
     },
   },
   {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "sale_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
     title: "申请增值启用比例",
     dataIndex: "increment_ratio",
     width: 200,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -395,13 +418,21 @@ export const applyColumnsed = [
   },
 ];
 
-
 // 增值变更申请-待提交
 export const changeApplyColumns = [
   {
     title: "申请单号",
     dataIndex: "flow_no",
     fixed: "left",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -453,7 +484,7 @@ export const changeApplyColumns = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -463,7 +494,7 @@ export const changeApplyColumns = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -472,7 +503,7 @@ export const changeApplyColumns = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -489,11 +520,20 @@ export const changeApplyColumns = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contract",
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "sale_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -507,28 +547,10 @@ export const changeApplyColumns = [
     },
   },
   {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "sale_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
     title: "原增值比例",
     dataIndex: "old_increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -549,6 +571,7 @@ export const changeApplyColumns = [
     title: "申请变更增值比例",
     dataIndex: "increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -616,6 +639,38 @@ export const changeApplyColumnsed = [
     },
   },
   {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: "待提交",
+          value: -1,
+        },
+        {
+          label: "待审核",
+          value: 0,
+        },
+        {
+          label: "已审核",
+          value: 1,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
     title: "合同编号",
     dataIndex: "contract_code",
     width: 150,
@@ -683,7 +738,7 @@ export const changeApplyColumnsed = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -693,7 +748,7 @@ export const changeApplyColumnsed = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -702,7 +757,7 @@ export const changeApplyColumnsed = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -719,11 +774,20 @@ export const changeApplyColumnsed = [
     },
   },
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
-      tableName: "m_contract",
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "销售部门",
+    dataIndex: "sale_dept",
+    width: 150,
+    props: {
+      tableName: "p_increment",
       singleSearch: true,
     },
   },
@@ -737,28 +801,10 @@ export const changeApplyColumnsed = [
     },
   },
   {
-    title: "所属销售",
-    dataIndex: "saleMan",
-    alias: "sale_man",
-    width: 120,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "所属部门",
-    dataIndex: "sale_dept",
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      singleSearch: true,
-    },
-  },
-  {
     title: "原增值比例",
     dataIndex: "old_increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -779,6 +825,7 @@ export const changeApplyColumnsed = [
     title: "申请变更增值比例",
     dataIndex: "increment_ratio",
     width: 180,
+    render: (text: number) => text || text === 0 ? `${text + '%'}` : text,
     props: {
       tableName: "p_increment",
       singleSearch: true,
@@ -846,6 +893,15 @@ export const disabledApplyColumns = [
     },
   },
   {
+    title: "申请人员",
+    dataIndex: "insert_username",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
     title: "合同编号",
     dataIndex: "contract_code",
     width: 150,
@@ -890,7 +946,7 @@ export const disabledApplyColumns = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -900,7 +956,7 @@ export const disabledApplyColumns = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -909,7 +965,7 @@ export const disabledApplyColumns = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -925,8 +981,9 @@ export const disabledApplyColumns = [
       singleSearch: true,
     },
   },
+  // TODO：因没有详情，所有销售只能从合同表获取
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
@@ -934,6 +991,16 @@ export const disabledApplyColumns = [
       singleSearch: true,
     },
   },
+  // TODO：因没有详情所以后端不能通过详情去获取销售部门，如果需要只能单独处理
+  // {
+  //   title: "销售部门",
+  //   dataIndex: "sale_dept",
+  //   width: 150,
+  //   props: {
+  //     tableName: "m_contract",
+  //     singleSearch: true,
+  //   },
+  // },
   {
     title: "增值活动类型",
     dataIndex: "increment_type",
@@ -943,16 +1010,6 @@ export const disabledApplyColumns = [
       singleSearch: true,
     },
   },
-  // {
-  //   title: "所属销售",
-  //   dataIndex: "saleMan",
-  //   alias: "sale_man",
-  //   width: 120,
-  //   props: {
-  //     tableName: "p_increment",
-  //     singleSearch: true,
-  //   },
-  // },
   {
     title: "申请原因",
     dataIndex: "reason",
@@ -991,11 +1048,44 @@ export const disabledApplyColumns = [
   },
 ];
 
+// 禁用申请-已提交
 export const disabledApplyColumnsed = [
   {
     title: "申请单号",
     dataIndex: "flow_no",
     fixed: "left",
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      singleSearch: true,
+    },
+  },
+  {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: "待提交",
+          value: -1,
+        },
+        {
+          label: "待审核",
+          value: 0,
+        },
+        {
+          label: "已审核",
+          value: 1,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
+    title: "申请人员",
+    dataIndex: "insert_username",
     width: 150,
     props: {
       tableName: "p_increment",
@@ -1070,7 +1160,7 @@ export const disabledApplyColumnsed = [
     title: "客户单位",
     dataIndex: "customerName",
     alias: "name_cn",
-    width: 180,
+    width: 300,
     props: {
       tableName: "m_customer",
       singleSearch: true,
@@ -1080,7 +1170,7 @@ export const disabledApplyColumnsed = [
     title: "课题组",
     dataIndex: "groupName",
     alias: "name_cn",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -1089,7 +1179,7 @@ export const disabledApplyColumnsed = [
   {
     title: "课题组负责人",
     dataIndex: "group_director",
-    width: 150,
+    width: 200,
     props: {
       tableName: "m_group",
       singleSearch: true,
@@ -1105,8 +1195,9 @@ export const disabledApplyColumnsed = [
       singleSearch: true,
     },
   },
+  // TODO：因没有详情，所有销售只能从合同表获取
   {
-    title: "乙方联系人",
+    title: "销售姓名",
     dataIndex: "sale_man",
     width: 180,
     props: {
@@ -1114,6 +1205,16 @@ export const disabledApplyColumnsed = [
       singleSearch: true,
     },
   },
+  // TODO：因没有详情所以后端不能通过详情去获取销售部门，如果需要只能单独处理
+  // {
+  //   title: "销售部门",
+  //   dataIndex: "sale_dept",
+  //   width: 150,
+  //   props: {
+  //     tableName: "m_contract",
+  //     singleSearch: true,
+  //   },
+  // },
   {
     title: "增值活动类型",
     dataIndex: "increment_type",
@@ -1179,5 +1280,4 @@ export const fieldsMap: Record<string, string> = {
   customerName: "name_cn",
   groupName: "name_cn",
   contactName: "name_cn",
-  saleMan: "sale_man",
 };
