@@ -27,13 +27,16 @@ const Index: React.FC = () => {
   const { reverseWriteOffApplyDetail } = writeOffManageStore;
   const [contractData, setContractData] = useState<ObjType>();
   const [targetSale, setTargetSale] = useState<ObjType>();
+  const [targetId, setTargetId] = useState<string>(
+    reverseWriteOffApplyDetail.ids[0]
+  );
 
   const cancel_amount_value = Form.useWatch("cancel_amount", form);
   const isRedo = Form.useWatch("is_redo", form);
-  const detailData = async () => {
+  const detailData = async (id: string) => {
     try {
-      const { ids, type } = reverseWriteOffApplyDetail;
-      const { data } = await request.get(apiMap.getWriteOffDetail + ids[0]);
+      const { type } = reverseWriteOffApplyDetail;
+      const { data } = await request.get(apiMap.getWriteOffDetail + id);
       const values = data.result[0];
       if (values) {
         // 使用可选链和空值合并操作符进行判空处理
@@ -91,21 +94,23 @@ const Index: React.FC = () => {
 
   const saveForm = async () => {
     try {
-      const data = await form.validateFields();
-      console.log(data);
-      const { status, msg } = await request.post(apiMap.writeOffDetailSave, {
+      const values = await form.validateFields();
+      console.log(values);
+      const { status, data } = await request.post(apiMap.writeOffDetailSave, {
         datas: {
           p_cancelverification: {
-            ...data,
-            id: reverseWriteOffApplyDetail.ids[0],
-            verification_date: transTime(data.verification_date),
+            ...values,
+            id: targetId,
+            verification_date: transTime(values.verification_date),
           },
         },
       });
       if (status.value === 200) {
         message.success("保存成功！");
+        setTargetId(data?.id);
+        detailData(data.id);
       } else {
-        message.error("保存失败:" + msg);
+        message.error("保存失败");
       }
     } catch (error) {
       console.log(error);
@@ -114,13 +119,13 @@ const Index: React.FC = () => {
 
   const submitForm = async () => {
     try {
-      const data = await form.validateFields();
+      const values = await form.validateFields();
       const { status, msg } = await request.post(apiMap.writeOffDetailSubmit, {
         datas: {
           p_cancelverification: {
-            ...data,
-            id: reverseWriteOffApplyDetail.ids[0],
-            verification_date: transTime(data.verification_date),
+            ...values,
+            id: targetId,
+            verification_date: transTime(values.verification_date),
           },
         },
       });
@@ -164,7 +169,7 @@ const Index: React.FC = () => {
 
   useEffect(() => {
     if (reverseWriteOffApplyDetail.ids[0]) {
-      detailData();
+      detailData(reverseWriteOffApplyDetail.ids[0]);
     } else {
       form.resetFields();
       form.setFieldsValue({
@@ -173,6 +178,7 @@ const Index: React.FC = () => {
       setContractData({});
       setTargetSale({});
     }
+    setTargetId(reverseWriteOffApplyDetail.ids[0]);
   }, [reverseWriteOffApplyDetail.ids[0]]);
 
   useEffect(() => {
