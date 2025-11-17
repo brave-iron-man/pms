@@ -3,7 +3,7 @@ import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, S
 import dayjs, { Dayjs } from 'dayjs';
 import Big from 'big.js';
 import { BaseIcon } from '@/uiComponents';
-import UserAllListByName from '@/components/userAllListByName';
+import UserAllListByName from '@/components/userAllListByUserDept';
 import ProposalModal from '../proposalModal';
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getExtraDisabled } from './../data';
@@ -340,7 +340,7 @@ const Index = ({
                         } else if (rest.name === 'increment_amount') {
                             obj.onBlur = incrementAmountChange;
                         } else if (rest.name === 'support_man_id') {
-                            obj.setLabel = setSupportManLabel;
+                            obj.setUserName = setSupportManLabel;
                         }
 
                         if (type === 'projectProposal' || type === 'proposalAgency') {

@@ -1,6 +1,6 @@
 import { Form, Row, Col, Input, InputNumber, FormInstance } from 'antd';
 import FilesLocalUpload from '@/components/filesLocalUpload';
-import UserAllListByUserDeptForm from '@/components/userAllListByUserDeptForm';
+import UserAllListByUserDept from '@/components/userAllListByUserDept';
 import { decimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import React from 'react';
@@ -60,10 +60,7 @@ const Index = ({
                             },
                         ]}
                     >
-                        <UserAllListByUserDeptForm
-                            callback={saleNameInfoChange}
-                            disabled={getDisabled(type, activeKey)}
-                        />
+                        <UserAllListByUserDept callback={saleNameInfoChange} disabled={getDisabled(type, activeKey)} />
                     </Form.Item>
                 </Col>
                 <Col span={6}>
