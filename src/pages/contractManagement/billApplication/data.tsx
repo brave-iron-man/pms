@@ -1,5 +1,4 @@
 import { tabsStore, contractManageStore } from "@/stores";
-
 const { addTabKeys } = tabsStore;
 const { setBillApplicationDetail } = contractManageStore;
 
@@ -450,12 +449,13 @@ export const columns = (tab: string): any => {
     },
     {
       title: "审核状态",
-      dataIndex: "process_state",
+      dataIndex: "approval_state",
       width: 120,
       props: {
         tableName: "p_statement",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "生成日期",
@@ -474,6 +474,7 @@ export const columns = (tab: string): any => {
         tableName: "p_statement",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "对账起始日期",
@@ -633,15 +634,6 @@ export const columns = (tab: string): any => {
       },
     },
     {
-      title: "审核状态",
-      dataIndex: "process_state",
-      width: 120,
-      props: {
-        tableName: "p_statereportrecord",
-        singleSearch: true,
-      },
-    },
-    {
       title: "生成日期",
       dataIndex: "build_date",
       width: 130,
@@ -658,6 +650,7 @@ export const columns = (tab: string): any => {
         tableName: "p_statereportrecord",
         singleSearch: true,
       },
+      render: (data: ObjType) => data?.label || "-",
     },
     {
       title: "对账起始日期",
