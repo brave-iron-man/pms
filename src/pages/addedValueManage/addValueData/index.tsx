@@ -66,24 +66,6 @@ const Index = () => {
 
     const tabChange = (key: string) => {
         const params = JSON.parse(JSON.stringify(requestParams));
-        if (key === '0') {
-            params.m_contract = {
-                ...params.m_contract,
-                collected_amount: {
-                    value: 30000,
-                    is_null: -1,
-                    is_precision: -1,
-                },
-                verification_date: {
-                    value_end: dayjs(Date()).format('YYYY-MM-DD'),
-                    is_null: -1,
-                    is_precision: -1,
-                },
-            };
-        } else {
-            delete params.m_contract.collected_amount;
-            delete params.m_contract.verification_date;
-        }
         params.m_contract.increment_status.value = activeKeyMap[key];
         setActiveKey(key);
         setRequestParams(params);

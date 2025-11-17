@@ -309,7 +309,7 @@ export const returnedColumns: any = [
     },
     {
         title: '返还签收人',
-        dataIndex: 'return_username',
+        dataIndex: 'return_confirm_username',
         width: 180,
         props: {
             tableName: 'm_contract',
