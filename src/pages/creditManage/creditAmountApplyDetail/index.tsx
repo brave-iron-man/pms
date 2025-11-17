@@ -56,6 +56,7 @@ const Index = () => {
         setDetailValues(data);
         form.setFieldsValue({
           ...data.baseInfo,
+          apply_user: data.baseInfo.apply_user_id,
           verif_date: dayjs(data.baseInfo.verif_date),
         });
         setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
