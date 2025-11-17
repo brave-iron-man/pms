@@ -201,7 +201,8 @@ export const projectColumns: ObjType[] = [
     },
     {
         title: '客户邮箱',
-        dataIndex: 'email',
+        dataIndex: 'contact_email',
+        alias: 'email',
         width: 150,
         align: 'center',
         props: {
