@@ -537,6 +537,7 @@ export const columns = [
         title: '备注',
         dataIndex: 'crm_remark',
         width: 200,
+        ellipsis: true,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
