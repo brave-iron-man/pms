@@ -27,6 +27,9 @@ const Index: React.FC = () => {
   const { reverseWriteOffApplyDetail } = writeOffManageStore;
   const [contractData, setContractData] = useState<ObjType>();
   const [targetSale, setTargetSale] = useState<ObjType>();
+  const [detailType, setDetailType] = useState<"view" | "edit" | "add">(
+    reverseWriteOffApplyDetail.type
+  );
   const [targetId, setTargetId] = useState<string>(
     reverseWriteOffApplyDetail.ids[0]
   );
@@ -186,6 +189,10 @@ const Index: React.FC = () => {
     }
   }, [isRedo, cancel_amount_value]);
 
+  useEffect(() => {
+    setDetailType(reverseWriteOffApplyDetail.type);
+  }, [reverseWriteOffApplyDetail.type]);
+
   return (
     <div className="detail-container">
       <DetailHeader text="反核销申请详情">
@@ -193,7 +200,7 @@ const Index: React.FC = () => {
           type="success"
           icon="icon-save"
           onClick={saveForm}
-          disabled={reverseWriteOffApplyDetail.type === "view"}
+          disabled={detailType === "view"}
           style={{ marginRight: "10px" }}
         >
           保存
@@ -201,7 +208,7 @@ const Index: React.FC = () => {
         <BaseButton
           type="cancel"
           onClick={submitForm}
-          disabled={reverseWriteOffApplyDetail.type === "view"}
+          disabled={detailType === "view"}
           icon={"icon-submitc"}
         >
           提交
@@ -266,7 +273,7 @@ const Index: React.FC = () => {
               <WriteOffCodeModal
                 sales={targetSale?.id}
                 onChange={writeOffCodeChange}
-                disabled={reverseWriteOffApplyDetail.type === "view"}
+                disabled={detailType === "view"}
               />
             </Form.Item>
           </Col>
@@ -381,7 +388,7 @@ const Index: React.FC = () => {
               rules={[{ required: true, message: "请输入核销金额" }]}
             >
               <Input
-                disabled={reverseWriteOffApplyDetail.type !== "add"}
+                disabled={detailType === "view"}
                 placeholder="请输入反核销金额"
               />
             </Form.Item>
@@ -395,7 +402,7 @@ const Index: React.FC = () => {
             >
               <Input.TextArea
                 placeholder="请输入申请原因"
-                disabled={reverseWriteOffApplyDetail.type === "view"}
+                disabled={detailType === "view"}
               />
             </Form.Item>
           </Col>
@@ -423,7 +430,7 @@ const Index: React.FC = () => {
             >
               <Select
                 style={{ width: "100%" }}
-                disabled={reverseWriteOffApplyDetail.type === "view"}
+                disabled={detailType === "view"}
                 placeholder="请选择"
                 options={[
                   {
@@ -450,7 +457,7 @@ const Index: React.FC = () => {
                 <ContractCodeModal
                   sales={targetSale?.id}
                   onChange={contractChange}
-                  disabled={reverseWriteOffApplyDetail.type === "view"}
+                  disabled={detailType === "view"}
                 />
               </Form.Item>
             </Col>
@@ -496,7 +503,7 @@ const Index: React.FC = () => {
               >
                 <InvoiceCodeModal
                   codes={contractData?.contract_code}
-                  disabled={reverseWriteOffApplyDetail.type === "view"}
+                  disabled={detailType === "view"}
                 />
               </Form.Item>
             </Col>
@@ -523,7 +530,7 @@ const Index: React.FC = () => {
                 rules={[{ required: true, message: "请输入核销金额!" }]}
               >
                 <InputNumber
-                  disabled={reverseWriteOffApplyDetail.type === "view"}
+                  disabled={detailType === "view"}
                   placeholder={"系统自动带出"}
                   style={{ width: "100%" }}
                 />

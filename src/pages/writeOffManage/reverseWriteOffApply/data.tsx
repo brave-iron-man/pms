@@ -326,7 +326,7 @@ export const columns = (tab: string): any => {
       render: (num: number) => {
         const NUM_MAP: ObjType = {
           "1": "是",
-          "-1": "否",
+          "0": "否",
         };
         return NUM_MAP[num];
       },
