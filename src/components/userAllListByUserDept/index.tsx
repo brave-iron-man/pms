@@ -64,12 +64,11 @@ const Index = ({
             options={options}
             style={containerStyle}
             onChange={(data) => {
-                onChange?.(data);
                 if (mode) {
                     const userInfo: ObjType[] = [];
                     const arr: SelectProps['value'] = [];
                     options?.forEach(({ label, value, ...rest }) => {
-                        if (data.includes(rest.value)) {
+                        if (data.includes(value)) {
                             arr.push(rest.user_name);
                             userInfo.push(rest);
                         }
