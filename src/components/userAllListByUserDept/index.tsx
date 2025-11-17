@@ -5,6 +5,7 @@ import request, { apiMap } from '@/server';
 interface Props {
     value?: SelectProps['value'];
     disabled?: boolean;
+    name?: string | null;
     mode?: 'multiple' | 'tags';
     isUseId?: boolean; // 老的项目只要用户中文名
     setUserName?: (value: SelectProps['value'] | SelectProps['value'][]) => void; // 获取用户中文名
@@ -13,6 +14,7 @@ interface Props {
     onChange?: (value: SelectProps['value']) => void;
     containerStyle?: React.CSSProperties;
 }
+// 根据用户姓名查询用户列表
 const Index = ({
     value,
     onChange,
@@ -22,6 +24,7 @@ const Index = ({
     setUserName,
     setUserInfo,
     callback,
+    name = null,
     isUseId = true,
 }: Props) => {
     const [options, setOptions] = useState<SelectProps['options']>([]);
@@ -32,7 +35,7 @@ const Index = ({
 
     const userListByName = async () => {
         const { data, status, msg } = await request.post(apiMap.userListByName + `?random=${Math.random()}`, {
-            name: null,
+            name,
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
