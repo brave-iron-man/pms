@@ -44,8 +44,8 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
             message.warning('请选择单条操作内容！');
             return true;
         }
-        // 无转款时合同金额 == 已开票金额 == 已收款金额 == 已开题金额 == 已结题金额
-        // 有转款时合同金额 == 总收款金额 == 已开题金额 == 已结题金额 && 已开票金额 == 已收款金额
+        // 无转款时：合同金额 == 已开题金额 == 已结题金额 == 已开票金额 == 已收款金额
+        // 有转款时：合同金额 == 总收款金额 == 已开题金额 == 已结题金额 && 已开票金额 == 已收款金额
         const {
             total_amount, // 合同金额
             total_collected_amount, // 总收款金额
@@ -58,10 +58,10 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
         } = selectedRows[0];
         if (transfer_in_amount === 0 && transfer_out_amount === 0) {
             if (
-                total_amount === invoiced_amount &&
-                total_amount === collected_amount &&
                 total_amount === proposed_amount &&
-                total_amount === completed_amount
+                total_amount === completed_amount &&
+                total_amount === invoiced_amount &&
+                total_amount === collected_amount
             ) {
                 setCloseMsg('确定要关闭合同吗？');
             } else {
@@ -72,8 +72,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 total_amount === total_collected_amount &&
                 total_amount === proposed_amount &&
                 total_amount === completed_amount &&
-                total_amount === invoiced_amount &&
-                total_amount === collected_amount
+                invoiced_amount === collected_amount
             ) {
                 setCloseMsg('确定要关闭合同吗？');
             } else {
