@@ -42,7 +42,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "核销单号",
       dataIndex: "verification_no",
       key: "verification_no",
-      width: 120,
+      width: 160,
       props: {
         tableName: "m_verification",
         singleSearch: true,
@@ -62,7 +62,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "核销日期",
       dataIndex: "verification_date",
       key: "verification_date",
-      width: 120,
+      width: 140,
       props: {
         tableName: "m_verification",
         showTime: true,
@@ -72,7 +72,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "合同编号",
       dataIndex: "contract_code",
       key: "contract_code",
-      width: 120,
+      width: 140,
       props: {
         tableName: "m_contract",
         singleSearch: true,
@@ -82,7 +82,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "客户单位",
       dataIndex: "customer_unit",
       key: "customer_unit",
-      width: 120,
+      width: 160,
       props: {
         tableName: "m_customer",
         singleSearch: true,
@@ -102,7 +102,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "发票号",
       dataIndex: "invoice_no",
       key: "invoice_no",
-      width: 120,
+      width: 160,
       props: {
         tableName: "m_verification",
         singleSearch: true,
@@ -112,7 +112,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "收款单号",
       dataIndex: "receipt_no",
       key: "receipt_no",
-      width: 120,
+      width: 160,
       props: {
         tableName: "m_verification",
         singleSearch: true,

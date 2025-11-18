@@ -116,12 +116,12 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "开题日期",
-      dataIndex: "proposal_start",
+      dataIndex: "proposal_time",
       editable: true,
     },
     {
       title: "结题日期",
-      dataIndex: "proposal_end",
+      dataIndex: "completion_time",
       editable: true,
     },
     {

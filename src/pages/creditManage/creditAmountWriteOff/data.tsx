@@ -75,18 +75,18 @@ export const columns = (tab: string): any => {
       dataIndex: "operate_time",
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true,
+        showTime: true,
       },
-      width: 140,
+      width: 150,
     },
     {
       title: "预计核销日期",
       dataIndex: "verif_date",
       props: {
         tableName: "p_credittask",
-        singleSearch: true,
+        showTime: true,
       },
-      width: 120,
+      width: 160,
     },
     {
       title: "申请信用金额",
@@ -95,7 +95,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      width: 120,
+      width: 160,
     },
     {
       title: "待返还信用金额",
@@ -104,7 +104,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      width: 120,
+      width: 160,
     },
     {
       title: "已释放信用金额",
@@ -113,7 +113,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      width: 150,
+      width: 160,
     },
     {
       title: "可使用信用金额",
@@ -122,7 +122,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      width: 140,
+      width: 160,
     },
     {
       title: "已核销信用金额",
@@ -131,7 +131,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      width: 120,
+      width: 160,
     },
     {
       title: "未核销信用金额",
@@ -140,7 +140,7 @@ export const columns = (tab: string): any => {
         tableName: "p_credittask",
         singleSearch: true,
       },
-      width: 120,
+      width: 160,
     },
     {
       title: "入库单号",
@@ -247,10 +247,6 @@ export const columns = (tab: string): any => {
         tableName: "pl_operaterecord",
         showTime: true,
       },
-    },
-    {
-      title: "到期日期",
-      width: 120,
     },
     {
       title: "待返还信用金额",

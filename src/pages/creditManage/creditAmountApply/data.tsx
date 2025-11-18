@@ -53,9 +53,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "合同编号",
-      dataIndex: "flow_no",
+      dataIndex: "contract_code",
       props: {
-        tableName: "p_credittask",
+        tableName: "m_contract",
         singleSearch: true,
       },
       width: 120,
@@ -211,12 +211,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "合同编号",
-      dataIndex: "flow_no",
-      width: 150,
+      dataIndex: "contract_code",
       props: {
-        tableName: "p_credittask",
+        tableName: "m_contract",
         singleSearch: true,
       },
+      width: 120,
     },
     {
       title: "客户单位",

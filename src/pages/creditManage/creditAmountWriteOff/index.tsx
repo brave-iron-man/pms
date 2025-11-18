@@ -24,7 +24,7 @@ const Index = () => {
   const [requestParams, setRequestParams] = useState<ObjType>({
     p_credittask: {
       is_verify: {
-        value: -1,
+        values: [0, 1],
         is_null: -1,
         is_precision: 1,
       },
@@ -128,7 +128,7 @@ const Index = () => {
       "1": {
         p_credittask: {
           is_verify: {
-            value: -1,
+            values: [0, 1],
             is_null: -1,
             is_precision: 1,
           },
@@ -137,7 +137,7 @@ const Index = () => {
       "2": {
         p_credittask: {
           is_verify: {
-            value: 1,
+            value: 2,
             is_null: -1,
             is_precision: 1,
           },

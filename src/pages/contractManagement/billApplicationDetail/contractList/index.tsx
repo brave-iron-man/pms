@@ -116,12 +116,7 @@ const Index: React.FC<IProps> = (props) => {
       editable: true,
     },
     {
-      title: "所属大区",
-      dataIndex: "belong_region",
-      editable: true,
-    },
-    {
-      title: "所属区域",
+      title: "销售部门",
       dataIndex: "belong_area",
       editable: true,
     },
