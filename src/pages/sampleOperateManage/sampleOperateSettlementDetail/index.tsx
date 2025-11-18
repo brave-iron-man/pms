@@ -4,7 +4,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { observer } from 'mobx-react-lite';
 import Big from 'big.js';
 import HeaderDetail from '@/components/headerDetail';
-import UserAllListByName from '@/components/userAllListByUserDept';
+import UserAllListByUserDept from '@/components/userAllListByUserDept';
 import Collapse from '@/components/collapse';
 import SubprojectTable from './subprojectTable';
 import SampleList from './sampleList';
@@ -22,7 +22,7 @@ const componentMap: Record<string, React.FC> = {
     search: Input.Search,
     textarea: Input.TextArea,
     time: DatePicker,
-    userAllListByName: UserAllListByName,
+    userAllListByUserDept: UserAllListByUserDept,
 };
 
 const Index = () => {

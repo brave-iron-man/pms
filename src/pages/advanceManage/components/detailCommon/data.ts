@@ -11,11 +11,12 @@ export const formItems = [
         }
     },
     {
-        type: 'userAllListByName',
+        type: 'userAllListByDeptNo',
         label: '所属销售',
         name: 'sale_man_id',
         rules: [{ required: true, message: '请选择所属销售' }],
         componentProps: {
+            deptNo: 3,
             placeholder: '请选择所属销售',
         }
     },

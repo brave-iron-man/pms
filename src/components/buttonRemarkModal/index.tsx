@@ -5,6 +5,7 @@ import { ButtonType } from '@/uiComponents/button';
 
 const marginRight = { marginRight: 16 };
 interface Props {
+    code?: string;
     exclusive?: boolean; // 是否唯一值
     type: ButtonType;
     text: string;
@@ -34,6 +35,7 @@ const Index = ({
     content,
     buttonStyle,
     disabled,
+    code,
     required = false,
     isRemark = true,
     selectedRowKeys,
@@ -74,6 +76,7 @@ const Index = ({
     return (
         <Fragment>
             <BaseButton
+                code={code}
                 type={type}
                 icon={icon}
                 disabled={disabled}

@@ -10,6 +10,7 @@ import { payMethod, getPartyInfo, getServiceContent } from './tool';
 const modelName: Record<string, string> = { contract: 'PMS商务合同', contract_statement: 'PMS商务对账' };
 
 interface Props {
+    code: string;
     icon?: string;
     type?: ButtonType;
     text?: string;
@@ -20,6 +21,7 @@ interface Props {
     biz_src: 'contract' | 'contract_statement'; // contract-合同邮件，contract_statement-对账邮件
 }
 const Index = ({
+    code,
     icon = 'icon-mailing',
     type = 'cancel',
     text = '发送邮件',
@@ -176,7 +178,7 @@ const Index = ({
 
     return (
         <Fragment>
-            <BaseButton type={type} icon={icon} style={buttonStyle} onClick={onChange}>
+            <BaseButton type={type} icon={icon} style={buttonStyle} onClick={onChange} code={code}>
                 {text}
             </BaseButton>
             <Drawer

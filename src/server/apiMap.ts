@@ -6,6 +6,7 @@ export const apiMap: ApisMap = {
   logout: "/auth/apiAuth/logout/", // /auth/apiAuth/logout/{id}-登出接口
   userListByName: "/system/sysUser/userListByName", // 根据用户姓名查询用户列表
   getPermsRootNodeName: "/auth/apiAuth/getPerms/", // /auth/apiAuth/getPerms/{rootNodeName} 获取指定系统权限列表
+  getUerListByDeptNo: "/system/sysUser/userListByDeptNo", // 查询指定部门下的用户列表2
   // ==========================================合同管理==============================
   // ==========================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表

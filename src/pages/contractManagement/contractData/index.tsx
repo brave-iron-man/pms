@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { message } from 'antd';
 import Table from '@/components/table';
-import Button from './components/buttons';
+import Button from './buttons';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
@@ -11,6 +11,7 @@ const Index = () => {
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+    const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
     const [pagesObj, setPagesObj] = useState<any>({
         page: 1,
         size: 100,
@@ -56,8 +57,9 @@ const Index = () => {
     }, [pagesObj, requestParams]);
 
     // 复选框事件
-    const onSelectChange = (selectedRowKeys: any) => {
+    const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: ObjType[]) => {
         setSelectedRowKeys(selectedRowKeys);
+        setSelectedRows(selectedRows);
     };
 
     return (
@@ -87,7 +89,7 @@ const Index = () => {
                     requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
-                <Button selectedRowKeys={selectedRowKeys} list={contractList} />
+                <Button selectedRowKeys={selectedRowKeys} selectedRows={selectedRows} list={contractList} />
             </Table>
         </div>
     );

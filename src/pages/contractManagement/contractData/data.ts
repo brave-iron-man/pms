@@ -58,7 +58,6 @@ export const columns = [
         title: '可操作状态',
         dataIndex: 'pre_contract_status',
         width: 150,
-        render: (data: ObjType) => data?.label || '-',
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -534,7 +533,7 @@ export const columns = [
 
 export const buttonData = [
     {
-        key: "pms_business_contract_data_enable",
+        code: "pms_business_contract_data_enable",
         icon: 'icon-enable',
         titleIcon: 'icon-green_enable',
         text: '启用',
@@ -543,7 +542,7 @@ export const buttonData = [
         buttonType: 'open',
     },
     {
-        key: "pms_business_contract_data_freeze",
+        code: "pms_business_contract_data_freeze",
         icon: 'icon-freeze',
         titleIcon: 'icon-b_freeze',
         text: '冻结',
@@ -551,24 +550,24 @@ export const buttonData = [
         type: 'danger',
         buttonType: 'freeze'
     },
-    {
-        key: "pms_business_contract_data_close",
-        icon: 'icon-abort',
-        titleIcon: 'icon-o_terminate',
-        text: '关闭',
-        title: '确定要关闭合同',
-        type: 'warning',
-        buttonType: 'close'
-    },
-    {
-        key: "pms_business_contract_data_archive",
-        icon: 'icon-file',
-        titleIcon: 'icon-blue_file',
-        text: '归档',
-        title: '确定要归档合同',
-        type: 'cancel',
-        buttonType: 'file',
-    },
+    // {
+    //     code: "pms_business_contract_data_close",
+    //     icon: 'icon-abort',
+    //     titleIcon: 'icon-o_terminate',
+    //     text: '关闭',
+    //     title: '确定要关闭合同',
+    //     type: 'warning',
+    //     buttonType: 'close'
+    // },
+    // {
+    //     code: "pms_business_contract_data_archive",
+    //     icon: 'icon-file',
+    //     titleIcon: 'icon-blue_file',
+    //     text: '归档',
+    //     title: '确定要归档合同',
+    //     type: 'cancel',
+    //     buttonType: 'file',
+    // },
 ];
 
 export const fieldsMap: Record<string, string> = {
