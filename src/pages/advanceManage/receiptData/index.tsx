@@ -55,7 +55,7 @@ const Index = () => {
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.m_receipt.id };
+                let obj: ObjType = { id: item.m_receipt.id, receiptNo: item.m_receipt.receipt_no };
                 columns.forEach((subItem: ObjType) => {
                     if (activeKey === '1' && subItem.dataIndex === 'receipt_no') {
                         obj[subItem.dataIndex] = addHighlightEntrance(item, subItem);
@@ -187,19 +187,24 @@ const Index = () => {
         }
         setActiveKey(key);
         setRequestParams(params);
+        setPagesObj({ page: 1, size: 100 });
+        setDataSource([]);
+        setLoading(false);
+        setListData(undefined);
+        setSelectedRowKeys([]);
     };
 
     // 复选框事件
-    const onSelectChange = useCallback((selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
+    const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
         setSelectedRowKeys(selectedRowKeys);
         setSelectedRows(selectedRows);
-    }, []);
+    };
 
     const tableItem = useMemo(() => {
         return (columns: ObjType[]) => (
             <Table
                 style={{ marginTop: '20px' }}
-                rowKey="receipt_no"
+                rowKey="receiptNo"
                 columns={columns}
                 loading={loading}
                 listData={listData}

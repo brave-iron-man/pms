@@ -100,9 +100,9 @@ const Index = ({ type }: IProps) => {
     };
 
     // 复选框事件
-    const onSelectChange = useCallback((selectedRowKeys: React.Key[]) => {
+    const onSelectChange = (selectedRowKeys: React.Key[]) => {
         setSelectedRowKeys(selectedRowKeys);
-    }, []);
+    };
 
     const tableItem = useMemo(() => {
         return (

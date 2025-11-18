@@ -36,7 +36,7 @@ const Index = ({ receipt_no, open, setOpen }: IProps) => {
                 operate_type: {
                     is_null: -1,
                     is_precision: 1,
-                    value: 1901,
+                    value: 1050,
                 },
                 tab_status: { is_null: -1, is_precision: 1, value: 0 },
                 operate_time: { order_type: 'DESC' },

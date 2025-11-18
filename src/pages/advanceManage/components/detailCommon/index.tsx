@@ -3,7 +3,7 @@ import { Form, Input, Select, Row, Col, InputNumber, message, Spin } from 'antd'
 import { BaseIcon } from '@/uiComponents';
 import HeaderDetail from '@/components/headerDetail';
 import FileLocalUpload from '@/components/filesLocalUpload';
-import UserAllListByName from '@/components/userAllListByUserDeptForm';
+import UserAllListByName from '@/components/userAllListByUserDept';
 import Button from './button';
 import ReceiptNoModal from './receiptNoModal';
 import ContractNoModal from './contractCodeModal';

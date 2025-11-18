@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { FormInstance, Form, Row, Col, Input, InputNumber, Select, message } from 'antd';
 import FilesUpload from '@/components/filesLocalUpload';
-import UserAllListByName from '@/components/userAllListByUserDeptForm';
+import UserAllListByName from '@/components/userAllListByUserDept';
 import { decimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import request, { apiMap } from '@/server';

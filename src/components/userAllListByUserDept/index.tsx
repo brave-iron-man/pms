@@ -5,14 +5,28 @@ import request, { apiMap } from '@/server';
 interface Props {
     value?: SelectProps['value'];
     disabled?: boolean;
+    name?: string | null;
     mode?: 'multiple' | 'tags';
     isUseId?: boolean; // 老的项目只要用户中文名
-    setUserInfo?: (value: ObjType | ObjType[]) => void; // 获取用户剩余信息（isUseId为true时获取的是用户名、部门名以及部门id，否则获取的是用户id、部门名以及部门id）
-    onChange?: (value: SelectProps['value']) => void;
+    setUserName?: (value: SelectProps['value'] | SelectProps['value'][]) => void; // 获取用户中文名
+    setUserInfo?: (value: ObjType | ObjType[]) => void; // 获取用户信息
     callback?: (value: ObjType | ObjType[]) => void; // 不适合使用setUserInfo时使用
+    onChange?: (value: SelectProps['value']) => void;
     containerStyle?: React.CSSProperties;
 }
-const Index = ({ value, onChange, containerStyle, mode, disabled, setUserInfo, callback, isUseId = true }: Props) => {
+// 根据用户姓名查询用户列表
+const Index = ({
+    value,
+    onChange,
+    containerStyle,
+    mode,
+    disabled,
+    setUserName,
+    setUserInfo,
+    callback,
+    name = null,
+    isUseId = true,
+}: Props) => {
     const [options, setOptions] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
@@ -21,7 +35,7 @@ const Index = ({ value, onChange, containerStyle, mode, disabled, setUserInfo, c
 
     const userListByName = async () => {
         const { data, status, msg } = await request.post(apiMap.userListByName + `?random=${Math.random()}`, {
-            name: null,
+            name,
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
@@ -53,33 +67,23 @@ const Index = ({ value, onChange, containerStyle, mode, disabled, setUserInfo, c
             options={options}
             style={containerStyle}
             onChange={(data) => {
-                onChange?.(data);
                 if (mode) {
                     const userInfo: ObjType[] = [];
                     const arr: SelectProps['value'] = [];
-                    options?.forEach((item) => {
-                        if (data.includes(item.value)) {
-                            arr.push(item.user_name);
-                            userInfo.push({
-                                user_id: item.id,
-                                user_name: item.user_name,
-                                dept_name: item.dept_name,
-                                dept_id: item.dept_id,
-                            });
+                    options?.forEach(({ label, value, ...rest }) => {
+                        if (data.includes(value)) {
+                            arr.push(rest.user_name);
+                            userInfo.push(rest);
                         }
                     });
+                    setUserName?.(arr);
                     setUserInfo?.(userInfo);
                     callback?.(userInfo);
                 } else {
-                    const item = options?.find((item) => item.value === data) || {};
-                    const userInfo: ObjType = {
-                        user_id: item.id,
-                        user_name: item.user_name,
-                        dept_name: item.dept_name,
-                        dept_id: item.dept_id,
-                    };
-                    setUserInfo?.(userInfo);
-                    callback?.(userInfo);
+                    const { label, value, ...rest } = options?.find((item) => item.value === data) || {};
+                    setUserName?.(rest.user_name);
+                    setUserInfo?.(rest);
+                    callback?.(rest);
                 }
             }}
             placeholder="请选择用户"

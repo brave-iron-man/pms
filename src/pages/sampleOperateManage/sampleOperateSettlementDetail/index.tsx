@@ -4,7 +4,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { observer } from 'mobx-react-lite';
 import Big from 'big.js';
 import HeaderDetail from '@/components/headerDetail';
-import UserAllListByName from '@/components/userAllListByName';
+import UserAllListByName from '@/components/userAllListByUserDept';
 import Collapse from '@/components/collapse';
 import SubprojectTable from './subprojectTable';
 import SampleList from './sampleList';
@@ -262,7 +262,7 @@ const Index = () => {
                                         } else if (rest.name === 'increment_amount') {
                                             obj.onBlur = incrementAmountChange;
                                         } else if (rest.name === 'support_man_id') {
-                                            obj.setLabel = setSupportManLabel;
+                                            obj.setUserName = setSupportManLabel;
                                         } else if (rest.name === 'proposal_time') {
                                             obj.onChange = proposalTimeChange;
                                         }

@@ -61,7 +61,7 @@ export const columns: any = [
         title: '合同名称',
         dataIndex: 'contractName',
         alias: 'name_cn',
-        width: 150,
+        width: 300,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -71,7 +71,7 @@ export const columns: any = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 200,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -81,7 +81,7 @@ export const columns: any = [
         title: '课题组',
         dataIndex: 'groupName',
         alias: 'name_cn',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'm_group',
             singleSearch: true,
@@ -91,7 +91,7 @@ export const columns: any = [
         title: '客户姓名',
         dataIndex: 'contactName',
         alias: 'name_cn',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contact',
             singleSearch: true,
@@ -100,7 +100,7 @@ export const columns: any = [
     {
         title: '合同创建人',
         dataIndex: 'insert_username',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -109,7 +109,7 @@ export const columns: any = [
     {
         title: '乙方联系人',
         dataIndex: 'sale_man',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -239,7 +239,7 @@ export const returnedColumns: any = [
         title: '合同名称',
         dataIndex: 'contractName',
         alias: 'name_cn',
-        width: 150,
+        width: 300,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -249,7 +249,7 @@ export const returnedColumns: any = [
         title: '客户单位',
         dataIndex: 'customerName',
         alias: 'name_cn',
-        width: 200,
+        width: 300,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -259,7 +259,7 @@ export const returnedColumns: any = [
         title: '课题组',
         dataIndex: 'groupName',
         alias: 'name_cn',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'm_group',
             singleSearch: true,
@@ -269,7 +269,7 @@ export const returnedColumns: any = [
         title: '客户姓名',
         dataIndex: 'contactName',
         alias: 'name_cn',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contact',
             singleSearch: true,
@@ -278,7 +278,7 @@ export const returnedColumns: any = [
     {
         title: '合同创建人',
         dataIndex: 'insert_username',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -287,7 +287,7 @@ export const returnedColumns: any = [
     {
         title: '乙方联系人',
         dataIndex: 'sale_man',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'm_contract',
             singleSearch: true,
@@ -309,7 +309,7 @@ export const returnedColumns: any = [
     },
     {
         title: '返还签收人',
-        dataIndex: 'return_username',
+        dataIndex: 'return_confirm_username',
         width: 180,
         props: {
             tableName: 'm_contract',
