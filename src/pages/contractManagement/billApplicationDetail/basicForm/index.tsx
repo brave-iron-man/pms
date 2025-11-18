@@ -96,14 +96,14 @@ const Index: React.FC<IProps> = (props) => {
       }
     );
     form.setFieldsValue({
-      total_contract_money: +totalContractMoney || "",
-      total_invoice_money: +totalInvoiceMoney || "",
-      total_receive_money: +totalReceiveMoney || "",
-      total_opening_money: +totalOpeningMoney || "",
-      total_closed_money: +totalClosedMoney || "",
-      receive_total_invoice_money: +receiveTotalInvoiceMoney || "",
-      receive_total_opening_money: +receiveTotalOpeningMoney || "",
-      receive_total_closing_money: +receiveTotalClosingMoney || "",
+      total_contract_money: +totalContractMoney || 0,
+      total_invoice_money: +totalInvoiceMoney || 0,
+      total_receive_money: +totalReceiveMoney || 0,
+      total_opening_money: +totalOpeningMoney || 0,
+      total_closed_money: +totalClosedMoney || 0,
+      receive_total_invoice_money: +receiveTotalInvoiceMoney || 0,
+      receive_total_opening_money: +receiveTotalOpeningMoney || 0,
+      receive_total_closing_money: +receiveTotalClosingMoney || 0,
     });
   }, [resultList]);
 
