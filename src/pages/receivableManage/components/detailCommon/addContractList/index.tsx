@@ -54,8 +54,8 @@ const Index = ({ open, setOpen, sale_id, tableData, setTableData }: Props) => {
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = {};
-                // let obj: ObjType = { id: item.m_contract.id };
+                // let obj: ObjType = {};
+                let obj: ObjType = { new_id: item.m_contract.id };
                 projectColumns.slice(1, -4).forEach((subItem: ObjType) => {
                     const value = subItem?.props?.tableName
                         ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]

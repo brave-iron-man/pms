@@ -77,7 +77,7 @@ const ApplyButton = ({
 
     // 保存接口
     const save = async (k: string, remark?: string) => {
-        // setSpinning(true);
+        setSpinning(true);
         const formValues = form.getFieldsValue();
         const { fileInfo, bad_debt_amount, ...rest } = formValues;
         const badDebtAmount =
@@ -91,7 +91,7 @@ const ApplyButton = ({
                     sale_name: saleNameInfo.user_name,
                     dept_id: saleNameInfo.dept_id,
                 },
-                p_baddebt_contract: contractData,
+                p_baddebt_contract: contractData.map(({ new_id, ...rest }) => rest),
                 p_baddebt_invoice: invoiceData,
             },
         });
