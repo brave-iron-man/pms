@@ -61,13 +61,29 @@ const Index = () => {
 
     const tabChange = (key: string) => {
         setActiveKey(key);
+        setPagesObj({ page: 1, size: 100 });
+        setSelectedRowKeys([]);
+        setSelectedRows([]);
+        setDataSource([]);
+        setListData(undefined);
+        setLoading(false);
+        setPagesObj({ page: 1, size: 100 });
+        setRequestParams({
+            m_contract: {
+                contract_code: {
+                    is_null: -1,
+                    is_precision: -1,
+                    order_type: 'DESC',
+                },
+            },
+        });
     };
 
     // 复选框事件
-    const onSelectChange = useCallback((selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
+    const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
         setSelectedRowKeys(selectedRowKeys);
         setSelectedRows(selectedRows);
-    }, []);
+    };
 
     const tableItem = useMemo(() => {
         return (

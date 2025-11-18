@@ -129,12 +129,20 @@ const Index = ({ page }: Props) => {
         params.pl_operaterecord.tab_status.value = Number(key);
         setActiveKey(key);
         setRequestParams(params);
+        setSelectedRowKeys([]);
+        setListData(undefined);
+        setDataSource([]);
+        setLoading(false);
+        setPagesObj({
+            page: 1,
+            size: 100,
+        });
     };
 
     // 复选框事件
-    const onSelectChange = useCallback((selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
+    const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: Record<string, any>[]) => {
         setSelectedRowKeys(selectedRowKeys);
-    }, []);
+    };
 
     const tableItem = useMemo(() => {
         return (
