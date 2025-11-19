@@ -7,7 +7,7 @@ interface DetailDataType {
 
 interface BillApplicationType {
   ids: string[];
-  type?: "create" | "view";
+  type: "create" | "view" | "edit";
   listData?: ObjType[];
 }
 

@@ -5,6 +5,7 @@ import { EditableRow, EditableCell } from "../editableModule";
 import ButtonModalPool from "../buttonModalPool";
 import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
+import { contractManageStore } from "@/stores";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -18,6 +19,7 @@ interface IProps {
 }
 
 const Index: React.FC<IProps> = (props) => {
+  const { billApplicationDetail } = contractManageStore;
   const { resultList, setResultList } = props;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -242,6 +244,7 @@ const Index: React.FC<IProps> = (props) => {
       <ButtonModalPool
         defaultColumns={defaultColumns}
         restData={restRows}
+        disabled={billApplicationDetail.type === "view"}
         setVaule={(newDataSource: ObjType[]) => {
           // 同时更新dataSource和resultList
           setDataSource(newDataSource);
@@ -255,6 +258,7 @@ const Index: React.FC<IProps> = (props) => {
         type={"danger"}
         style={{ marginBottom: "16px" }}
         onClick={handleDelete}
+        disabled={billApplicationDetail.type === "view"}
       >
         删除
       </BaseButton>

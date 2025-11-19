@@ -241,12 +241,14 @@ const Index: React.FC<IProps> = (props) => {
           });
         }}
         defaultColumns={defaultColumns}
+        disabled={billApplicationDetail.type === "view"}
       />
       <BaseButton
         type="danger"
         icon={"icon-del1"}
         style={{ marginBottom: "16px" }}
         onClick={handleDelete}
+        disabled={billApplicationDetail.type === "view"}
       >
         删除
       </BaseButton>

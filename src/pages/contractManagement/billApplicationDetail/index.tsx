@@ -3,15 +3,19 @@ import DetailHeader from "@/components/detailHeader";
 import SubTitle from "@/components/subTitle";
 import BasicForm from "./basicForm";
 import ContractList from "./contractList";
-import { Form } from "antd";
+import { Form, message } from "antd";
 import InvoiceVerification from "./invoiceVerification";
 import ProposList from "./proposList";
 import request, { apiMap } from "@/server";
 import { observer } from "mobx-react-lite";
 import SubmitButtonModal from "./submitButtonModal";
-import { contractManageStore } from "@/stores";
+import { contractManageStore, tabsStore } from "@/stores";
 import { getPermission } from "@/utils/tools";
 import dayjs from "dayjs";
+import BaseModalButton from "@/components/baseModalButton";
+import { BaseButton } from "@/uiComponents";
+import SendBill from "../components/sendBill";
+import { viewStatement } from "@/utils/request";
 
 export interface ListDataType {
   invoiceInfo: ObjType[];
@@ -27,6 +31,7 @@ const Index = () => {
     proposalTaskInfo: [],
   });
   const { billApplicationDetail } = contractManageStore;
+  const { removeTabKeys } = tabsStore;
 
   // 创建对账单
   const createBill = async () => {
@@ -87,6 +92,35 @@ const Index = () => {
     }
   };
 
+  // 对账单预览
+  const billPreviewChange = () => {
+    viewStatement({
+      ids: billApplicationDetail.ids,
+      isOpen: true,
+    });
+  };
+
+  const exportForExcel = async () => {
+    try {
+      const res = await request.post(apiMap.exportForExcel, {
+        ids: billApplicationDetail.ids,
+        datas: {
+          node: "对账单申请",
+          subNode: "已提交",
+        },
+      });
+      const { status, data, msg } = res;
+      if (status.value === 200) {
+        message.success("导出成功");
+        window.open(data.url, "_self");
+      } else {
+        message.error(`导出失败:${msg}`);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
   useEffect(() => {
     const { type, listData } = billApplicationDetail;
     if (type === "create") {
@@ -98,7 +132,7 @@ const Index = () => {
         sale_name: listData![0].sale_man,
       });
     }
-    if (type === "view") {
+    if (["view", "edit"].includes(type)) {
       getDetail();
     }
   }, [billApplicationDetail]);
@@ -106,20 +140,72 @@ const Index = () => {
   return (
     <div className="detail-container">
       <DetailHeader text="对账单申请详情">
-        {getPermission("pms_business_contract_apply_save") && (
-          <SubmitButtonModal
-            form={form}
-            resultList={resultList}
-            type={"save"}
-          />
-        )}
-        {getPermission("pms_business_contract_apply_submit") && (
-          <SubmitButtonModal
-            form={form}
-            resultList={resultList}
-            type={"submit"}
-          />
-        )}
+        {getPermission("pms_business_contract_apply_save") &&
+          billApplicationDetail.type !== "view" && (
+            <SubmitButtonModal
+              form={form}
+              resultList={resultList}
+              type={"save"}
+            />
+          )}
+        {getPermission("pms_business_contract_apply_submit") &&
+          billApplicationDetail.type !== "view" && (
+            <SubmitButtonModal
+              form={form}
+              resultList={resultList}
+              type={"submit"}
+            />
+          )}
+        {getPermission("pms_business_contract_apply_withdraw") &&
+          billApplicationDetail.type === "view" && (
+            <BaseModalButton
+              buttonType={"danger"}
+              buttonName={"撤回"}
+              buttonIcon={"icon-statement_recall"}
+              modalTitleIcon={"icon-red_statement_recall"}
+              modalTitle={"撤回操作"}
+              modalText={"确定要把已提交的单据撤回吗？"}
+              requestUrl={apiMap.retract}
+              is_remark={true}
+              selectedKeys={billApplicationDetail.ids}
+              otherParams={{ node: "apply" }}
+              inputField={"remark"}
+              operateText={"撤回"}
+              refreshList={() => removeTabKeys("billApplicationDetail")}
+            />
+          )}
+        {getPermission("pms_business_contract_apply_send") &&
+          billApplicationDetail.type === "view" && (
+            <SendBill
+              text="发送对账单"
+              okText="发送对账单操作"
+              selectedRowKeys={billApplicationDetail.ids}
+              biz_src="contract_statement"
+              buttonStyle={{ marginRight: 10 }}
+            />
+          )}
+        {getPermission("pms_business_contract_apply_preview") &&
+          billApplicationDetail.type === "view" && (
+            <BaseButton
+              type="cancel"
+              icon="icon-statement_refer"
+              style={{ marginRight: "10px" }}
+              onClick={billPreviewChange}
+            >
+              预览对账单
+            </BaseButton>
+          )}
+        {getPermission("pms_business_contract_apply_export") &&
+          billApplicationDetail.type === "view" && (
+            <BaseButton
+              type="cancel"
+              icon="icon-statement_export"
+              onClick={exportForExcel}
+              style={{ marginRight: "10px" }}
+            >
+              导出对账单
+            </BaseButton>
+          )}
       </DetailHeader>
       <SubTitle title={"基本信息"} />
       <BasicForm

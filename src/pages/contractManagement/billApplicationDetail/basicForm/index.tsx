@@ -139,6 +139,7 @@ const Index: React.FC<IProps> = (props) => {
               placeholder="请选择生成日期"
               format={"YYYY/MM/DD"}
               style={{ width: "100%" }}
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -155,6 +156,7 @@ const Index: React.FC<IProps> = (props) => {
             <Select
               options={dimOptions}
               placeholder="请选择对账维度"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -177,6 +179,7 @@ const Index: React.FC<IProps> = (props) => {
               placeholder="请输入对账起始日期"
               format={"YYYY/MM/DD"}
               style={{ width: "100%" }}
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -214,6 +217,7 @@ const Index: React.FC<IProps> = (props) => {
             <DatePicker
               placeholder="请选择对账截止日期"
               format={"YYYY/MM/DD"}
+              disabled={billApplicationDetail.type === "view"}
               style={{ width: "100%" }}
             />
           </Form.Item>
@@ -228,7 +232,10 @@ const Index: React.FC<IProps> = (props) => {
             name="contact_name"
             rules={[{ required: true, message: "请输入客户姓名!" }]}
           >
-            <Input placeholder="请输入客户姓名" />
+            <Input
+              placeholder="请输入客户姓名"
+              disabled={billApplicationDetail.type === "view"}
+            />
           </Form.Item>
         </Col>
 
@@ -241,7 +248,10 @@ const Index: React.FC<IProps> = (props) => {
             name="contact_mobile"
             rules={[{ required: true, message: "请输入客户电话!" }]}
           >
-            <Input placeholder="请输入客户电话" />
+            <Input
+              placeholder="请输入客户电话"
+              disabled={billApplicationDetail.type === "view"}
+            />
           </Form.Item>
         </Col>
 
@@ -254,7 +264,10 @@ const Index: React.FC<IProps> = (props) => {
             name="contact_email"
             rules={[{ required: true, message: "请输入客户邮箱!" }]}
           >
-            <Input placeholder="请输入客户邮箱" />
+            <Input
+              placeholder="请输入客户邮箱"
+              disabled={billApplicationDetail.type === "view"}
+            />
           </Form.Item>
         </Col>
 
@@ -264,7 +277,10 @@ const Index: React.FC<IProps> = (props) => {
             name="sale_name"
             rules={[{ required: true, message: "请输入销售姓名!" }]}
           >
-            <Input placeholder="请输入销售姓名" />
+            <Input
+              placeholder="请输入销售姓名"
+              disabled={billApplicationDetail.type === "view"}
+            />
           </Form.Item>
         </Col>
 
@@ -279,6 +295,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入销售总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -293,6 +310,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入开票总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -307,6 +325,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入收款总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -319,6 +338,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入开题总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -334,6 +354,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入结题总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -348,6 +369,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入开票应收总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -362,6 +384,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入开题应收总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>
@@ -373,6 +396,7 @@ const Index: React.FC<IProps> = (props) => {
             <InputNumber
               style={{ width: "100%" }}
               placeholder="请输入结题应收总金额"
+              disabled={billApplicationDetail.type === "view"}
             />
           </Form.Item>
         </Col>

@@ -7,13 +7,14 @@ import "../styles/edittable.scss";
 interface IProps {
   defaultColumns: ObjType[];
   restData: ObjType[];
+  disabled?: boolean;
   setVaule:
     | ((value: ObjType[]) => void)
     | ((updater: (prevState: ObjType[]) => ObjType[]) => void);
 }
 
 const Index: React.FC<IProps> = (props) => {
-  const { restData, setVaule, defaultColumns } = props;
+  const { restData, setVaule, defaultColumns, disabled = false } = props;
   const [poolData, setPoolData] = useState<ObjType[]>([]);
   const [open, setOpen] = useState<boolean>(false);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -72,6 +73,7 @@ const Index: React.FC<IProps> = (props) => {
         icon={"icon-add_print-copy"}
         iconType="font"
         style={{ margin: "0 16px 16px 0" }}
+        disabled={disabled}
       >
         添加
       </BaseButton>

@@ -258,7 +258,7 @@ export const columns = (tab: string): any => {
               e.preventDefault();
               setBillApplicationDetail({
                 ids: [record.id],
-                type: "view",
+                type: "edit",
               });
               setTimeout(() => {
                 addTabKeys("billApplicationDetail");

@@ -5,6 +5,7 @@ import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
 import { FormInstance } from "antd/lib";
+import { contractManageStore } from "@/stores";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -20,6 +21,7 @@ interface IProps {
 type ColumnTypes = Exclude<TableProps<ObjType>["columns"], undefined>;
 const Index: React.FC<IProps> = (props) => {
   const { resultList, setResultList } = props;
+  const { billApplicationDetail } = contractManageStore;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
@@ -358,6 +360,7 @@ const Index: React.FC<IProps> = (props) => {
         style={{ marginBottom: "16px" }}
         icon={"icon-del1"}
         onClick={handleDelete}
+        disabled={billApplicationDetail.type === "view"}
       >
         删除
       </BaseButton>
