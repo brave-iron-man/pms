@@ -4,6 +4,7 @@ import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
+import { FormInstance } from "antd/lib";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -11,13 +12,14 @@ interface ListDataType {
   proposalTaskInfo: ObjType[];
 }
 interface IProps {
+  form: FormInstance;
   listData: ListDataType;
   setResultList: (data: ListDataType) => void;
 }
 
 type ColumnTypes = Exclude<TableProps<ObjType>["columns"], undefined>;
 const Index: React.FC<IProps> = (props) => {
-  const { listData, setResultList } = props;
+  const { listData, setResultList, form } = props;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
@@ -225,10 +227,92 @@ const Index: React.FC<IProps> = (props) => {
     const newData = [...dataSource];
     const index = newData.findIndex((item) => row.id === item.id);
     const item = newData[index];
-    newData.splice(index, 1, {
-      ...item,
-      ...row,
-    });
+
+    // 合并修改后的数据
+    const mergedRow = { ...item, ...row };
+
+    // 计算总收款金额：总收款金额 = 已收款金额 + 转入金额 - 转出金额
+    if (
+      mergedRow.collected_amount !== undefined ||
+      mergedRow.transfer_in_amount !== undefined ||
+      mergedRow.transfer_out_amount !== undefined
+    ) {
+      const collectedAmount = Number(mergedRow.collected_amount) || 0;
+      const transferInAmount = Number(mergedRow.transfer_in_amount) || 0;
+      const transferOutAmount = Number(mergedRow.transfer_out_amount) || 0;
+      mergedRow.total_collected_amount =
+        collectedAmount + transferInAmount - transferOutAmount;
+    }
+
+    // 计算可用增值金额：可用增值金额 = 增值总金额 - 已用增值金额
+    if (
+      mergedRow.increment_amount !== undefined ||
+      mergedRow.incremented_amount !== undefined
+    ) {
+      const incrementAmount = Number(mergedRow.increment_amount) || 0;
+      const incrementedAmount = Number(mergedRow.incremented_amount) || 0;
+      mergedRow.open_increment_amount = Math.max(
+        0,
+        incrementAmount - incrementedAmount
+      );
+    }
+
+    // 计算开票应收金额：开票应收金额 = 已开票金额 - 已收款金额
+    if (
+      mergedRow.invoiced_amount !== undefined ||
+      mergedRow.collected_amount !== undefined
+    ) {
+      const invoicedAmount = Number(mergedRow.invoiced_amount) || 0;
+      const collectedAmount = Number(mergedRow.collected_amount) || 0;
+      mergedRow.invoice_rec_amount = Math.max(
+        0,
+        invoicedAmount - collectedAmount
+      );
+    }
+
+    // 计算开题应收金额：开题应收金额 = 已开题金额 - 总收款金额
+    if (
+      mergedRow.proposed_amount !== undefined ||
+      mergedRow.total_collected_amount !== undefined
+    ) {
+      const proposedAmount = Number(mergedRow.proposed_amount) || 0;
+      const totalCollectedAmount =
+        Number(mergedRow.total_collected_amount) || 0;
+      mergedRow.proposal_rec_amount = Math.max(
+        0,
+        proposedAmount - totalCollectedAmount
+      );
+    }
+
+    // 计算结题应收金额：结题应收金额 = 已结题金额 - 总收款金额
+    if (
+      mergedRow.completed_amount !== undefined ||
+      mergedRow.total_collected_amount !== undefined
+    ) {
+      const completedAmount = Number(mergedRow.completed_amount) || 0;
+      const totalCollectedAmount =
+        Number(mergedRow.total_collected_amount) || 0;
+      mergedRow.completed_rec_amount = Math.max(
+        0,
+        completedAmount - totalCollectedAmount
+      );
+    }
+
+    // 计算预收款金额：预收款金额 = 总收款金额 - 已开题金额
+    if (
+      mergedRow.total_collected_amount !== undefined ||
+      mergedRow.proposed_amount !== undefined
+    ) {
+      const totalCollectedAmount =
+        Number(mergedRow.total_collected_amount) || 0;
+      const proposedAmount = Number(mergedRow.proposed_amount) || 0;
+      mergedRow.pre_rec_amount = Math.max(
+        0,
+        totalCollectedAmount - proposedAmount
+      );
+    }
+
+    newData.splice(index, 1, mergedRow);
     setResultList({
       ...listData,
       contractInfo: newData,
