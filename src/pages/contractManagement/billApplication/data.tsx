@@ -446,6 +446,24 @@ export const columns = (tab: string): any => {
         tableName: "p_statement",
         singleSearch: true,
       },
+      render: (data: string, record: ObjType) => {
+        return (
+          <a
+            onClick={(e) => {
+              e.preventDefault();
+              setBillApplicationDetail({
+                ids: [record.id],
+                type: "view",
+              });
+              setTimeout(() => {
+                addTabKeys("billApplicationDetail");
+              });
+            }}
+          >
+            {data}
+          </a>
+        );
+      },
     },
     {
       title: "审核状态",
