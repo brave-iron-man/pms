@@ -53,13 +53,14 @@ const Index = (props: IProps) => {
             const contractList: ObjType[] = [];
             const invoiceList: ObjType[] = [];
             data.p_baddebt_contract.forEach((item: ObjType) => {
-                if (props.type === 'apply' && props.activeKey === '0') {
+                if ((props.type === 'apply' || props.type === 'create') && props.activeKey === '0') {
                     const obj: ObjType = { id: item.p_baddebt_contract.id };
                     projectColumns.slice(1).forEach((col) => {
                         const value = col?.props?.tableName
                             ? item[col.props.tableName][col.alias || col.dataIndex]
                             : item[col.dataIndex];
-                        obj[col.dataIndex] = value?.value ?? value;
+                        obj[col.dataIndex] = value;
+                        // obj[col.dataIndex] = value?.value ?? value;
                     });
                     contractList.push(obj);
                 } else {
@@ -68,7 +69,7 @@ const Index = (props: IProps) => {
             });
 
             data.p_baddebt_invoice.forEach((item: ObjType) => {
-                if (props.type === 'apply' && props.activeKey === '0') {
+                if ((props.type === 'apply' || props.type === 'create') && props.activeKey === '0') {
                     const obj: ObjType = { id: item.p_baddebt_invoice.id };
                     invoiceColumns.slice(1).forEach((col) => {
                         if (col.dataIndex === 'bad_debt_amount') {
@@ -78,7 +79,8 @@ const Index = (props: IProps) => {
                             obj.contract_code = item.p_baddebt_invoice.contract_code;
                         } else {
                             const value = item[col.props.tableName][col.alias || col.dataIndex];
-                            obj[col.dataIndex] = value?.value ?? value;
+                            obj[col.dataIndex] = value;
+                            // obj[col.dataIndex] = value?.value ?? value;
                         }
                     });
                     invoiceList.push(obj);

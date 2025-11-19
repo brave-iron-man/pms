@@ -1,5 +1,4 @@
 import { decimalNumRe } from "@/utils/regular";
-import { data } from "@remix-run/router";
 const validator = (value: string, msg: string) => {
     if (!value && value) {
         return Promise.reject(`请输入${msg}`);
