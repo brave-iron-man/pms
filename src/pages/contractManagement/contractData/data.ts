@@ -230,7 +230,21 @@ export const columns = [
     {
         title: '是否返还',
         dataIndex: 'is_return',
-        width: 180,
+        width: 120,
+        render: (data: ObjType) => data?.label,
+        props: {
+            tableName: 'm_contract',
+            checkboxOptions: [
+                {
+                    label: '是',
+                    value: 1,
+                },
+                {
+                    label: '否',
+                    value: -1,
+                },
+            ],
+        },
     },
     {
         title: '合同返还日期',

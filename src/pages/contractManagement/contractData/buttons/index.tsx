@@ -56,6 +56,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
             transfer_in_amount, // 转入金额
             transfer_out_amount, // 转出金额
         } = selectedRows[0];
+        // 无转款
         if (transfer_in_amount === 0 && transfer_out_amount === 0) {
             if (
                 total_amount === proposed_amount &&
@@ -68,6 +69,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 setCloseMsg('合同不满足关闭条件，确定要关闭合同吗？');
             }
         } else {
+            // 有转款
             if (
                 total_amount === total_collected_amount &&
                 total_amount === proposed_amount &&
