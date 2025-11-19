@@ -21,11 +21,6 @@ export interface ListDataType {
 
 const Index = () => {
   const [form] = Form.useForm();
-  const [listData, setListData] = useState<ListDataType>({
-    invoiceInfo: [],
-    contractInfo: [],
-    proposalTaskInfo: [],
-  });
   const [resultList, setResultList] = useState<ListDataType>({
     invoiceInfo: [],
     contractInfo: [],
@@ -40,7 +35,6 @@ const Index = () => {
         ids: billApplicationDetail.ids,
       });
       if (status.value === 200) {
-        setListData(data);
         setResultList(data);
       }
     } catch (error) {
@@ -86,7 +80,6 @@ const Index = () => {
 
           form.setFieldsValue(formData);
         }
-
         setResultList(rest || {});
       }
     } catch (error) {
@@ -136,7 +129,7 @@ const Index = () => {
       <SubTitle title={"合同列表"} />
       <ContractList
         form={form}
-        listData={listData}
+        resultList={resultList}
         setResultList={setResultList}
       />
       <SubTitle title={"发票核销列表"} />
