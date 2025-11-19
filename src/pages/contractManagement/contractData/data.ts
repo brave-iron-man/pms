@@ -231,7 +231,7 @@ export const columns = [
         title: '是否返还',
         dataIndex: 'is_return',
         width: 120,
-        render: (data: ObjType) => data?.label,
+        render: (text: number) => text === 1 ? '是' : '否',
         props: {
             tableName: 'm_contract',
             checkboxOptions: [
