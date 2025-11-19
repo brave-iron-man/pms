@@ -68,7 +68,7 @@ const Index: React.FC<IProps> = (props) => {
         totalContractMoney:
           acc.totalContractMoney + (Number(item.total_amount) || 0),
         totalInvoiceMoney:
-          acc.totalInvoiceMoney + (Number(item.invoice_rec_amount) || 0),
+          acc.totalInvoiceMoney + (Number(item.invoiced_amount) || 0),
         totalReceiveMoney:
           acc.totalReceiveMoney + (Number(item.total_collected_amount) || 0),
         totalOpeningMoney:

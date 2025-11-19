@@ -62,7 +62,7 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "项目状态",
       dataIndex: "project_status",
-      width: 120,
+      width: 140,
       editable: true,
       render: (num: number) => {
         const NAME_MAP: ObjType = {
@@ -81,82 +81,98 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "子项目编号",
       dataIndex: "sub_project_code",
+      width: 160,
       editable: true,
     },
 
     {
       title: "开题单类型",
       dataIndex: "proposal_type",
+      width: 150,
       editable: true,
     },
     {
       title: "开题样本数量",
       dataIndex: "sample_num",
+      width: 160,
       editable: true,
     },
     {
       title: "开题金额",
       dataIndex: "proposal_amount",
+      width: 140,
       editable: true,
     },
     {
       title: "测序平台",
       dataIndex: "seq_machine",
+      width: 140,
       editable: true,
     },
     {
       title: "入库单号",
       dataIndex: "storage_codes",
+      width: 140,
       editable: true,
     },
     {
       title: "收样日期",
       dataIndex: "collect_date",
+      width: 140,
       editable: true,
     },
     {
       title: "开题日期",
       dataIndex: "proposal_time",
+      width: 140,
       editable: true,
     },
     {
       title: "结题日期",
       dataIndex: "completion_time",
+      width: 140,
       editable: true,
     },
     {
       title: "开题金额",
       dataIndex: "total_proposal_amount",
+      width: 140,
       editable: true,
     },
     {
       title: "开题预核销金额",
       dataIndex: "verify_amt",
+      width: 160,
       editable: false,
     },
     {
       title: "结题金额",
       dataIndex: "closed_money",
+      width: 140,
       editable: true,
     },
     {
       title: "结题核销金额",
       dataIndex: "written_closed_money",
+      width: 160,
       editable: true,
     },
     {
       title: "开题应收金额",
       dataIndex: "rec_amt",
+      width: 160,
       editable: false,
     },
     {
       title: "结题应收金额",
       dataIndex: "rec_closing_money",
+      width: 160,
       editable: false,
     },
     {
       title: "应收账龄",
       dataIndex: "rec_age",
+      width: 140,
       editable: true,
     },
   ];

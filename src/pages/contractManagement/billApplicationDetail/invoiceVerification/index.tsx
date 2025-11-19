@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Table, TableProps } from "antd";
+import { Table } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
 import ButtonModalPool from "../buttonModalPool";
+import { contractManageStore } from "@/stores";
 import { TableRowSelection } from "antd/es/table/interface";
 
 interface ListDataType {
@@ -19,6 +20,7 @@ interface IProps {
 
 const Index: React.FC<IProps> = (props) => {
   const { resultList, setResultList } = props;
+  const { billApplicationDetail } = contractManageStore;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [restRows, setRestRows] = useState<ObjType[]>([]);
@@ -64,16 +66,19 @@ const Index: React.FC<IProps> = (props) => {
       title: "发票申请人",
       dataIndex: "apply_username",
       editable: true,
+      width: 160,
     },
     {
       title: "发票所有人",
       dataIndex: "own_username",
       editable: true,
+      width: 180,
     },
     {
       title: "销售部门",
       dataIndex: "belong_area",
       editable: true,
+      width: 160,
     },
     {
       title: "发票号",
@@ -85,11 +90,13 @@ const Index: React.FC<IProps> = (props) => {
       title: "开票日期",
       dataIndex: "invoice_date",
       editable: true,
+      width: 160,
     },
     {
       title: "开票抬头",
       dataIndex: "header",
       editable: true,
+      width: 180,
     },
     {
       title: "发票类型",
@@ -101,36 +108,63 @@ const Index: React.FC<IProps> = (props) => {
       title: "税率",
       dataIndex: "tax_rate",
       editable: true,
+      width: 120,
     },
     {
       title: "价税合计",
       dataIndex: "total_amount",
       editable: true,
+      width: 120,
     },
     {
       title: "红蓝子",
       dataIndex: "red_blue_letter",
       editable: true,
+      width: 140,
     },
     {
       title: "发票状态",
       dataIndex: "invoice_status",
       editable: true,
+      width: 140,
     },
     {
       title: "发票账龄",
       dataIndex: "invoice_age",
       editable: true,
+      width: 140,
+      render: (value: string, record: ObjType) => {
+        // 计算发票账龄：今天日期 - 开票日期的天数
+        if (record.invoice_date) {
+          const invoiceDate = new Date(record.invoice_date);
+          const today = new Date();
+
+          // 确保开票日期是有效的日期且早于今天
+          if (!isNaN(invoiceDate.getTime()) && invoiceDate < today) {
+            // 计算时间差（毫秒）
+            const timeDiff = today.getTime() - invoiceDate.getTime();
+            // 转换为天数
+            const daysDiff = Math.floor(timeDiff / (1000 * 3600 * 24));
+            return daysDiff;
+          }
+        }
+        return value || "";
+      },
     },
     {
       title: "已核销金额",
-      dataIndex: "verification_amount",
+      dataIndex:
+        billApplicationDetail.type === "create"
+          ? "verification_amount"
+          : "written_amount",
       editable: true,
+      width: 160,
     },
     {
       title: "应收余额",
       dataIndex: "rec_amount",
       editable: true,
+      width: 160,
     },
   ];
 

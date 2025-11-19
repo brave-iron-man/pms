@@ -70,6 +70,7 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "合同生效日期",
       dataIndex: "effective_date",
+      width: 180,
       editable: true,
     },
     {
@@ -80,7 +81,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "客户单位",
-      dataIndex: "name_cn",
+      dataIndex: "customer_name",
       width: 180,
       editable: true,
     },
@@ -88,16 +89,19 @@ const Index: React.FC<IProps> = (props) => {
       title: "课题组",
       dataIndex: "group_name",
       editable: true,
+      width: 180,
     },
     {
       title: "课题组负责人",
       dataIndex: "group_leader",
       editable: true,
+      width: 140,
     },
     {
       title: "客户姓名",
       dataIndex: "contact_name",
       editable: true,
+      width: 180,
     },
     {
       title: "乙方单位名称",
@@ -109,96 +113,108 @@ const Index: React.FC<IProps> = (props) => {
       title: "合同签约人",
       dataIndex: "sign_username",
       editable: true,
+      width: 140,
     },
     {
       title: "乙方联系人",
       dataIndex: "sale_man",
       editable: true,
+      width: 160,
     },
     {
       title: "销售部门",
       dataIndex: "belong_area",
       editable: true,
+      width: 160,
     },
     {
       title: "合同金额",
       dataIndex: "total_amount",
-      editable: true,
+      width: 140,
     },
     {
       title: "已开票金额",
       dataIndex: "invoiced_amount",
       editable: true,
+      width: 140,
     },
     {
       title: "已收款金额",
       dataIndex: "collected_amount",
       editable: true,
+      width: 140,
     },
     {
       title: "转出金额",
       dataIndex: "transfer_out_amount",
       editable: true,
+      width: 140,
     },
     {
       title: "转入金额",
       dataIndex: "transfer_in_amount",
       editable: true,
+      width: 140,
     },
     {
       title: "总收款金额",
       dataIndex: "total_collected_amount",
-      editable: true,
+      width: 140,
     },
     {
       title: "增值总金额",
       dataIndex: "increment_amount",
       editable: true,
+      width: 140,
     },
     {
       title: "已用增值金额",
       dataIndex: "incremented_amount",
       editable: true,
+      width: 140,
     },
     {
       title: "可用增值金额",
       dataIndex: "open_increment_amount",
-      editable: true,
+      width: 150,
     },
     {
       title: "已开题金额",
       dataIndex: "proposed_amount",
       editable: true,
+      width: 150,
     },
     {
       title: "已结题金额",
       dataIndex: "completed_amount",
       editable: true,
+      width: 150,
     },
     {
       title: "开票应收金额",
       dataIndex: "invoice_rec_amount",
-      editable: true,
+      width: 150,
     },
     {
       title: "开题应收金额",
       dataIndex: "proposal_rec_amount",
-      editable: true,
+      width: 160,
     },
     {
       title: "结题应收金额",
       dataIndex: "completed_rec_amount",
-      editable: true,
+      width: 160,
     },
     {
       title: "预收款金额",
       dataIndex: "pre_rec_amount",
-      editable: false,
+      width: 150,
     },
     {
       title: "备注",
       dataIndex: "remark",
       editable: true,
+      width: 150,
     },
   ];
 

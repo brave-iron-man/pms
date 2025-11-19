@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Popconfirm, Table, TableProps } from "antd";
-import { BaseButton } from "@/uiComponents";
-import { EditableRow, EditableCell } from "../editableModule";
+import { Table, TableProps } from "antd";
 import "../styles/edittable.scss";
-import { TableRowSelection } from "antd/es/table/interface";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -37,115 +34,142 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "合同编号",
       dataIndex: "contract_code",
-      width: 120,
+      width: 140,
     },
     {
       title: "合同生效日期",
       dataIndex: "effective_date",
+      width: 160,
     },
     {
       title: "合同服务内容",
       dataIndex: "service_content",
+      width: 160,
     },
     {
       title: "客户单位",
-      dataIndex: "name_cn",
+      dataIndex: "part_a_company",
+      width: 140,
     },
     {
       title: "课题组",
       dataIndex: "group_name",
+      width: 140,
     },
     {
       title: "课题组负责人",
       dataIndex: "group_leader",
+      width: 160,
     },
     {
       title: "客户姓名",
       dataIndex: "contact_name",
+      width: 140,
     },
     {
       title: "乙方单位名称",
       dataIndex: "part_b_company",
+      width: 160,
     },
     {
       title: "合同签约人",
       dataIndex: "sign_username",
+      width: 150,
     },
     {
       title: "乙方联系人",
       dataIndex: "sale_man",
+      width: 150,
     },
     {
       title: "所属大区",
       dataIndex: "belong_area",
+      width: 140,
     },
     {
       title: "所属区域",
       dataIndex: "belong_area",
+      width: 140,
     },
     {
       title: "合同金额",
       dataIndex: "total_amount",
+      width: 140,
     },
     {
       title: "已开票金额",
       dataIndex: "invoiced_amount",
+      width: 150,
     },
     {
       title: "已收款金额",
       dataIndex: "collected_amount",
+      width: 150,
     },
     {
       title: "转出金额",
       dataIndex: "transfer_out_amount",
+      width: 140,
     },
     {
       title: "转入金额",
       dataIndex: "transfer_in_amount",
+      width: 140,
     },
     {
       title: "总收款金额",
       dataIndex: "total_collected_amount",
+      width: 150,
     },
     {
       title: "增值总金额",
       dataIndex: "increment_amount",
+      width: 150,
     },
     {
       title: "已用增值金额",
       dataIndex: "incremented_amount",
+      width: 160,
     },
     {
       title: "可用增值金额",
       dataIndex: "open_increment_amount",
+      width: 160,
     },
     {
       title: "已开题金额",
       dataIndex: "proposed_amount",
+      width: 150,
     },
     {
       title: "已结题金额",
       dataIndex: "completed_amount",
+      width: 150,
     },
     {
       title: "开票应收金额",
       dataIndex: "invoice_rec_amount",
+      width: 160,
     },
     {
       title: "开题应收金额",
       dataIndex: "proposal_rec_amount",
+      width: 160,
     },
     {
       title: "结题应收金额",
       dataIndex: "completed_rec_amount",
+      width: 160,
     },
     {
       title: "预收款金额",
       dataIndex: "pre_rec_amount",
+      width: 150,
     },
     {
       title: "备注",
       dataIndex: "crm_remark",
+      width: 140,
     },
   ];
 
