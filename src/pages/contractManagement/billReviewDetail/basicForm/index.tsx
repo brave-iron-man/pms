@@ -59,6 +59,7 @@ const Index: React.FC<IProps> = (props) => {
             <DatePicker
               placeholder="请选择生成日期"
               format={"YYYY/MM/DD"}
+              disabled
               style={{ width: "100%" }}
             />
           </Form.Item>
@@ -75,6 +76,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <Select
               options={dimOptions}
+              disabled
               placeholder="请选择对账维度"
             />
           </Form.Item>
@@ -92,6 +94,7 @@ const Index: React.FC<IProps> = (props) => {
             <DatePicker
               placeholder="请输入对账起始日期"
               format={"YYYY/MM/DD"}
+              disabled
               style={{ width: "100%" }}
             />
           </Form.Item>
@@ -106,6 +109,7 @@ const Index: React.FC<IProps> = (props) => {
             <DatePicker
               placeholder="请选择对账截止日期"
               format={"YYYY/MM/DD"}
+              disabled
               style={{ width: "100%" }}
             />
           </Form.Item>
@@ -120,7 +124,10 @@ const Index: React.FC<IProps> = (props) => {
             name="contact_name"
             rules={[{ required: true, message: "请输入客户姓名!" }]}
           >
-            <Input placeholder="请输入客户姓名" />
+            <Input
+              placeholder="请输入客户姓名"
+              disabled
+            />
           </Form.Item>
         </Col>
 
@@ -133,7 +140,10 @@ const Index: React.FC<IProps> = (props) => {
             name="contact_mobile"
             rules={[{ required: true, message: "请输入客户电话!" }]}
           >
-            <Input placeholder="请输入客户电话" />
+            <Input
+              placeholder="请输入客户电话"
+              disabled
+            />
           </Form.Item>
         </Col>
 
@@ -146,7 +156,10 @@ const Index: React.FC<IProps> = (props) => {
             name="contact_email"
             rules={[{ required: true, message: "请输入客户邮箱!" }]}
           >
-            <Input placeholder="请输入客户邮箱" />
+            <Input
+              placeholder="请输入客户邮箱"
+              disabled
+            />
           </Form.Item>
         </Col>
 
@@ -156,7 +169,10 @@ const Index: React.FC<IProps> = (props) => {
             name="sale_name"
             rules={[{ required: true, message: "请输入销售姓名!" }]}
           >
-            <Input placeholder="请输入销售姓名" />
+            <Input
+              placeholder="请输入销售姓名"
+              disabled
+            />
           </Form.Item>
         </Col>
 
@@ -168,7 +184,10 @@ const Index: React.FC<IProps> = (props) => {
             label="合同总金额"
             name="total_contract_money"
           >
-            <Input placeholder="请输入销售总金额" />
+            <Input
+              placeholder="请输入销售总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
         <Col
@@ -179,7 +198,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开票总金额"
             name="total_invoice_money"
           >
-            <Input placeholder="请输入开票总金额" />
+            <Input
+              placeholder="请输入开票总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
         <Col
@@ -190,7 +212,10 @@ const Index: React.FC<IProps> = (props) => {
             label="收款总金额"
             name="total_receive_money"
           >
-            <Input placeholder="请输入收款总金额" />
+            <Input
+              placeholder="请输入收款总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
 
@@ -199,7 +224,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开题总金额"
             name="total_opening_money"
           >
-            <Input placeholder="请输入开题总金额" />
+            <Input
+              placeholder="请输入开题总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
 
@@ -211,7 +239,10 @@ const Index: React.FC<IProps> = (props) => {
             label="结题总金额"
             name="total_closed_money"
           >
-            <Input placeholder="请输入结题总金额" />
+            <Input
+              placeholder="请输入结题总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
         <Col
@@ -222,7 +253,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开票应收总金额"
             name="receive_total_invoice_money"
           >
-            <Input placeholder="请输入开票应收总金额" />
+            <Input
+              placeholder="请输入开票应收总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
         <Col
@@ -233,7 +267,10 @@ const Index: React.FC<IProps> = (props) => {
             label="开题应收总金额"
             name="receive_total_opening_money"
           >
-            <Input placeholder="请输入开题应收总金额" />
+            <Input
+              placeholder="请输入开题应收总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
         <Col span={5}>
@@ -241,7 +278,10 @@ const Index: React.FC<IProps> = (props) => {
             label="结题应收总金额"
             name="receive_total_closing_money"
           >
-            <Input placeholder="请输入结题应收总金额" />
+            <Input
+              placeholder="请输入结题应收总金额"
+              disabled
+            />
           </Form.Item>
         </Col>
       </Row>
