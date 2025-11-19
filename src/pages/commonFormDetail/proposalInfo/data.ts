@@ -196,7 +196,7 @@ export const highThroughputData: ObjType[] = [
     {
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         isSubmit: true,
         rules: [
@@ -367,7 +367,7 @@ export const onlyAnalyzeData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         // component: 'select',
         isSubmit: true,
@@ -556,7 +556,7 @@ export const onlyChargedData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         // component: 'select',
         isSubmit: true,
@@ -909,7 +909,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         isSubmit: true,
         rules: [
@@ -1117,7 +1117,7 @@ export const outsourceProjectProposalData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         isSubmit: true,
         rules: [
@@ -1832,7 +1832,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         isSubmit: true,
         // component: 'select',
@@ -1996,7 +1996,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
         // TODO：目前没有人员架构接口
         label: ' 技术支持',
         name: 'support_man',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         isSubmit: true,
         // component: 'select',

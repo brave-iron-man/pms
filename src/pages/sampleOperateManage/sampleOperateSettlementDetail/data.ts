@@ -244,7 +244,7 @@ export const proposalData: ObjType[] = [
     {
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByName',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         rules: [
             {

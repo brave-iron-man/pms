@@ -10,7 +10,7 @@ import InvoiceCodeModal from './invoiceCodeModal';
 import WriteOffCodeModal from './writeOffCodeModal';
 import dayjs from 'dayjs';
 import { observer } from 'mobx-react-lite';
-import UserAllListByName from '@/components/userAllListByUserDept';
+import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
 
 const Index: React.FC = () => {
     const [form] = Form.useForm();
@@ -215,7 +215,7 @@ const Index: React.FC = () => {
                             valuePropName="value"
                             rules={[{ required: true, message: '请选择所属销售' }]}
                         >
-                            <UserAllListByName callback={saleChange} />
+                            <UserAllListByDeptNo deptNo={3} callback={saleChange} />
                         </Form.Item>
                     </Col>
 

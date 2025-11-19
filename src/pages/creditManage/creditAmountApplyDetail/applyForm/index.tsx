@@ -6,7 +6,7 @@ import ProposalTaskCodeModal from './proposaltaskCodeModal';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
-import UserAllListByName from '@/components/userAllListByUserDept';
+import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
 
 interface IProps {
     form: FormInstance;
@@ -89,7 +89,7 @@ const Index: React.FC<IProps> = (props) => {
                         name={'apply_user'}
                         rules={[{ required: true, message: '请输入所属销售' }]}
                     >
-                        <UserAllListByName callback={saleChange} />
+                        <UserAllListByDeptNo deptNo={3} callback={saleChange} />
                     </Form.Item>
                 </Col>
 

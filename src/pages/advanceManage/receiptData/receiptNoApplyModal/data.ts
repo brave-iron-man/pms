@@ -22,37 +22,16 @@ export const columns = [
     {
         title: '所属销售',
         dataIndex: 'sale_man',
-        width: 180,
-        props: {
-            tableName: 'p_advances',
-            singleSearch: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: '所属部门',
-        dataIndex: 'department',
-        width: 180,
-        props: {
-            tableName: 'p_advances',
-            singleSearch: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: '所属大区',
-        dataIndex: 'region',
-        width: 120,
-        props: {
-            tableName: 'p_advances',
-            singleSearch: true,
-        },
-    },
-    {
-        // TODO：待定
-        title: '所属区域',
-        dataIndex: 'area',
         width: 150,
+        props: {
+            tableName: 'p_advances',
+            singleSearch: true,
+        },
+    },
+    {
+        title: '所属部门',
+        dataIndex: 'sale_dept',
+        width: 180,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
@@ -71,7 +50,8 @@ export const columns = [
         title: '客户单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 120,
+        width: 200,
+        ecllipsis: true,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -90,7 +70,7 @@ export const columns = [
     {
         title: '发票号',
         dataIndex: 'invoice_no',
-        width: 120,
+        width: 200,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
@@ -99,7 +79,7 @@ export const columns = [
     {
         title: "开题单号",
         dataIndex: "task_code",
-        width: 140,
+        width: 150,
         props: {
             tableName: "p_advances",
             singleSearch: true,
@@ -108,7 +88,7 @@ export const columns = [
     {
         title: '收款单号',
         dataIndex: 'receipt_no',
-        width: 120,
+        width: 150,
         props: {
             tableName: 'p_advances',
             singleSearch: true,
@@ -118,7 +98,8 @@ export const columns = [
         title: '收款单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 120,
+        width: 200,
+        ecllipsis: true,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -127,7 +108,8 @@ export const columns = [
     {
         title: '付款单位',
         dataIndex: 'part_b_company',
-        width: 120,
+        width: 200,
+        ecllipsis: true,
         props: {
             tableName: 'm_receipt',
             singleSearch: true,

@@ -28,7 +28,7 @@ const Index = (props: IProps) => {
         const arr: string[] = [];
         contractData.forEach((item: ObjType) => {
             if (item.invoice_rec_amount > 0) {
-                arr.push(item.id);
+                arr.push(item.id || item.new_id);
             }
         });
         setContractIds(arr);

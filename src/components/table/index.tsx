@@ -60,6 +60,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
             };
             setRequestParams({ ...requestParams });
             setTargetFilter(currentData);
+            setPagesObj?.({ page: 1, size: 100 }); // 搜索时要还原页码
         },
         [requestParams, tagsDataSource]
     );

@@ -3,6 +3,7 @@ import { message, Select, SelectProps } from 'antd';
 import request, { apiMap } from '@/server';
 
 interface Props {
+    isRandom?: boolean; // 防止同时使用改组件时相同请求参数会被取消
     value?: SelectProps['value'];
     disabled?: boolean;
     name?: string | null;
@@ -26,6 +27,7 @@ const Index = ({
     callback,
     name = null,
     isUseId = true,
+    isRandom = false,
 }: Props) => {
     const [options, setOptions] = useState<SelectProps['options']>([]);
 
@@ -34,9 +36,12 @@ const Index = ({
     }, []);
 
     const userListByName = async () => {
-        const { data, status, msg } = await request.post(apiMap.userListByName + `?random=${Math.random()}`, {
-            name,
-        });
+        const { data, status, msg } = await request.post(
+            apiMap.userListByName + `${isRandom ? '?random=' + Math.random() : ''}`,
+            {
+                name,
+            }
+        );
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.forEach((item: ObjType) => {
