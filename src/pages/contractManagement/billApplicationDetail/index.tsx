@@ -135,6 +135,7 @@ const Index = () => {
       />
       <SubTitle title={"合同列表"} />
       <ContractList
+        form={form}
         listData={listData}
         setResultList={setResultList}
       />
