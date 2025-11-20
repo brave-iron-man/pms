@@ -8,13 +8,13 @@ interface ListDataType {
   proposalTaskInfo: ObjType[];
 }
 interface IProps {
-  listData: ListDataType;
+  resultList: ListDataType;
   setResultList: (data: ListDataType) => void;
 }
 
 type ColumnTypes = Exclude<TableProps<ObjType>["columns"], undefined>;
 const Index: React.FC<IProps> = (props) => {
-  const { listData, setResultList } = props;
+  const { resultList, setResultList } = props;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
@@ -82,13 +82,8 @@ const Index: React.FC<IProps> = (props) => {
       width: 150,
     },
     {
-      title: "所属大区",
-      dataIndex: "belong_area",
-      width: 140,
-    },
-    {
-      title: "所属区域",
-      dataIndex: "belong_area",
+      title: "销售部门",
+      dataIndex: "belong_region",
       width: 140,
     },
     {
@@ -185,7 +180,7 @@ const Index: React.FC<IProps> = (props) => {
       ...row,
     });
     setResultList({
-      ...listData,
+      ...resultList,
       contractInfo: newData,
     });
     setDataSource(newData);
@@ -208,8 +203,8 @@ const Index: React.FC<IProps> = (props) => {
   });
 
   useEffect(() => {
-    setDataSource(listData.contractInfo);
-  }, [listData]);
+    setDataSource(resultList.contractInfo);
+  }, [resultList]);
 
   return (
     <div style={{ padding: "16px" }}>

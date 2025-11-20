@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Table } from "antd";
+import { message, Table } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
@@ -31,6 +31,10 @@ const Index: React.FC<IProps> = (props) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const handleDelete = () => {
+    if (!selectedRowKeys.length) {
+      message.warning("请选择要删除的数据");
+      return;
+    }
     // 显示删除确认弹窗
     setDeleteModalOpen(true);
   };
@@ -52,6 +56,7 @@ const Index: React.FC<IProps> = (props) => {
     });
     // 关闭弹窗
     setDeleteModalOpen(false);
+    setSelectedRowKeys([]);
   };
 
   const defaultColumns: ObjType[] = [
@@ -236,12 +241,14 @@ const Index: React.FC<IProps> = (props) => {
           });
         }}
         defaultColumns={defaultColumns}
+        disabled={billApplicationDetail.type === "view"}
       />
       <BaseButton
         type="danger"
         icon={"icon-del1"}
         style={{ marginBottom: "16px" }}
         onClick={handleDelete}
+        disabled={billApplicationDetail.type === "view"}
       >
         删除
       </BaseButton>

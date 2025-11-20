@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { Table, TableProps } from "antd";
+import { message, Table, TableProps } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
 import { FormInstance } from "antd/lib";
+import { contractManageStore } from "@/stores";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -13,13 +14,14 @@ interface ListDataType {
 }
 interface IProps {
   form: FormInstance;
-  listData: ListDataType;
+  resultList: ListDataType;
   setResultList: (data: ListDataType) => void;
 }
 
 type ColumnTypes = Exclude<TableProps<ObjType>["columns"], undefined>;
 const Index: React.FC<IProps> = (props) => {
-  const { listData, setResultList, form } = props;
+  const { resultList, setResultList } = props;
+  const { billApplicationDetail } = contractManageStore;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
@@ -28,6 +30,10 @@ const Index: React.FC<IProps> = (props) => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [deleteModalOpen, setDeleteModalOpen] = useState<boolean>(false);
   const handleDelete = () => {
+    if (!selectedRowKeys.length) {
+      message.warning("请选择要删除的数据");
+      return;
+    }
     setDeleteModalOpen(true);
   };
 
@@ -36,10 +42,10 @@ const Index: React.FC<IProps> = (props) => {
       (item) => !selectedRowKeys.includes(item.id)
     );
     const contractCodes = newContractList.map((item) => item.contractCode);
-    const newInvoiceList = listData.invoiceInfo.filter((item) =>
+    const newInvoiceList = resultList.invoiceInfo.filter((item) =>
       contractCodes.includes(item.contractCode)
     );
-    const newProposalList = listData.proposalTaskInfo.filter((item) =>
+    const newProposalList = resultList.proposalTaskInfo.filter((item) =>
       contractCodes.includes(item.contractCode)
     );
     setDataSource(newContractList);
@@ -49,6 +55,7 @@ const Index: React.FC<IProps> = (props) => {
       proposalTaskInfo: newProposalList,
     });
     setDeleteModalOpen(false);
+    setSelectedRowKeys([]);
   };
 
   const defaultColumns: (ColumnTypes[number] & {
@@ -125,7 +132,7 @@ const Index: React.FC<IProps> = (props) => {
     },
     {
       title: "销售部门",
-      dataIndex: "belong_area",
+      dataIndex: "belong_region",
       editable: true,
       width: 160,
     },
@@ -314,7 +321,7 @@ const Index: React.FC<IProps> = (props) => {
 
     newData.splice(index, 1, mergedRow);
     setResultList({
-      ...listData,
+      ...resultList,
       contractInfo: newData,
     });
     setDataSource(newData);
@@ -343,8 +350,8 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   useEffect(() => {
-    setDataSource(listData.contractInfo);
-  }, [listData]);
+    setDataSource(resultList.contractInfo);
+  }, [resultList]);
 
   return (
     <div style={{ padding: "16px" }}>
@@ -353,6 +360,7 @@ const Index: React.FC<IProps> = (props) => {
         style={{ marginBottom: "16px" }}
         icon={"icon-del1"}
         onClick={handleDelete}
+        disabled={billApplicationDetail.type === "view"}
       >
         删除
       </BaseButton>

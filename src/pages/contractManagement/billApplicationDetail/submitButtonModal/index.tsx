@@ -43,7 +43,6 @@ const Index: React.FC<IProps> = (props) => {
           },
         });
         const { status } = res;
-        console.log(res);
         if (status.value === 200) {
           message.success(type === "submit" ? "提交成功" : "保存成功");
           setOpen(false);

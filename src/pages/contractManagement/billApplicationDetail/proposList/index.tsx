@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Table } from "antd";
+import { message, Table } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import ButtonModalPool from "../buttonModalPool";
 import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
+import { contractManageStore } from "@/stores";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -18,6 +19,7 @@ interface IProps {
 }
 
 const Index: React.FC<IProps> = (props) => {
+  const { billApplicationDetail } = contractManageStore;
   const { resultList, setResultList } = props;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -29,6 +31,10 @@ const Index: React.FC<IProps> = (props) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
 
   const handleDelete = () => {
+    if (!selectedRowKeys.length) {
+      message.warning("请选择要删除的数据");
+      return;
+    }
     // 显示删除确认弹窗
     setDeleteModalOpen(true);
   };
@@ -49,6 +55,7 @@ const Index: React.FC<IProps> = (props) => {
     });
     // 关闭弹窗
     setDeleteModalOpen(false);
+    setSelectedRowKeys([]);
   };
 
   const defaultColumns: ObjType[] = [
@@ -237,6 +244,7 @@ const Index: React.FC<IProps> = (props) => {
       <ButtonModalPool
         defaultColumns={defaultColumns}
         restData={restRows}
+        disabled={billApplicationDetail.type === "view"}
         setVaule={(newDataSource: ObjType[]) => {
           // 同时更新dataSource和resultList
           setDataSource(newDataSource);
@@ -250,6 +258,7 @@ const Index: React.FC<IProps> = (props) => {
         type={"danger"}
         style={{ marginBottom: "16px" }}
         onClick={handleDelete}
+        disabled={billApplicationDetail.type === "view"}
       >
         删除
       </BaseButton>

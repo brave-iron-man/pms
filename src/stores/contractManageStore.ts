@@ -3,11 +3,12 @@ import { makePersistable } from "mobx-persist-store";
 
 interface DetailDataType {
   ids: string[];
+  type: "view" | "edit";
 }
 
 interface BillApplicationType {
   ids: string[];
-  type?: "create" | "view";
+  type: "create" | "view" | "edit";
   listData?: ObjType[];
 }
 
@@ -19,6 +20,7 @@ class ContractManageStore {
 
   billReviewDetail: DetailDataType = {
     ids: [],
+    type: "edit",
   };
 
   contractReturn: Record<string, string | boolean> = {
