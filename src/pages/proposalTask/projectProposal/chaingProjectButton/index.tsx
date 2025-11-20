@@ -66,7 +66,7 @@ const Index: React.FC<IProps> = (props) => {
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.m_project.id,
-            project_code: item.m_project.contract_code,
+            project_code: item.m_project.project_code,
             contract_code: item.m_project.contract_code,
             name_cn: item.m_project.name_cn,
             contract_name: item.m_contract.contract_name,
