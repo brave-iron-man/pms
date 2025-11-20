@@ -64,15 +64,6 @@ export const columns = (tab: string): any => {
       width: 170,
     },
     {
-      title: "反核销课题组",
-      dataIndex: "cancel_group_name",
-      width: 160,
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-    },
-    {
       title: "反核销客户姓名",
       dataIndex: "cancel_contact_name",
       props: {
@@ -125,11 +116,6 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 170,
-    },
-    // 无
-    {
-      title: "再核销客题组",
-      width: 150,
     },
     {
       title: "再核销客户姓名",

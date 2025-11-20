@@ -164,14 +164,14 @@ const Index = () => {
         setSelectedSale={setSelectedSale}
       />
       <SubTitle title={"合同列表"} />
-      {credit_type !== 1 && (
+      {credit_type === 0 && (
         <ContractList
           contractInfo={detailValues.contractInfo}
           storageCode={selectedOrder.code}
           setContractId={setContractId}
         />
       )}
-      {credit_type === 1 && (
+      {credit_type !== 0 && (
         <PContractList
           contractInfo={detailValues.contractInfo}
           code={selectedOrder.code}
