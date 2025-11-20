@@ -13,7 +13,8 @@ interface IProps {
   selectedSale: ObjType;
   selectedOrder: ObjType;
   credit_type: 0 | 1 | 2;
-  id?: string;
+  targetId?: string;
+  setTargetId: (id: string) => void;
   contractId?: string;
   getDetailData?: (ids: string[]) => void;
 }
@@ -29,11 +30,11 @@ const Index: React.FC<IProps> = (props) => {
     credit_type,
     contractId,
     getDetailData,
-    id,
+    targetId,
+    setTargetId,
   } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
-  const [targetId, setTargetId] = useState<string>(id || "");
 
   const transTime = (val: Date) => {
     return dayjs(val).format("YYYY-MM-DD");

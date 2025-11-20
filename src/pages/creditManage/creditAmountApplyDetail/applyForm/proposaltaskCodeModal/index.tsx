@@ -9,7 +9,7 @@ import { useLoading } from "@/hooks";
 
 interface IProps {
   value?: string;
-  onChange?: (value: string, id?: string) => void;
+  onChange?: (value: string, data?: ObjType) => void;
   disabled?: boolean;
   employee_id: string;
 }
@@ -253,7 +253,7 @@ const Index: React.FC<IProps> = (props) => {
 
   const handleOK = () => {
     if (selectedRows && selectedRows.length > 0 && selectedRows[0]) {
-      onChange?.(selectedRows[0].task_code, selectedRows[0].id);
+      onChange?.(selectedRows[0].task_code, selectedRows[0]);
     }
     setOpen(false);
   };

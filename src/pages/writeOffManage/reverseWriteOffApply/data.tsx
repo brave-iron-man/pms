@@ -239,8 +239,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "审核状态",
-      dataIndex: "tab_status",
+      dataIndex: "status",
       width: 120,
+      props: {
+        tableName: "p_cancelverification",
+        singleSearch: true,
+      },
       render: (data: ObjType) => data?.label,
     },
     {
