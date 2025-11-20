@@ -52,19 +52,21 @@ const Index = () => {
   return (
     <div className="detail-container">
       <DetailHeader text="对账单审核详情">
-        {getPermission("pms_business_contract_audit_reject") && (
-          <SubmitButtonModal
-            type={"back"}
-            resultList={resultList}
-          />
-        )}
-        {getPermission("pms_business_contract_audit_approve") && (
-          <SubmitButtonModal
-            type={"pass"}
-            form={form}
-            resultList={resultList}
-          />
-        )}
+        {getPermission("pms_business_contract_audit_reject") &&
+          billReviewDetail.type === "edit" && (
+            <SubmitButtonModal
+              type={"back"}
+              resultList={resultList}
+            />
+          )}
+        {getPermission("pms_business_contract_audit_approve") &&
+          billReviewDetail.type === "edit" && (
+            <SubmitButtonModal
+              type={"pass"}
+              form={form}
+              resultList={resultList}
+            />
+          )}
       </DetailHeader>
       <SubTitle title={"基本信息"} />
       <BasicForm

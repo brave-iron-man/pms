@@ -20,6 +20,7 @@ export const columns = (tab: string): any => {
               e.preventDefault();
               setBillReviewDetail({
                 ids: [record.id],
+                type: tab === "1" ? "edit" : "view",
               });
               setTimeout(() => {
                 addTabKeys("billReviewDetail");
