@@ -65,6 +65,8 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
 
     // 去申请详情
     const onChange = ({ tab, title, sub_type }: Record<string, any>) => {
+        console.log(tab);
+        console.log(typeMap[tab].detail);
         if (!selectedRowKeys.length) {
             message.warning('请选择操作的数据！');
             return;
