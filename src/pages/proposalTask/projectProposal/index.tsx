@@ -6,12 +6,11 @@ import React, {
   useState,
 } from "react";
 import { Popover } from "antd";
-import { BaseButton, BaseTabs } from "@/uiComponents";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import { tabsStore, proposalManageStore } from "@/stores";
-import BaseModalButton from "@/components/baseModalButton";
 import ButtonModal from "./buttonModal";
 import ChaingProjectButton from "./chaingProjectButton";
 import ChargeProposalButton from "./chargeProposalButton";

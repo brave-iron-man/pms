@@ -23,7 +23,7 @@ const CREDIT_DETAIL_NAME = {
 const Index = () => {
   const [form] = Form.useForm();
   const { creditAmountApplyDetail } = creditManageStore;
-  const { credit_type, ids, node, subNode } = creditAmountApplyDetail;
+  const { credit_type, ids, type, node, subNode } = creditAmountApplyDetail;
   const [selectedSale, setSelectedSale] = useState<ObjType>({
     dept_id: "",
     id: "",
@@ -34,6 +34,7 @@ const Index = () => {
     field: credit_type === 1 ? "proposaltask_id" : "sampleorder_id",
   });
   const [contractId, setContractId] = useState<string>("");
+  const [targetId, setTargetId] = useState<string>(ids[0] || "");
   const [detailValues, setDetailValues] = useState<ObjType>({
     baseInfo: {},
     contractInfo: {},
@@ -70,7 +71,6 @@ const Index = () => {
 
   const resetAllData = useCallback(() => {
     form.resetFields();
-
     setSelectedSale({
       dept_id: "",
       id: "",
@@ -83,7 +83,6 @@ const Index = () => {
     });
 
     setContractId("");
-
     setDetailValues({
       baseInfo: {},
       contractInfo: {},
@@ -95,13 +94,13 @@ const Index = () => {
     if (creditAmountApplyDetail.ids[0]) {
       getDetailData(ids);
     }
-  }, [creditAmountApplyDetail.ids]);
+  }, [ids]);
 
   useEffect(() => {
     if (creditAmountApplyDetail.type === "add") {
       resetAllData();
     }
-  }, [creditAmountApplyDetail.type]);
+  }, [type]);
 
   return (
     <div className="detail-container">
@@ -117,7 +116,8 @@ const Index = () => {
             getDetailData={getDetailData}
             credit_type={credit_type}
             contractId={contractId}
-            id={ids[0]}
+            targetId={targetId}
+            setTargetId={setTargetId}
           />
         )}
         {creditAmountApplyDetail.tab === 1 && (
@@ -131,7 +131,8 @@ const Index = () => {
             getDetailData={getDetailData}
             credit_type={credit_type}
             contractId={contractId}
-            id={ids[0]}
+            targetId={targetId}
+            setTargetId={setTargetId}
           />
         )}
         {creditAmountApplyDetail.tab === 2 && (
@@ -154,20 +155,23 @@ const Index = () => {
       <SubTitle title={"申请内容"} />
       <ApplyForm
         form={form}
+        targetId={targetId}
+        contractId={contractId}
+        selectedOrder={selectedOrder}
         setSelectedOrder={setSelectedOrder}
         baseInfo={detailValues.baseInfo}
         selectedSale={selectedSale}
         setSelectedSale={setSelectedSale}
       />
       <SubTitle title={"合同列表"} />
-      {credit_type !== 1 && (
+      {credit_type === 0 && (
         <ContractList
           contractInfo={detailValues.contractInfo}
           storageCode={selectedOrder.code}
           setContractId={setContractId}
         />
       )}
-      {credit_type === 1 && (
+      {credit_type !== 0 && (
         <PContractList
           contractInfo={detailValues.contractInfo}
           code={selectedOrder.code}

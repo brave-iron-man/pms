@@ -1,155 +1,199 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Table } from 'antd';
-import '../styles/edittable.scss';
+import React, { useEffect, useMemo, useState } from "react";
+import { Table } from "antd";
+import "../styles/edittable.scss";
 
 interface ListDataType {
-    invoiceInfo: ObjType[];
-    contractInfo: ObjType[];
-    proposalTaskInfo: ObjType[];
+  invoiceInfo: ObjType[];
+  contractInfo: ObjType[];
+  proposalTaskInfo: ObjType[];
 }
 
 interface IProps {
-    resultList: ListDataType;
-    setResultList: (data: ListDataType) => void;
+  resultList: ListDataType;
+  setResultList: (data: ListDataType) => void;
 }
 
 const Index: React.FC<IProps> = (props) => {
-    const { resultList, setResultList } = props;
-    const [dataSource, setDataSource] = useState<ObjType[]>([]);
-    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-    const [pagesObj, setPagesObj] = useState<PageSizeType>({
-        page: 1,
-        size: 10,
+  const { resultList } = props;
+  const [dataSource, setDataSource] = useState<ObjType[]>([]);
+  const [pagesObj, setPagesObj] = useState<PageSizeType>({
+    page: 1,
+    size: 10,
+  });
+
+  const defaultColumns: ObjType[] = [
+    {
+      title: "开题单号",
+      dataIndex: "task_code",
+      fixed: "left",
+      width: 160,
+    },
+    {
+      title: "项目状态",
+      dataIndex: "project_status",
+      width: 140,
+      render: (num: number) => {
+        const NAME_MAP: ObjType = {
+          "-1": "待处理",
+          "0": "已开题",
+          "1": "建库中",
+          "2": "建库完成",
+          "3": "分析派单",
+          "4": "分析中",
+          "5": "分析完成",
+          "6": "已结题",
+        };
+        return NAME_MAP[num] || "";
+      },
+    },
+    {
+      title: "子项目编号",
+      dataIndex: "sub_project_code",
+      width: 160,
+    },
+
+    {
+      title: "开题单类型",
+      dataIndex: "proposal_type",
+      width: 150,
+    },
+    {
+      title: "开题样本数量",
+      dataIndex: "sample_num",
+      width: 160,
+    },
+    {
+      title: "开题金额",
+      dataIndex: "proposal_amount",
+      width: 140,
+    },
+    {
+      title: "测序平台",
+      dataIndex: "seq_machine",
+      width: 140,
+    },
+    {
+      title: "入库单号",
+      dataIndex: "storage_codes",
+      width: 140,
+    },
+    {
+      title: "收样日期",
+      dataIndex: "collect_date",
+      width: 140,
+    },
+    {
+      title: "开题日期",
+      dataIndex: "proposal_time",
+      width: 140,
+    },
+    {
+      title: "结题日期",
+      dataIndex: "completion_time",
+      width: 140,
+    },
+    {
+      title: "开题金额",
+      dataIndex: "total_proposal_amount",
+      width: 140,
+    },
+    {
+      title: "开题预核销金额",
+      dataIndex: "verify_amt",
+      width: 160,
+    },
+    {
+      title: "结题金额",
+      dataIndex: "closed_money",
+      width: 140,
+    },
+    {
+      title: "结题核销金额",
+      dataIndex: "written_closed_money",
+      width: 160,
+    },
+    {
+      title: "开题应收金额",
+      dataIndex: "rec_amt",
+      width: 160,
+    },
+    {
+      title: "结题应收金额",
+      dataIndex: "rec_closing_money",
+      width: 160,
+    },
+    {
+      title: "应收账龄",
+      dataIndex: "rec_age",
+      width: 140,
+    },
+  ];
+
+  const handleSave = (row: ObjType) => {
+    const newData = [...dataSource];
+    const index = newData.findIndex((item) => row.key === item.id);
+    const item = newData[index];
+    newData.splice(index, 1, {
+      ...item,
+      ...row,
     });
+    setDataSource(newData);
+  };
 
-    const defaultColumns: ObjType[] = [
-        {
-            title: '任务单状态',
-            dataIndex: 'apply_no',
-            width: 120,
-        },
-        {
-            title: '子项目编号',
-            dataIndex: 'sub_project_code',
-        },
-        {
-            title: '开题单号',
-            dataIndex: 'task_code',
-        },
-        {
-            title: '开题单类型',
-            dataIndex: 'customer_unit',
-        },
-        {
-            title: '开题样本数量',
-            dataIndex: 'project_group',
-        },
-        {
-            title: '开题金额',
-            dataIndex: 'proposal_amount',
-        },
-        {
-            title: '测序平台',
-            dataIndex: 'invoice_date',
-        },
-        {
-            title: '入库单号',
-            dataIndex: 'storage_codes',
-        },
-        {
-            title: '收样日期',
-            dataIndex: 'type',
-        },
-        {
-            title: '开题日期',
-            dataIndex: 'proposal_time',
-        },
-        {
-            title: '结题日期',
-            dataIndex: 'total_amount',
-        },
-        {
-            title: '结题金额',
-            dataIndex: 'proposal_amount',
-        },
-        {
-            title: '结题核销金额',
-            dataIndex: 'verify_amt',
-        },
-        {
-            title: '结题应收金额',
-            dataIndex: 'rec_amt',
-        },
-        {
-            title: '应收账龄',
-            dataIndex: 'first_payment_amount',
-        },
-    ];
+  const columns: any = useMemo(() => {
+    const columnData = defaultColumns.map((col) => {
+      if (!col.editable) {
+        return col;
+      }
+      return {
+        ...col,
+        onCell: (record: ObjType) => ({
+          record,
+          editable: col.editable,
+          dataIndex: col.dataIndex,
+          title: col.title,
+          handleSave,
+        }),
+      };
+    });
+    columnData.unshift({
+      title: "序号",
+      width: 50,
+      render: (_: number, record: any, index: number) =>
+        pagesObj?.size! * (pagesObj?.page! - 1) + index + 1,
+    });
+    return columnData;
+  }, [pagesObj, defaultColumns]);
 
-    const handleSave = (row: ObjType) => {
-        const newData = [...dataSource];
-        const index = newData.findIndex((item) => row.key === item.id);
-        const item = newData[index];
-        newData.splice(index, 1, {
-            ...item,
-            ...row,
-        });
-        setDataSource(newData);
-    };
+  const tableChange = (page: number, size: number) => {
+    setPagesObj({ page, size });
+  };
 
-    const columns: any = useMemo(() => {
-        const columnData = defaultColumns.map((col) => {
-            if (!col.editable) {
-                return col;
-            }
-            return {
-                ...col,
-                onCell: (record: ObjType) => ({
-                    record,
-                    editable: col.editable,
-                    dataIndex: col.dataIndex,
-                    title: col.title,
-                    handleSave,
-                }),
-            };
-        });
-        columnData.unshift({
-            title: '序号',
-            width: 50,
-            render: (_: number, record: any, index: number) => pagesObj?.size! * (pagesObj?.page! - 1) + index + 1,
-        });
-        return columnData;
-    }, [pagesObj, defaultColumns]);
+  useEffect(() => {
+    setDataSource(resultList.proposalTaskInfo);
+  }, [resultList]);
 
-    const tableChange = (page: number, size: number) => {
-        setPagesObj({ page, size });
-    };
-
-    useEffect(() => {
-        setDataSource(resultList.proposalTaskInfo);
-    }, [resultList]);
-
-    return (
-        <div style={{ padding: '16px' }}>
-            <Table<ObjType>
-                bordered
-                dataSource={dataSource}
-                scroll={{ x: 600 }}
-                rowKey={'id'}
-                pagination={{
-                    total: dataSource.length,
-                    showTotal: (total) => `共 ${total} 条`,
-                    showSizeChanger: true,
-                    showQuickJumper: true,
-                    pageSizeOptions: ['10', '20', '50', '100'],
-                    current: pagesObj.page,
-                    pageSize: pagesObj.size,
-                    onChange: tableChange,
-                }}
-                columns={columns}
-            />
-        </div>
-    );
+  return (
+    <div style={{ padding: "16px" }}>
+      <Table<ObjType>
+        bordered
+        dataSource={dataSource}
+        scroll={{ x: 600 }}
+        rowKey={"id"}
+        pagination={{
+          total: dataSource.length,
+          showTotal: (total) => `共 ${total} 条`,
+          showSizeChanger: true,
+          showQuickJumper: true,
+          pageSizeOptions: ["10", "20", "50", "100"],
+          current: pagesObj.page,
+          pageSize: pagesObj.size,
+          onChange: tableChange,
+        }}
+        columns={columns}
+      />
+    </div>
+  );
 };
 
 export default Index;

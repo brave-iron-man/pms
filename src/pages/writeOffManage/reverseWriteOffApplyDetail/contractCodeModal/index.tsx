@@ -168,7 +168,7 @@ const Index: React.FC<IProps> = (props) => {
   const handleClose = () => {
     setRequestParams({
       m_contract: {
-        sale_man: {
+        sale_man_id: {
           value: sales,
           is_null: -1,
           is_precision: -1,

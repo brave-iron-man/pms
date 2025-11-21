@@ -9,7 +9,7 @@ import type { FilterDropdownProps } from "antd/es/table/interface";
 
 interface IProps {
   value?: string;
-  onChange?: (value: string, id?: string) => void;
+  onChange?: (value: string, record?: ObjType) => void;
   disabled?: boolean;
   employee_id: string;
 }
@@ -168,7 +168,7 @@ const Index: React.FC<IProps> = (props) => {
       title: "客户单位",
       dataIndex: "company_name",
       key: "company_name",
-      width: 120,
+      width: 160,
     },
     {
       title: "客户姓名",
@@ -226,7 +226,7 @@ const Index: React.FC<IProps> = (props) => {
 
   const handleOK = () => {
     if (selectedRows && selectedRows.length > 0 && selectedRows[0]) {
-      onChange?.(selectedRows[0].storage_code, selectedRows[0].id);
+      onChange?.(selectedRows[0].storage_code, selectedRows[0]);
     }
     setOpen(false);
   };
