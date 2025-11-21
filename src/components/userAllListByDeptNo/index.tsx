@@ -6,7 +6,7 @@ interface Props {
     isRandom?: boolean; // 防止同时使用改组件时相同请求参数会被取消
     value?: SelectProps['value'];
     disabled?: boolean;
-    deptNo?: number | null;
+    deptNos?: number[];
     mode?: 'multiple' | 'tags';
     isUseId?: boolean; // 老的项目只要用户中文名
     setUserName?: (value: SelectProps['value'] | SelectProps['value'][]) => void; // 获取用户中文名
@@ -26,7 +26,7 @@ const Index = ({
     setUserInfo,
     callback,
     onChange,
-    deptNo = null,
+    deptNos = [],
     isUseId = true,
     isRandom = true,
 }: Props) => {
@@ -40,7 +40,7 @@ const Index = ({
         const { data, status, msg } = await request.post(
             apiMap.getUerListByDeptNo + `${isRandom ? '?random=' + Math.random() : ''}`,
             {
-                deptNo,
+                deptNos,
             }
         );
         const arr: ObjType[] = [];

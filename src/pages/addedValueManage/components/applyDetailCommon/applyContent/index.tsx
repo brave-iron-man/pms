@@ -61,7 +61,7 @@ const Index = ({ page, totalAmount, activeKey, incrementInfoRest }: Props) => {
                     //     },
                     // ]}
                 >
-                    <UserAllListByDeptNo deptNo={3} disabled isRandom={false} />
+                    <UserAllListByDeptNo deptNos={[3]} disabled isRandom={false} />
                 </Form.Item>
             </Col>
             {((page === 'data' && activeKey !== '1') || page == 'apply' || page === 'review') && (
