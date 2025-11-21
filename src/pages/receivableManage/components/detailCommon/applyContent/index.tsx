@@ -62,6 +62,7 @@ const Index = ({
                     >
                         <UserAllListByDeptNo
                             deptNo={3}
+                            isRandom={false}
                             callback={saleNameInfoChange}
                             disabled={getDisabled(type, activeKey)}
                         />

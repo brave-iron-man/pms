@@ -28,7 +28,7 @@ const Index = ({
     onChange,
     deptNo = null,
     isUseId = true,
-    isRandom = false,
+    isRandom = true,
 }: Props) => {
     const [options, setOptions] = useState<SelectProps['options']>([]);
 

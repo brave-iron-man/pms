@@ -17,6 +17,7 @@ export const formItems = [
         rules: [{ required: true, message: '请选择所属销售' }],
         componentProps: {
             deptNo: 3,
+            isRandom: false,
             placeholder: '请选择所属销售',
         }
     },
