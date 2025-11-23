@@ -53,8 +53,8 @@ const Index = ({ open, setOpen, sale_id, tableData, setTableData }: Props) => {
         });
         const arr: ObjType[] = [];
         if (status.value === 200) {
-            data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { new_id: item.m_contract.id };
+            data.result.forEach((item: ObjType, index: number) => {
+                let obj: ObjType = { new_id: item.m_contract.id, index: index.toString() };
                 projectColumns.slice(1, -4).forEach((subItem: ObjType) => {
                     const value = subItem?.props?.tableName
                         ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
@@ -104,7 +104,7 @@ const Index = ({ open, setOpen, sale_id, tableData, setTableData }: Props) => {
     return (
         <BaseModal width={1200} open={open} title="项目列表" onCancel={() => setOpen(false)} onOk={handleOk}>
             <Table
-                rowKey="new_id"
+                rowKey="index"
                 style={{ marginTop: '20px' }}
                 columns={projectColumns.slice(1, -4)}
                 loading={loading}
