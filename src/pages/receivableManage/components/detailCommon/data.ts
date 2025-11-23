@@ -232,7 +232,7 @@ export const projectColumns: ObjType[] = [
     },
     {
         title: '销售姓名',
-        dataIndex: 'part_b_contact',
+        dataIndex: 'sale_man',
         width: 150,
         align: 'center',
         props: {
