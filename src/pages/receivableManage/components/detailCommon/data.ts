@@ -231,8 +231,9 @@ export const projectColumns: ObjType[] = [
         }
     },
     {
+        // TODO：待定-sale_man
         title: '销售姓名',
-        dataIndex: 'sale_man',
+        dataIndex: 'part_b_contact',
         width: 150,
         align: 'center',
         props: {
