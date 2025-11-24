@@ -11,7 +11,6 @@ import request, { apiMap } from "@/server";
 import dayjs from "dayjs";
 import SubmitButtonModal from "./submitButtonModal";
 import { observer } from "mobx-react-lite";
-import { getPermission } from "@/utils/tools";
 import BaseModalButton from "@/components/baseModalButton";
 
 const CREDIT_DETAIL_NAME = {
