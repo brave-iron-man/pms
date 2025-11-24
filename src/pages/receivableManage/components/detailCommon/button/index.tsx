@@ -92,7 +92,7 @@ const ApplyButton = ({
                     dept_id: saleNameInfo.dept_id,
                 },
                 p_baddebt_contract: contractData.map(
-                    ({ new_id, contract_status, return_status, increment_status, ...rest }) => ({
+                    ({ new_id, index, contract_status, return_status, increment_status, ...rest }) => ({
                         ...rest,
                         contract_status: contract_status?.value,
                         return_status: return_status?.value,
