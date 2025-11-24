@@ -103,6 +103,7 @@ const Index = ({ open, setOpen, sale_id, tableData, setTableData }: Props) => {
 
     return (
         <BaseModal width={1200} open={open} title="项目列表" onCancel={() => setOpen(false)} onOk={handleOk}>
+            {/* 现在antd库如何key不唯一会导致数据出现多余的错误数据 */}
             <Table
                 rowKey="index"
                 style={{ marginTop: '20px' }}
