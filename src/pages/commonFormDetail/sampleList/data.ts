@@ -158,7 +158,7 @@ export const highThroughputColumns: ObjType[] = [
     },
     {
         title: '板位置',
-        dataIndex: 'board_position',
+        dataIndex: 'hole code',
         width: 150,
         props: {
             tableName: 'o_proposaldetail',
