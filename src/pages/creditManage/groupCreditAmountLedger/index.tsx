@@ -26,7 +26,7 @@ const Index = () => {
       },
     },
     {
-      title: "使用中开题信用金额",
+      title: "待返还开题信用金额",
       dataIndex: "inventory_status",
       width: 200,
       props: {
@@ -56,7 +56,7 @@ const Index = () => {
       width: 250,
     },
     {
-      title: "使用中分析结果释放信用金额",
+      title: "待返还分析结果释放信用金额",
       dataIndex: "primers_sequence",
       width: 250,
     },
@@ -76,7 +76,7 @@ const Index = () => {
       width: 350,
     },
     {
-      title: "使用中原始数据释放信用金额",
+      title: "待返还原始数据释放信用金额",
       dataIndex: "base_num",
       width: 250,
     },
