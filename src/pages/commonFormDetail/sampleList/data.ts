@@ -56,13 +56,13 @@ export const highThroughputColumns: ObjType[] = [
         }
     },
     {
-        // TODO：待定
+        // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
         title: '扩增区域',
-        dataIndex: 'amp_area',
+        dataIndex: 'lib_name',
         width: 120,
         props: {
             tableName: 'o_proposaldetail',
-            singleSearch: true
+            // singleSearch: true
         }
     },
     {
@@ -158,7 +158,7 @@ export const highThroughputColumns: ObjType[] = [
     },
     {
         title: '板位置',
-        dataIndex: 'board_position',
+        dataIndex: 'hole_code',
         width: 150,
         props: {
             tableName: 'o_proposaldetail',
@@ -231,6 +231,16 @@ export const proteinMetabolismColumn: ObjType[] = [
         props: {
             tableName: 'o_proposaldetail',
             time: true
+        }
+    },
+    {
+        // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
+        title: '扩增区域',
+        dataIndex: 'lib_name',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            // singleSearch: true
         }
     },
     {
@@ -317,6 +327,16 @@ export const onlySequencingColumns: ObjType[] = [
         props: {
             tableName: 'o_proposaldetail',
             time: true
+        }
+    },
+    {
+        // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
+        title: '扩增区域',
+        dataIndex: 'lib_name',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            // singleSearch: true
         }
     },
     {
@@ -415,6 +435,16 @@ export const onlyAnalyzeColumns: ObjType[] = [
         }
     },
     {
+        // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
+        title: '扩增区域',
+        dataIndex: 'lib_name',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            // singleSearch: true
+        }
+    },
+    {
         title: '建库类型',
         dataIndex: 'lib_name',
         width: 120,
@@ -471,6 +501,16 @@ export const projectProposalSequencingColumn: ObjType[] = [
         props: {
             tableName: 'o_proposaldetail',
             singleSearch: true
+        }
+    },
+    {
+        // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
+        title: '扩增区域',
+        dataIndex: 'lib_name',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            // singleSearch: true
         }
     },
     {
@@ -557,6 +597,16 @@ export const projectProposalOnlyAnalyzeColumn: ObjType[] = [
         props: {
             tableName: 'o_proposaldetail',
             singleSearch: true
+        }
+    },
+    {
+        // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
+        title: '扩增区域',
+        dataIndex: 'lib_name',
+        width: 120,
+        props: {
+            tableName: 'o_proposaldetail',
+            // singleSearch: true
         }
     },
     {

@@ -33,9 +33,9 @@ const Index = ({ tab_status, selectedRows, list }: Props) => {
         });
         if (status.value === 200) {
             if (data) {
-                setOpen(true);
-            } else {
                 handleOk();
+            } else {
+                setOpen(true);
             }
         } else {
             message.error(msg);
