@@ -111,7 +111,7 @@ const Index = ({
                     .replace('${sign_type}', contractData.sign_type);
                 contentStr = content
                     .replace('${customer_name}', contractData.contact)
-                    .replace('${party_a_company}', contractData.party_a_company)
+                    .replace('${party_b_company}', contractData.part_b_company)
                     .replace('${contract_code}', contractData.contract_code)
                     .replace('${partyABInfo}', getPartyInfo(contractData))
                     .replace('${serviceContent}', getServiceContent(contractData))

@@ -13,23 +13,14 @@ export const payMethod = (
         return `
             <p>分期付款</p>
             <p>
-                分期付款 技术服务费由甲方分期支付给乙方，具体支付方式如下：合同签订后 5 个工作
-                日内，甲方把本合同金额的 ${data.down_payment_ratio}%即人民币${data.down_payment_amount_upper}（￥${data.down_payment_amount}）支付到乙方账户，
-                乙方在收到甲方项目的首付款且项目样本检测合格后正式启动项目；自乙方完成全部测序和
-                数据分析且甲方收到乙方发送的电子版或纸质版的项目结题结果后 10 个工作日内，甲方向
-                乙方账户支付剩余 ${data.final_payment_ratio}%的合同款项，即人民币${data.final_payment_amount_upper}（￥${data.final_payment_amount}），乙方在收到甲方全部项
-                目款项后的 7 个工作日内将完整的测序数据和分析结果提交给甲方。
+                分期付款 技术服务费由甲方分期支付给乙方，具体支付方式如下：合同签订后 5 个工作日内，甲方把本合同金额的 ${data.down_payment_ratio}%即人民币${data.down_payment_amount_upper}（￥${data.down_payment_amount}）支付到乙方账户，乙方在收到甲方项目的首付款且项目样本检测合格后正式启动项目；自乙方完成全部测序和数据分析且甲方收到乙方发送的电子版或纸质版的项目结题结果后 10 个工作日内，甲方向乙方账户支付剩余 ${data.final_payment_ratio}%的合同款项，即人民币${data.final_payment_amount_upper}（￥${data.final_payment_amount}），乙方在收到甲方全部项目款项后的 7 个工作日内将完整的测序数据和分析结果提交给甲方。
             </p>
         `;
     } else if (data.pay_method === '月付') {
         return `
             <p>月付</p>
             <p>
-                月结 技术服务费用按月支付给乙方，乙方需在次月 10 日前和甲方完成对账并根据上月实
-                际产生费用向甲方开具发票，甲方需在收到发票后的当月月底前将上月实际产生的费用支付
-                给乙方，若甲方未在约定时间内结清相关费用，乙方有权暂停甲方所有进行中的项目，并暂
-                停所有数据的释放，待甲方结清后再重新开启项目及数据释放。若因甲方未及时付款导致的
-                项目周期延长及其他相关损失，由甲方自行承担。
+                月结 技术服务费用按月支付给乙方，乙方需在次月 10 日前和甲方完成对账并根据上月实际产生费用向甲方开具发票，甲方需在收到发票后的当月月底前将上月实际产生的费用支付给乙方，若甲方未在约定时间内结清相关费用，乙方有权暂停甲方所有进行中的项目，并暂停所有数据的释放，待甲方结清后再重新开启项目及数据释放。若因甲方未及时付款导致的项目周期延长及其他相关损失，由甲方自行承担。
             </p>
         `;
     } else if (data.pay_method === '一次性付款') {
@@ -40,9 +31,7 @@ export const payMethod = (
         return `
             <p>一次性付款</p>
             <p>
-               一次性付款 技术服务费由甲方一次性支付给乙方，具体支付方式如下：甲方应在本合同签
-                订之日起 5 个工作日内，将本合同下全部款项人民币${data.total_amount_upper}（￥${data.total_amount}）支付至乙
-                方账户，乙方在收到甲方全额项目款且项目样本检测合格后正式启动项目。
+               一次性付款 技术服务费由甲方一次性支付给乙方，具体支付方式如下：甲方应在本合同签订之日起 5 个工作日内，将本合同下全部款项人民币${data.total_amount_upper}（￥${data.total_amount}）支付至乙方账户，乙方在收到甲方全额项目款且项目样本检测合格后正式启动项目。
             </p>
             `;
     }
@@ -69,7 +58,7 @@ export const getPartyInfo = (data: Record<string, any> = {}) => {
                <td colSpan="1" rowSpan="1" width="auto">电子邮箱</td>
             </tr>
              <tr>
-                <td colSpan="1" rowSpan="1" width="auto">${data.party_a_company}</td>
+                <td colSpan="1" rowSpan="1" width="auto">甲方信息</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.party_a_address}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.group_director}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
@@ -77,11 +66,11 @@ export const getPartyInfo = (data: Record<string, any> = {}) => {
                 <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
              </tr>
              <tr>
+                <td colSpan="1" rowSpan="1" width="auto">乙方信息</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.part_b_company}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${address[data.part_b_company]}</td>
                 <td colSpan="1" rowSpan="1" width="auto"></td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.sale_man}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.sale_man}</td>
+                <td colSpan="1" rowSpan="1" width="auto">${data.sale_mobile}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.sale_email}</td>
              </tr>
         </tbody>

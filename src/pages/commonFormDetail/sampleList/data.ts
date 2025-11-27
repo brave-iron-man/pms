@@ -60,10 +60,10 @@ export const highThroughputColumns: ObjType[] = [
         title: '扩增区域',
         dataIndex: 'lib_name',
         width: 120,
-        props: {
-            tableName: 'o_proposaldetail',
-            // singleSearch: true
-        }
+        // props: {
+        //     tableName: 'o_proposaldetail',
+        //     // singleSearch: true
+        // }
     },
     {
         title: '扩增完成时间',
@@ -87,6 +87,7 @@ export const highThroughputColumns: ObjType[] = [
         title: '片段长度',
         dataIndex: 'fragment_size',
         width: 120,
+        isNumber: true,
         props: {
             tableName: 'o_proposaldetail',
             singleSearch: true,
@@ -238,10 +239,10 @@ export const proteinMetabolismColumn: ObjType[] = [
         title: '扩增区域',
         dataIndex: 'lib_name',
         width: 120,
-        props: {
-            tableName: 'o_proposaldetail',
-            // singleSearch: true
-        }
+        // props: {
+        //     tableName: 'o_proposaldetail',
+        //     // singleSearch: true
+        // }
     },
     {
         title: '项目类型',
@@ -334,10 +335,10 @@ export const onlySequencingColumns: ObjType[] = [
         title: '扩增区域',
         dataIndex: 'lib_name',
         width: 120,
-        props: {
-            tableName: 'o_proposaldetail',
-            // singleSearch: true
-        }
+        // props: {
+        //     tableName: 'o_proposaldetail',
+        //     // singleSearch: true
+        // }
     },
     {
         title: '建库类型',
@@ -439,10 +440,10 @@ export const onlyAnalyzeColumns: ObjType[] = [
         title: '扩增区域',
         dataIndex: 'lib_name',
         width: 120,
-        props: {
-            tableName: 'o_proposaldetail',
-            // singleSearch: true
-        }
+        // props: {
+        //     tableName: 'o_proposaldetail',
+        //     // singleSearch: true
+        // }
     },
     {
         title: '建库类型',
@@ -508,10 +509,10 @@ export const projectProposalSequencingColumn: ObjType[] = [
         title: '扩增区域',
         dataIndex: 'lib_name',
         width: 120,
-        props: {
-            tableName: 'o_proposaldetail',
-            // singleSearch: true
-        }
+        // props: {
+        //     tableName: 'o_proposaldetail',
+        //     // singleSearch: true
+        // }
     },
     {
         title: '建库类型',
@@ -604,10 +605,10 @@ export const projectProposalOnlyAnalyzeColumn: ObjType[] = [
         title: '扩增区域',
         dataIndex: 'lib_name',
         width: 120,
-        props: {
-            tableName: 'o_proposaldetail',
-            // singleSearch: true
-        }
+        // props: {
+        //     tableName: 'o_proposaldetail',
+        //     // singleSearch: true
+        // }
     },
     {
         title: '建库类型',

@@ -91,6 +91,38 @@ const Index = ({
         });
         univerAPI.createWorkbook({});
         univerRef.current = univerAPI;
+
+        // 粘贴前事件
+        univerAPI.addEvent(univerAPI.Event.BeforeClipboardPaste, (params: ObjType) => {
+            let { text, html } = params;
+            if (text) {
+                const obj: ObjType = {};
+                const str = text.endsWith('\r\n') ? text.slice(0, -4) : text;
+                str.split('\r\n').forEach((item: string, i: number) => {
+                    obj[i] = {};
+                    item.split('\t').forEach((subItem: string, j: number) => {
+                        // 要求某列是数字类型（防止粘贴时是字符串数字）
+                        if (columns[j].isNumber) {
+                            if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
+                                obj[i][j] = Number(subItem);
+                            } else {
+                                obj[i][j] = subItem === undefined ? null : subItem;
+                            }
+                        } else {
+                            obj[i][j] = subItem;
+                        }
+                    });
+                });
+                const rowNum = text.split('\r\n').length + 1;
+                const columnsNum = text.split('\r\n')[0].split('\t').length;
+                const fWorkbook = univerRef.current.getActiveWorkbook();
+                const fWorksheet = fWorkbook.getActiveSheet();
+                const fRange = fWorksheet.getRange(0, 0, columnsNum, rowNum);
+                fRange.setValues(obj);
+            }
+            // 如果想取消粘贴操作
+            params.cancel = true;
+        });
     }, [open]);
 
     useEffect(() => {
@@ -165,7 +197,19 @@ const Index = ({
                 data.forEach((item: any, i: number) => {
                     row[i] = {};
                     item.forEach((subItem: any, j: number) => {
-                        row[i][j] = subItem;
+                        // 要求某列是数字类型（防止粘贴时是字符串数字）
+                        if (columns[j].isNumber) {
+                            if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
+                                row[i][j] = Number(subItem);
+                            } else {
+                                row[i][j] = subItem === undefined ? null : subItem;
+                            }
+                        } else if (columns[j].isString) {
+                            // 要求某列是字符串数字类型（防止粘贴时是数字）
+                            row[i][j] = typeof subItem === 'number' ? '' + subItem : subItem ?? '';
+                        } else {
+                            row[i][j] = subItem;
+                        }
                     });
                 });
                 fRange.setValues(row);
