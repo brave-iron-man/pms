@@ -590,7 +590,7 @@ const Index = ({ id, type, disabled, isRedo, mixInfo, proposal_type, setMixInfo,
                                 pagination={false}
                                 onRefresh={getProposalSampleList}
                                 onDownload={downloadChange({
-                                    api: apiMap.getProposalSampleListExport,
+                                    api: apiMap.getProposalSampleListExport + proposal_type,
                                     databaseTable: 'o_proposaldetail',
                                     ids: selectedRowKeys,
                                     pagination: pagesObj,
