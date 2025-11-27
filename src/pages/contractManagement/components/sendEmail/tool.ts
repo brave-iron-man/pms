@@ -59,7 +59,7 @@ export const getPartyInfo = (data: Record<string, any> = {}) => {
             </tr>
              <tr>
                 <td colSpan="1" rowSpan="1" width="auto">甲方信息</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.party_a_address}</td>
+                <td colSpan="1" rowSpan="1" width="auto">${data.party_a_company}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.group_director}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
