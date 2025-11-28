@@ -136,22 +136,24 @@ const Index: React.FC<BaseTableProps> = (props) => {
         const processedColumns = columns.map((item) => {
             // 内容过长时显示省略号并有提示框
             const obj: ObjType = {};
+            const { tableName, ...rest } = item.props || {};
             if (item.ellipsis && !item.render) {
                 obj.render = (text: string) => text && <Tooltip title={text}>{text}</Tooltip>;
             }
-            if (!item.props)
+            if (!Object.keys(rest).length)
+                // if (!item.props)
                 return {
                     ...item,
                     ...obj,
-                    sorter: !!item.props,
                     align: item?.align || 'center',
+                    sorter: item.sorter || !!Object.keys(rest).length, // || !!item.props,
                 };
 
             return {
                 ...item,
                 ...obj,
-                sorter: !!item.props,
                 key: item?.dataIndex,
+                sorter: item.sorter || !!item.props,
                 align: item?.align || 'center',
                 title: (
                     <FilterTitle
