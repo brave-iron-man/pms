@@ -97,7 +97,10 @@ const Index = ({
             let { text, html } = params;
             if (text) {
                 const obj: ObjType = {};
-                const str = text.endsWith('\r\n') ? text.slice(0, -4) : text;
+                const str = text.endsWith('\r\n') ? text.slice(0, -2) : text;
+                // console.log(text.slice(0, -2));
+                // console.log(params);
+                // return;
                 str.split('\r\n').forEach((item: string, i: number) => {
                     obj[i] = {};
                     item.split('\t').forEach((subItem: string, j: number) => {
@@ -118,6 +121,7 @@ const Index = ({
                 const fWorkbook = univerRef.current.getActiveWorkbook();
                 const fWorksheet = fWorkbook.getActiveSheet();
                 const fRange = fWorksheet.getRange(0, 0, columnsNum, rowNum);
+                console.log(obj);
                 fRange.setValues(obj);
             }
             // 如果想取消粘贴操作
