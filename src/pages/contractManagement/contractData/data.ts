@@ -78,7 +78,24 @@ export const columns = [
         width: 180,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            checkboxOptions: [
+                {
+                    label: '预付款增值10%',
+                    value: '预付款增值10%',
+                },
+                {
+                    label: '预付款增值8%',
+                    value: '预付款增值8%',
+                },
+                {
+                    label: '预付款增值5%',
+                    value: '预付款增值5%',
+                },
+                {
+                    label: '无',
+                    value: '无',
+                },
+            ],
         },
     },
     {
