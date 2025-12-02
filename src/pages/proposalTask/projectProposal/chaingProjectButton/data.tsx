@@ -2,7 +2,7 @@ export const columns = [
   {
     title: "合同编号",
     dataIndex: "contract_code",
-    width: 120,
+    width: 160,
     props: {
       tableName: "m_project",
       singleSearch: true,
@@ -11,7 +11,7 @@ export const columns = [
   {
     title: "子项目编号",
     dataIndex: "project_code",
-    width: 120,
+    width: 160,
     props: {
       tableName: "m_project",
       singleSearch: true,
@@ -20,7 +20,7 @@ export const columns = [
   {
     title: "子项目名称",
     dataIndex: "name_cn",
-    width: 120,
+    width: 350,
     props: {
       tableName: "m_project",
       singleSearch: true,
@@ -33,7 +33,7 @@ export const columns = [
       tableName: "m_contract",
       singleSearch: true,
     },
-    width: 170,
+    width: 200,
   },
   {
     title: "客户单位",
