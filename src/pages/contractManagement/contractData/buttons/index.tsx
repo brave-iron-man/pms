@@ -15,6 +15,7 @@ interface IProps {
 }
 const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
     const [closeMsg, setCloseMsg] = useState<string>('');
+    const [nodeState, setNodeState] = useState<number | undefined>(undefined);
     // 启用、冻结、关闭、归档
     const contractOpenChange = (type: string) => {
         const apis: Record<string, string> = {
@@ -27,9 +28,11 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
         return async () => {
             const { status, msg } = await request.post(apis[type], {
                 id: selectedRowKeys[0],
+                node_state: nodeState,
             });
             if (status.value === 200) {
                 list();
+                setNodeState(undefined);
             } else {
                 message.error(msg);
             }
@@ -64,8 +67,10 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 total_amount === invoiced_amount &&
                 total_amount === collected_amount
             ) {
+                setNodeState(2);
                 setCloseMsg('确定要关闭合同吗？');
             } else {
+                setNodeState(1);
                 setCloseMsg('合同不满足关闭条件，确定要关闭合同吗？');
             }
         } else {
@@ -76,8 +81,10 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 total_amount === completed_amount &&
                 invoiced_amount === collected_amount
             ) {
+                setNodeState(2);
                 setCloseMsg('确定要关闭合同吗？');
             } else {
+                setNodeState(1);
                 setCloseMsg('合同不满足关闭条件，确定要关闭合同吗？');
             }
         }
