@@ -114,9 +114,9 @@ const Index: React.FC<IProps> = (props) => {
 
   useEffect(() => {
     if (open) {
-      getList();
+      withLoading(getList());
     }
-  }, [open]);
+  }, [open, requestParams, pagesObj]);
 
   return (
     <>
