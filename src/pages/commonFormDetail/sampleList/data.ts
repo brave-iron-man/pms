@@ -87,6 +87,7 @@ export const highThroughputColumns: ObjType[] = [
         title: '片段长度',
         dataIndex: 'fragment_size',
         width: 120,
+        isNumber: true,
         props: {
             tableName: 'o_proposaldetail',
             singleSearch: true,

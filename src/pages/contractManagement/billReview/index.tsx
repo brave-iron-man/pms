@@ -99,6 +99,7 @@ const Index = () => {
             return;
         }
         setBillReviewDetail({
+            type: 'edit',
             ids: selectedRowKeys,
         });
         setTimeout(() => {

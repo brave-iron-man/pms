@@ -27,8 +27,28 @@ export const columns: any = [
             tableName: 'm_contract',
             checkboxOptions: [
                 {
-                    label: '测试',
+                    label: '待处理',
+                    value: -1,
+                },
+                {
+                    label: '未启用',
+                    value: 0,
+                },
+                {
+                    label: '进行中',
                     value: 1,
+                },
+                {
+                    label: '冻结',
+                    value: 2,
+                },
+                {
+                    label: '关闭',
+                    value: 3,
+                },
+                {
+                    label: '归档',
+                    value: 4,
                 },
             ],
         },
@@ -42,8 +62,20 @@ export const columns: any = [
             tableName: 'm_contract',
             checkboxOptions: [
                 {
-                    label: '测试',
+                    label: '待处理',
+                    value: -1,
+                },
+                {
+                    label: '待返还',
+                    value: 0,
+                },
+                {
+                    label: '已返还',
                     value: 1,
+                },
+                {
+                    label: '无需返还',
+                    value: 2,
                 },
             ],
         },
