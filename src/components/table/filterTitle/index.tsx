@@ -23,6 +23,7 @@ interface FilterTitleProps {
     title?: string;
     showTime?: boolean;
     singleSearch?: boolean;
+    rangeSearch?: boolean;
     serachValueType?: 'number' | 'string';
     tableName: string;
     allowEmpty?: [boolean, boolean];
@@ -45,6 +46,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
         checkboxOptions = [],
         showTime = false,
         singleSearch = false,
+        rangeSearch = false,
         allowEmpty = [true, true],
         onCancle,
         onFilter,
@@ -57,6 +59,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
     const [disabled, setDisabled] = useState<boolean>(false);
     const [searchDisabled, setSearchDisabled] = useState<boolean>(false);
     const [timeDisabled, setTimeDisabled] = useState<boolean>(false);
+    const [isExact, setIsExact] = useState<boolean>(false);
 
     useEffect(() => {
         if (!filterValue) {
@@ -93,6 +96,11 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
         setEmpty(e.target.checked);
         setSearchDisabled(e.target.checked);
         setTimeDisabled(e.target.checked);
+        setIsExact(e.target.checked);
+    };
+
+    const searchChange = (e: CheckboxChangeEvent) => {
+        setIsExact(e.target.checked);
     };
 
     const onConfirm = () => {
@@ -216,10 +224,15 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                 getPopupContainer={(trigger: any) => trigger.parentNode}
                             />
                         )}
-                        {(showTime || singleSearch) && (
-                            <Checkbox disabled={disabled} checked={empty} onChange={emptyChange}>
-                                {'内容为空'}
-                            </Checkbox>
+                        {(showTime || singleSearch || rangeSearch) && (
+                            <div>
+                                <Checkbox disabled={disabled} checked={empty} onChange={emptyChange}>
+                                    {'内容为空'}
+                                </Checkbox>
+                                {/* <Checkbox disabled={empty} checked={isExact} onChange={searchChange}>
+                                    精确
+                                </Checkbox> */}
+                            </div>
                         )}
                     </div>
                 }
