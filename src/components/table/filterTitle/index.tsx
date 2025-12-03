@@ -199,6 +199,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
             }
             if (multiSearch) {
                 const multiArr = multiSearchValue.split('\n');
+                const valueKey = multiArr.length === 1 ? 'value' : 'values';
                 tagData = {
                     tableName,
                     fieldName: filterKey,
@@ -206,7 +207,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                 };
                 const data = {
                     [filterKey]: {
-                        values: empty ? undefined : multiArr,
+                        [valueKey]: empty ? undefined : multiArr.length === 1 ? multiArr[0] : multiArr,
                         is_null: empty ? 1 : -1,
                         is_precision: isPrecision,
                     },
