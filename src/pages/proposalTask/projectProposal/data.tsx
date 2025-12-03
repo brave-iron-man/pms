@@ -62,6 +62,7 @@ export const columns = (tab: string): any => {
       //   singleSearch: true,
       // },
       width: 120,
+      render: () => "待定",
     },
     {
       title: "入库样本数量",
@@ -107,6 +108,7 @@ export const columns = (tab: string): any => {
       //   singleSearch: true,
       // },
       width: 130,
+      render: () => "待定",
     },
     {
       title: "是否极速项目",
@@ -163,28 +165,27 @@ export const columns = (tab: string): any => {
     },
     {
       title: "测序策略",
-      dataIndex: "seq_type",
+      dataIndex: "seq_name",
       props: {
-        tableName: "m_product",
+        tableName: "o_ordertask",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "建库类型/项目类型",
-      // dataIndex: "pms_proj_type",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
+      dataIndex: "pms_proj_type",
+      props: {
+        tableName: "m_product_relation",
+        singleSearch: true,
+      },
       width: 190,
-      render: () => "待定",
     },
     {
       title: "分析类型",
       dataIndex: "analysis_type",
       props: {
-        tableName: "m_product",
+        tableName: "m_product_relation",
         singleSearch: true,
       },
       width: 120,
@@ -219,7 +220,7 @@ export const columns = (tab: string): any => {
     },
   ];
 
-  const proposaledColumn = [
+  const partProposalColumn = [
     {
       title: "入库单号",
       dataIndex: "storage_code",
@@ -285,12 +286,8 @@ export const columns = (tab: string): any => {
     },
     {
       title: "销售区域",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_contact",
-      //   singleSearch: true,
-      // },
       width: 120,
+      render: () => "待定",
     },
     {
       title: "入库样本数量",
@@ -339,12 +336,8 @@ export const columns = (tab: string): any => {
     },
     {
       title: "是否VIP客户",
-      // dataIndex: "redo_customer_name", // name_cn
-      // props: {
-      //   tableName: "m_customer2",
-      //   singleSearch: true,
-      // },
       width: 130,
+      render: () => "待定",
     },
     {
       title: "是否极速项目",
@@ -388,6 +381,7 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 120,
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "实验平台",
@@ -409,55 +403,85 @@ export const columns = (tab: string): any => {
     },
     {
       title: "建库类型/项目类型",
-      // dataIndex: "pms_proj_type",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
+      dataIndex: "pms_proj_type",
+      props: {
+        tableName: "m_product_relation",
+        singleSearch: true,
+      },
       width: 190,
-      render: () => "待定",
     },
     {
       title: "分析类型",
       dataIndex: "analysis_type",
       props: {
-        tableName: "m_product",
+        tableName: "m_product_relation",
         singleSearch: true,
       },
       width: 120,
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "操作人员",
-      dataIndex: "update_username",
+      dataIndex: "operate_user_name",
       props: {
-        tableName: "o_ordertask",
+        tableName: "pl_operaterecord",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "operate_remark",
       props: {
-        tableName: "o_ordertask",
+        tableName: "pl_operaterecord",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "操作时间",
-      dataIndex: "update_time",
+      dataIndex: "operate_time",
       props: {
-        tableName: "o_ordertask",
+        tableName: "pl_operaterecord",
         showTime: true,
       },
       width: 120,
     },
   ];
 
+  const proposaledColumn = [
+    ...waitProposalColumn.slice(0, 10),
+    {
+      title: "开题样本数量",
+      dataIndex: "sample_num",
+      props: {
+        tableName: "o_ordertask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    ...partProposalColumn.slice(11),
+  ];
+
+  const stopColumn = [
+    ...waitProposalColumn.slice(0, 9),
+    {
+      title: "终止样本数量",
+      dataIndex: "proposal_finish_num",
+      props: {
+        tableName: "o_ordertask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    ...waitProposalColumn.slice(9),
+  ];
+
   const COLUMN_MAP: Record<string, any> = {
     "1": waitProposalColumn,
-    "2": proposaledColumn,
+    "2": partProposalColumn,
+    "3": proposaledColumn,
+    "4": stopColumn,
   };
 
   if (COLUMN_MAP[tab]) {

@@ -1,10 +1,4 @@
-import React, {
-  Fragment,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { Popover } from "antd";
 import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
@@ -67,6 +61,7 @@ const Index = () => {
             sale_name: item.l_sampleorder.sale_name,
             total_num: item.l_sampleorder.total_num,
             sample_num: item.o_ordertask.sample_num,
+            proposal_finish_num: item.o_ordertask.proposal_finish_num,
             result: item.o_ordertask.result,
             insert_time: item.o_ordertask.insert_time,
             is_topspeed: item.l_sampleorder.is_topspeed,
@@ -75,8 +70,10 @@ const Index = () => {
             order_type: item.l_sampleorder.order_type,
             node_flow: item.m_product.node_flow,
             seq_name: item.o_ordertask.seq_name,
-            pms_proj_type: item.m_product.pms_proj_type,
-            analysis_type: item.m_product.analysis_type,
+            seq_machine: item.m_product.seq_machine,
+            un_proposal_num: item.o_ordertask.un_proposal_num,
+            pms_proj_type: item.m_product_relation.pms_proj_type,
+            analysis_type: item.m_product_relation.analysis_type,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
@@ -317,7 +314,7 @@ const Index = () => {
       children: (
         <Table
           style={{ marginTop: "20px" }}
-          columns={columns("2")}
+          columns={columns("3")}
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
@@ -342,7 +339,7 @@ const Index = () => {
       children: (
         <Table
           style={{ marginTop: "20px" }}
-          columns={columns("1")}
+          columns={columns("4")}
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
