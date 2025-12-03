@@ -156,6 +156,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
                     [tableName]: {},
                 };
             }
+            // 只允许一个字段排序
             for (let j in newRequestParams) {
                 for (let k in newRequestParams[j]) {
                     const { order_type } = newRequestParams[j][k];
