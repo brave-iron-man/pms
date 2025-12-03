@@ -208,7 +208,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                     [filterKey]: {
                         values: empty ? undefined : multiArr,
                         is_null: empty ? 1 : -1,
-                        is_precision: 1,
+                        is_precision: isPrecision,
                     },
                 };
                 params[tableName] = data;
@@ -357,7 +357,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                 内容为空
                             </Checkbox>
                         )}
-                        {singleSearch && searchValueType !== 'number' && (
+                        {((singleSearch && searchValueType !== 'number') || multiSearch) && (
                             <Checkbox
                                 disabled={empty}
                                 checked={isPrecision === 1}
