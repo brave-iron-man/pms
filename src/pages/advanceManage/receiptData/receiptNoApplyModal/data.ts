@@ -15,8 +15,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'p_advances',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -43,7 +42,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'p_advances',
-            singleSearch: true,
+            multiSearch: true,
         },
     },
     {
@@ -130,8 +129,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_receipt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
 ];

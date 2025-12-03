@@ -56,8 +56,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_receipt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -66,8 +65,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_receipt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -76,8 +74,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_receipt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -86,8 +83,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_receipt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -96,8 +92,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_receipt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {

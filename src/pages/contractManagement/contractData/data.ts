@@ -6,7 +6,7 @@ export const columns = [
         fixed: 'left',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            multiSearch: true,
         },
     },
     {
@@ -106,7 +106,7 @@ export const columns = [
         props: {
             tableName: 'm_contract',
             singleSearch: true,
-            serachValueType: 'number',
+            searchValueType: 'number',
         },
     },
     {
@@ -305,8 +305,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -315,8 +314,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -325,8 +323,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -335,8 +332,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -345,8 +341,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -355,8 +350,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -365,8 +359,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -375,8 +368,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -385,8 +377,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -395,8 +386,7 @@ export const columns = [
         width: 200,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -405,8 +395,7 @@ export const columns = [
         width: 200,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -415,8 +404,7 @@ export const columns = [
         width: 200,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -425,8 +413,7 @@ export const columns = [
         width: 200,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -435,8 +422,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -445,8 +431,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -455,8 +440,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -465,8 +449,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -475,8 +458,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -485,8 +467,7 @@ export const columns = [
         width: 200,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -495,8 +476,7 @@ export const columns = [
         width: 200,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -505,8 +485,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {

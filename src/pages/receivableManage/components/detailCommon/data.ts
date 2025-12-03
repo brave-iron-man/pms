@@ -29,7 +29,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            multiSearch: true,
         }
     },
     {
@@ -333,8 +333,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -344,8 +343,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -355,8 +353,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -366,8 +363,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -377,8 +373,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -388,8 +383,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -399,8 +393,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -410,8 +403,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -421,8 +413,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -432,8 +423,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -443,8 +433,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -504,8 +493,7 @@ export const projectColumns: ObjType[] = [
         // ],
         props: {
             tableName: 'p_baddebt_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -523,8 +511,7 @@ export const projectColumns: ObjType[] = [
         // ],
         props: {
             tableName: 'p_baddebt_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -542,8 +529,7 @@ export const projectColumns: ObjType[] = [
         // ],
         props: {
             tableName: 'p_baddebt_contract',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
 ];
@@ -565,7 +551,7 @@ export const invoiceColumns: ObjType[] = [
         // width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            multiSearch: true,
         }
     },
     {
@@ -595,8 +581,7 @@ export const invoiceColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_invoice',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -606,8 +591,7 @@ export const invoiceColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_invoice',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -617,8 +601,7 @@ export const invoiceColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_invoice',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
     {
@@ -636,8 +619,7 @@ export const invoiceColumns: ObjType[] = [
         ],
         props: {
             tableName: 'p_baddebt_invoice',
-            singleSearch: true,
-            searchTypeValue: 'number',
+            rangeSearch: true,
         }
     },
 ];

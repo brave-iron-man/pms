@@ -116,7 +116,7 @@ export const addColumns: ObjType[] = [
         props: {
             tableName: 'm_project',
             singleSearch: true,
-            serachValueType: 'number',
+            searchValueType: 'number',
         },
     },
 ];

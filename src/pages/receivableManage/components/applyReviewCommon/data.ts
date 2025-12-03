@@ -17,8 +17,7 @@ export const applyColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -45,7 +44,7 @@ export const applyColumns = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSearch: true,
+            multiSearch: true,
         },
     },
     {
@@ -127,8 +126,7 @@ export const applyColumnsed = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSearch: true,
-            searchValueType: 'number',
+            rangeSearch: true,
         },
     },
     {
@@ -155,7 +153,7 @@ export const applyColumnsed = [
         width: 150,
         props: {
             tableName: 'p_baddebt',
-            singleSearch: true,
+            multiSearch: true,
         },
     },
     {

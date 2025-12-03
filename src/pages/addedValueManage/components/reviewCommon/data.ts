@@ -25,7 +25,7 @@ export const reviewColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -143,8 +143,7 @@ export const reviewColumns = [
     width: 200,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -212,7 +211,7 @@ export const changeReviewColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -330,8 +329,7 @@ export const changeReviewColumns = [
     width: 180,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -351,8 +349,7 @@ export const changeReviewColumns = [
     width: 180,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -420,7 +417,7 @@ export const disabledReviewColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {

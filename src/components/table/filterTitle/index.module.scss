@@ -32,17 +32,14 @@
     box-sizing: border-box;
     background-color: #fafafa;
 
-    .checkboxGroup {
+    .checkboxGroup,
+    .searchInput,
+    .rangePicker,
+    .textArea,
+    .rangeForm {
         margin-bottom: 15px;
     }
 
-    .searchInput {
-        margin-bottom: 15px;
-    }
-
-    .rangePicker {
-        margin-bottom: 15px;
-    }
 }
 
 :global {

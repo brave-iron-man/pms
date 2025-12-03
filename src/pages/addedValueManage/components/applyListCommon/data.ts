@@ -25,7 +25,7 @@ export const applyColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -143,8 +143,7 @@ export const applyColumns = [
     width: 200,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -235,7 +234,7 @@ export const applyColumnsed = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -376,8 +375,7 @@ export const applyColumnsed = [
     width: 200,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -445,7 +443,7 @@ export const changeApplyColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -563,8 +561,7 @@ export const changeApplyColumns = [
     width: 180,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -584,8 +581,7 @@ export const changeApplyColumns = [
     width: 180,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -676,7 +672,7 @@ export const changeApplyColumnsed = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -817,8 +813,7 @@ export const changeApplyColumnsed = [
     width: 180,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -838,8 +833,7 @@ export const changeApplyColumnsed = [
     width: 180,
     props: {
       tableName: "p_increment",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -907,7 +901,7 @@ export const disabledApplyColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -1098,7 +1092,7 @@ export const disabledApplyColumnsed = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {

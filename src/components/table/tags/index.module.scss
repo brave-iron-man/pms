@@ -10,15 +10,24 @@
   cursor: pointer;
 
   .tagName {
+    max-width: 265px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     font-family: SourceHanSansCN, SourceHanSansCN;
     font-weight: 500;
     font-size: 14px;
     color: rgba(0, 0, 0, 0.4);
-    margin-right: 10px;
+    // margin-right: 10px;
     white-space: nowrap;
   }
 
   .closeIcon {
+    margin-left: 5px;
     color: rgba(0, 0, 0, 0.4);
   }
+}
+
+.tooltip {
+  word-break: break-all;
 }

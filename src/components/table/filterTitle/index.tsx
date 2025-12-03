@@ -9,6 +9,9 @@ import {
     InputProps,
     DatePicker,
     TimeRangePickerProps,
+    InputNumber,
+    Form,
+    Row,
 } from 'antd';
 import { TagItem } from '../tags';
 import { DownCircleOutlined, FilterOutlined } from '@ant-design/icons';
@@ -21,10 +24,14 @@ interface FilterTitleProps {
     filterValue?: any;
     filterKey?: string;
     title?: string;
+    step?: number;
+    min?: number;
+    max?: number;
     showTime?: boolean;
     singleSearch?: boolean;
     rangeSearch?: boolean;
-    serachValueType?: 'number' | 'string';
+    multiSearch?: boolean;
+    searchValueType?: 'number' | 'string';
     tableName: string;
     allowEmpty?: [boolean, boolean];
     checkboxOptions?: CheckboxOptionsType[];
@@ -38,15 +45,19 @@ const dateFormat = 'YYYY-MM-DD';
 
 const FilterTitle: React.FC<FilterTitleProps> = (props) => {
     const {
+        step,
+        min,
+        max,
         tableName,
         filterValue,
         filterKey = '',
         title = '',
-        serachValueType = 'string',
+        searchValueType = 'string',
         checkboxOptions = [],
         showTime = false,
         singleSearch = false,
         rangeSearch = false,
+        multiSearch = false,
         allowEmpty = [true, true],
         onCancle,
         onFilter,
@@ -59,17 +70,24 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
     const [disabled, setDisabled] = useState<boolean>(false);
     const [searchDisabled, setSearchDisabled] = useState<boolean>(false);
     const [timeDisabled, setTimeDisabled] = useState<boolean>(false);
-    const [isExact, setIsExact] = useState<boolean>(false);
+    const [isPrecision, setIsPrecision] = useState<number>(-1);
+    const [rangeStart, setRangeStart] = useState<number | null>(null);
+    const [rangeEnd, setRangeEnd] = useState<number | null>(null);
+    const [multiSearchValue, setMultiSearchValue] = useState<string>('');
 
     useEffect(() => {
         if (!filterValue) {
             setEmpty(false);
             setDisabled(false);
             setSearchValue('');
+            setMultiSearchValue('');
             setCheckboxValue([]);
             setTime([null, null]);
             setSearchDisabled(false);
             setTimeDisabled(false);
+            setIsPrecision(-1);
+            setRangeStart(null);
+            setRangeEnd(null);
         }
     }, [filterValue]);
 
@@ -77,9 +95,9 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
         setCheckboxValue(value);
     };
 
-    const inputChange: InputProps['onChange'] = (e) => {
-        setSearchValue(e.target.value);
-        setDisabled(e.target.value ? true : false);
+    const inputChange = (value: string, setState: (value: string) => void) => {
+        setState(value);
+        setDisabled(value ? true : false);
     };
 
     const timeChange: TimeRangePickerProps['onChange'] = (value) => {
@@ -96,14 +114,10 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
         setEmpty(e.target.checked);
         setSearchDisabled(e.target.checked);
         setTimeDisabled(e.target.checked);
-        setIsExact(e.target.checked);
+        setIsPrecision(e.target.checked ? 1 : -1);
     };
 
-    const searchChange = (e: CheckboxChangeEvent) => {
-        setIsExact(e.target.checked);
-    };
-
-    const onConfirm = () => {
+    const onConfirm = (e: any) => {
         if (onFilter) {
             let tagData: any = {};
             let checkboxText: string[] = [];
@@ -131,30 +145,40 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                 };
                 const data = {
                     [filterKey]: {
-                        values: checkboxValue,
+                        values: checkboxValue.length ? checkboxValue : undefined,
+                        // values: checkboxValue,
                         is_null: -1,
                         is_precision: 1,
                     },
                 };
-                params[tableName] = checkboxValue.length ? data : undefined;
+                params[tableName] = data;
+                // params[tableName] = checkboxValue.length ? data : undefined;
             }
 
             if (showTime) {
+                let time = '';
+                if (timeValue[0] && timeValue[1]) {
+                    time = timeValue.join(' ~ ');
+                } else if (timeValue[0] && !timeValue[1]) {
+                    time = `大于等于${timeValue[0]}`;
+                } else if (!timeValue[0] && timeValue[1]) {
+                    time = `小于等于${timeValue[1]}`;
+                }
                 tagData = {
                     tableName,
                     fieldName: filterKey,
-                    text: title + ': ' + (empty ? '空值' : timeValue.join(' ~ ')),
+                    text: title + ': ' + (empty ? '空值' : time),
                 };
                 const data = {
                     [filterKey]: {
                         value: empty ? undefined : timeValue[0],
                         value_end: empty ? undefined : timeValue[1],
                         is_null: empty ? 1 : -1,
-                        is_precision: -1,
-                        // is_precision: 1,
+                        is_precision: isPrecision,
                     },
                 };
-                params[tableName] = empty || timeValue[0] ? data : undefined;
+                params[tableName] = data;
+                // params[tableName] = empty || timeValue[0] ? data : undefined;
             }
 
             if (singleSearch) {
@@ -165,12 +189,57 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                 };
                 const data = {
                     [filterKey]: {
-                        value: empty ? undefined : serachValueType === 'number' ? +searchValue : searchValue,
+                        value: empty ? undefined : searchValueType === 'number' ? +searchValue : searchValue,
                         is_null: empty ? 1 : -1,
-                        is_precision: serachValueType === 'number' ? 1 : -1,
+                        is_precision: searchValueType === 'number' ? 1 : isPrecision,
                     },
                 };
-                params[tableName] = empty || searchValue ? data : undefined;
+                params[tableName] = data;
+                // params[tableName] = empty || searchValue ? data : undefined;
+            }
+            if (multiSearch) {
+                const multiArr = multiSearchValue.split('\n');
+                tagData = {
+                    tableName,
+                    fieldName: filterKey,
+                    text: title + ': ' + (empty ? '空值' : multiArr.join(';')),
+                };
+                const data = {
+                    [filterKey]: {
+                        values: empty ? undefined : multiArr,
+                        is_null: empty ? 1 : -1,
+                        is_precision: 1,
+                    },
+                };
+                params[tableName] = data;
+            }
+
+            if (rangeSearch) {
+                let rangeValue;
+                const rangeStartValue = isNaN(Number(JSON.stringify(rangeStart)));
+                const rangeEndValue = isNaN(Number(JSON.stringify(rangeEnd)));
+                if (rangeStartValue && !rangeEndValue) {
+                    rangeValue = `小于等于${rangeEnd}`;
+                } else if (!rangeStartValue && rangeEndValue) {
+                    rangeValue = `大于等于${rangeStart}`;
+                } else {
+                    rangeValue = `${rangeStart} ~ ${rangeEnd}`;
+                }
+
+                tagData = {
+                    tableName,
+                    fieldName: filterKey,
+                    text: title + ': ' + (empty ? '空值' : rangeValue),
+                };
+                const data = {
+                    [filterKey]: {
+                        value: empty ? undefined : rangeStart,
+                        value_end: empty ? undefined : rangeEnd,
+                        is_null: empty ? 1 : -1,
+                        is_precision: isPrecision,
+                    },
+                };
+                params[tableName] = data;
             }
             onFilter(params, tagData);
         }
@@ -181,7 +250,14 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
     };
 
     return (
-        <div className={style.filterTitle}>
+        <div
+            className={style.filterTitle}
+            onKeyDown={(e: any) => {
+                if (e.key === 'Enter') {
+                    e.stopPropagation(); // 阻止事件冒泡
+                }
+            }}
+        >
             <span className={style.titleText}>{title}</span>
             <Popconfirm
                 icon={null}
@@ -189,11 +265,21 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                     <div className={style.content}>
                         {singleSearch && (
                             <Input
+                                allowClear
                                 disabled={searchDisabled}
                                 value={searchValue}
                                 className={style.searchInput}
-                                onChange={inputChange}
+                                onChange={(e: any) => inputChange(e.target.value, setSearchValue)}
                                 placeholder="搜索关键字"
+                            />
+                        )}
+                        {multiSearch && (
+                            <Input.TextArea
+                                allowClear
+                                rows={4}
+                                className={style.textArea}
+                                placeholder="多值时换行输入"
+                                onChange={(e: any) => inputChange(e.target.value, setMultiSearchValue)}
                             />
                         )}
                         {checkboxOptions.length > 0 && (
@@ -224,15 +310,61 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                 getPopupContainer={(trigger: any) => trigger.parentNode}
                             />
                         )}
-                        {(showTime || singleSearch || rangeSearch) && (
-                            <div>
-                                <Checkbox disabled={disabled} checked={empty} onChange={emptyChange}>
-                                    {'内容为空'}
-                                </Checkbox>
-                                {/* <Checkbox disabled={empty} checked={isExact} onChange={searchChange}>
-                                    精确
-                                </Checkbox> */}
-                            </div>
+                        {rangeSearch && (
+                            <Form layout="vertical" clearOnDestroy={true} className={style.rangeForm}>
+                                <Row>
+                                    <Form.Item label="从" style={{ marginBottom: 10 }}>
+                                        <InputNumber
+                                            style={{ width: '100%' }}
+                                            placeholder="请输入"
+                                            min={min}
+                                            step={step}
+                                            value={rangeStart}
+                                            disabled={empty}
+                                            onChange={(value) => {
+                                                setRangeStart(value);
+                                                setDisabled(
+                                                    value || value === 0 || rangeEnd || rangeEnd === 0 ? true : false
+                                                );
+                                            }}
+                                        />
+                                    </Form.Item>
+                                </Row>
+                                <Row>
+                                    <Form.Item label="到" style={{ marginBottom: 0 }}>
+                                        <InputNumber
+                                            style={{ width: '100%' }}
+                                            placeholder="请输入"
+                                            max={max}
+                                            step={step}
+                                            value={rangeEnd}
+                                            disabled={empty}
+                                            onChange={(value) => {
+                                                setRangeEnd(value);
+                                                setDisabled(
+                                                    value || value === 0 || rangeStart || rangeStart === 0
+                                                        ? true
+                                                        : false
+                                                );
+                                            }}
+                                        />
+                                    </Form.Item>
+                                </Row>
+                            </Form>
+                        )}
+                        {(showTime || singleSearch || rangeSearch || multiSearch) && (
+                            <Checkbox disabled={disabled} checked={empty} onChange={emptyChange}>
+                                内容为空
+                            </Checkbox>
+                        )}
+                        {singleSearch && searchValueType !== 'number' && (
+                            <Checkbox
+                                disabled={empty}
+                                checked={isPrecision === 1}
+                                onChange={(e: any) => setIsPrecision(e.target.checked ? 1 : -1)}
+                            >
+                                精确
+                            </Checkbox>
                         )}
                     </div>
                 }

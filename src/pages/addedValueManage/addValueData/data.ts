@@ -7,7 +7,7 @@ export const columns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -45,8 +45,7 @@ export const columns = [
     width: 200,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -103,8 +102,7 @@ export const columns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -113,7 +111,7 @@ export const columns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      rangeSearch: true,
     },
   },
   {
@@ -122,8 +120,7 @@ export const columns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -132,8 +129,7 @@ export const columns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -191,7 +187,7 @@ export const invocationColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -229,8 +225,7 @@ export const invocationColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -287,8 +282,7 @@ export const invocationColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -297,7 +291,7 @@ export const invocationColumns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      rangeSearch: true,
     },
   },
   {
@@ -306,8 +300,7 @@ export const invocationColumns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -316,8 +309,7 @@ export const invocationColumns = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -375,7 +367,7 @@ export const disabledColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -413,8 +405,7 @@ export const disabledColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -471,8 +462,7 @@ export const disabledColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -481,7 +471,7 @@ export const disabledColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
+      rangeSearch: true,
     },
   },
   {
@@ -490,8 +480,7 @@ export const disabledColumns = [
     width: 160,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -500,8 +489,7 @@ export const disabledColumns = [
     width: 160,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -519,8 +507,7 @@ export const disabledColumns = [
     width: 200,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {
@@ -529,8 +516,7 @@ export const disabledColumns = [
     width: 200,
     props: {
       tableName: "m_contract",
-      singleSearch: true,
-      searchValueType: "number",
+      rangeSearch: true,
     },
   },
   {

@@ -6,7 +6,7 @@ export const columns: any = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            multiSearch: true,
         },
     },
     {
@@ -216,7 +216,7 @@ export const returnedColumns: any = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            singleSearch: true,
+            multiSearch: true,
         },
     },
     {

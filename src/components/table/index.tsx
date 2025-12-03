@@ -53,12 +53,62 @@ const Index: React.FC<BaseTableProps> = (props) => {
 
     const handleFilter = useCallback(
         (params: ObjType, currentData: TagItem) => {
-            requestParams[currentData.tableName] = {
-                ...requestParams[currentData.tableName],
-                [currentData.fieldName]: params[currentData.tableName][currentData.fieldName],
+            const field = currentData.fieldName;
+            const tableName = currentData.tableName;
+            requestParams[tableName] = {
+                ...requestParams[tableName],
+                [field]: {
+                    ...requestParams[tableName][field],
+                    ...params[tableName][field],
+                },
             };
-            setTagsDataSource([...tagsDataSource, currentData]);
-            setRequestParams({ ...requestParams });
+            let newRequestParams = { ...requestParams };
+            const newData = newRequestParams[tableName][field];
+            const isValue =
+                newData.values || newData.value || newData.value_end || newData.value === 0 || newData.value_end === 0;
+            if (!isValue) {
+                if (newData?.order_type && newData?.is_null === 1) {
+                    newRequestParams[tableName][field] = {
+                        is_null: newData.is_null,
+                        is_precision: newData.is_precision,
+                        order_type: newData.order_type,
+                    };
+                } else if (newData?.order_type) {
+                    newRequestParams[tableName][field] = {
+                        order_type: newData.order_type,
+                    };
+                } else if (newData?.is_null === 1) {
+                    newRequestParams[tableName][field] = {
+                        is_null: newData.is_null,
+                        is_precision: newData.is_precision,
+                    };
+                } else {
+                    delete newRequestParams[tableName][field];
+                }
+            }
+
+            const tagIndex = tagsDataSource.findIndex(
+                (item) => item.fieldName === field && item.tableName === tableName
+            );
+            if (tagIndex === -1) {
+                if (isValue || newData.is_null === 1) {
+                    tagsDataSource.push(currentData);
+                }
+            } else {
+                if (isValue || newData.is_null === 1) {
+                    tagsDataSource[tagIndex] = currentData;
+                } else {
+                    tagsDataSource.splice(tagIndex, 1);
+                }
+            }
+
+            // requestParams[currentData.tableName] = {
+            // ...requestParams[currentData.tableName],
+            // [currentData.fieldName]: params[currentData.tableName][currentData.fieldName],
+            // };
+            setTagsDataSource([...tagsDataSource]);
+            // setTagsDataSource( [...tagsDataSource, currentData]);
+            setRequestParams({ ...newRequestParams });
             setPagesObj?.({ page: 1, size: 100 }); // 搜索时要还原页码
         },
         [requestParams, tagsDataSource]
@@ -67,7 +117,14 @@ const Index: React.FC<BaseTableProps> = (props) => {
     const deleteTag = useCallback(
         (tag: TagItem) => {
             const newData = tagsDataSource.filter((item: TagItem) => item.fieldName !== tag.fieldName);
-            delete requestParams[tag.tableName][tag.fieldName];
+            const { order_type } = requestParams[tag.tableName][tag.fieldName];
+            if (order_type) {
+                requestParams[tag.tableName][tag.fieldName] = {
+                    order_type,
+                };
+            } else {
+                delete requestParams[tag.tableName][tag.fieldName];
+            }
             setRequestParams({ ...requestParams });
             setTagsDataSource([...newData]);
         },
@@ -99,6 +156,19 @@ const Index: React.FC<BaseTableProps> = (props) => {
                     [tableName]: {},
                 };
             }
+            for (let j in newRequestParams) {
+                for (let k in newRequestParams[j]) {
+                    const { order_type } = newRequestParams[j][k];
+                    if (order_type && k !== sorter.field) {
+                        if (Object.keys(newRequestParams[j][k]).length > 1) {
+                            delete newRequestParams[j][k].order_type;
+                        } else {
+                            delete newRequestParams[j][k];
+                        }
+                    }
+                }
+            }
+
             newRequestParams = {
                 ...newRequestParams,
                 [tableName]: {
@@ -111,7 +181,12 @@ const Index: React.FC<BaseTableProps> = (props) => {
             };
         } else if (sortField?.tableName && sortField?.fieldName) {
             const { tableName, fieldName } = sortField;
-            delete newRequestParams[tableName][fieldName].order_type;
+            // 判断是否只有排序字段，有只删除字段，否只删除排序
+            if (Object.keys(newRequestParams[tableName][fieldName]).length > 1) {
+                delete newRequestParams[tableName][fieldName].order_type;
+            } else {
+                delete newRequestParams[tableName][fieldName];
+            }
         }
         setRequestParams(newRequestParams);
         setPagesObj?.({
@@ -141,7 +216,6 @@ const Index: React.FC<BaseTableProps> = (props) => {
                 obj.render = (text: string) => text && <Tooltip title={text}>{text}</Tooltip>;
             }
             if (!Object.keys(rest).length)
-                // if (!item.props)
                 return {
                     ...item,
                     ...obj,

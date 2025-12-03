@@ -130,7 +130,7 @@ export const columns = [
         props: {
             tableName: 'l_sampleorder',
             singleSearch: true,
-            serachValueType: 'number',
+            searchValueType: 'number',
         },
     },
     {
@@ -235,7 +235,7 @@ export const columnsed = [
         props: {
             tableName: 'o_proposaltask',
             singleSearch: true,
-            serachValueType: 'number',
+            searchValueType: 'number',
         },
     },
     {
