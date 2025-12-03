@@ -277,6 +277,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                             <Input.TextArea
                                 allowClear
                                 rows={4}
+                                value={multiSearchValue}
                                 className={style.textArea}
                                 placeholder="多值时换行输入"
                                 onChange={(e: any) => inputChange(e.target.value, setMultiSearchValue)}
