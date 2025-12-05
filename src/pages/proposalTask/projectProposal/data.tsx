@@ -450,7 +450,25 @@ export const columns = (tab: string): any => {
   ];
 
   const proposaledColumn = [
-    ...waitProposalColumn.slice(0, 10),
+    {
+      title: "入库单号",
+      dataIndex: "storage_code",
+      width: 120,
+      props: {
+        tableName: "l_sampleorder",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "开题单号",
+      dataIndex: "proposal_codes",
+      width: 350,
+      props: {
+        tableName: "o_ordertask",
+        singleSearch: true,
+      },
+    },
+    ...waitProposalColumn.slice(1, 9),
     {
       title: "开题样本数量",
       dataIndex: "sample_num",
@@ -460,7 +478,7 @@ export const columns = (tab: string): any => {
       },
       width: 150,
     },
-    ...partProposalColumn.slice(11),
+    ...waitProposalColumn.slice(9),
   ];
 
   const stopColumn = [
