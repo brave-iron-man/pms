@@ -87,6 +87,7 @@ const Index = (props: Props) => {
                 sale_man_id: data.advancesInfo.sale_man_id,
                 task_code: data.advancesInfo.task_code,
                 make_advances_amount: data.advancesInfo.make_advances_amount,
+                un_make_advances_amount: data.advancesInfo.un_make_advances_amount,
                 sale_dept: data.advancesInfo.sale_dept,
             });
             setSaleManInfo({

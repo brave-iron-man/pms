@@ -289,5 +289,9 @@ export const apiMap: ApisMap = {
   reliefDetail: "/pms/samplesale/order/relief/detail", // 获取费用减免申请单
   returnSample: "/sample/sampleLib/returnSample", // 返样, 部分返样(样本中心，销售中心)
   destroySample: "/sample/sampleLib/destroySample", // 销毁(样本中心，销售中心)
-  delaySample: "/sample/sampleLib/delaySample" // 延期保存(销售中心)
+  delaySample: "/sample/sampleLib/delaySample", // 延期保存(销售中心)
+
+  // 审批流
+  workflowBusiness: "/workflow/workflowBusiness/fetchPendingTasks", // 查询待办流程
+  fetchCompletedTasks: "/workflow/workflowBusiness/fetchCompletedTasks", // 查询已办流程
 };

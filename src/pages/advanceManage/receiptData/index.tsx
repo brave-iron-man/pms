@@ -246,6 +246,7 @@ const Index = () => {
                                 payment_date: selectedRows[0].payment_date,
                                 receipt_amount: selectedRows[0].receipt_amount,
                                 un_verification_amount: selectedRows[0].un_verification_amount,
+                                un_make_advances_amount: selectedRows[0].un_make_advances_amount,
                                 remark: selectedRows[0].remark,
                                 receipt_no: selectedRowKeys[0],
                                 list: getAdvanceReceiptList,

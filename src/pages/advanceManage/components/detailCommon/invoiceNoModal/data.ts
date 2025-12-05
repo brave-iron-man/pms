@@ -10,26 +10,26 @@ export const columns: ObjType[] = [
     {
         title: '发票号',
         dataIndex: 'invoice_no',
-        width: 200,
+        width: 300,
         fixed: 'left',
         align: 'center',
     },
     {
         title: '开票日期',
         dataIndex: 'invoice_date',
-        width: 180,
+        width: 300,
         align: 'center',
     },
     {
         title: '发票金额',
         dataIndex: 'total_amount',
-        width: 150,
+        width: 200,
         align: 'center',
     },
     {
         title: '发票类型',
         dataIndex: 'type',
-        width: 150,
+        width: 200,
         align: 'center',
     },
 ];

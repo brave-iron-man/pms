@@ -7,8 +7,9 @@ interface ApplyData {
     name_cn?: string; // 收款单位
     part_b_company?: string; // 付款单位
     payment_date?: string; // 付款日期
-    receipt_amount?: string; // 收款金额
-    un_verification_amount?: string; // 未核销金额
+    receipt_amount?: number; // 收款金额
+    un_verification_amount?: number; // 未核销金额
+    un_make_advances_amount?: number; // 未垫款金额
     receipt_no?: React.Key; // 收款单号
     remark?: string; // 收款单备注
     id?: string; // 申请单id
@@ -25,8 +26,9 @@ class AdvanceManage {
         name_cn: '',
         part_b_company: '',
         payment_date: '',
-        receipt_amount: '',
-        un_verification_amount: '',
+        receipt_amount: undefined,
+        un_verification_amount: undefined,
+        un_make_advances_amount: undefined,
         receipt_no: '',
         remark: '',
         activeKey: "-1",
