@@ -53,15 +53,15 @@ const Index: React.FC<IProps> = (props) => {
       });
       const { status, data } = res;
       if (status.value === 200) {
-        message.success(data.msg);
+        message.success("交付成功");
         refreshList?.();
         resetKeys?.();
         setOpen(false);
       } else {
-        message.error("交付失败");
+        message.success(data.msg);
       }
-    } catch (err) {
-      console.log(err);
+    } catch (err: any) {
+      console.log(err.message);
     }
   };
 
