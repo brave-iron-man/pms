@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Table, message } from 'antd';
+import { Table, message, Tooltip, Tag } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
 import { BaseButton } from '@/uiComponents';
+import WorkflowPreview from '@/components/workflowPreview';
 import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
-import { columnsMap } from './data';
+import { columnsMap, tagColorMap, nodeState } from './data';
 
 const listApiMap: Record<string, string> = {
     todoHandle: apiMap.workflowBusiness,
@@ -34,21 +35,29 @@ const Index = ({ page }: Props) => {
     // 待办列表
     const workflowList = async () => {
         setLoading(true);
-        const { data, status, msg } = await request.post(listApiMap[page], {
+        const { data, code, msg } = await request.post(listApiMap[page], {
             page_param: pagination,
+            // deal_user_id: 'yyg',
             deal_user_id: getItem('userStore')?.userInfo?.id,
         });
-        if (status.value === 200) {
+        if (code === 200) {
             const arr: ObjType[] = [];
-            data.records.forEach((item: ObjType) => {
+            data.records.forEach((item: ObjType, index: number) => {
+                const subject = `${item.create_user}发起的${item.business_name}待您审核，请点击单据编码查询详情。`;
                 arr.push({
                     ...item,
+                    sort_num: index + 1,
+                    node_state: <Tag color={tagColorMap[item.node_state]}>{nodeState[item.node_state]}</Tag>,
                     business_no: <span className="global-highlight-entry">{item.business_no}</span>,
-                    subject: `${item.create_user}发起的${item.business_name}待您审核，请点击单据编码查询详情。`,
+                    subject: (
+                        <Tooltip title={subject}>
+                            <span>{subject}</span>
+                        </Tooltip>
+                    ),
                 });
             });
             setDataSource(arr);
-            setTotal(data.total_count);
+            setTotal(data.total);
         } else {
             message.error(msg);
         }
@@ -68,6 +77,7 @@ const Index = ({ page }: Props) => {
 
     return (
         <div className="global-container">
+            <WorkflowPreview />
             <BaseButton
                 type="cancel"
                 iconType="antd"
@@ -79,10 +89,11 @@ const Index = ({ page }: Props) => {
             </BaseButton>
             <Table
                 rowKey="id"
+                virtual={true}
                 loading={loading}
                 columns={columnsMap[page]}
                 dataSource={dataSource}
-                scroll={{ y: 'calc(100vh - 340px)' }}
+                scroll={{ y: window.innerHeight - 340 }}
                 pagination={{
                     current: pagination.current,
                     pageSize: pagination.size,

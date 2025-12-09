@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import { message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
+import WorkflowButton from '@/components/workflowButton';
 import ConfirmReturn from './../confirmReturn';
 import UrgeButton from './../UrgeButton';
 import { tabsStore, contractManageStore } from '@/stores';
@@ -54,6 +55,7 @@ const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
 
     return (
         <Fragment>
+            <WorkflowButton agreeText="无需通过返还" rejectText="驳回无需返还" ids={selectedRowKeys} list={list} />
             {getPermission('pms_business_contract_return_confirm') && (
                 <ConfirmReturn selectedRowKeys={selectedRowKeys} list={list} />
             )}
@@ -104,17 +106,22 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
     return activeKey === '0' ? (
         <ReturnButton selectedRowKeys={selectedRowKeys} selectedRows={selectedRows} list={list} />
     ) : (
-        getPermission('pms_business_contract_return_reject') && (
-            <ButtonRemarkModal
-                type="danger"
-                text="退回"
-                title="确定退回"
-                icon="icon-statement_recall"
-                titleIcon="icon-red_statement_recall"
-                selectedRowKeys={selectedRowKeys}
-                list={back}
-            />
-        )
+        <Fragment>
+            {getPermission('pms_business_contract_return_reject') && (
+                <ButtonRemarkModal
+                    type="danger"
+                    text="退回"
+                    title="确定退回"
+                    icon="icon-statement_recall"
+                    titleIcon="icon-red_statement_recall"
+                    selectedRowKeys={selectedRowKeys}
+                    list={back}
+                />
+            )}
+            {activeKey === '2' && (
+                <WorkflowButton agreeText="通过退回" rejectText="驳回退回" ids={selectedRowKeys} list={list} />
+            )}
+        </Fragment>
     );
 };
 export default Index;

@@ -4,9 +4,8 @@ import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { buttonData } from '@/pages/contractManagement/contractData/data';
 import SendEmail from '@/pages/contractManagement/components/sendEmail';
-import CloseModal from '../closeModal';
+import WorkflowButton from '@/components/workflowButton';
 import request, { apiMap } from '@/server';
-import { getPermission } from '@/utils/tools';
 
 interface IProps {
     list: () => void;
@@ -89,6 +88,16 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
             }
         }
     };
+
+    const customValidator = () => {
+        if (!selectedRowKeys.length) {
+            message.warning('请选择操作内容！');
+            return true;
+        } else if (selectedRowKeys.length > 1) {
+            message.warning('请选择单条操作内容！');
+            return true;
+        }
+    };
     // 下载合同
     const contractDown = async (down_type: string) => {
         if (selectedRowKeys.length > 100) {
@@ -123,6 +132,8 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
 
     return (
         <Fragment>
+            <WorkflowButton agreeText="通过启用" rejectText="驳回启用" ids={selectedRowKeys} list={list} />
+            <WorkflowButton agreeText="通过关闭" rejectText="驳回关闭" ids={selectedRowKeys} list={list} />
             {buttonData.map((item: any, index: number) => (
                 <ButtonRemarkModal
                     {...item}
@@ -131,9 +142,10 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                     code={item.code}
                     selectedRowKeys={selectedRowKeys}
                     list={contractOpenChange(item.buttonType)}
+                    customValidator={customValidator}
                 />
             ))}
-            <CloseModal
+            <ButtonRemarkModal
                 type="warning"
                 text="关闭"
                 icon="icon-abort"
@@ -145,7 +157,6 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 customValidator={closeChange}
             />
             <ButtonRemarkModal
-                exclusive={true}
                 type="cancel"
                 text="归档"
                 icon="icon-file"
@@ -154,6 +165,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 code="pms_business_contract_data_archive"
                 selectedRowKeys={selectedRowKeys}
                 list={contractOpenChange('file')}
+                customValidator={customValidator}
             />
             <SendEmail biz_src="contract" selectedRowKeys={selectedRowKeys} code="pms_business_contract_data_email" />
             <Dropdown menu={{ items }}>

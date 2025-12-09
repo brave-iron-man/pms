@@ -17,7 +17,7 @@ const Index = ({ disabled, selectedRowKeys, list }: Props) => {
                     title="确定要把订单通过审核"
                     titleIcon="icon-c_tijaio"
                     selectedRowKeys={selectedRowKeys}
-                    list={() => {}}
+                    list={list}
                 />
                 <ButtonRemarkModal
                     text="退回"
@@ -26,7 +26,7 @@ const Index = ({ disabled, selectedRowKeys, list }: Props) => {
                     title="确定要把订单退回到上一个页面"
                     titleIcon="icon-c_del"
                     selectedRowKeys={selectedRowKeys}
-                    list={() => {}}
+                    list={list}
                 />
             </Fragment>
         )

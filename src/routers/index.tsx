@@ -234,39 +234,39 @@ const menuRouters = [
             },
         ],
     },
-    // {
-    //     // TODO：待定
-    //     code: 'pms_business',
-    //     key: 'todoManage',
-    //     label: '待办管理',
-    //     icon: <MailOutlined />,
-    //     children: [
-    //         {
-    //             // TODO：待定
-    //             code: 'pms_operation_settlement_terminate_todo',
-    //             key: 'task',
-    //             label: '任务',
-    //             children: [
-    //                 {
-    //                     // TODO：待定
-    //                     code: 'pms_operation_settlement_terminate_todo',
-    //                     key: 'todoHandle',
-    //                     path: 'todoHandle',
-    //                     label: '待处理任务',
-    //                     element: <TodoHandle />,
-    //                 },
-    //                 {
-    //                     // TODO：待定
-    //                     code: 'pms_operation_settlement_terminate_todo',
-    //                     key: 'todoHandled',
-    //                     path: 'todoHandled',
-    //                     label: '已处理任务',
-    //                     element: <TodoHandled />,
-    //                 },
-    //             ],
-    //         },
-    //     ],
-    // },
+    {
+        // TODO：待定
+        code: 'pms_business',
+        key: 'todoManage',
+        label: '待办管理',
+        icon: <MailOutlined />,
+        children: [
+            {
+                // TODO：待定
+                code: 'pms_operation_settlement_terminate_todo',
+                key: 'task',
+                label: '任务',
+                children: [
+                    {
+                        // TODO：待定
+                        code: 'pms_operation_settlement_terminate_todo',
+                        key: 'todoHandle',
+                        path: 'todoHandle',
+                        label: '待处理任务',
+                        element: <TodoHandle />,
+                    },
+                    {
+                        // TODO：待定
+                        code: 'pms_operation_settlement_terminate_todo',
+                        key: 'todoHandled',
+                        path: 'todoHandled',
+                        label: '已处理任务',
+                        element: <TodoHandled />,
+                    },
+                ],
+            },
+        ],
+    },
 ];
 
 const getRouters = (arr: ObjType[] = []) => {

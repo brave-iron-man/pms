@@ -294,4 +294,5 @@ export const apiMap: ApisMap = {
   // 审批流
   workflowBusiness: "/workflow/workflowBusiness/fetchPendingTasks", // 查询待办流程
   fetchCompletedTasks: "/workflow/workflowBusiness/fetchCompletedTasks", // 查询已办流程
+  workflowAudit: "/pms/workflow/audit", // 商务审批流 审批通过或驳回
 };
