@@ -15,17 +15,25 @@ interface BillApplicationType {
 class ContractManageStore {
   billApplicationDetail: BillApplicationType = {
     ids: [],
-    type: "create",
+    type: "create"
   };
 
   billReviewDetail: DetailDataType = {
     ids: [],
-    type: "edit",
+    type: "edit"
   };
 
   contractReturn: Record<string, string | boolean> = {
     contract_code: "",
-    isInitial: true,
+    isInitial: true
+  };
+
+  contractDetail: Record<string, string | boolean> = {
+    contract_code: ""
+  };
+
+  contractReturnDetail: Record<string, string | boolean> = {
+    contract_code: ""
   };
 
   constructor() {
@@ -34,7 +42,7 @@ class ContractManageStore {
       name: "contractManageStore",
       properties: ["billApplicationDetail", "billReviewDetail"],
       storage: window.sessionStorage,
-      stringify: true,
+      stringify: true
     });
   }
 
@@ -48,6 +56,16 @@ class ContractManageStore {
 
   setContractReturn = (contractReturn: Record<string, string | boolean>) => {
     this.contractReturn = contractReturn;
+  };
+
+  setContractDetail = (contractDetail: Record<string, string | boolean>) => {
+    this.contractDetail = contractDetail;
+  };
+
+  setContractReturnDetail = (
+    contractReturnDetail: Record<string, string | boolean>
+  ) => {
+    this.contractReturnDetail = contractReturnDetail;
   };
 }
 

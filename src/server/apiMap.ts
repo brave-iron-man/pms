@@ -26,6 +26,7 @@ export const apiMap: ApisMap = {
   // ================================合同数据==============================
   contractList: "/pms/contract/page", // 商务-合同管理-合同数据-合同列表
   contractListExport: "/pms/contract/export", // 商务-合同管理-合同数据-合同列表导出
+  contractDeatil: "/pms/contract/dedtail/", // {contractCode} 商务-合同管理-合同数据-合同详情
   contractOpen: "/pms/contract/open", // 商务-合同管理-合同数据-启用合同
   contractClose: "/pms/contract/close", // 商务-合同管理-合同数据-关闭合同
   contractFreeze: "/pms/contract/freeze", // 商务-合同管理-合同数据-冻结合同
@@ -293,5 +294,5 @@ export const apiMap: ApisMap = {
 
   // 审批流
   workflowBusiness: "/workflow/workflowBusiness/fetchPendingTasks", // 查询待办流程
-  fetchCompletedTasks: "/workflow/workflowBusiness/fetchCompletedTasks", // 查询已办流程
+  fetchCompletedTasks: "/workflow/workflowBusiness/fetchCompletedTasks" // 查询已办流程
 };
