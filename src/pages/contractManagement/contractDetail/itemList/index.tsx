@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { Table } from "antd";
+import { getColumnSearchProps } from "../utils";
+import type { InputRef } from "antd";
 import "../styles/edittable.scss";
 
 interface ListDataType {
@@ -23,11 +25,42 @@ const Index: React.FC<IProps> = props => {
     size: 10
   });
 
+  const [searchData, setSearchData] = useState<any>({});
+  const searchInputRef = useRef<InputRef>(null);
+
+  useEffect(() => {
+    setDataSource(resultList.projects);
+  }, [resultList]);
+
+  useEffect(() => {
+    let filteredInvoices = resultList.projects;
+
+    // 遍历searchData的每个字段
+    Object.keys(searchData).forEach((key: string) => {
+      const searchValue = searchData[key];
+      if (searchValue && searchValue.trim() !== "") {
+        filteredInvoices = filteredInvoices.filter(item =>
+          String(item[key])
+            .toLowerCase()
+            .includes(String(searchValue).toLowerCase())
+        );
+      }
+    });
+
+    setDataSource(filteredInvoices);
+  }, [resultList, searchData]);
+
   const defaultColumns: ObjType[] = [
     {
       title: "子项目编号",
-      dataIndex: "projectCode",
-      width: 160
+      dataIndex: "subProjectCode",
+      width: 160,
+      ...getColumnSearchProps(
+        "subProjectCode",
+        searchData,
+        setSearchData,
+        searchInputRef
+      )
     },
 
     {
@@ -82,7 +115,7 @@ const Index: React.FC<IProps> = props => {
     },
     {
       title: "合同生效日期",
-      dataIndex: "contractEffectiveDate",
+      dataIndex: "effectiveDate",
       width: 140
     },
     {
@@ -92,12 +125,12 @@ const Index: React.FC<IProps> = props => {
     },
     {
       title: "客户单位",
-      dataIndex: "customerCompany",
+      dataIndex: "customerUnit",
       width: 160
     },
     {
       title: "客户单位类型",
-      dataIndex: "customerCompanyType",
+      dataIndex: "customerUnitType",
       width: 160
     },
     {
@@ -107,27 +140,33 @@ const Index: React.FC<IProps> = props => {
     },
     {
       title: "客户姓名",
-      dataIndex: "customerName"
+      dataIndex: "customerName",
+      width: 150
     },
     {
       title: "客户电话",
-      dataIndex: "customerPhone"
+      dataIndex: "customerPhone",
+      width: 150
     },
     {
       title: "客户邮箱",
-      dataIndex: "customerEmail"
+      dataIndex: "customerEmail",
+      width: 150
     },
     {
       title: "乙方单位",
-      dataIndex: "partyBCompany"
+      dataIndex: "partyBCompany",
+      width: 150
     },
     {
       title: "销售姓名",
-      dataIndex: "salesName"
+      dataIndex: "salesName",
+      width: 150
     },
     {
       title: "销售部门",
-      dataIndex: "salesDepartment"
+      dataIndex: "salesDepartment",
+      width: 150
     }
   ];
 
@@ -145,17 +184,13 @@ const Index: React.FC<IProps> = props => {
     setPagesObj({ page, size });
   };
 
-  useEffect(() => {
-    setDataSource(resultList.projects);
-  }, [resultList]);
-
   return (
     <div style={{ padding: "16px" }}>
       <Table<ObjType>
         bordered
         dataSource={dataSource}
         scroll={{ x: 600 }}
-        rowKey={"id"}
+        rowKey={"index"}
         pagination={{
           total: dataSource.length,
           showTotal: total => `共 ${total} 条`,

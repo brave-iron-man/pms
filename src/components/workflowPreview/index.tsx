@@ -15,6 +15,12 @@ const tagTextMap: Record<string, string> = {
     3: '驳回',
 };
 
+const statusMap: ObjType = {
+    1: 'process',
+    2: 'process',
+    3: 'error',
+};
+
 interface Props {
     business_id: string;
     workflow_id: number;
@@ -95,6 +101,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
                                         </Tag>
                                     </div>
                                 ),
+                                status: statusMap[item.state] || 'wait',
                                 subTitle: i ? (item.jump_node_tip ? '已跳过' : item.deal_time) : item.create_time,
                                 description: item.suggestion,
                             }))

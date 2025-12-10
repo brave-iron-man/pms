@@ -33,7 +33,7 @@ const Index = ({ type }: Props) => {
         workflow_node,
         list,
         removeChange,
-    } = type === 'contractDetail' ? contractDetail : contractReturnDetail;
+    } = type === 'contractReturn' ? contractReturnDetail : contractDetail;
     const [resultList, setResultList] = useState<ListDataType>({
         projects: [],
         invoices: [],

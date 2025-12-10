@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Table, TableProps } from "antd";
+import { getColumnSearchProps } from "../utils";
+import type { InputRef } from "antd";
 import "../styles/edittable.scss";
 
 interface ListDataType {
@@ -23,6 +25,31 @@ const Index: React.FC<IProps> = props => {
     size: 10
   });
 
+  const [searchData, setSearchData] = useState<any>({});
+  const searchInputRef = useRef<InputRef>(null);
+
+  useEffect(() => {
+    setDataSource(resultList.transferOrders);
+  }, [resultList]);
+
+  useEffect(() => {
+    let filteredInvoices = resultList.transferOrders;
+
+    // 遍历searchData的每个字段
+    Object.keys(searchData).forEach((key: string) => {
+      const searchValue = searchData[key];
+      if (searchValue && searchValue.trim() !== "") {
+        filteredInvoices = filteredInvoices.filter(item =>
+          String(item[key])
+            .toLowerCase()
+            .includes(String(searchValue).toLowerCase())
+        );
+      }
+    });
+
+    setDataSource(filteredInvoices);
+  }, [resultList, searchData]);
+
   const defaultColumns: (ColumnTypes[number] & {
     editable?: boolean;
     dataIndex?: string;
@@ -36,7 +63,13 @@ const Index: React.FC<IProps> = props => {
     {
       title: "转款单编号",
       dataIndex: "transferOrderNumber",
-      width: 140
+      width: 140,
+      ...getColumnSearchProps(
+        "transferOrderNumber",
+        searchData,
+        setSearchData,
+        searchInputRef
+      )
     },
     {
       title: "转款单名称",
@@ -140,7 +173,7 @@ const Index: React.FC<IProps> = props => {
     },
     {
       title: "审核通过时间",
-      dataIndex: "approveTime",
+      dataIndex: "approveDate",
       width: 150
     },
     {
@@ -153,10 +186,6 @@ const Index: React.FC<IProps> = props => {
   const tableChange = (page: number, size: number) => {
     setPagesObj({ page, size });
   };
-
-  useEffect(() => {
-    setDataSource(resultList.transferOrders);
-  }, [resultList]);
 
   return (
     <div style={{ padding: "16px" }}>
