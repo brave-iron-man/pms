@@ -190,7 +190,7 @@ const Index: React.FC<IProps> = props => {
         bordered
         dataSource={dataSource}
         scroll={{ x: 600 }}
-        rowKey={"id"}
+        rowKey={"index"}
         pagination={{
           total: dataSource.length,
           showTotal: total => `共 ${total} 条`,
