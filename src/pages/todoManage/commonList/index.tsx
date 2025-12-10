@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { Table, message, Tooltip, Tag } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
 import { BaseButton } from '@/uiComponents';
-import WorkflowPreview from '@/components/workflowPreview';
 import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
 import { columnsMap, tagColorMap, nodeState, workflowChange } from './data';
@@ -54,7 +53,7 @@ const Index = ({ page }: Props) => {
                             onClick={() =>
                                 workflowChange({
                                     page,
-                                    node: item.node,
+                                    node: item.workflow_id,
                                     business_id: item.id,
                                     business_no: item.business_no,
                                 })
@@ -91,7 +90,6 @@ const Index = ({ page }: Props) => {
 
     return (
         <div className="global-container">
-            {/* <WorkflowPreview /> */}
             <BaseButton
                 type="cancel"
                 iconType="antd"

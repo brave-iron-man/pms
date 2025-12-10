@@ -7,6 +7,7 @@ import InvoiceList from './invoiceList';
 import ItemList from './itemList';
 import ContractDataButton from '../contractData/buttons';
 import ContractReturnButton from '../contractReturn/components/button';
+import WorkflowPreview from '@/components/workflowPreview';
 import request, { apiMap } from '@/server';
 import { observer } from 'mobx-react-lite';
 import { contractManageStore } from '@/stores';
@@ -53,6 +54,7 @@ const Index = ({ type }: Props) => {
 
     return (
         <div className="detail-container">
+            <WorkflowPreview />
             <DetailHeader
                 text={
                     ((type === 'contractReturn' ? contractReturnDetail.title : contractDetail.title) as any) ||
