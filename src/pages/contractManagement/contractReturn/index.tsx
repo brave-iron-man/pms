@@ -5,10 +5,13 @@ import Table from '@/components/table';
 import Button from './components/button';
 import { downloadChange } from '@/utils/request';
 import request, { apiMap } from '@/server';
+import { contractManageStore, tabsStore } from '@/stores';
 import { handleRequestParams } from '@/utils/tools';
-import { columns, fieldsMap, returnedColumns } from './data';
+import { columns, fieldsMap, returnedColumns, taskCodeStyle } from './data';
 
 const Index = () => {
+    const { setContractReturnDetail } = contractManageStore;
+    const { addTabKeys } = tabsStore;
     const [activeKey, setActiveKey] = useState<string>('0');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -54,7 +57,22 @@ const Index = () => {
                         ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
                         : item[subItem.dataIndex];
                 });
-                arr.push(obj);
+                arr.push({
+                    ...obj,
+                    contract_code: (
+                        <span
+                            style={taskCodeStyle}
+                            onClick={() =>
+                                getDetail({
+                                    id: item.m_contract.id,
+                                    contract_code: item.m_contract.contract_code,
+                                })
+                            }
+                        >
+                            {item.m_contract.contract_code}
+                        </span>
+                    ),
+                });
             });
         } else {
             message.error(msg);
@@ -63,6 +81,18 @@ const Index = () => {
         setDataSource(arr);
         setSelectedRowKeys([]);
         setListData(data);
+    };
+
+    const getDetail = (params: any) => {
+        setContractReturnDetail({
+            ...params,
+            activeKey,
+            list: contractReturnList,
+            // selectedRowKeys: selectedRowKeys,
+            selectedRows: selectedRows,
+            title: '合同详情',
+        });
+        addTabKeys('contractReturnDetail');
     };
 
     const tabChange = (key: string) => {

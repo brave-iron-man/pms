@@ -3,10 +3,14 @@ import { message } from 'antd';
 import Table from '@/components/table';
 import Button from './buttons';
 import request, { apiMap } from '@/server';
+import { contractManageStore, tabsStore } from '@/stores';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
-import { columns, fieldsMap } from './data';
+import { columns, fieldsMap, taskCodeStyle } from './data';
+
 const Index = () => {
+    const { setContractDetail } = contractManageStore;
+    const { addTabKeys } = tabsStore;
     const [loading, setLoading] = useState<boolean>(false);
     const [dataSource, setDataSource] = useState<any>([]);
     const [listData, setListData] = useState<TableListType>();
@@ -45,7 +49,22 @@ const Index = () => {
                         ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
                         : item[subItem.dataIndex];
                 });
-                arr.push(obj);
+                arr.push({
+                    ...obj,
+                    contract_code: (
+                        <span
+                            style={taskCodeStyle}
+                            onClick={() =>
+                                getDetail({
+                                    id: item.m_contract.id,
+                                    contract_code: item.m_contract.contract_code,
+                                })
+                            }
+                        >
+                            {item.m_contract.contract_code}
+                        </span>
+                    ),
+                });
             });
         } else {
             message.error(msg);
@@ -55,6 +74,16 @@ const Index = () => {
         setSelectedRowKeys([]);
         setListData(data);
     }, [pagesObj, requestParams]);
+
+    const getDetail = (params: any) => {
+        setContractDetail({
+            ...params,
+            list: contractList,
+            // selectedRowKeys: selectedRowKeys,
+            selectedRows: selectedRows,
+        });
+        addTabKeys('contractDetail');
+    };
 
     // 复选框事件
     const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: ObjType[]) => {

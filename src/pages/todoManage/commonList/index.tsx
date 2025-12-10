@@ -5,7 +5,7 @@ import { BaseButton } from '@/uiComponents';
 import WorkflowPreview from '@/components/workflowPreview';
 import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
-import { columnsMap, tagColorMap, nodeState } from './data';
+import { columnsMap, tagColorMap, nodeState, workflowChange } from './data';
 
 const listApiMap: Record<string, string> = {
     todoHandle: apiMap.workflowBusiness,
@@ -48,7 +48,21 @@ const Index = ({ page }: Props) => {
                     ...item,
                     sort_num: index + 1,
                     node_state: <Tag color={tagColorMap[item.node_state]}>{nodeState[item.node_state]}</Tag>,
-                    business_no: <span className="global-highlight-entry">{item.business_no}</span>,
+                    business_no: (
+                        <span
+                            className="global-highlight-entry"
+                            onClick={() =>
+                                workflowChange({
+                                    page,
+                                    node: item.node,
+                                    business_id: item.id,
+                                    business_no: item.business_no,
+                                })
+                            }
+                        >
+                            {item.business_no}
+                        </span>
+                    ),
                     subject: (
                         <Tooltip title={subject}>
                             <span>{subject}</span>
@@ -77,7 +91,7 @@ const Index = ({ page }: Props) => {
 
     return (
         <div className="global-container">
-            <WorkflowPreview />
+            {/* <WorkflowPreview /> */}
             <BaseButton
                 type="cancel"
                 iconType="antd"

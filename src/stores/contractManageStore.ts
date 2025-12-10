@@ -12,29 +12,48 @@ interface BillApplicationType {
   listData?: ObjType[];
 }
 
+interface ContractDetailType {
+  id: string;
+  contract_code: string;
+  title?: string;
+  activeKey?: string;
+  selectedRows?: ObjType[];
+  list?: () => void;
+}
+
 class ContractManageStore {
   billApplicationDetail: BillApplicationType = {
     ids: [],
-    type: "create",
+    type: "create"
   };
 
   billReviewDetail: DetailDataType = {
     ids: [],
-    type: "edit",
+    type: "edit"
   };
 
   contractReturn: Record<string, string | boolean> = {
     contract_code: "",
-    isInitial: true,
+    isInitial: true
+  };
+
+  contractDetail: ContractDetailType = {
+    id: "",
+    contract_code: '',
+  };
+
+  contractReturnDetail: ContractDetailType = {
+    id: "",
+    contract_code: '',
   };
 
   constructor() {
     makeAutoObservable(this);
     makePersistable(this, {
       name: "contractManageStore",
-      properties: ["billApplicationDetail", "billReviewDetail"],
+      properties: ["billApplicationDetail", "billReviewDetail", "contractDetail", "contractReturnDetail"],
       storage: window.sessionStorage,
-      stringify: true,
+      stringify: true
     });
   }
 
@@ -48,6 +67,14 @@ class ContractManageStore {
 
   setContractReturn = (contractReturn: Record<string, string | boolean>) => {
     this.contractReturn = contractReturn;
+  };
+
+  setContractDetail = (contractDetail: ContractDetailType) => {
+    this.contractDetail = contractDetail;
+  };
+
+  setContractReturnDetail = (contractReturnDetail: ContractDetailType) => {
+    this.contractReturnDetail = contractReturnDetail;
   };
 }
 
