@@ -62,12 +62,12 @@ const Index = () => {
                     contract_code: (
                         <span
                             style={taskCodeStyle}
-                            onClick={() =>
-                                getDetail({
-                                    id: item.m_contract.id,
+                            onClick={() => {
+                                setContractReturnDetail({
                                     contract_code: item.m_contract.contract_code,
-                                })
-                            }
+                                });
+                                addTabKeys('contractReturnDetail');
+                            }}
                         >
                             {item.m_contract.contract_code}
                         </span>
@@ -86,11 +86,11 @@ const Index = () => {
     const getDetail = (params: any) => {
         setContractReturnDetail({
             ...params,
-            activeKey,
-            list: contractReturnList,
+            // activeKey,
+            // list: contractReturnList,
             // selectedRowKeys: selectedRowKeys,
-            selectedRows: selectedRows,
-            title: '合同详情',
+            // selectedRows: selectedRows,
+            // title: '合同详情',
         });
         addTabKeys('contractReturnDetail');
     };

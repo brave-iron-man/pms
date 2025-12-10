@@ -4,7 +4,6 @@ import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { buttonData } from '@/pages/contractManagement/contractData/data';
 import SendEmail from '@/pages/contractManagement/components/sendEmail';
-import WorkflowButton from '@/components/workflowButton';
 import request, { apiMap } from '@/server';
 
 interface IProps {
@@ -132,8 +131,6 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
 
     return (
         <Fragment>
-            <WorkflowButton agreeText="通过启用" rejectText="驳回启用" ids={selectedRowKeys} list={list} />
-            <WorkflowButton agreeText="通过关闭" rejectText="驳回关闭" ids={selectedRowKeys} list={list} />
             {buttonData.map((item: any, index: number) => (
                 <ButtonRemarkModal
                     {...item}

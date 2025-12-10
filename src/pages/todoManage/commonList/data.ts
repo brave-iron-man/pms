@@ -1,5 +1,5 @@
 import { tabsStore, addValueManageStore, contractManageStore, creditManageStore, writeOffManageStore, advanceManageStore, receivableManageStore } from "@/stores";
-const { addTabKeys } = tabsStore;
+const { addTabKeys, removeTabKeys } = tabsStore;
 const { setContractDetail, setContractReturnDetail, setBillReviewDetail } = contractManageStore;
 const { setAddValueReview, setAddValueChangeReview } = addValueManageStore;
 const { setCreditAmountReviewDetail } = creditManageStore;
@@ -8,58 +8,71 @@ const { setAdvanceClaimReview } = advanceManageStore;
 const { setBadDebtReview } = receivableManageStore;
 
 // 流程ID
-// 200是合同管理-关闭按钮；
-// 400是合同管理-启动按钮；
-// 100合同返还（无需返还按钮)；
-// 300是合同返还（退回按钮）；
+// 200是合同管理-关闭按钮
+// 400是合同管理-启动按钮
+// 100合同返还（无需返还按钮)
+// 300是合同返还（退回按钮）
+// 500是对账单提交
 
-// 700是增值启用；
-// 800是增值禁用；
-// 900是增值重新启用；
-// 1000是增值提前启用；
-// 1100是增值变更；
+// 700是增值启用
+// 800是增值禁用
+// 900是增值重新启用
+// 1000是增值提前启用
+// 1100是增值变更
 
-// 1400是信用额申请；
+// 1400是信用额申请
 
-// 1800是垫款管理申请；
+// 1700是反核销申请
+
+// 1800是垫款管理申请
 export const workflowChange = ({
     page,
-    node,
+    workflow_node,
     business_id,
     business_no,
+    list,
 }: ObjType) => {
 
-    if (node === 200 || node === 400) {
+    if (workflow_node === 200 || workflow_node === 400) {
         setContractDetail({
-            id: business_id,
+            list,
+            workflow_node,
+            ids: [business_id],
             contract_code: business_no,
+            disabled: page === 'todoHandled',
+            code: workflow_node === 200 ? 'pms_business_contract_data_close_audit' : 'pms_business_contract_data_open_audit',
+            removeChange: () => { removeTabKeys('contractDetail'); },
         });
         addTabKeys('contractDetail')
-    } else if (node === 100 || node === 300) {
+    } else if (workflow_node === 100 || workflow_node === 300) {
         setContractReturnDetail({
-            id: business_id,
+            list,
+            workflow_node,
+            ids: [business_id],
             contract_code: business_no,
-            activeKey: node === 100 ? '0' : '2',
+            disabled: page === 'todoHandled',
+            code: workflow_node === 100 ? 'pms_business_contract_data_noreturn_audit' : 'pms_business_contract_data_returnback_audit',
+            removeChange: () => { removeTabKeys('contractReturnDetail'); },
         });
         addTabKeys('contractReturnDetail');
-    } else if (node === 500) {
+    } else if (workflow_node === 500) {
         setBillReviewDetail({
             type: 'edit',
             ids: [business_id],
         });
         addTabKeys('billReviewDetail');
-    } else if (node === 800) {
+    } else if (workflow_node === 800) {
         addTabKeys('addValueDisableReview');
-    } else if (node === 700 || node === 900 || node === 1000 || node === 1100) {
-        const setState = node === 1100 ? setAddValueChangeReview : setAddValueReview;
+    } else if (workflow_node === 700 || workflow_node === 900 || workflow_node === 1000 || workflow_node === 1100) {
+        const setState = workflow_node === 1100 ? setAddValueChangeReview : setAddValueReview;
         setState({
             id: business_id,
             activeKey: page === 'todoHandle' ? '-1' : '0',
-            page: node === 1100 ? 'changeReview' : 'addValueReview',
-            title: node === 1100 ? '增值变更审核详情' : '增值启用审核详情',
+            page: workflow_node === 1100 ? 'changeReview' : 'addValueReview',
+            title: workflow_node === 1100 ? '增值变更审核详情' : '增值启用审核详情',
         });
-        addTabKeys(node === 1100 ? 'addValueChangeReviewDetail' : 'addValueReviewDetail');
-    } else if (node === 1400) {
+        addTabKeys(workflow_node === 1100 ? 'addValueChangeReviewDetail' : 'addValueReviewDetail');
+    } else if (workflow_node === 1400) {
         setCreditAmountReviewDetail({
             ids: [business_id],
             type: 'view',
@@ -68,19 +81,19 @@ export const workflowChange = ({
             credit_type: 0, // 看代码没用到
         });
         addTabKeys('creditAmountReviewDetail');
-    } else if (node === 22222) { // 核销管理
+    } else if (workflow_node === 1700) {
         setReverseWriteOffReviewDetail({
             ids: [business_id],
         });
         addTabKeys('reverseWriteOffReviewDetail');
-    } else if (node === 1800) {
+    } else if (workflow_node === 1800) {
         setAdvanceClaimReview({
             id: business_id,
             type: 'review',
             activeKey: page === 'todoHandle' ? '-1' : '0',
         })
         addTabKeys('advanceClaimReviewDetail');
-    } else if (node === 33333) { // 应收管理
+    } else if (workflow_node === 33333) { // 应收管理
         setBadDebtReview({
             id: business_id,
             type: 'review',

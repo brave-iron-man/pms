@@ -36,7 +36,6 @@ const Index = ({ page }: Props) => {
         setLoading(true);
         const { data, code, msg } = await request.post(listApiMap[page], {
             page_param: pagination,
-            // deal_user_id: 'yyg',
             deal_user_id: getItem('userStore')?.userInfo?.id,
         });
         if (code === 200) {
@@ -53,9 +52,10 @@ const Index = ({ page }: Props) => {
                             onClick={() =>
                                 workflowChange({
                                     page,
-                                    node: item.workflow_id,
+                                    workflow_node: item.workflow_id,
                                     business_id: item.id,
                                     business_no: item.business_no,
+                                    list: workflowList,
                                 })
                             }
                         >

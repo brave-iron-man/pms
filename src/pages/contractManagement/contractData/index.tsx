@@ -54,12 +54,12 @@ const Index = () => {
                     contract_code: (
                         <span
                             style={taskCodeStyle}
-                            onClick={() =>
-                                getDetail({
-                                    id: item.m_contract.id,
+                            onClick={() => {
+                                setContractDetail({
                                     contract_code: item.m_contract.contract_code,
-                                })
-                            }
+                                });
+                                addTabKeys('contractDetail');
+                            }}
                         >
                             {item.m_contract.contract_code}
                         </span>
@@ -74,16 +74,6 @@ const Index = () => {
         setSelectedRowKeys([]);
         setListData(data);
     }, [pagesObj, requestParams]);
-
-    const getDetail = (params: any) => {
-        setContractDetail({
-            ...params,
-            list: contractList,
-            // selectedRowKeys: selectedRowKeys,
-            selectedRows: selectedRows,
-        });
-        addTabKeys('contractDetail');
-    };
 
     // 复选框事件
     const onSelectChange = (selectedRowKeys: React.Key[], selectedRows: ObjType[]) => {

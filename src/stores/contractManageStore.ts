@@ -13,11 +13,12 @@ interface BillApplicationType {
 }
 
 interface ContractDetailType {
-  id: string;
+  ids?: string[];
   contract_code: string;
-  title?: string;
-  activeKey?: string;
-  selectedRows?: ObjType[];
+  workflow_node?: number; // 工作流节点
+  code?: string; // 权限码
+  disabled?: boolean; // 是否工作流按钮
+  removeChange?: () => void;
   list?: () => void;
 }
 
@@ -38,12 +39,12 @@ class ContractManageStore {
   };
 
   contractDetail: ContractDetailType = {
-    id: "",
+    ids: [],
     contract_code: '',
   };
 
   contractReturnDetail: ContractDetailType = {
-    id: "",
+    ids: [],
     contract_code: '',
   };
 

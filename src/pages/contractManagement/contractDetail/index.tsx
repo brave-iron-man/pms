@@ -5,9 +5,8 @@ import InvoiceVerification from './invoiceVerification';
 import ContractList from './contractList';
 import InvoiceList from './invoiceList';
 import ItemList from './itemList';
-import ContractDataButton from '../contractData/buttons';
-import ContractReturnButton from '../contractReturn/components/button';
 import WorkflowPreview from '@/components/workflowPreview';
+import WorkflowButton from '@/components/workflowButton';
 import request, { apiMap } from '@/server';
 import { observer } from 'mobx-react-lite';
 import { contractManageStore } from '@/stores';
@@ -26,6 +25,15 @@ interface Props {
 
 const Index = ({ type }: Props) => {
     const { contractDetail, contractReturnDetail } = contractManageStore;
+    const {
+        ids = [],
+        contract_code,
+        disabled,
+        code,
+        workflow_node,
+        list,
+        removeChange,
+    } = type === 'contractDetail' ? contractDetail : contractReturnDetail;
     const [resultList, setResultList] = useState<ListDataType>({
         projects: [],
         invoices: [],
@@ -36,10 +44,7 @@ const Index = ({ type }: Props) => {
 
     const getContractDetail = async () => {
         try {
-            const { status, data } = await request.get(
-                apiMap.contractDeatil +
-                    (type === 'contractReturn' ? contractReturnDetail.contract_code : contractDetail.contract_code)
-            );
+            const { status, data } = await request.get(apiMap.contractDeatil + contract_code);
             if (status.value === 200) {
                 setResultList(data);
             }
@@ -54,27 +59,9 @@ const Index = ({ type }: Props) => {
 
     return (
         <div className="detail-container">
-            <WorkflowPreview />
-            <DetailHeader
-                text={
-                    ((type === 'contractReturn' ? contractReturnDetail.title : contractDetail.title) as any) ||
-                    '合同详情'
-                }
-            >
-                {type === 'contractReturn' ? (
-                    <ContractReturnButton
-                        activeKey={contractReturnDetail.activeKey!}
-                        selectedRowKeys={[contractReturnDetail.id]}
-                        selectedRows={contractReturnDetail?.selectedRows || []}
-                        list={contractReturnDetail.list!}
-                    />
-                ) : (
-                    <ContractDataButton
-                        selectedRowKeys={[contractDetail.id]}
-                        selectedRows={contractDetail?.selectedRows || []}
-                        list={contractDetail.list!}
-                    />
-                )}
+            <WorkflowPreview business_id={ids?.[0]} workflow_id={workflow_node!} />
+            <DetailHeader text={type === 'contractReturn' ? '合同返还详情' : '合同详情'}>
+                <WorkflowButton code={code} disabled={disabled} ids={ids} list={list} removeChnage={removeChange} />
             </DetailHeader>
 
             <SubTitle title={'子项目列表'} />
