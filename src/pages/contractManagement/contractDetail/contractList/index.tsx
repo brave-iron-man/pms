@@ -1,5 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Table, TableProps } from "antd";
+import { getColumnSearchProps } from "../utils";
+import type { InputRef } from "antd";
 import "../styles/edittable.scss";
 
 interface ListDataType {
@@ -23,6 +25,31 @@ const Index: React.FC<IProps> = props => {
     size: 10
   });
 
+  const [searchData, setSearchData] = useState<any>({});
+  const searchInputRef = useRef<InputRef>(null);
+
+  useEffect(() => {
+    setDataSource(resultList.proposalTasks);
+  }, [resultList]);
+
+  useEffect(() => {
+    let filteredInvoices = resultList.proposalTasks;
+
+    // 遍历searchData的每个字段
+    Object.keys(searchData).forEach((key: string) => {
+      const searchValue = searchData[key];
+      if (searchValue && searchValue.trim() !== "") {
+        filteredInvoices = filteredInvoices.filter(item =>
+          String(item[key])
+            .toLowerCase()
+            .includes(String(searchValue).toLowerCase())
+        );
+      }
+    });
+
+    setDataSource(filteredInvoices);
+  }, [resultList, searchData]);
+
   const defaultColumns: (ColumnTypes[number] & {
     editable?: boolean;
     dataIndex?: string;
@@ -36,7 +63,13 @@ const Index: React.FC<IProps> = props => {
     {
       title: "开题单号",
       dataIndex: "proposalOrderNumber",
-      width: 140
+      width: 160,
+      ...getColumnSearchProps(
+        "proposalOrderNumber",
+        searchData,
+        setSearchData,
+        searchInputRef
+      )
     },
     {
       title: "项目状态",
@@ -46,7 +79,13 @@ const Index: React.FC<IProps> = props => {
     {
       title: "子项目编号",
       dataIndex: "subProjectCode",
-      width: 160
+      width: 160,
+      ...getColumnSearchProps(
+        "subProjectCode",
+        searchData,
+        setSearchData,
+        searchInputRef
+      )
     },
     {
       title: "任务单类型",
@@ -55,7 +94,7 @@ const Index: React.FC<IProps> = props => {
     },
     {
       title: "开题样本数量",
-      dataIndex: "proposalSampleCount",
+      dataIndex: "sampleCount",
       width: 140
     },
     {
@@ -65,7 +104,7 @@ const Index: React.FC<IProps> = props => {
     },
     {
       title: "收样日期",
-      dataIndex: "sampleReceiveDate",
+      dataIndex: "receiveDate",
       width: 140
     },
     {
@@ -90,7 +129,7 @@ const Index: React.FC<IProps> = props => {
     },
     {
       title: "结题核销金额",
-      dataIndex: "writtenOffAmount",
+      dataIndex: "finalWriteOffAmount",
       width: 140
     },
     {
@@ -113,10 +152,6 @@ const Index: React.FC<IProps> = props => {
   const tableChange = (page: number, size: number) => {
     setPagesObj({ page, size });
   };
-
-  useEffect(() => {
-    setDataSource(resultList.proposalTasks);
-  }, [resultList]);
 
   return (
     <div style={{ padding: "16px" }}>

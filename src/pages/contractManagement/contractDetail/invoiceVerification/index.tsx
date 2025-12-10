@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState, useRef } from "react";
 import { Table } from "antd";
+import { getColumnSearchProps } from "../utils";
+import type { InputRef } from "antd";
 import "../styles/edittable.scss";
 
 interface ListDataType {
@@ -23,87 +25,142 @@ const Index: React.FC<IProps> = props => {
     size: 10
   });
 
+  const [searchData, setSearchData] = useState<any>({});
+  const searchInputRef = useRef<InputRef>(null);
+
+  useEffect(() => {
+    setDataSource(resultList.writeOffs);
+  }, [resultList]);
+
+  useEffect(() => {
+    let filteredInvoices = resultList.writeOffs;
+
+    // 遍历searchData的每个字段
+    Object.keys(searchData).forEach((key: string) => {
+      const searchValue = searchData[key];
+      if (searchValue && searchValue.trim() !== "") {
+        filteredInvoices = filteredInvoices.filter(item =>
+          String(item[key])
+            .toLowerCase()
+            .includes(String(searchValue).toLowerCase())
+        );
+      }
+    });
+
+    setDataSource(filteredInvoices);
+  }, [resultList, searchData]);
+
   const defaultColumns: ObjType[] = [
     {
-      title: "单价流水号",
-      dataIndex: "",
-      width: 120
+      title: "核销单号",
+      dataIndex: "writeOffOrderNumber",
+      width: 120,
+      ...getColumnSearchProps(
+        "writeOffOrderNumber",
+        searchData,
+        setSearchData,
+        searchInputRef
+      )
     },
     {
       title: "合同编号",
-      dataIndex: "contractCode"
-    },
-    {
-      title: "合同状态",
-      dataIndex: "contractStatus"
-    },
-    {
-      title: "合同类型",
-      dataIndex: "contractType"
-    },
-    {
-      title: "客户单位名称",
-      dataIndex: "customerName"
-    },
-    {
-      title: "客户单位类型",
-      dataIndex: "customerType"
-    },
-    {
-      title: "课题组负责人",
-      dataIndex: "groupDirector"
-    },
-    {
-      title: "客户姓名",
-      dataIndex: "contactName"
-    },
-    {
-      title: "客户电话",
-      dataIndex: "contactPhone"
-    },
-    {
-      title: "客户邮箱",
-      dataIndex: "contactEmail"
-    },
-    {
-      title: "销售部门",
-      dataIndex: "salesDepartment"
+      dataIndex: "contractCode",
+      width: 140
     },
     {
       title: "合同生效日期",
-      dataIndex: "effectiveDate"
+      dataIndex: "effectiveDate",
+      width: 140
+    },
+    {
+      title: "合同状态",
+      dataIndex: "contractStatus",
+      width: 140
+    },
+    {
+      title: "合同类型",
+      dataIndex: "contractType",
+      width: 140
+    },
+    {
+      title: "客户单位名称",
+      dataIndex: "customerUnit",
+      width: 140
+    },
+    {
+      title: "客户单位类型",
+      dataIndex: "customerUnitType",
+      width: 140
+    },
+    {
+      title: "课题组负责人",
+      dataIndex: "researchGroupLeader",
+      width: 140
+    },
+    {
+      title: "客户姓名",
+      dataIndex: "customerName",
+      width: 140
+    },
+    {
+      title: "客户电话",
+      dataIndex: "customerPhone",
+      width: 140
+    },
+    {
+      title: "客户邮箱",
+      dataIndex: "customerEmail",
+      width: 140
+    },
+    {
+      title: "销售部门",
+      dataIndex: "salesDepartment",
+      width: 140
     },
     {
       title: "发票所有人",
-      dataIndex: "invoiceOwner"
+      dataIndex: "invoiceOwner",
+      width: 140
     },
     {
       title: "发票号",
-      dataIndex: "invoiceNumber"
+      dataIndex: "invoiceNumber",
+      width: 140
     },
     {
       title: "开票日期",
-      dataIndex: "invoiceDate"
+      dataIndex: "invoiceDate",
+      width: 140
+    },
+    {
+      title: "开票单位",
+      dataIndex: "issuingUnit",
+      width: 140
     },
     {
       title: "开票抬头",
-      dataIndex: "invoiceTitle"
+      dataIndex: "invoiceTitle",
+      width: 140
     },
     {
       title: "核销所有人",
-      dataIndex: "writeOffOwner"
+      dataIndex: "writeOffOwner",
+      width: 140
     },
     {
       title: "核销日期",
-      dataIndex: "writeOffDate"
+      dataIndex: "writeOffDate",
+      width: 140
     },
     {
       title: "发票金额",
-      dataIndex: "invoiceAmount"
+      dataIndex: "invoiceAmount",
+      width: 140
     },
     {
-      title: "当期核销金额",
-      dataIndex: "writeOffAmount"
+      title: "核销金额",
+      dataIndex: "writeOffAmount",
+      width: 140
     }
   ];
 
@@ -120,10 +177,6 @@ const Index: React.FC<IProps> = props => {
   const tableChange = (page: number, size: number) => {
     setPagesObj({ page, size });
   };
-
-  useEffect(() => {
-    setDataSource(resultList.writeOffs);
-  }, [resultList]);
 
   return (
     <div style={{ padding: "16px" }}>
