@@ -10,8 +10,8 @@ export const getFiles = ({ list, onChange, fileType, isForm }: Record<string, an
         }
     });
     const files: Record<string, any> = {
-        localFiles,
-        successFiles,
+        localFiles, // 本地文件
+        successFiles, // 上传成功的文件
         allFiles: list,
     };
     onChange?.(isForm ? files[fileType] : files);

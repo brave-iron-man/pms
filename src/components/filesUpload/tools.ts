@@ -18,10 +18,10 @@ export const getFiles = ({ list, onChange, isForm, fileType }: Record<string, an
 
     const files: Record<string, any[]> = {
         allFiles: list,
-        successFiles,
-        newFiles,
-        activeFiles,
-        exceptionFiles,
+        successFiles, // 所有上传成功的文件
+        newFiles, // 新增上传成功的文件
+        activeFiles, // 正在上传的文件
+        exceptionFiles, // 上传失败的文件
     };
     onChange?.(isForm ? files[fileType] : files);
 }

@@ -11,6 +11,8 @@ export interface Props {
     title?: string; // 上传标题
     multiple?: boolean; // 是否支持多选
     maxCount?: number; // 最大上传数量
+    maxSize?: number; // 最大上传大小（MB）
+    unit?: "M" | "MB" | "G" | "GB"; // 文件大小单位
     tooltip?: string; //文件上传提示
     fileInfo?: any[]; // 初始文件列表
     isForm?: boolean; // 是否是表单
@@ -19,3 +21,10 @@ export interface Props {
     fileType?: string; // allFiles-包含上传成功和本地文件、localFiles-只包含本地文件、successFiles-只包含上传成功文件
     onChange?: (params: Record<string, any> | Record<string, any>[]) => void; // 数组时是所有文件，json时是分新上传文件和所有文件
 }
+
+export const unit = {
+    M: 1024 * 1024,
+    MB: 1024 * 1024,
+    G: 1024 * 1024 * 1024,
+    GB: 1024 * 1024 * 1024,
+};
