@@ -53,7 +53,7 @@ const Index = ({ page }: Props) => {
                                 workflowChange({
                                     page,
                                     workflow_node: item.workflow_id,
-                                    business_id: item.id,
+                                    business_id: item.business_id,
                                     business_no: item.business_no,
                                     list: workflowList,
                                 })
