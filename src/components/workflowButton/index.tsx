@@ -5,6 +5,7 @@ import request, { apiMap } from '@/server';
 
 interface Props {
     ids: React.Key[]; // 业务id
+    workflow_id: number; // 流程节点id
     code?: string; // 权限码
     disabled?: boolean; // 是否禁用
     agreeText?: string;
@@ -12,11 +13,21 @@ interface Props {
     removeChnage?: () => void;
     list?: () => void;
 }
-const Index = ({ ids, code, disabled, agreeText = '通过', rejectText = '驳回', list, removeChnage }: Props) => {
+const Index = ({
+    ids,
+    workflow_id,
+    code,
+    disabled,
+    agreeText = '通过',
+    rejectText = '驳回',
+    list,
+    removeChnage,
+}: Props) => {
     // 同意和驳回
     const workflowAudit = async ({ tip, ...rest }: ObjType) => {
         const { status, msg } = await request.post(apiMap.workflowAudit, {
             ids,
+            workflow_id,
             ...rest,
         });
         if (status.value === 200) {

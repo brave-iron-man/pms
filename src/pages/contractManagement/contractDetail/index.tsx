@@ -61,7 +61,14 @@ const Index = ({ type }: Props) => {
         <div className="detail-container">
             {/* <WorkflowPreview business_id={ids?.[0]} workflow_id={workflow_node!} /> */}
             <DetailHeader text={type === 'contractReturn' ? '合同返还详情' : '合同详情'}>
-                <WorkflowButton code={code} disabled={disabled} ids={ids} list={list} removeChnage={removeChange} />
+                <WorkflowButton
+                    workflow_id={workflow_node!}
+                    code={code}
+                    disabled={disabled}
+                    ids={ids}
+                    list={list}
+                    removeChnage={removeChange}
+                />
             </DetailHeader>
 
             <SubTitle title={'子项目列表'} />
