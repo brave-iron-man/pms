@@ -8,6 +8,7 @@ interface Props {
     workflow_id: number; // 流程节点id
     code?: string; // 权限码
     disabled?: boolean; // 是否禁用
+    isShowButton?: boolean;
     agreeText?: string;
     rejectText?: string;
     removeChnage?: () => void;
@@ -17,7 +18,7 @@ const Index = ({
     ids,
     workflow_id,
     code,
-    disabled,
+    isShowButton,
     agreeText = '通过',
     rejectText = '驳回',
     list,
@@ -39,7 +40,7 @@ const Index = ({
         }
     };
     return (
-        !disabled && (
+        isShowButton && (
             <Fragment>
                 <ButtonRemarkModal
                     code={code}

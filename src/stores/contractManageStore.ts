@@ -17,7 +17,7 @@ interface ContractDetailType {
   contract_code: string;
   workflow_node?: number; // 流程节点
   code?: string; // 权限码
-  disabled?: boolean; // 是否工作流按钮
+  isShowButton?: boolean; // 是否工作流按钮
   removeChange?: () => void;
   list?: () => void;
 }

@@ -28,7 +28,7 @@ const Index = ({ type }: Props) => {
     const {
         ids = [],
         contract_code,
-        disabled,
+        isShowButton,
         code,
         workflow_node,
         list,
@@ -64,7 +64,7 @@ const Index = ({ type }: Props) => {
                 <WorkflowButton
                     workflow_id={workflow_node!}
                     code={code}
-                    disabled={disabled}
+                    isShowButton={isShowButton}
                     ids={ids}
                     list={list}
                     removeChnage={removeChange}

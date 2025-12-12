@@ -39,7 +39,7 @@ export const workflowChange = ({
             workflow_node,
             ids: [business_id],
             contract_code: business_no,
-            disabled: page === 'todoHandled',
+            isShowButton: page === 'todoHandle',
             code: workflow_node === 200 ? 'pms_business_contract_data_close_audit' : 'pms_business_contract_data_open_audit',
             removeChange: () => { removeTabKeys('contractDetail'); },
         });
@@ -50,7 +50,7 @@ export const workflowChange = ({
             workflow_node,
             ids: [business_id],
             contract_code: business_no,
-            disabled: page === 'todoHandled',
+            isShowButton: page === 'todoHandle',
             code: workflow_node === 100 ? 'pms_business_contract_data_noreturn_audit' : 'pms_business_contract_data_returnback_audit',
             removeChange: () => { removeTabKeys('contractReturnDetail'); },
         });
