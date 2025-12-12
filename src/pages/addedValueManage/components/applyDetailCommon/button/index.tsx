@@ -44,6 +44,7 @@ const ApplyButton = ({
     const [open, setOpen] = useState(false);
     // 保存接口
     const addValueApplySave = async (k: string, remark?: string) => {
+        const obj: ObjType = {};
         const { deptList } = getItem('userStore');
         if (deptList?.length > 1) {
             message.warning('申请人不能有多个部门！');

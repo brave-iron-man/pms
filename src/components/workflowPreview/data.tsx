@@ -36,7 +36,6 @@ export const getCreateUser = (item: ObjType[], subItem: ObjType, j: number) => {
 // 标签
 export const getTag = (item: ObjType[], subItem: ObjType, j: number) => {
     // 审批流结束不需要标签-( j + 1 === item.length审批流结束)
-    // subItem.jump_node_tip-审批流跳
     // 因发起人的节点状态与审批待/已办状态通用一个字段，姑发人标签只能写死（第一条数据为发起人）（j ? tagColorMap[subItem.state] : tagColorMap[1]）
     return j + 1 === item.length ? undefined : (
         <Tag
@@ -44,9 +43,9 @@ export const getTag = (item: ObjType[], subItem: ObjType, j: number) => {
                 marginRight: 0,
                 cursor: 'default',
             }}
-            color={subItem.jump_node_tip ? tagColorMap[0] : j ? tagColorMap[subItem.state] : tagColorMap[1]}
+            color={j ? tagColorMap[subItem.state] : tagColorMap[1]}
         >
-            {subItem.jump_node_tip ? '已跳过' : j ? tagTextMap[subItem.state] : tagTextMap[1]}
+            {j ? tagTextMap[subItem.state] : tagTextMap[1]}
         </Tag>
     );
 };
@@ -55,42 +54,31 @@ export const getTag = (item: ObjType[], subItem: ObjType, j: number) => {
 export const getStatus = (item: ObjType[], subItem: ObjType, j: number) => {
     // 审批流结束
     if (j + 1 === item.length) {
+        // 只有发起和结束节点
+        if (item.length === 2) {
+            return stepMap[1];
+        }
         return item[j - 1].state === 2 ? stepMap[1] : stepMap[0];
     } else {
-        // 审批流跳过
-        if (subItem.jump_node_tip) {
-            return stepMap[0];
-        } else {
-            // 因发起人的节点状态与审批待/已办状态通用一个字段，姑发人标签只能写死（第一条数据为发起人）
-            return j ? stepMap[subItem.state] : stepMap[1];
-        }
+        // 因发起人的节点状态与审批待/已办状态通用一个字段，姑发人标签只能写死（第一条数据为发起人）
+        return j ? stepMap[subItem.state] : stepMap[1];
     }
 };
 
-// 子标题-时间/已跳过
+// 子标题-时间
 export const getSubTitle = (item: ObjType[], subItem: ObjType, j: number) => {
     // 审批流结束
     if (j + 1 === item.length) {
         return;
     } else {
-        // 审批流跳过
-        if (subItem.jump_node_tip) {
-            return '已跳过';
-        } else {
-            return j ? subItem.deal_time : subItem.create_time;
-        }
+        return j ? subItem.deal_time : subItem.create_time;
     }
 };
 
 // 描述-建议
 export const getDescription = (item: ObjType[], subItem: ObjType, j: number) => {
-    // 审批流结束
-    if (j + 1 === item.length) {
-        return;
-    } else {
-        // 审批流跳过无建议和正常节点建议
-        return subItem.jump_node_tip ? undefined : subItem.suggestion;
-    }
+    // 审批流结束和正常节点建议
+    return j + 1 === item.length ? undefined : subItem.suggestion;
 };
 export interface Props {
     business_id: string;
