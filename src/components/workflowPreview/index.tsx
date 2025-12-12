@@ -2,32 +2,13 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { Drawer, message, Steps, Tag } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
 import request, { apiMap } from '@/server';
+import { getItem } from '@/utils/tools';
 import styles from './index.module.scss';
+import { getCreateUser, getTag, getStatus, getSubTitle, getDescription, Props } from './data';
 
-const tagColorMap: Record<string, string> = {
-    1: 'processing',
-    2: 'success',
-    3: 'error',
-};
-const tagTextMap: Record<string, string> = {
-    1: '申请',
-    2: '通过',
-    3: '驳回',
-};
-
-const statusMap: ObjType = {
-    1: 'process',
-    2: 'process',
-    3: 'error',
-};
-
-interface Props {
-    business_id: string;
-    workflow_id: number;
-}
 const Index = ({ business_id, workflow_id }: Props) => {
     const [open, setOpen] = useState(true);
-    const [dataSource, setDataSource] = useState<ObjType[]>([]);
+    const [dataSource, setDataSource] = useState<ObjType[][]>([]);
 
     useEffect(() => {
         if (!open || !business_id || !workflow_id) return;
@@ -35,11 +16,11 @@ const Index = ({ business_id, workflow_id }: Props) => {
     }, [open, business_id, workflow_id]);
 
     useEffect(() => {
-        if (!business_id || !workflow_id) return;
+        if (!business_id || !workflow_id || !dataSource.length) return;
         scrollChange();
     }, [dataSource]);
 
-    // 滚动到底部
+    // 每次打开都是滚动到底部（显示最新的数据）
     const scrollChange = () => {
         const el = document.querySelector('.ant-drawer-body');
         el?.scrollTo({ top: el?.scrollHeight });
@@ -51,6 +32,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
             .post(apiMap.workflowNodePreview, {
                 businessId: business_id,
                 workflowId: workflow_id,
+                userId: getItem('userStore')?.userInfo?.id,
             })
             .then(({ code, msg, data }: ObjType) => {
                 if (code == 200) {
@@ -64,7 +46,8 @@ const Index = ({ business_id, workflow_id }: Props) => {
 
     return (
         business_id &&
-        workflow_id && (
+        workflow_id &&
+        dataSource.length && (
             <Fragment>
                 <div
                     id="workflow-container"
@@ -77,52 +60,36 @@ const Index = ({ business_id, workflow_id }: Props) => {
                     title="审批流程"
                     open={open}
                     mask={false}
+                    width={450}
                     destroyOnHidden={true}
                     rootStyle={{ position: 'fixed' }}
                     getContainer="#workflow-container"
                     onClose={() => setOpen(false)}
                 >
-                    <Steps
-                        direction="vertical"
-                        size="small"
-                        className={styles.stepBox}
-                        items={
-                            dataSource.map((item, i) => ({
+                    {dataSource.map((item: ObjType[], i: number) => (
+                        <Steps
+                            key={i}
+                            size="small"
+                            direction="vertical"
+                            className={styles.stepBox}
+                            items={item.map((subItem, j) => ({
                                 title: (
-                                    <div className={styles.stepTitleBox} key={i}>
+                                    <div className={styles.stepTitleBox} key={j}>
                                         <div className={styles.stepTitleBlock}>
-                                            <span className={styles.stepTitleNode}>{item.node_name}</span>
+                                            <span className={styles.stepTitleNode}>{subItem.node_name}</span>
                                             <span className={styles.stepTitleName}>
-                                                （{i ? item.deal_user_name : item.create_user}）
+                                                {getCreateUser(item, subItem, j)}
                                             </span>
                                         </div>
-                                        <Tag color={item.jump_node_tip ? 'default' : tagColorMap[item.state]}>
-                                            {item.jump_node_tip ? '已跳过' : tagTextMap[item.state]}
-                                        </Tag>
+                                        {getTag(item, subItem, j)}
                                     </div>
                                 ),
-                                status: statusMap[item.state] || 'wait',
-                                subTitle: i ? (item.jump_node_tip ? '已跳过' : item.deal_time) : item.create_time,
-                                description: item.suggestion,
-                            }))
-                            //     [
-
-                            //     {
-                            //         title: (
-                            //             <div className={styles.stepTitleBox}>
-                            //                 <div className={styles.stepTitleBlock}>
-                            //                     <span className={styles.stepTitleNode}>bddd</span>
-                            //                     <span className={styles.stepTitleName}>（jjjj）</span>
-                            //                 </div>
-                            //                 <Tag color={'processing'}>通过</Tag>
-                            //             </div>
-                            //         ),
-                            //         subTitle: 'ddd',
-                            //         description: 'ddd',
-                            //     },
-                            // ]
-                        }
-                    />
+                                status: getStatus(item, subItem, j),
+                                subTitle: getSubTitle(item, subItem, j),
+                                description: getDescription(item, subItem, j),
+                            }))}
+                        />
+                    ))}
                 </Drawer>
             </Fragment>
         )

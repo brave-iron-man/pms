@@ -16,11 +16,13 @@
 }
 
 .workflowOpen {
-    width: 400px;
+    width: 472px;
+    // width: 400px;
 }
 
 .stepBox {
     margin-bottom: 30px;
+    cursor: default;
 
     &:last-child {
         margin-bottom: 0;

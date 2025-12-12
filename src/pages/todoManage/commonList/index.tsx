@@ -63,7 +63,7 @@ const Index = ({ page }: Props) => {
                         </span>
                     ),
                     subject: (
-                        <Tooltip title={subject}>
+                        <Tooltip title={subject} >
                             <span>{subject}</span>
                         </Tooltip>
                     ),
