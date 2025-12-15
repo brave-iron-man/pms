@@ -20,7 +20,7 @@ const rulesChange = (title: React.ReactNode, type: string) => {
                 validator: (rule: any, value: number) => {
                     if (!value && value !== 0) {
                         return Promise.reject(`请输入${title}`);
-                    } else if (!numRe.test(value.toString())) {
+                    } else if (!numRe.test(value.toString().replace(/,/g, ''))) {
                         return Promise.reject(`请输入正确的${title}`);
                     }
                     return Promise.resolve();
@@ -34,7 +34,7 @@ const rulesChange = (title: React.ReactNode, type: string) => {
             validator: (rule: any, value: number) => {
                 if (!value && value !== 0) {
                     return Promise.reject(`请输入${title}`);
-                } else if (!decimalNumRe.test(value.toString())) {
+                } else if (!decimalNumRe.test(value.toString().replace(/,/g, ''))) {
                     return Promise.reject(`请输入正确的${title}`);
                 }
                 return Promise.resolve();

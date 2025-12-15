@@ -35,6 +35,8 @@ const Index = ({
         const arr: ObjType[] = [];
         const businessSettle: ObjType = [];
         const customerSettle: ObjType = [];
+
+        // 运营
         operationSettlement.forEach((item) => {
             businessSettle.push({
                 ...item,
@@ -42,8 +44,9 @@ const Index = ({
                 total_proposal_amount: Number(item.total_proposal_amount.replace(/,/g, '')),
             });
         });
+
+        // 邮件
         emailList.forEach(({ operate, send_count, proposaltask_id, id, ...rest }) => {
-            console.log(rest);
             arr.push({
                 ...rest,
                 id: id || null,
@@ -51,6 +54,8 @@ const Index = ({
                 send_num: typeof rest.send_num === 'string' ? Number(rest.send_num.replace(/,/g, '')) : rest.send_num,
             });
         });
+
+        // 客户
         customerSettlement.forEach((item) => {
             customerSettle.push({
                 ...item,
@@ -61,16 +66,17 @@ const Index = ({
                         ? Number(item.total_proposal_amount.replace(/,/g, ''))
                         : item.total_proposal_amount,
             });
-            sampleNumArr.push(item.sample_num.toString());
-            totalProposalAmountArr.push(item.total_proposal_amount.toString());
+            sampleNumArr.push((item.sample_num ?? 0).toString().replace(/,/g, ''));
+            totalProposalAmountArr.push((item.total_proposal_amount ?? 0).toString().replace(/,/g, ''));
         });
         const sampleNum = sampleNumArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
         const totalProposalAmount = totalProposalAmountArr.reduce((pre, cur) => pre.plus(cur), new Big('0')).toString();
-        if (Number(settlementBaseInfo[0].settle_num) !== Number(sampleNum)) {
-            message.error('客户结算列表开题样本数量错误，请修正！');
+
+        if (Number(settlementBaseInfo[0].settle_num.replace(/,/g, '')) !== Number(sampleNum)) {
+            message.warning('客户结算列表开题样本数量错误，请修正！');
             return;
-        } else if (Number(settlementBaseInfo[0].settle_amount) !== Number(totalProposalAmount)) {
-            message.error('客户结算列表开题金额错误，请修正！');
+        } else if (Number(settlementBaseInfo[0].settle_amount.replace(/,/g, '')) !== Number(totalProposalAmount)) {
+            message.warning('客户结算列表开题金额错误，请修正！');
             return;
         } else {
             for (let i = 0; i < emailList.length; i++) {
