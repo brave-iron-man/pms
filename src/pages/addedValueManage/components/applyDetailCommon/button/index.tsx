@@ -44,7 +44,6 @@ const ApplyButton = ({
     const [open, setOpen] = useState(false);
     // 保存接口
     const addValueApplySave = async (k: string, remark?: string) => {
-        const obj: ObjType = {};
         const { deptList } = getItem('userStore');
         if (deptList?.length > 1) {
             message.warning('申请人不能有多个部门！');
@@ -54,6 +53,9 @@ const ApplyButton = ({
             return;
         }
         setSpinning(true);
+        if (page === 'data') {
+        }
+
         const { fileInfo, increment_amount, old_increment_amount, ...other } = form.getFieldsValue();
         const incrementAmount =
             typeof increment_amount === 'string' ? Number(increment_amount.replace(/,/g, '')) : increment_amount;
