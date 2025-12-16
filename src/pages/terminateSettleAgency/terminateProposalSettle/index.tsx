@@ -43,10 +43,22 @@ const Index = () => {
 
     const getSummaryList = async () => {
         try {
+            const data_params = JSON.parse(JSON.stringify(requestParams));
+            if (data_params.m_project.product_name) {
+                data_params.m_project.name_cn = {
+                    ...data_params.m_project.product_name,
+                };
+                delete data_params.m_project.product_name;
+            } else if (data_params.m_productline.productline_name) {
+                data_params.m_project.name_cn = {
+                    ...data_params.m_productline.productline_name,
+                };
+                delete data_params.m_productline.productline_name;
+            }
             const res = await request.post(apiMap.pauseOrderSettleList, {
                 page: pagesObj.page,
                 page_size: pagesObj.size,
-                data_params: requestParams,
+                data_params,
             });
             const { status, data } = res;
             if (status.value === 200) {
@@ -71,10 +83,10 @@ const Index = () => {
                         contract_num: item.o_proposaltask.contract_num,
                         sub_project_code: item.o_proposaltask.sub_project_code,
                         name_cn: item.m_contact.name_cn,
-                        part_b_contact: item.m_contract.part_b_contact,
+                        sale_man: item.m_contract.sale_man,
                         sample_num: item.o_proposaltask.sample_num,
                         product_name: item.m_project.name_cn,
-                        productline_name: item.m_projectline.name_cn,
+                        productline_name: item.m_productline.name_cn,
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         operate_remark: item.pl_operaterecord.operate_remark,
                         operate_time: item.pl_operaterecord.operate_time,
@@ -90,10 +102,22 @@ const Index = () => {
 
     const downloadList = async () => {
         try {
+            const data_params = JSON.parse(JSON.stringify(requestParams));
+            if (data_params.m_project.product_name) {
+                data_params.m_project.name_cn = {
+                    ...data_params.m_project.product_name,
+                };
+                delete data_params.m_project.product_name;
+            } else if (data_params.m_productline.productline_name) {
+                data_params.m_project.name_cn = {
+                    ...data_params.m_productline.productline_name,
+                };
+                delete data_params.m_productline.productline_name;
+            }
             const { status, data } = await request.post(apiMap.exportPauseOrderSettleList, {
                 page: pagesObj.page,
                 page_size: pagesObj.size,
-                data_params: requestParams,
+                data_params,
             });
             if (status.value === 200) {
                 window.open(data.url, '_self');

@@ -4,12 +4,16 @@ import { makePersistable } from "mobx-persist-store";
 interface DetailDataType {
   ids: string[];
   type: "view" | "edit";
+  workflow_node?: number; // 流程节点
+  list?: () => void;
 }
 
 interface BillApplicationType {
   ids: string[];
   type: "create" | "view" | "edit";
   listData?: ObjType[];
+  workflow_node?: number; // 流程节点
+  list?: () => void;
 }
 
 interface ContractDetailType {

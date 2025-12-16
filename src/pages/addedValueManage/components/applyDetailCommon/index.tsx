@@ -53,6 +53,7 @@ const Index = (props: Props) => {
 
     // 新建时获取销售的部门信息
     const getEmployeeInfo = async () => {
+        console.log(props);
         const { data, status, msg } = await request.post(apiMap.getEmployeeInfo, {
             id: props.sale_man_id,
         });

@@ -25,13 +25,13 @@ const Index = () => {
         size: 100,
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
-        p_statement: {
-            approval_state: {
-                value: 0,
-                is_null: -1,
-                is_precision: 1,
-            },
-        },
+        // p_statement: {
+        //     approval_state: {
+        //         value: 0,
+        //         is_null: -1,
+        //         is_precision: 1,
+        //     },
+        // },
         pl_operaterecord: {
             tab_status: {
                 value: -1,
@@ -118,13 +118,13 @@ const Index = () => {
         });
 
         const submitStatus = {
-            p_statement: {
-                approval_state: {
-                    value: key === '1' ? 0 : 1,
-                    is_null: -1,
-                    is_precision: 1,
-                },
-            },
+            // p_statement: {
+            //     approval_state: {
+            //         value: key === '1' ? 0 : 1,
+            //         is_null: -1,
+            //         is_precision: 1,
+            //     },
+            // },
             pl_operaterecord: {
                 tab_status: {
                     value: key === '1' ? -1 : 0,

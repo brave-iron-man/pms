@@ -1,6 +1,6 @@
 import { tabsStore, addValueManageStore, contractManageStore, creditManageStore, writeOffManageStore, advanceManageStore, receivableManageStore } from "@/stores";
 const { addTabKeys, removeTabKeys } = tabsStore;
-const { setContractDetail, setContractReturnDetail, setBillReviewDetail } = contractManageStore;
+const { setContractDetail, setContractReturnDetail, setBillApplicationDetail, setBillReviewDetail } = contractManageStore;
 const { setAddValueReview, setAddValueChangeReview } = addValueManageStore;
 const { setCreditAmountReviewDetail } = creditManageStore;
 const { setReverseWriteOffReviewDetail } = writeOffManageStore;
@@ -30,6 +30,8 @@ export const workflowChange = ({
     workflow_node,
     business_id,
     business_no,
+    curr_node,
+    department,
     list,
 }: ObjType) => {
 
@@ -56,11 +58,25 @@ export const workflowChange = ({
         });
         addTabKeys('contractReturnDetail');
     } else if (workflow_node === 500) {
-        setBillReviewDetail({
-            type: 'edit',
-            ids: [business_id],
-        });
-        addTabKeys('billReviewDetail');
+        // 所有的申请都是以'10'结尾，所以用来判断是申请人还是审核人
+        if (curr_node.toString().endsWith('10')) {
+            setBillApplicationDetail({
+                list,
+                ids: [business_id],
+                workflow_node: 500,
+                type: 'view',
+            });
+            addTabKeys('billApplicationDetail');
+        } else {
+            setBillReviewDetail({
+                list,
+                ids: [business_id],
+                workflow_node: 500,
+                type: page === 'todoHandle' ? 'edit' : 'view',
+            });
+            addTabKeys('billReviewDetail');
+        }
+
     } else if (workflow_node === 800) {
         addTabKeys('addValueDisableReview');
     } else if (workflow_node === 700 || workflow_node === 900 || workflow_node === 1000 || workflow_node === 1100) {

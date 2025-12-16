@@ -213,7 +213,7 @@ const Index = ({ activeKey, selectedRows, selectedRowKeys, list }: Props) => {
                 icon="icon-enable1"
                 onClick={() =>
                     onChange({
-                        sub_type: 1,
+                        sub_type: 2,
                         tab: '4',
                         title: '增值申启用请详情',
                     })

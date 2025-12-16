@@ -55,8 +55,8 @@ const Index: React.FC<BaseTableProps> = (props) => {
         (params: ObjType, currentData: TagItem) => {
             const field = currentData.fieldName;
             const tableName = currentData.tableName;
-            const oldFields = Object.keys(requestParams[tableName][field] || {});
-            const newFields = Object.keys(params[tableName][field] || {});
+            const oldFields = Object.keys(requestParams?.[tableName]?.[field] || {});
+            const newFields = Object.keys(params?.[tableName]?.[field] || {});
             // 多值搜索时提出value和values同时存在的情况
             if (oldFields.includes('value') && newFields.includes('values')) {
                 delete requestParams[tableName][field].value;
@@ -67,7 +67,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
             requestParams[tableName] = {
                 ...requestParams[tableName],
                 [field]: {
-                    ...requestParams[tableName][field],
+                    ...requestParams?.[tableName]?.[field],
                     ...params[tableName][field],
                 },
             };

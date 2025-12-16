@@ -49,7 +49,7 @@ const ApplyButton = ({
             message.warning('申请人不能有多个部门！');
             return;
         } else if (!Object.keys(saleManInfo).length || !saleManInfo.user_name) {
-            message.warning('销售信息不能为空或销售存在多个部门！');
+            message.warning('销售信息不能为空！');
             return;
         }
         setSpinning(true);
