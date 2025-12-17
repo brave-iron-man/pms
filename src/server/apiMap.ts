@@ -203,7 +203,6 @@ export const apiMap: ApisMap = {
   getAnalysisList: "/pms/analysis/getAnalysisList", // 分析待办（待处理）自产
   exportAnalysisList: "/pms/analysis/excelAnalysisList", // 导出分析列表
   // 开题管理-异常处理
-  exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表
   analysisExceptionReview: "/pms/exception/analysis/audit", // 异常处理-分析异常审核
   exportAnalysisExceptionReviewList: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
   analysisExceptionTerminate: "/pms/exception/analysis/complete", // 终止并结算-分析异常
@@ -297,4 +296,17 @@ export const apiMap: ApisMap = {
   fetchCompletedTasks: "/workflow/workflowBusiness/fetchCompletedTasks", // 查询已办流程
   workflowAudit: "/pms/workflow/audit", // 商务审批流 审批通过或驳回
   workflowNodePreview: "/workflow/workflowBusiness/details", // 审批流预览
+
+  // 分析、实验异常审核
+  exceptionList: "/pms/exception/lab/list/", // {tag} 获取实验异常审核列表
+  exceptionExport: "/pms/exception/lab/export/", // {tag} 实验异常审核列表 导出
+  exceptionAudit: "/pms/exception/lab/audit", // 实验异常审核-审核通过
+  exceptionComplete: "/pms/exception/lab/complete", // 实验异常审核-终止并结算
+  exceptionBack: "/pms/exception/lab/back", // 实验异常审核-退回
+
+  exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取分析异常审核列表
+  exceptionAnalysisExport: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
+  exceptionAnalysisAudit: "/pms/exception/analysis/audit", // 审核-分析异常
+  exceptionAnalysisComplete: "/pms/exception/analysis/complete", // 终止并结算-分析异常
+  exceptionAnalysisBack: "/pms/exception/analysis/back" // 退回-分析异常
 };
