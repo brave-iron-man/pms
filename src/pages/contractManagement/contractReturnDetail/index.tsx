@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
+import ContractDetailCommon from '../components/contractDetailCommon';
 import { contractManageStore } from '@/stores';
-import ContractDetail from './../contractDetail';
 
 const Index = () => {
     const { contractReturnDetail } = contractManageStore;
-    return <ContractDetail type="contractReturn" {...contractReturnDetail} />;
+    return <ContractDetailCommon page="contractReturn" title="合同返回详情" {...contractReturnDetail} />;
 };
 export default Index;

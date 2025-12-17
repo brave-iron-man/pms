@@ -11,3 +11,4 @@ export { default as outsourceManageStore } from "./outsourceManageStore";
 export { default as analyzeManageStore } from "./analyzeManageStore";
 export { default as settlementManageStore } from "./settlementManageStore";
 export { default as sampleManageStore } from "./sampleManageStore";
+export { default as saleContractManageStore } from "./saleContractManageStore";

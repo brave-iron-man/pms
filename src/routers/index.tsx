@@ -32,6 +32,9 @@ const TosComponent = lazy(() => import('@/pages/dataManagement/tos'));
 const TodoHandle = lazy(() => import('@/pages/todoManage/todoHandle'));
 const TodoHandled = lazy(() => import('@/pages/todoManage/todoHandled'));
 
+const SaleContractManagement = lazy(() => import('@/pages/saleContractManagement'));
+const SaleAddedValueManage = lazy(() => import('@/pages/saleAddedValueManage'));
+
 const menuRouters = [
     {
         code: 'pms_business',
@@ -224,6 +227,20 @@ const menuRouters = [
         label: '销售中心',
         icon: <SettingOutlined />,
         children: [
+            // {
+            //     code: 'pms_operation_settlement_terminate_todo',
+            //     key: 'saleContractManagement',
+            //     path: 'saleContractManagement',
+            //     label: '合同管理',
+            //     element: <SaleContractManagement />,
+            // },
+            // {
+            //     code: 'pms_business_value',
+            //     key: 'saleAddedValueManage',
+            //     path: 'saleAddedValueManage',
+            //     label: '增值管理',
+            //     element: <SaleAddedValueManage />,
+            // },
             {
                 // TODO：待定
                 code: 'pms_operation_settlement_terminate_todo',
