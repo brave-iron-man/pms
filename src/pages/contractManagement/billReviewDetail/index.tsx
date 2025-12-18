@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import DetailHeader from '@/components/detailHeader';
 import SubTitle from '@/components/subTitle';
+import WorkflowPreview from '@/components/workflowPreview';
 import BasicForm from './basicForm';
 import ContractList from './contractList';
 import { Form } from 'antd';
@@ -53,6 +54,7 @@ const Index = () => {
 
     return (
         <div className="detail-container">
+            <WorkflowPreview business_id={billReviewDetail.ids?.[0]} workflow_id={billReviewDetail?.workflow_node!} />
             <DetailHeader text="对账单审核详情">
                 {getPermission('pms_business_contract_audit_reject') && billReviewDetail.type === 'edit' && (
                     <SubmitButtonModal type={'back'} resultList={resultList} />

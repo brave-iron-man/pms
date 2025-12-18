@@ -10,9 +10,11 @@ import { getFiles, downloadFile } from './tools';
 import { defaultTooltip, defaultAcceptSuffix, Props } from './data';
 
 const Index = ({
-    tooltip,
+    tooltip = defaultTooltip,
     fileInfo = [],
     maxCount = 50,
+    maxSize = 100,
+    unit = 'MB',
     multiple = true,
     disabled = false,
     title = '上传文件',
@@ -55,14 +57,14 @@ const Index = ({
     // 图片上传前
     const beforeUpload = (file: RcFile, FileList: RcFile[]) => {
         const arr = file.name.split('.');
-        if (list.length + FileList.length > 50) {
-            message.error('最多只能上传50张图片！');
+        if (list.length + FileList.length > maxCount) {
+            message.error(`最多只能上传${maxCount}张图片！`);
             return false;
         } else if (!(arr.length === 2 && acceptSuffix.some((item) => file.name.endsWith(item)))) {
             message.warning(file.name + '文件格式不正确！');
             return false;
-        } else if (file.size > 1024 * 1024 * 100) {
-            message.warning(file.name + '大小超过100MB！');
+        } else if (file.size > 1024 * 1024 * maxSize) {
+            message.warning(file.name + `大小超过${maxSize}${unit}！`);
             return false;
         }
         return true;
@@ -106,7 +108,7 @@ const Index = ({
             </Upload>
             <div className={styles.require}>
                 <span className={styles.requireStar}>*</span>
-                <span className={styles.requireText}>{tooltip || defaultTooltip}</span>
+                <span className={styles.requireText}>{tooltip}</span>
             </div>
             <div className={styles.fileBox}>
                 {!!list.length &&

@@ -269,7 +269,7 @@ export const writeOffColumns: ObjType[] = [
   },
   {
     title: "不含税金额",
-    dataIndex: "tax_inclusive_amount",
+    dataIndex: "tax_exclusive_amount",
     width: 150,
     align: 'center',
     props: {

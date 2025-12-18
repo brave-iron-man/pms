@@ -12,18 +12,6 @@ export const columns = (tab: string): any => {
                 tableName: 'p_credittask',
                 singleSearch: true,
             },
-            render: (text: string) => {
-                return (
-                    <a
-                        onClick={(e) => {
-                            e.preventDefault();
-                            addTabKeys('billApplicationDetail');
-                        }}
-                    >
-                        {text}
-                    </a>
-                );
-            },
         },
         {
             title: '所属销售',

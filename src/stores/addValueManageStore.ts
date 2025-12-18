@@ -7,7 +7,7 @@ interface AddValueDataActivity {
   title: string; // 标题
   activeKey: string;
   subActiveKey?: string;
-  contract_code: string; // 合同号
+  contract_code?: string; // 合同号
   // 申请列表和审核列表用到
   id?: string; // 申请单id
   // 申请用到

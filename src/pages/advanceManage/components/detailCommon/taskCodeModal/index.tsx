@@ -29,7 +29,7 @@ const Index = ({ open, setOpen, form }: Props) => {
             message.error(msg);
         }
         setLoading(false);
-        setDataSource(data.proposalTaskInfo || []);
+        // setDataSource(data.proposalTaskInfo || []);
         setSelectedRowKeys([]);
     };
 
@@ -54,12 +54,13 @@ const Index = ({ open, setOpen, form }: Props) => {
     return (
         <BaseModal width={1200} title="开题单列表" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
             <Table
+                virtual={true}
                 style={{ marginTop: '20px' }}
                 rowKey="task_code"
                 columns={columns}
                 loading={loading}
                 dataSource={dataSource}
-                scroll={{ x: 1200, y: 600 }}
+                scroll={{ x: 1550, y: 600 }}
                 rowSelection={{
                     type: 'radio',
                     selectedRowKeys: selectedRowKeys,

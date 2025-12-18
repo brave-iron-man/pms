@@ -26,6 +26,7 @@ export const apiMap: ApisMap = {
   // ================================合同数据==============================
   contractList: "/pms/contract/page", // 商务-合同管理-合同数据-合同列表
   contractListExport: "/pms/contract/export", // 商务-合同管理-合同数据-合同列表导出
+  contractDeatil: "/pms/contract/detail/", // {contractCode} 商务-合同管理-合同数据-合同详情
   contractOpen: "/pms/contract/open", // 商务-合同管理-合同数据-启用合同
   contractClose: "/pms/contract/close", // 商务-合同管理-合同数据-关闭合同
   contractFreeze: "/pms/contract/freeze", // 商务-合同管理-合同数据-冻结合同
@@ -212,7 +213,6 @@ export const apiMap: ApisMap = {
   groupOrderCheck: "/pms/analysis/groupOrderCheck", // 分组表审核列表--审核
   groupMangeSave: "/css/GroupMange/save", // 分组表保存
   // 开题管理-异常处理
-  exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表
   analysisExceptionReview: "/pms/exception/analysis/audit", // 异常处理-分析异常审核
   exportAnalysisExceptionReviewList: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
   analysisExceptionTerminate: "/pms/exception/analysis/complete", // 终止并结算-分析异常
@@ -300,4 +300,23 @@ export const apiMap: ApisMap = {
   returnSample: "/sample/sampleLib/returnSample", // 返样, 部分返样(样本中心，销售中心)
   destroySample: "/sample/sampleLib/destroySample", // 销毁(样本中心，销售中心)
   delaySample: "/sample/sampleLib/delaySample", // 延期保存(销售中心)
+
+  // 审批流
+  workflowBusiness: "/workflow/workflowBusiness/fetchPendingTasks", // 查询待办流程
+  fetchCompletedTasks: "/workflow/workflowBusiness/fetchCompletedTasks", // 查询已办流程
+  workflowAudit: "/pms/workflow/audit", // 商务审批流 审批通过或驳回
+  workflowNodePreview: "/workflow/workflowBusiness/details", // 审批流预览
+
+  // 分析、实验异常审核
+  exceptionList: "/pms/exception/lab/list/", // {tag} 获取实验异常审核列表
+  exceptionExport: "/pms/exception/lab/export/", // {tag} 实验异常审核列表 导出
+  exceptionAudit: "/pms/exception/lab/audit", // 实验异常审核-审核通过
+  exceptionComplete: "/pms/exception/lab/complete", // 实验异常审核-终止并结算
+  exceptionBack: "/pms/exception/lab/back", // 实验异常审核-退回
+
+  exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取分析异常审核列表
+  exceptionAnalysisExport: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
+  exceptionAnalysisAudit: "/pms/exception/analysis/audit", // 审核-分析异常
+  exceptionAnalysisComplete: "/pms/exception/analysis/complete", // 终止并结算-分析异常
+  exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
 };

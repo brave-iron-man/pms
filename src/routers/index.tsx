@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { Children, lazy } from 'react';
 import { MailOutlined, SettingOutlined } from '@ant-design/icons';
 import { Navigate, useRoutes } from 'react-router-dom';
 import { getPermission } from '@/utils/tools';
@@ -29,6 +29,13 @@ const SampleOperateManage = lazy(() => import('@/pages/sampleOperateManage'));
 
 const SettlementConfirmation = lazy(() => import('@/pages/settlementTodoEnter/settlementConfirmation'));
 const TosComponent = lazy(() => import('@/pages/dataManagement/tos'));
+const TodoHandle = lazy(() => import('@/pages/todoManage/todoHandle'));
+const TodoHandled = lazy(() => import('@/pages/todoManage/todoHandled'));
+
+const SaleContractManagement = lazy(() => import('@/pages/saleContractManagement'));
+const SaleAddedValueManage = lazy(() => import('@/pages/saleAddedValueManage'));
+const SaleCreditManage = lazy(() => import('@/pages/saleCreditManage'));
+const SaleWriteOffManage = lazy(() => import('@/pages/saleWriteOffManage'));
 
 const menuRouters = [
     {
@@ -222,6 +229,48 @@ const menuRouters = [
         label: '销售中心',
         icon: <SettingOutlined />,
         children: [
+            // {
+            //     code: 'pms_operation_settlement_terminate_todo',
+            //     key: 'saleContractManagement',
+            //     path: 'saleContractManagement',
+            //     label: '合同管理',
+            //     element: <SaleContractManagement />,
+            // },
+            // {
+            //     code: 'pms_business_value',
+            //     key: 'saleAddedValueManage',
+            //     path: 'saleAddedValueManage',
+            //     label: '增值管理',
+            //     element: <SaleAddedValueManage />,
+            // },
+            // {
+            //     code: 'pms_business_value',
+            //     key: 'saleCreditManage',
+            //     path: 'saleCreditManage',
+            //     label: '信用管理',
+            //     element: <SaleCreditManage />,
+            // },
+            // {
+            //     code: 'pms_business_verification',
+            //     key: 'saleWriteOffManage',
+            //     path: 'saleWriteOffManage',
+            //     label: '核销管理',
+            //     element: <SaleWriteOffManage />,
+            // },
+            // {
+            //     code: 'pms_business_advance',
+            //     key: 'advanceManage',
+            //     path: 'advanceManage',
+            //     label: '预收管理',
+            //     element: <AdvanceManage />,
+            // },
+            // {
+            //     code: 'pms_business_receivable',
+            //     key: 'receivableManage',
+            //     path: 'receivableManage',
+            //     label: '应收管理',
+            //     element: <ReceivableManage />,
+            // },
             {
                 // TODO：待定
                 code: 'pms_operation_settlement_terminate_todo',
@@ -229,6 +278,39 @@ const menuRouters = [
                 path: 'sampleManagement',
                 label: '样品管理',
                 element: <SampleManagement />,
+            },
+        ],
+    },
+    {
+        // TODO：待定
+        code: 'pms_business',
+        key: 'todoManage',
+        label: '待办管理',
+        icon: <MailOutlined />,
+        children: [
+            {
+                // TODO：待定
+                code: 'pms_operation_settlement_terminate_todo',
+                key: 'task',
+                label: '任务',
+                children: [
+                    {
+                        // TODO：待定
+                        code: 'pms_operation_settlement_terminate_todo',
+                        key: 'todoHandle',
+                        path: 'todoHandle',
+                        label: '待处理任务',
+                        element: <TodoHandle />,
+                    },
+                    {
+                        // TODO：待定
+                        code: 'pms_operation_settlement_terminate_todo',
+                        key: 'todoHandled',
+                        path: 'todoHandled',
+                        label: '已处理任务',
+                        element: <TodoHandled />,
+                    },
+                ],
             },
         ],
     },

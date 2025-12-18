@@ -35,7 +35,7 @@ export const columns: ObjType[] = [
     {
         title: '客户单位',
         dataIndex: 'customer',
-        width: 300,
+        width: 350,
         align: 'center',
     },
     {

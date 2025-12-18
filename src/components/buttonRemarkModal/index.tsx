@@ -3,21 +3,24 @@ import { message, Input, Form } from 'antd';
 import { BaseButton, BaseModal } from '@/uiComponents';
 import { ButtonType } from '@/uiComponents/button';
 
-const marginRight = { marginRight: 16 };
+const defaultButtonStyle = { marginRight: 16 };
+const defaultContentStyle = { marginBottom: 16, fontSize: 16 };
+
 interface Props {
     code?: string;
-    exclusive?: boolean; // 是否唯一值
     type: ButtonType;
     text: string;
-    title: string;
-    icon: string;
+    icon?: string;
     label?: string;
-    content?: string;
+    msg?: string;
+    title: string;
     titleIcon?: string;
+    content?: string;
     required?: boolean;
     isRemark?: boolean;
     disabled?: boolean;
     buttonStyle?: React.CSSProperties;
+    contentStyle?: React.CSSProperties;
     layout?: 'horizontal' | 'vertical' | 'inline';
     selectedRowKeys?: React.Key[];
     customValidator?: () => undefined | boolean | void; // 自定义校验方法
@@ -26,16 +29,17 @@ interface Props {
 const Index = ({
     type = 'primary',
     layout = 'vertical',
-    exclusive = false,
     label = '备注',
     text,
     title,
     icon,
     titleIcon,
     content,
+    contentStyle,
     buttonStyle,
     disabled,
     code,
+    msg = '请选择操作内容！',
     required = false,
     isRemark = true,
     selectedRowKeys,
@@ -45,33 +49,25 @@ const Index = ({
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
     const onChnage = () => {
-        if (customValidator?.()) {
-            return;
-        } else if (selectedRowKeys) {
-            if (!selectedRowKeys?.length) {
-                message.warning('请选择操作内容！');
-                return;
-            } else if (exclusive && selectedRowKeys.length > 1) {
-                message.warning('请选择单条操作内容！');
+        if (customValidator) {
+            if (customValidator?.()) {
                 return;
             }
+        } else if (!selectedRowKeys?.length) {
+            message.warning(msg);
+            return;
         }
 
         setOpen(true);
     };
 
     const handleOk = () => {
-        if (isRemark) {
-            form.validateFields()
-                .then(({ remark }: any) => {
-                    list(remark);
-                    setOpen(false);
-                })
-                .catch(() => {});
-        } else {
-            list();
-            setOpen(false);
-        }
+        form.validateFields()
+            .then(({ remark }: any) => {
+                list(remark);
+                setOpen(false);
+            })
+            .catch(() => {});
     };
     return (
         <Fragment>
@@ -81,7 +77,7 @@ const Index = ({
                 icon={icon}
                 disabled={disabled}
                 onClick={onChnage}
-                style={{ ...marginRight, ...buttonStyle }}
+                style={{ ...defaultButtonStyle, ...buttonStyle }}
             >
                 {text}
             </BaseButton>
@@ -92,7 +88,8 @@ const Index = ({
                 onCancel={() => setOpen(false)}
                 onOk={handleOk}
             >
-                {isRemark ? (
+                <div style={{ ...defaultContentStyle, ...contentStyle }}>{content}</div>
+                {isRemark && (
                     <Form form={form} layout={layout} clearOnDestroy={true}>
                         <Form.Item
                             label={label}
@@ -100,15 +97,13 @@ const Index = ({
                             rules={[
                                 {
                                     required,
-                                    message: '请输入备注!',
+                                    message: `请输入${label}!`,
                                 },
                             ]}
                         >
-                            <Input.TextArea style={{ width: '100%' }} placeholder="请输入备注" />
+                            <Input.TextArea style={{ width: '100%' }} placeholder={`请输入${label}`} />
                         </Form.Item>
                     </Form>
-                ) : (
-                    content
                 )}
             </BaseModal>
         </Fragment>

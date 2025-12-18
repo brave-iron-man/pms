@@ -47,7 +47,7 @@ import { getAnalysisData, excludeAnalysisFields } from './analysisInfo/data';
  */
 interface Props {
     type: string; // 页面类型
-    // project_code?: string; // 项目编号
+    project_code?: string; // 子项目编号-针对仅收费
     disabled?: boolean; // true-已提交、false-待提交
     ordertaskIds?: string[]; // 订单任务id（入库单）
     storageCodes?: string[]; // 入库单编号
@@ -61,7 +61,7 @@ interface Props {
 
 const Index = ({
     type = 'projectProposal',
-    // project_code,
+    project_code,
     ordertaskIds = [],
     storageCodes = [],
     disabled = false,
@@ -106,7 +106,7 @@ const Index = ({
     const genProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
             ids: ordertaskIds,
-            // project_code,
+            project_code,
         });
         if (status.value === 200) {
             setId(data.id);
@@ -156,8 +156,14 @@ const Index = ({
 
             if (data.proposalTask.proposal_type === 7) {
                 // if (data.proposalTask.proposal_type === 7 || data.proposalTask.proposal_type === 8) {
-                form.setFieldValue('project_cycle', '0');
-                form.setFieldValue('proposal_finish_time', proposal_time.format('YYYY-MM-DD HH:mm:ss'));
+                // form.setFieldValue('project_cycle', '0');
+                // form.setFieldValue('task_type', '仅收费');
+                // form.setFieldValue('task_level', '无');
+                // form.setFieldValue('proposal_finish_time', proposal_time.format('YYYY-MM-DD HH:mm:ss'));
+                data.proposalTask.task_type = '仅收费';
+                data.proposalTask.task_level = '无';
+                data.proposalTask.project_cycle = '0';
+                data.proposalTask.proposal_finish_time = proposal_time.format('YYYY-MM-DD HH:mm:ss');
             } else {
                 const proposal_finish_time = dayjs(data.proposalTask.proposal_finish_time);
                 const analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);

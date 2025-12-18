@@ -56,6 +56,7 @@ const Index = ({ open, setOpen, form }: Props) => {
             payment_date: selectedRows[0].payment_date,
             receipt_amount: selectedRows[0].receipt_amount,
             un_verification_amount: selectedRows[0].un_verification_amount,
+            un_make_advances_amount: selectedRows[0].un_make_advances_amount,
             receipt_no: selectedRows[0].receipt_no,
             receipt_remark: selectedRows[0].remark,
         });
@@ -186,13 +187,13 @@ const Index = ({ open, setOpen, form }: Props) => {
         {
             title: '收款单位',
             dataIndex: 'part_b_company',
-            width: 300,
+            width: 400,
             align: 'center',
         },
         {
             title: '付款单位',
             dataIndex: 'customer_name',
-            width: 200,
+            width: 400,
             align: 'center',
         },
         {
@@ -206,11 +207,12 @@ const Index = ({ open, setOpen, form }: Props) => {
     return (
         <BaseModal width={1200} title="收款单列表" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
             <Table
+                virtual={true}
                 rowKey="receipt_no"
                 columns={columns}
                 loading={loading}
                 dataSource={dataSource}
-                scroll={{ x: 1800, y: 600 }}
+                scroll={{ x: 1850, y: 600 }}
                 rowSelection={{
                     type: 'radio',
                     selectedRowKeys: selectedRowKeys,

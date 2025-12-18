@@ -5,17 +5,23 @@ import { Form, message } from 'antd';
 import DetailForm from './detailForm';
 import SubTitle from '@/components/subTitle';
 import request, { apiMap } from '@/server';
-import { writeOffManageStore } from '@/stores';
+import { writeOffManageStore, saleWriteOffManageStore } from '@/stores';
 import dayjs from 'dayjs';
 import { getPermission } from '@/utils/tools';
 
-const Index: React.FC = () => {
-    const { reverseWriteOffReviewDetail } = writeOffManageStore;
+interface IProps {
+    page?: string;
+}
+const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
+    const { ids } =
+        page === 'reverseWriteOffReviewDetail'
+            ? writeOffManageStore.reverseWriteOffReviewDetail
+            : saleWriteOffManageStore.saleReverseWriteOffReviewDetail;
     const [form] = Form.useForm();
 
     const detailData = async () => {
         try {
-            const { data } = await request.get(apiMap.getWriteOffDetail + reverseWriteOffReviewDetail.ids[0]);
+            const { data } = await request.get(apiMap.getWriteOffDetail + ids[0]);
             const values = data.result[0];
             if (values) {
                 form.setFieldsValue({
@@ -52,7 +58,7 @@ const Index: React.FC = () => {
             const values = await form.validateFields();
             console.log(values);
             const { status, msg } = await request.post(apiMap.writeOffReview, {
-                ids: reverseWriteOffReviewDetail.ids,
+                ids,
                 datas: {
                     tab_status: 0,
                     remark: '',
@@ -71,7 +77,7 @@ const Index: React.FC = () => {
     const backData = async () => {
         try {
             const { status, msg } = await request.post(apiMap.unsubmit, {
-                ids: reverseWriteOffReviewDetail.ids,
+                ids,
                 datas: {
                     remark: '',
                 },
@@ -88,7 +94,7 @@ const Index: React.FC = () => {
 
     useEffect(() => {
         detailData();
-    }, [reverseWriteOffReviewDetail]);
+    }, [ids]);
 
     return (
         <div className="detail-container">

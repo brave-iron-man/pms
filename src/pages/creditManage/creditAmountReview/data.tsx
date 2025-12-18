@@ -1,9 +1,19 @@
-import { tabsStore, creditManageStore } from '@/stores';
+import { tabsStore, creditManageStore, saleCreditManageStore } from '@/stores';
 
 const { addTabKeys } = tabsStore;
-const { setCreditAmountReviewDetail } = creditManageStore;
 
-export const columns = (tab: string): any => {
+const pageMap: ObjType = {
+    creditAmountReview: {
+        detail: 'creditAmountReviewDetail',
+        setData: creditManageStore.setCreditAmountReviewDetail,
+    },
+    saleCreditAmountReview: {
+        detail: 'saleCreditAmountReviewDetail',
+        setData: saleCreditManageStore.setSaleCreditAmountReviewDetail,
+    },
+};
+
+export const columns = (tab: string, page: string): any => {
     const waitReviewColumn = [
         {
             title: '申请单号',
@@ -18,14 +28,14 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setCreditAmountReviewDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
                                 type: 'view',
                                 subNode: 'pending',
                                 node: 'approval',
                                 credit_type: record.credit_type?.value || 0,
                             });
-                            setTimeout(() => addTabKeys('creditAmountReviewDetail'));
+                            setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
                     >
                         {text}
@@ -167,14 +177,14 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setCreditAmountReviewDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
                                 type: 'view',
                                 subNode: 'pending',
                                 node: 'approval',
                                 credit_type: record.credit_type?.value || 0,
                             });
-                            setTimeout(() => addTabKeys('creditAmountReviewDetail'));
+                            setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
                     >
                         {text}

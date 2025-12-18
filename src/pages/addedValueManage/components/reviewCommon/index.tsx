@@ -5,39 +5,40 @@ import { BaseTabs } from '@/uiComponents';
 import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
-import { handleRequestParams } from '@/utils/tools';
-import { operateType, detailMap } from '@/pages/addedValueManage/data';
-import { addValueManageStore, tabsStore } from '@/stores';
+import { handleRequestParams, getItem } from '@/utils/tools';
+import { operateType, pageDetailMap } from '@/pages/addedValueManage/data';
+import { addValueManageStore, saleAddValueManageStore, tabsStore } from '@/stores';
 import { columsMap, fieldsMap } from './data';
 
 const typeMap: Record<string, any> = {
-    review: {
-        title: '增值启用审核详情',
-        detail: detailMap.review,
-        setData: addValueManageStore.setAddValueReview,
+    business: {
+        review: {
+            title: '增值启用审核详情',
+            detail: pageDetailMap['business'].review,
+            setData: addValueManageStore.setAddValueReview,
+        },
+        changeReview: {
+            title: '增值变更审核详情',
+            detail: pageDetailMap['business'].changeReview,
+            setData: addValueManageStore.setAddValueChangeReview,
+        },
     },
-    changeReview: {
-        title: '增值变更审核详情',
-        detail: detailMap.changeReview,
-        setData: addValueManageStore.setAddValueChangeReview,
+    sale: {
+        review: {
+            title: '增值启用审核详情',
+            detail: pageDetailMap['sale'].review,
+            setData: saleAddValueManageStore.setSaleAddValueReview,
+        },
+        changeReview: {
+            title: '增值变更审核详情',
+            detail: pageDetailMap['salesale'].changeReview,
+            setData: saleAddValueManageStore.setSaleAddValueChangeReview,
+        },
     },
 };
 
-type Props = {
-    page: string;
-};
-const Index = ({ page }: Props) => {
-    const { addTabKeys } = tabsStore;
-    const [activeKey, setActiveKey] = useState<string>('-1');
-    const [loading, setLoading] = useState<boolean>(false);
-    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-    const [dataSource, setDataSource] = useState<any>([]);
-    const [listData, setListData] = useState<TableListType>();
-    const [pagesObj, setPagesObj] = useState<any>({
-        page: 1,
-        size: 100,
-    });
-    const [requestParams, setRequestParams] = useState<ObjType>({
+const getDefaultParams = ({ page, activeKey }: ObjType) => {
+    return {
         pl_operaterecord: {
             operate_type: {
                 is_null: -1,
@@ -53,7 +54,25 @@ const Index = ({ page }: Props) => {
                 order_type: 'DESC',
             },
         },
+    };
+};
+
+type Props = {
+    page: string;
+    module?: string;
+};
+const Index = ({ page, module = 'business' }: Props) => {
+    const { addTabKeys } = tabsStore;
+    const [activeKey, setActiveKey] = useState<string>('-1');
+    const [loading, setLoading] = useState<boolean>(false);
+    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+    const [dataSource, setDataSource] = useState<any>([]);
+    const [listData, setListData] = useState<TableListType>();
+    const [pagesObj, setPagesObj] = useState<any>({
+        page: 1,
+        size: 100,
     });
+    const [requestParams, setRequestParams] = useState<ObjType>(getDefaultParams({ page, activeKey }));
 
     useEffect(() => {
         applyPage();
@@ -104,22 +123,19 @@ const Index = ({ page }: Props) => {
         if (['review', 'changeReview'].includes(page) && id) {
             console.log(activeKey);
             console.log(page);
-            typeMap[page].setData({
+            typeMap[module][page].setData({
                 id,
                 page,
                 contract_code,
                 activeKey,
                 list: applyPage,
-                title: typeMap[page].title,
+                title: typeMap[module][page].title,
             });
-            setTimeout(() => addTabKeys(typeMap[page]?.detail));
+            setTimeout(() => addTabKeys(typeMap[module][page]?.detail));
         }
     };
     const tabChange = (key: string) => {
-        const params = JSON.parse(JSON.stringify(requestParams));
-        params.pl_operaterecord.tab_status.value = Number(key);
         setActiveKey(key);
-        setRequestParams(params);
         setSelectedRowKeys([]);
         setListData(undefined);
         setDataSource([]);
@@ -128,6 +144,7 @@ const Index = ({ page }: Props) => {
             page: 1,
             size: 100,
         });
+        setRequestParams(getDefaultParams({ page, activeKey: key }));
     };
 
     // 复选框事件

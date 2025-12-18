@@ -58,12 +58,12 @@ class Client {
     // 响应拦截器
     this.instance.interceptors.response.use(
       (response: AxiosResponse) => {
-        if (response?.data?.status?.value === 300) {
+        // 目前后端有两套架构
+        if (response?.data?.status?.value === 300 || response?.data?.code === 300) {
           window.sessionStorage.removeItem("userStore");
           if (import.meta.env.MODE !== "development") {
-            location.href = `${
-              import.meta.env.VITE_WEBSITE_BASE_URL
-            }/centre/login`;
+            location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL
+              }/centre/login`;
           }
         }
         return Promise.resolve(response.data);
@@ -91,10 +91,10 @@ class Client {
     const stringify = (obj: any) =>
       obj
         ? JSON.stringify(
-            Object.keys(obj)
-              .sort()
-              .map((k) => [k, obj[k]])
-          )
+          Object.keys(obj)
+            .sort()
+            .map((k) => [k, obj[k]])
+        )
         : "";
     return `${method}:${url}:${stringify(params)}:${stringify(data)}`;
   }

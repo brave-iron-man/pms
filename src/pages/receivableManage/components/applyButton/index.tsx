@@ -20,7 +20,7 @@ const Index = ({ activeKey, selectedRowKeys, list }: Props) => {
                 title="确定要把单据提交到下一个页面"
                 titleIcon="icon-c_tijaio"
                 selectedRowKeys={selectedRowKeys}
-                list={() => {}}
+                list={list}
             />
             <ButtonRemarkModal
                 text="删除"
@@ -29,7 +29,7 @@ const Index = ({ activeKey, selectedRowKeys, list }: Props) => {
                 title="确定要删除此单据"
                 titleIcon="icon-c_tijaio"
                 selectedRowKeys={selectedRowKeys}
-                list={() => {}}
+                list={list}
             />
         </Fragment>
     ) : (
@@ -40,7 +40,7 @@ const Index = ({ activeKey, selectedRowKeys, list }: Props) => {
             title="确定要把已提交的单据撤回"
             titleIcon="icon-c_tijaio"
             selectedRowKeys={selectedRowKeys}
-            list={() => {}}
+            list={list}
         />
     );
 };

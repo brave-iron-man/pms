@@ -17,7 +17,7 @@ interface Props {
     sale_man?: string;
     sale_man_id?: string;
     contract_id?: string; // 合同订单id
-    contract_code: string; // 合同号
+    contract_code?: string; // 合同号
     increment_ratio?: number; // 增值启用比例
     increment_amount?: number; // 增值启用金额
     sub_type?: number; // 0-提前启用，1-启用
@@ -53,6 +53,7 @@ const Index = (props: Props) => {
 
     // 新建时获取销售的部门信息
     const getEmployeeInfo = async () => {
+        console.log(props);
         const { data, status, msg } = await request.post(apiMap.getEmployeeInfo, {
             id: props.sale_man_id,
         });

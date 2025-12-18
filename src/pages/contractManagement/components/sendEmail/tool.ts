@@ -62,8 +62,8 @@ export const getPartyInfo = (data: Record<string, any> = {}) => {
                 <td colSpan="1" rowSpan="1" width="auto">${data.party_a_company}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.group_director}</td>
                 <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
+                <td colSpan="1" rowSpan="1" width="auto">${data.mobile}</td>
+                <td colSpan="1" rowSpan="1" width="auto">${data.email}</td>
              </tr>
              <tr>
                 <td colSpan="1" rowSpan="1" width="auto">乙方信息</td>

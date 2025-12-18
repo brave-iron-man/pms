@@ -91,6 +91,17 @@ export const formItems = [
         }
     },
     {
+        type: 'inputNumber',
+        label: '未垫款金额',
+        name: 'un_make_advances_amount',
+        componentProps: {
+            disabled: true,
+            placeholder: '未垫款金额',
+            formatter: (value: number) => getAmountThousandth({ value, isDefaultValue: false }),
+            parser: (value: string = '') => Number(value.replace(/,/g, '')),
+        }
+    },
+    {
         type: 'textarea',
         label: '收款单备注',
         name: 'remark',

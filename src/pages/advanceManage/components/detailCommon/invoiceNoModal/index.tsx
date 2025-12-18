@@ -54,12 +54,13 @@ const Index = ({ open, setOpen, form }: Props) => {
     return (
         <BaseModal width={1200} title="发票列表" open={open} onCancel={() => setOpen(false)} onOk={handleOk}>
             <Table
+                virtual={true}
                 style={{ marginTop: '20px' }}
                 rowKey="invoice_no"
                 columns={columns}
                 loading={loading}
                 dataSource={dataSource}
-                scroll={{ x: 1100, y: 600 }}
+                scroll={{ y: 600 }}
                 rowSelection={{
                     type: 'radio',
                     selectedRowKeys: selectedRowKeys,

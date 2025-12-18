@@ -197,6 +197,7 @@ export const highThroughputData: ObjType[] = [
     name: "support_man_id",
     component: "userAllListByUserDept",
     isSubmit: true,
+    valuePropName: "value",
     rules: [
       {
         required: false,
@@ -204,7 +205,6 @@ export const highThroughputData: ObjType[] = [
       },
     ],
     props: {
-      valuePropName: "value",
       placeholder: "请选择技术支持",
     },
   },
@@ -364,24 +364,19 @@ export const onlyAnalyzeData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByUserDept",
-    // component: 'select',
     isSubmit: true,
+    valuePropName: "value",
     rules: [
       {
         required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        message: '请选择技术支持'
       },
     ],
     props: {
-      valuePropName: "value",
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      placeholder: '请选择技术支持',
     },
   },
   {
@@ -554,25 +549,19 @@ export const onlyChargedData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByUserDept",
-
-    // component: 'select',
+    valuePropName: "value",
     isSubmit: true,
     rules: [
       {
         required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        message: '请选择技术支持'
       },
     ],
     props: {
-      valuePropName: "value",
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      placeholder: '请选择技术支持',
     },
   },
   {
@@ -909,24 +898,20 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByUserDept",
     isSubmit: true,
+    valuePropName: "value",
     rules: [
       {
         required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        message: '请选择技术支持'
       },
     ],
     props: {
-      valuePropName: "value",
       disabled: true,
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      placeholder: '请选择技术支持',
     },
   },
   {
@@ -1119,23 +1104,19 @@ export const outsourceProjectProposalData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByUserDept",
     isSubmit: true,
+    valuePropName: "value",
     rules: [
       {
         required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        message: '请选择技术支持'
       },
     ],
     props: {
-      valuePropName: "value",
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      placeholder: '请选择技术支持',
     },
   },
   {
@@ -1842,24 +1823,19 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByUserDept",
     isSubmit: true,
-    // component: 'select',
+    valuePropName: "value",
     rules: [
       {
         required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        message: '请选择技术支持'
       },
     ],
     props: {
-      valuePropName: "value",
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      placeholder: '请选择技术支持',
     },
   },
   {
@@ -2008,24 +1984,19 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man",
     component: "userAllListByUserDept",
     valuePropName: "value",
     isSubmit: true,
-    // component: 'select',
     rules: [
       {
         required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        message: '请选择技术支持'
       },
     ],
     props: {
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      placeholder: '请选择技术支持',
     },
   },
   {

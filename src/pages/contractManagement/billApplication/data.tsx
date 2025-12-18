@@ -271,12 +271,29 @@ export const columns = (tab: string): any => {
             },
         },
         {
-            title: '流程状态',
-            dataIndex: 'process_state',
+            title: '审核状态',
+            dataIndex: 'approval_state',
             width: 120,
             props: {
                 tableName: 'p_statement',
-                singleSearch: true,
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
             },
             render: (data: ObjType) => data?.label || '-',
         },
