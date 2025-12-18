@@ -2,66 +2,62 @@ import React, { Fragment } from 'react';
 import { message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
-import { tabsStore, addValueManageStore, saleContractManageStore } from '@/stores';
+import { tabsStore, addValueManageStore, saleAddValueManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
 import { getPermission } from '@/utils/tools';
-import { detailDataMap, pageDetailDataMap } from '@/pages/addedValueManage/data';
+import { pageDetailDataMap } from '@/pages/addedValueManage/data';
 
 const marginRight = { marginRight: 16 };
 const typeMap: Record<string, any> = {
-    // 增值活动管理-提前启用
     addValueData: {
+        // 增值活动管理-提前启用
         0: {
-            detail: detailDataMap[0],
+            detail: pageDetailDataMap['business'][0],
             setData: addValueManageStore.setAddValueDataActivity,
         },
         // 预增值管理-提前启用
         1: {
-            detail: detailDataMap[1],
+            detail: pageDetailDataMap['business'][1],
             setData: addValueManageStore.setAddValueDataPreviewAdvanceEnable,
         },
         // 预增值管理-启用
         2: {
-            detail: detailDataMap[2],
+            detail: pageDetailDataMap['business'][2],
             setData: addValueManageStore.setAddValueDataPreviewEnable,
         },
         // 增值启用管理-变更
         3: {
-            detail: detailDataMap[3],
+            detail: pageDetailDataMap['business'][3],
             setData: addValueManageStore.setAddValueDataInvocation,
         },
         // 增值禁用管理-启用
         4: {
-            detail: detailDataMap[4],
+            detail: pageDetailDataMap['business'][4],
             setData: addValueManageStore.setAddValueDataDisabled,
         },
     },
-    // saleAddValueData: {
-    //     0: {
-    //         detail: detailDataMap[0],
-    //         setData: saleContractManageStore.setSaleAddValueDataActivity,
-    //     },
-    //     // 预增值管理-提前启用
-    //     1: {
-    //         detail: detailDataMap[1],
-    //         setData: saleContractManageStore.setSaleAddValueDataPreviewAdvanceEnable,
-    //     },
-    //     // 预增值管理-启用
-    //     2: {
-    //         detail: detailDataMap[2],
-    //         setData: saleContractManageStore.setSaleAddValueDataPreviewEnable,
-    //     },
-    //     // 增值启用管理-变更
-    //     3: {
-    //         detail: detailDataMap[3],
-    //         setData: saleContractManageStore.setSaleAddValueDataInvocation,
-    //     },
-    //     // 增值禁用管理-启用
-    //     4: {
-    //         detail: detailDataMap[4],
-    //         setData: saleContractManageStore.setSaleAddValueDataDisabled,
-    //     },
-    // },
+    saleAddValueData: {
+        // 增值活动管理-提前启用
+        0: {
+            detail: pageDetailDataMap['sale'][0],
+            setData: saleAddValueManageStore.setSaleAddValueDataActivity,
+        },
+        // // 预增值管理-提前启用
+        // 1: {
+        //     detail: pageDetailDataMap['sale'][1],
+        //     setData: saleAddValueManageStore.setSaleAddValueDataPreviewAdvanceEnable,
+        // },
+        // // 预增值管理-启用
+        // 2: {
+        //     detail: pageDetailDataMap['sale'][2],
+        //     setData: saleAddValueManageStore.setSaleAddValueDataPreviewEnable,
+        // },
+        // 增值启用管理-变更
+        3: {
+            detail: pageDetailDataMap['sale'][3],
+            setData: saleAddValueManageStore.setSaleAddValueDataInvocation,
+        },
+    },
 };
 
 interface Props {
@@ -95,13 +91,11 @@ const Index = ({ page, activeKey, selectedRows, selectedRowKeys, list }: Props) 
 
     // 去申请详情
     const onChange = ({ tab, title, sub_type }: Record<string, any>) => {
-        console.log(tab);
-        console.log(typeMap[tab].detail);
         if (!selectedRowKeys.length) {
             message.warning('请选择操作的数据！');
             return;
         }
-        typeMap[tab].setData({
+        typeMap[page][tab].setData({
             list,
             title,
             sub_type,
@@ -114,8 +108,9 @@ const Index = ({ page, activeKey, selectedRows, selectedRowKeys, list }: Props) 
             contract_code: selectedRows[0].contract_code,
             increment_ratio: selectedRows[0].increment_ratio,
             increment_amount: selectedRows[0].increment_amount,
+            module: page === 'addValueData' ? 'business' : 'sale',
         });
-        addTabKeys(typeMap[tab].detail);
+        addTabKeys(typeMap[page][tab].detail);
     };
 
     if (activeKey === '-1') {

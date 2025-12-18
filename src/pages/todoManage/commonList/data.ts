@@ -25,6 +25,8 @@ const { setBadDebtReview } = receivableManageStore;
 // 1700是反核销申请
 
 // 1800是垫款管理申请
+
+// 2100是坏账管理
 export const workflowChange = ({
     page,
     workflow_node,
@@ -53,29 +55,18 @@ export const workflowChange = ({
             ids: [business_id],
             contract_code: business_no,
             isShowButton: page === 'todoHandle',
-            code: workflow_node === 100 ? 'pms_business_contract_data_noreturn_audit' : 'pms_business_contract_data_returnback_audit',
+            code: workflow_node === 100 ? 'pms_business_contract_return_noreturn_audit' : 'pms_business_contract_return_returnback_audit',
             removeChange: () => { removeTabKeys('contractReturnDetail'); },
         });
         addTabKeys('contractReturnDetail');
     } else if (workflow_node === 500) {
-        // 所有的申请都是以'10'结尾，所以用来判断是申请人还是审核人
-        if (curr_node.toString().endsWith('10')) {
-            setBillApplicationDetail({
-                list,
-                ids: [business_id],
-                workflow_node: 500,
-                type: 'view',
-            });
-            addTabKeys('billApplicationDetail');
-        } else {
-            setBillReviewDetail({
-                list,
-                ids: [business_id],
-                workflow_node: 500,
-                type: page === 'todoHandle' ? 'edit' : 'view',
-            });
-            addTabKeys('billReviewDetail');
-        }
+        setBillReviewDetail({
+            list,
+            ids: [business_id],
+            workflow_node: 500,
+            type: page === 'todoHandle' ? 'edit' : 'view',
+        });
+        addTabKeys('billReviewDetail');
 
     } else if (workflow_node === 800) {
         addTabKeys('addValueDisableReview');
@@ -109,7 +100,7 @@ export const workflowChange = ({
             activeKey: page === 'todoHandle' ? '-1' : '0',
         })
         addTabKeys('advanceClaimReviewDetail');
-    } else if (workflow_node === 33333) { // 应收管理
+    } else if (workflow_node === 2100) {
         setBadDebtReview({
             id: business_id,
             type: 'review',

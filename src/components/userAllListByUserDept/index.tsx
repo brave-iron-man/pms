@@ -72,6 +72,7 @@ const Index = ({
             options={options}
             style={containerStyle}
             onChange={(data) => {
+                onChange?.(data);
                 if (mode) {
                     const userInfo: ObjType[] = [];
                     const arr: SelectProps['value'] = [];

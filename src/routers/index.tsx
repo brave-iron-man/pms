@@ -34,6 +34,8 @@ const TodoHandled = lazy(() => import('@/pages/todoManage/todoHandled'));
 
 const SaleContractManagement = lazy(() => import('@/pages/saleContractManagement'));
 const SaleAddedValueManage = lazy(() => import('@/pages/saleAddedValueManage'));
+const SaleCreditManage = lazy(() => import('@/pages/saleCreditManage'));
+const SaleWriteOffManage = lazy(() => import('@/pages/saleWriteOffManage'));
 
 const menuRouters = [
     {
@@ -240,6 +242,34 @@ const menuRouters = [
             //     path: 'saleAddedValueManage',
             //     label: '增值管理',
             //     element: <SaleAddedValueManage />,
+            // },
+            // {
+            //     code: 'pms_business_value',
+            //     key: 'saleCreditManage',
+            //     path: 'saleCreditManage',
+            //     label: '信用管理',
+            //     element: <SaleCreditManage />,
+            // },
+            // {
+            //     code: 'pms_business_verification',
+            //     key: 'saleWriteOffManage',
+            //     path: 'saleWriteOffManage',
+            //     label: '核销管理',
+            //     element: <SaleWriteOffManage />,
+            // },
+            // {
+            //     code: 'pms_business_advance',
+            //     key: 'advanceManage',
+            //     path: 'advanceManage',
+            //     label: '预收管理',
+            //     element: <AdvanceManage />,
+            // },
+            // {
+            //     code: 'pms_business_receivable',
+            //     key: 'receivableManage',
+            //     path: 'receivableManage',
+            //     label: '应收管理',
+            //     element: <ReceivableManage />,
             // },
             {
                 // TODO：待定

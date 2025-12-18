@@ -3,6 +3,7 @@ import { makePersistable } from "mobx-persist-store";
 
 interface DetailDataType {
   ids: string[];
+
   type: "add" | "edit" | "view";
   subNode: "pending" | "processed";
   node?: "apply" | "approval";

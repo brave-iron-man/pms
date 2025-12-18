@@ -39,15 +39,6 @@ const Index = ({ page }: Props) => {
             insert_time: {
                 order_type: 'DESC',
             },
-            ...(page === 'saleContractData'
-                ? {
-                      sale_man_id: {
-                          value: getItem('userStore')?.userInfo?.id,
-                          is_null: -1,
-                          is_precision: 1,
-                      },
-                  }
-                : undefined),
         },
     });
 

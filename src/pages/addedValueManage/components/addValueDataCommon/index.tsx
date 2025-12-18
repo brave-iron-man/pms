@@ -9,7 +9,7 @@ import { downloadChange } from '@/utils/request';
 import { getItem, handleRequestParams } from '@/utils/tools';
 import { columns, invocationColumns, disabledColumns, fieldsMap, activeKeyMap } from './data';
 
-const getDefaultParams = (key: string, page: string) => {
+const getDefaultParams = (key: string) => {
     return {
         m_contract: {
             insert_time: {
@@ -20,15 +20,6 @@ const getDefaultParams = (key: string, page: string) => {
                 is_precision: 1,
                 value: activeKeyMap[key],
             },
-            ...(page === 'saleAddValueData'
-                ? {
-                      sale_man_id: {
-                          value: getItem('userStore')?.userInfo?.id,
-                          is_null: -1,
-                          is_precision: 1,
-                      },
-                  }
-                : {}),
         },
     };
 };
@@ -47,7 +38,7 @@ const Index = ({ page }: Props) => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>(getDefaultParams(activeKey, page));
+    const [requestParams, setRequestParams] = useState<ObjType>(getDefaultParams(activeKey));
 
     useEffect(() => {
         addValueDataList();
@@ -91,7 +82,7 @@ const Index = ({ page }: Props) => {
             page: 1,
             size: 100,
         });
-        setRequestParams(getDefaultParams(key, page));
+        setRequestParams(getDefaultParams(key));
     };
 
     // 复选框事件
@@ -144,28 +135,43 @@ const Index = ({ page }: Props) => {
             <BaseTabs
                 activeKey={activeKey}
                 onChange={tabChange}
-                items={[
-                    {
-                        key: '-1',
-                        label: '增值活动管理',
-                        children: tableItem(columns),
-                    },
-                    {
-                        key: '0',
-                        label: '预增值管理',
-                        children: tableItem(columns),
-                    },
-                    {
-                        key: '1',
-                        label: '增值启用管理',
-                        children: tableItem(invocationColumns),
-                    },
-                    {
-                        key: '2',
-                        label: '增值禁用管理',
-                        children: tableItem(disabledColumns),
-                    },
-                ]}
+                items={
+                    page === 'addValueData'
+                        ? [
+                              {
+                                  key: '-1',
+                                  label: '增值活动管理',
+                                  children: tableItem(columns),
+                              },
+                              {
+                                  key: '0',
+                                  label: '预增值管理',
+                                  children: tableItem(columns),
+                              },
+                              {
+                                  key: '1',
+                                  label: '增值启用管理',
+                                  children: tableItem(invocationColumns),
+                              },
+                              {
+                                  key: '2',
+                                  label: '增值禁用管理',
+                                  children: tableItem(disabledColumns),
+                              },
+                          ]
+                        : [
+                              {
+                                  key: '-1',
+                                  label: '增值活动管理',
+                                  children: tableItem(columns),
+                              },
+                              {
+                                  key: '1',
+                                  label: '增值启用管理',
+                                  children: tableItem(invocationColumns),
+                              },
+                          ]
+                }
             />
         </div>
     );

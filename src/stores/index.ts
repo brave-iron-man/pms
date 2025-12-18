@@ -12,3 +12,6 @@ export { default as analyzeManageStore } from "./analyzeManageStore";
 export { default as settlementManageStore } from "./settlementManageStore";
 export { default as sampleManageStore } from "./sampleManageStore";
 export { default as saleContractManageStore } from "./saleContractManageStore";
+export { default as saleAddValueManageStore } from "./saleAddValueManageStore";
+export { default as saleCreditManageStore } from "./saleCreditManageStore";
+export { default as saleWriteOffManageStore } from "./saleWriteOffManageStore";

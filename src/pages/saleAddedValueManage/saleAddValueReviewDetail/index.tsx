@@ -1,11 +1,11 @@
-import React, { Component } from "react";
-import { observer } from "mobx-react-lite";
-import ApplyDetailCommon from "@/pages/addedValueManage/components/applyDetailCommon";
-import { addValueManageStore } from "@/stores";
+import React, { Component } from 'react';
+import { observer } from 'mobx-react-lite';
+import ApplyDetailCommon from '@/pages/addedValueManage/components/applyDetailCommon';
+import { saleAddValueManageStore } from '@/stores';
 
 const Index = () => {
-  const { addValueReview } = addValueManageStore;
-  return <ApplyDetailCommon {...addValueReview} />;
+    const { saleAddValueReview } = saleAddValueManageStore;
+    return <ApplyDetailCommon {...saleAddValueReview} />;
 };
 
 export default observer(Index);

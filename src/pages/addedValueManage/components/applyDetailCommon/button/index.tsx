@@ -6,7 +6,7 @@ import ReviewButton from '../../reviewCommon/button';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 import { getItem } from '@/utils/tools';
-import { detailMap, detailDataMap } from '@/pages/addedValueManage/data';
+import { pageDetailMap, pageDetailDataMap } from '@/pages/addedValueManage/data';
 
 const typeTooltip: Record<string, string> = {
     save: '保存成功！',
@@ -15,6 +15,7 @@ const typeTooltip: Record<string, string> = {
 
 interface IProps {
     form: any;
+    module?: string;
     page: string;
     activeKey: string;
     subActiveKey?: string;
@@ -30,6 +31,7 @@ interface IProps {
 const ApplyButton = ({
     form,
     page,
+    module = 'business',
     saleManInfo,
     activeKey,
     subActiveKey,
@@ -53,8 +55,6 @@ const ApplyButton = ({
             return;
         }
         setSpinning(true);
-        if (page === 'data') {
-        }
 
         const { fileInfo, increment_amount, old_increment_amount, ...other } = form.getFieldsValue();
         const incrementAmount =
@@ -138,7 +138,8 @@ const ApplyButton = ({
     const successChange = (k: string) => {
         list?.();
         message.success(typeTooltip[k]);
-        k === 'submit' && removeTabKeys(page === 'data' ? detailDataMap[subActiveKey!] : detailMap[page]);
+        k === 'submit' &&
+            removeTabKeys(page === 'data' ? pageDetailDataMap[module][subActiveKey!] : pageDetailMap[module][page]);
     };
 
     return (
@@ -170,6 +171,7 @@ const ApplyButton = ({
 const Index = ({
     form,
     page,
+    module = 'business',
     activeKey,
     subActiveKey,
     saleManInfo,
@@ -188,7 +190,7 @@ const Index = ({
             selectedRowKeys={[incrementInfoRest.id]}
             list={list!}
             removeChange={() => {
-                tabsStore.removeTabKeys(detailMap[page]);
+                tabsStore.removeTabKeys(pageDetailMap[module][page]);
             }}
         />
     ) : (

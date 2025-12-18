@@ -94,11 +94,9 @@ class AddValueManageStore {
   constructor() {
     makeAutoObservable(this);
     makePersistable(this, {
-      name: "addValueManageStore",
+      name: "saleAddValueManageStore",
       properties: [
         "saleAddValueDataActivity",
-        "saleAddValueDataPreviewAdvanceEnable",
-        "saleAddValueDataPreviewEnable",
         "saleAddValueDataInvocation",
         "saleAddValueApply",
         "saleAddValueChangeApply",
@@ -125,7 +123,7 @@ class AddValueManageStore {
     this.saleAddValueDataInvocation = data;
   };
 
-  setsaleAddValueApply = (data: AddValueDataActivity) => {
+  setSaleAddValueApply = (data: AddValueDataActivity) => {
     this.saleAddValueApply = data;
   };
 
@@ -137,7 +135,7 @@ class AddValueManageStore {
     this.saleAddValueChangeApply = data;
   };
 
-  setAaleAddValueChangeReview = (data: AddValueDataActivity) => {
+  setSaleAddValueChangeReview = (data: AddValueDataActivity) => {
     this.saleAddValueChangeReview = data;
   };
 }

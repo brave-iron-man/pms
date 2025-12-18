@@ -54,8 +54,8 @@ export const pageDetailDataMap: ObjType = {
     },
     sale: {
         0: 'saleAddValueDataActivityDetail',
-        1: 'saleAddValueDataPreviewAdvanceEnableDetail',
-        2: 'saleAddValueDataPreviewEnableDetail',
+        // 1: 'saleAddValueDataPreviewAdvanceEnableDetail',
+        // 2: 'saleAddValueDataPreviewEnableDetail',
         3: 'saleAddValueDataInvocationDetail',
     }
 };

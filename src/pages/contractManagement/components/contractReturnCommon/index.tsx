@@ -20,7 +20,7 @@ const pageMap: ObjType = {
     },
 };
 
-const getDefaultParams = (activeKey: string, page: string) => {
+const getDefaultParams = (activeKey: string) => {
     return {
         m_contract: {
             return_status: {
@@ -31,15 +31,6 @@ const getDefaultParams = (activeKey: string, page: string) => {
             insert_time: {
                 order_type: 'DESC',
             },
-            ...(page === 'saleContractReturn'
-                ? {
-                      sale_man_id: {
-                          value: getItem('userStore')?.userInfo?.id,
-                          is_null: -1,
-                          is_precision: 1,
-                      },
-                  }
-                : {}),
         },
     };
 };
@@ -59,7 +50,7 @@ const Index = ({ page }: Props) => {
         page: 1,
         size: 100,
     });
-    const [requestParams, setRequestParams] = useState<ObjType>(getDefaultParams(activeKey, page));
+    const [requestParams, setRequestParams] = useState<ObjType>(getDefaultParams(activeKey));
 
     useEffect(() => {
         contractReturnList();
@@ -119,7 +110,7 @@ const Index = ({ page }: Props) => {
         setSelectedRows([]);
         setDataSource([]);
         setLoading(false);
-        setRequestParams(getDefaultParams(key, page));
+        setRequestParams(getDefaultParams(key));
     };
 
     // 复选框事件

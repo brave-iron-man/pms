@@ -3,7 +3,7 @@ import DetailHeader from '@/components/detailHeader';
 import { BaseButton } from '@/uiComponents';
 import { Form, Input, Select, Row, Col, Upload, DatePicker, InputNumber, message } from 'antd';
 import SubTitle from '@/components/subTitle';
-import { writeOffManageStore } from '@/stores';
+import { writeOffManageStore, saleWriteOffManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
 import ContractCodeModal from './contractCodeModal';
 import InvoiceCodeModal from './invoiceCodeModal';
@@ -12,19 +12,24 @@ import dayjs from 'dayjs';
 import { observer } from 'mobx-react-lite';
 import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
 
-const Index: React.FC = () => {
+interface Props {
+    page?: string;
+}
+const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
     const [form] = Form.useForm();
-    const { reverseWriteOffApplyDetail } = writeOffManageStore;
+    const { type, ids } =
+        page === 'reverseWriteOffApplyDetail'
+            ? writeOffManageStore.reverseWriteOffApplyDetail
+            : saleWriteOffManageStore.saleReverseWriteOffApplyDetail;
     const [contractData, setContractData] = useState<ObjType>();
     const [targetSale, setTargetSale] = useState<ObjType>();
-    const [detailType, setDetailType] = useState<'view' | 'edit' | 'add'>(reverseWriteOffApplyDetail.type);
-    const [targetId, setTargetId] = useState<string>(reverseWriteOffApplyDetail.ids[0]);
+    const [detailType, setDetailType] = useState<'view' | 'edit' | 'add'>(type);
+    const [targetId, setTargetId] = useState<string>(ids[0]);
 
     const cancel_amount_value = Form.useWatch('cancel_amount', form);
     const isRedo = Form.useWatch('is_redo', form);
     const detailData = async (id: string) => {
         try {
-            const { type } = reverseWriteOffApplyDetail;
             const { data } = await request.get(apiMap.getWriteOffDetail + id);
             const values = data.result[0];
             if (values) {
@@ -154,8 +159,8 @@ const Index: React.FC = () => {
     };
 
     useEffect(() => {
-        if (reverseWriteOffApplyDetail.ids[0]) {
-            detailData(reverseWriteOffApplyDetail.ids[0]);
+        if (ids[0]) {
+            detailData(ids[0]);
         } else {
             form.resetFields();
             form.setFieldsValue({
@@ -164,8 +169,8 @@ const Index: React.FC = () => {
             setContractData({});
             setTargetSale({});
         }
-        setTargetId(reverseWriteOffApplyDetail.ids[0]);
-    }, [reverseWriteOffApplyDetail.ids[0]]);
+        setTargetId(ids[0]);
+    }, [ids[0]]);
 
     useEffect(() => {
         if (!isRedo) {
@@ -174,8 +179,8 @@ const Index: React.FC = () => {
     }, [isRedo, cancel_amount_value]);
 
     useEffect(() => {
-        setDetailType(reverseWriteOffApplyDetail.type);
-    }, [reverseWriteOffApplyDetail.type]);
+        setDetailType(type);
+    }, [type]);
 
     return (
         <div className="detail-container">

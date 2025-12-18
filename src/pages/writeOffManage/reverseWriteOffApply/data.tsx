@@ -1,10 +1,8 @@
-import { tabsStore, writeOffManageStore } from '@/stores';
-import { render } from 'react-dom';
+import { tabsStore } from '@/stores';
 
 const { addTabKeys } = tabsStore;
-const { setReverseWriteOffApplyDetail } = writeOffManageStore;
 
-export const columns = (tab: string): any => {
+export const columns = (tab: string, page: string, pageMap: ObjType): any => {
     const waitSubmitColumn = [
         {
             title: '申请单号',
@@ -19,11 +17,11 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setReverseWriteOffApplyDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
                             });
-                            setTimeout(() => addTabKeys('reverseWriteOffApplyDetail'));
+                            setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
                     >
                         {text}
@@ -225,11 +223,11 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setReverseWriteOffApplyDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
                             });
-                            setTimeout(() => addTabKeys('reverseWriteOffApplyDetail'));
+                            setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
                     >
                         {text}

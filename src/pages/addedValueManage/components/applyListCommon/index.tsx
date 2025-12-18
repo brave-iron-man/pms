@@ -5,37 +5,26 @@ import { BaseTabs } from '@/uiComponents';
 import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
-import { handleRequestParams } from '@/utils/tools';
+import { handleRequestParams, getItem } from '@/utils/tools';
 import { tabsStore, addValueManageStore } from '@/stores';
-import { operateType, detailMap } from '@/pages/addedValueManage/data';
+import { operateType, pageDetailMap } from '@/pages/addedValueManage/data';
 import { columsMap, fieldsMap } from './data';
 
 const typeMap: Record<string, any> = {
-    apply: {
-        detail: detailMap.apply,
-        setData: addValueManageStore.setAddValueApply,
-    },
-    changeApply: {
-        detail: detailMap.changeApply,
-        setData: addValueManageStore.setAddValueChangeApply,
+    business: {
+        apply: {
+            detail: pageDetailMap['business'].apply,
+            setData: addValueManageStore.setAddValueApply,
+        },
+        changeApply: {
+            detail: pageDetailMap['business'].changeApply,
+            setData: addValueManageStore.setAddValueChangeApply,
+        },
     },
 };
 
-type Props = {
-    page: string;
-};
-const Index = ({ page }: Props) => {
-    const { addTabKeys } = tabsStore;
-    const [activeKey, setActiveKey] = useState<string>('-1');
-    const [loading, setLoading] = useState<boolean>(false);
-    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-    const [dataSource, setDataSource] = useState<any>([]);
-    const [listData, setListData] = useState<TableListType>();
-    const [pagesObj, setPagesObj] = useState<any>({
-        page: 1,
-        size: 100,
-    });
-    const [requestParams, setRequestParams] = useState<ObjType>({
+const getDefaultParams = ({ page, activeKey }: ObjType) => {
+    return {
         pl_operaterecord: {
             operate_type: {
                 is_null: -1,
@@ -51,7 +40,25 @@ const Index = ({ page }: Props) => {
                 order_type: 'DESC',
             },
         },
+    };
+};
+
+type Props = {
+    module?: string;
+    page: string;
+};
+const Index = ({ module = 'business', page }: Props) => {
+    const { addTabKeys } = tabsStore;
+    const [activeKey, setActiveKey] = useState<string>('-1');
+    const [loading, setLoading] = useState<boolean>(false);
+    const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+    const [dataSource, setDataSource] = useState<any>([]);
+    const [listData, setListData] = useState<TableListType>();
+    const [pagesObj, setPagesObj] = useState<any>({
+        page: 1,
+        size: 100,
     });
+    const [requestParams, setRequestParams] = useState<ObjType>(getDefaultParams({ page, activeKey }));
 
     useEffect(() => {
         applyPage();
@@ -110,7 +117,7 @@ const Index = ({ page }: Props) => {
 
     // 去详情
     const goDetail = (params: Record<string, any>) => {
-        typeMap[page].setData({
+        typeMap[module][page].setData({
             page,
             ...params,
             activeKey,
@@ -122,13 +129,10 @@ const Index = ({ page }: Props) => {
                     ? '增值启用申请详情'
                     : '增值提前启用申请详情',
         });
-        addTabKeys(typeMap[page].detail);
+        addTabKeys(typeMap[module][page].detail);
     };
     const tabChange = (key: string) => {
-        const params = JSON.parse(JSON.stringify(requestParams));
-        params.pl_operaterecord.tab_status.value = Number(key);
         setActiveKey(key);
-        setRequestParams(params);
         setSelectedRowKeys([]);
         setListData(undefined);
         setDataSource([]);
@@ -137,6 +141,7 @@ const Index = ({ page }: Props) => {
             page: 1,
             size: 100,
         });
+        setRequestParams(getDefaultParams({ page, activeKey: key }));
     };
 
     // 复选框事件
