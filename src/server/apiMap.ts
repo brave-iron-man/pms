@@ -201,6 +201,16 @@ export const apiMap: ApisMap = {
   // 分析待办
   getAnalysisList: "/pms/analysis/getAnalysisList", // 分析待办（待处理）自产
   exportAnalysisList: "/pms/analysis/excelAnalysisList", // 导出分析列表
+  // 分组表
+  groupOrderPage: "/pms/analysis/groupOrderPage", // 分组表-获取分组表列表
+  exportGroupOrderList: "/pms/analysis/groupOrderExport", // 分组表-导出分组表列表
+  getStorageCodesList: "/pms/analysis/orderList", // 入库单号
+  saveGroupOrder: "/pms/analysis/saveGroupOrder", // 分组表-创建分组表
+  cloudSystemList: "/pms/maindata/dict/list", // 云平台系统列表
+  groupManageDetail: "/css/GroupMange/detail/", // {id}分组表查看
+  dictList: "/pms/maindata/dict/list", // 字典列表
+  groupOrderCheck: "/pms/analysis/groupOrderCheck", // 分组表审核列表--审核
+  groupMangeSave: "/css/GroupMange/save", // 分组表保存
   // 开题管理-异常处理
   exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表
   analysisExceptionReview: "/pms/exception/analysis/audit", // 异常处理-分析异常审核
@@ -289,5 +299,5 @@ export const apiMap: ApisMap = {
   reliefDetail: "/pms/samplesale/order/relief/detail", // 获取费用减免申请单
   returnSample: "/sample/sampleLib/returnSample", // 返样, 部分返样(样本中心，销售中心)
   destroySample: "/sample/sampleLib/destroySample", // 销毁(样本中心，销售中心)
-  delaySample: "/sample/sampleLib/delaySample" // 延期保存(销售中心)
+  delaySample: "/sample/sampleLib/delaySample", // 延期保存(销售中心)
 };

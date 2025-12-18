@@ -180,6 +180,7 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 190,
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "分析类型",

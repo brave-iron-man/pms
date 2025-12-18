@@ -27,7 +27,8 @@ export const componentTabs: ObjType = {
   addValueDisableApply: "增值管理-增值禁用申请",
   addValueDisableReview: "增值管理-增值禁用审核",
   addValueDataActivityDetail: "增值管理-增值数据-增值活动管理提前启用申请详情",
-  addValueDataPreviewAdvanceEnableDetail: "增值管理-增值数据-预增值管理提前启用申请详情",
+  addValueDataPreviewAdvanceEnableDetail:
+    "增值管理-增值数据-预增值管理提前启用申请详情",
   addValueDataPreviewEnableDetail: "增值管理-增值数据-预增值管理启用申请详情",
   addValueDataInvocationDetail: "增值管理-增值数据-增值启用管理变更申请详情",
   addValueDataDisabledDetail: "增值管理-增值数据-增值禁用管理启用申请详情",
@@ -69,7 +70,21 @@ export const componentTabs: ObjType = {
   experimentAbnormalExamine: "异常处理-实验异常审核",
   analyzeTodoList: "分析待办-分析待办列表",
   terminateProposalSettleDetail: "终止结算待办-终止开题单结算详情",
+  groupTable: "分析待办-分组表",
   analyzeTodoListDetail: "分析管理-分析待办详情",
+  transcriptome: "分析管理-转录组分组表详情",
+  microbiome: "分析管理-微生物分组表详情",
+  singleCell: "分析管理-单细胞分组表详情",
+  metabolism: "分析管理-代谢组分组表详情",
+  macroVirus: "分析管理-宏病毒分组表详情",
+  epigenetic: "分析管理-表观分组表详情",
+  BSA: "分析管理-BSA分组表详情",
+  protein: "分析管理-蛋白质分组表详情",
+  associationAnalysis: "分析管理-动植物基因组全基因组关联分析(GWAS)表型信息表",
+  animalPlantGroupEvolution: "分析管理-动植物基因组群体进化样品分组表",
+  animalPlantGeneMap: "分析管理-动植物基因组图谱分组表",
+  animalPlantAmplicon: "分析管理-动植物基因组扩增子分组表",
+  metagenomeMetatranscriptome: "分析管理-宏基因组宏转录组分组表提交",
   deliveryReview: "交付管理-交付审核",
   settleOrderUpdateApply: "结算管理-结算单变更申请",
   settleOrderUpdateReview: "结算管理-结算单变更审核",
@@ -83,7 +98,7 @@ export const componentTabs: ObjType = {
   settlementChangeReviewDetail: "结算待办-结算变更审核详情",
   sampleOperateSettlement: "样品管理-样品结算",
   sampleOperateSettlementDetail: "样品管理-样品结算详情",
-  orderStore: "样品管理-订单库列表"
+  orderStore: "样品管理-订单库列表",
 };
 
 export const componentSet: ObjType = import.meta.glob([
@@ -109,5 +124,5 @@ export const componentSet: ObjType = import.meta.glob([
   "@/pages/settlementTodoEnter/*/index.tsx",
   "@/pages/settleOrderUpdate/*/index.tsx",
   "@/pages/sampleManagement/*/index.tsx",
-  "@/pages/home/*/index.tsx"
+  "@/pages/home/*/index.tsx",
 ]);
