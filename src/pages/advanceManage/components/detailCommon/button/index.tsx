@@ -29,8 +29,8 @@ type Appy = {
     name_cn?: string; // 收款单位
     part_b_company?: string; // 付款单位
     payment_date?: string; // 付款日期
-    receipt_amount?: string; // 收款金额
-    un_verification_amount?: string; // 未核销金额
+    receipt_amount?: number; // 收款金额
+    un_verification_amount?: number; // 未核销金额
     receipt_no?: React.Key; // 未核销金额
     id?: string; // 申请单id
     activeKey?: string;
