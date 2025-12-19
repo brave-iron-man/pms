@@ -5,7 +5,7 @@ import AddHistoryButton from "../../components/addHistoryButton";
 import OtherDataAnalysis from "../../components/otherDataAnalysis";
 import { QuestionCircleOutlined } from "@ant-design/icons";
 import { BaseButton } from "@/uiComponents";
-import httpClient, { apiMap } from "@/server";
+import request, { apiMap } from "@/server";
 import { analyzeManageStore } from "@/stores";
 
 interface IProps {
@@ -47,7 +47,7 @@ const Index: React.FC<IProps> = (props) => {
 
   const getCloudSystemOptions = async () => {
     try {
-      const { data } = await httpClient.post(apiMap.dictList, {
+      const { data } = await request.post(apiMap.dictList, {
         datas: {
           type: "proposal_cloud_system",
         },
@@ -155,8 +155,7 @@ const Index: React.FC<IProps> = (props) => {
                       }
 
                       try {
-                        // 使用统一请求封装，HttpClient内部已经处理了请求取消
-                        const { data } = await httpClient.get(
+                        const { data } = await request.get(
                           `https://www.genescloud.cn/api/v1/user/userunique/${value}`
                         );
                         if (data?.code === 2000) {

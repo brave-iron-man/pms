@@ -126,7 +126,7 @@ const Index: React.FC<IProps> = (props) => {
               rules={[{ required: true, message: "请选择" }]}
             >
               <Select
-                placeholder="请选择"
+                placeholder={"请选择"}
                 disabled={groupTableDetail?.animalPlantGeneMap?.tab === 2}
                 options={options}
                 onChange={(value) => setIsOtherData(value === 1)}

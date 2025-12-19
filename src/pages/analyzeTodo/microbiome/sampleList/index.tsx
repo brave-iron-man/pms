@@ -6,9 +6,10 @@ import AddSampleButton from "./addSampleButton";
 import ImportDataTableModal from "@/components/importDataTableModal";
 import { SAMPNAME_GROUP_NAME_RE } from "@/utils/regular";
 import AddGroupButton from "./addGroupButton";
+import { analyzeManageStore } from "@/stores";
 import DeleteGroupButton from "../../macroVirus/sampleList/deleteGroupButton";
-import style from "./index.module.scss";
 import { addGroupColumns, separateGroupNameFields } from "@/utils/addGroups";
+import style from "./index.module.scss";
 
 interface IProps {
   isCloudSystem: boolean;
@@ -25,6 +26,7 @@ const Index: React.FC<IProps> = (props) => {
     size: 10,
   });
   const [importModal, setImportModal] = useState<boolean>(false);
+  const { groupTableDetail } = analyzeManageStore;
 
   const [columns, setColumns] = useState<ObjType[]>([
     {
@@ -528,50 +530,50 @@ const Index: React.FC<IProps> = (props) => {
         title={"样本列表"}
         className={style.card}
       >
-        {/* {location.state.tab === 1 && ( */}
-        <>
-          {!isCloudSystem && (
-            <>
-              <AddGroupButton onChange={addGroupData} />
-              <DeleteGroupButton
-                columns={columns}
-                onChange={setColumns}
-                setSampleList={setSampleList}
-              />
-            </>
-          )}
-          <AddSampleButton
-            fullSampleList={fullSampleList}
-            restData={restData}
-            onChange={addSampleData}
-          />
-          <BaseButton
-            type="danger"
-            icon={"icon-del_samples1"}
-            style={{ marginRight: "16px" }}
-            onClick={deleteSample}
-          >
-            删除样品
-          </BaseButton>
-          <BaseButton
-            type="cancel"
-            style={{ marginRight: "16px" }}
-            onClick={() => {
-              setImportModal(true);
-            }}
-            icon={"icon-import_file"}
-          >
-            在线导入
-          </BaseButton>
-          <BaseButton
-            type="cancel"
-            icon={"icon-down"}
-            onClick={handleExportData}
-          >
-            导出数据
-          </BaseButton>
-        </>
-        {/* )} */}
+        {groupTableDetail.microbiome.tab === 1 && (
+          <>
+            {!isCloudSystem && (
+              <>
+                <AddGroupButton onChange={addGroupData} />
+                <DeleteGroupButton
+                  columns={columns}
+                  onChange={setColumns}
+                  setSampleList={setSampleList}
+                />
+              </>
+            )}
+            <AddSampleButton
+              fullSampleList={fullSampleList}
+              restData={restData}
+              onChange={addSampleData}
+            />
+            <BaseButton
+              type="danger"
+              icon={"icon-del_samples1"}
+              style={{ marginRight: "16px" }}
+              onClick={deleteSample}
+            >
+              删除样品
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              style={{ marginRight: "16px" }}
+              onClick={() => {
+                setImportModal(true);
+              }}
+              icon={"icon-import_file"}
+            >
+              在线导入
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              icon={"icon-down"}
+              onClick={handleExportData}
+            >
+              导出数据
+            </BaseButton>
+          </>
+        )}
         <ImportDataTableModal
           isHeader={true}
           dataSource={sampleList}

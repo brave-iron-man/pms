@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, FormInstance, message } from "antd";
 import { BaseButton } from "@/uiComponents";
 import EditTable from "../../components/editTable";
@@ -229,85 +229,83 @@ const Index: React.FC<IProps> = (props) => {
   }, [sampleList, fullSampleList]);
 
   return (
-    <>
-      <Card
-        title={"样本列表"}
-        className={style.card}
-      >
-        {groupTableDetail?.associationAnalysis?.tab === 1 && (
-          <>
-            <AddGroupButton
-              num={num}
-              sonForm={sonForm}
-              setNum={setNum}
-            />
-            <AddSampleButton
-              fullSampleList={fullSampleList}
-              restData={restData}
-              onChange={addSampleData}
-            />
-            <BaseButton
-              type="danger"
-              icon={"icon-del_samples1"}
-              style={{ marginRight: "16px" }}
-              onClick={deleteSample}
-            >
-              删除样品
-            </BaseButton>
-            <BaseButton
-              type="cancel"
-              style={{ marginRight: "16px" }}
-              onClick={() => {
-                setImportModal(true);
-              }}
-              icon={"icon-import_file"}
-            >
-              在线导入
-            </BaseButton>
-            <BaseButton
-              type="cancel"
-              icon={"icon-down"}
-              onClick={handleExportData}
-            >
-              导出数据
-            </BaseButton>
-          </>
-        )}
-        <ImportDataTableModal
-          isHeader={true}
-          dataSource={sampleList}
-          columns={columns.slice(1, columns.length)}
-          open={importModal}
-          setOpen={setImportModal}
-          list={handleImportData}
-        />
-        <EditTable
-          dataSource={sampleList}
-          setDataSource={setSampleList}
-          columns={columns}
-          rowKey={"id"}
-          rowSelection={{
-            selectedRowKeys,
-            onChange: (keys) => {
-              setSelectedRowKeys(keys);
-            },
-          }}
-          pagination={{
-            current: pagesObj.page,
-            pageSize: pagesObj.size,
-            total: sampleList.length,
-            showSizeChanger: true,
-            showTotal: (total) => `共 ${total} 条数据`,
-            onChange: (page, size) => {
-              setPagesObj({
-                page,
-                size,
-              });
-            },
-          }}
-        />
-      </Card>
-    </>
+    <Card
+      title={"样本列表"}
+      className={style.card}
+    >
+      {groupTableDetail?.associationAnalysis?.tab === 1 && (
+        <>
+          <AddGroupButton
+            num={num}
+            sonForm={sonForm}
+            setNum={setNum}
+          />
+          <AddSampleButton
+            fullSampleList={fullSampleList}
+            restData={restData}
+            onChange={addSampleData}
+          />
+          <BaseButton
+            type="danger"
+            icon={"icon-del_samples1"}
+            style={{ marginRight: "16px" }}
+            onClick={deleteSample}
+          >
+            删除样品
+          </BaseButton>
+          <BaseButton
+            type="cancel"
+            style={{ marginRight: "16px" }}
+            onClick={() => {
+              setImportModal(true);
+            }}
+            icon={"icon-import_file"}
+          >
+            在线导入
+          </BaseButton>
+          <BaseButton
+            type="cancel"
+            icon={"icon-down"}
+            onClick={handleExportData}
+          >
+            导出数据
+          </BaseButton>
+        </>
+      )}
+      <ImportDataTableModal
+        isHeader={true}
+        dataSource={sampleList}
+        columns={columns.slice(1, columns.length)}
+        open={importModal}
+        setOpen={setImportModal}
+        list={handleImportData}
+      />
+      <EditTable
+        dataSource={sampleList}
+        setDataSource={setSampleList}
+        columns={columns}
+        rowKey={"id"}
+        rowSelection={{
+          selectedRowKeys,
+          onChange: (keys) => {
+            setSelectedRowKeys(keys);
+          },
+        }}
+        pagination={{
+          current: pagesObj.page,
+          pageSize: pagesObj.size,
+          total: sampleList.length,
+          showSizeChanger: true,
+          showTotal: (total) => `共 ${total} 条数据`,
+          onChange: (page, size) => {
+            setPagesObj({
+              page,
+              size,
+            });
+          },
+        }}
+      />
+    </Card>
   );
 };
 

@@ -255,7 +255,7 @@ const Index: React.FC<IProps> = (props) => {
             >
               <Select
                 disabled={groupTableDetail?.transcriptome?.tab === 2}
-                placeholder="请选择"
+                placeholder={"请选择"}
                 options={options}
               />
             </Form.Item>
@@ -309,7 +309,7 @@ const Index: React.FC<IProps> = (props) => {
             >
               <Input
                 disabled={groupTableDetail?.transcriptome?.tab === 2}
-                placeholder="请输入物种中文名"
+                placeholder={"请输入物种中文名"}
               />
             </Form.Item>
           </Col>
