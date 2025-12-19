@@ -6,24 +6,37 @@ import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
-import { advanceManageStore, tabsStore } from '@/stores';
+import { advanceManageStore, saleAdvanceManageStore, tabsStore } from '@/stores';
 import { fieldsMap, columnsMap, operateType, labelMap } from './data';
 
 interface Props {
+    module: string;
     type: string;
 }
 
 const typeMap: ObjType = {
-    apply: {
-        detail: 'advanceClaimApplyDetail',
-        setData: advanceManageStore.setAdvanceClaimApply,
+    business: {
+        apply: {
+            detail: 'advanceClaimApplyDetail',
+            setData: advanceManageStore.setAdvanceClaimApply,
+        },
+        review: {
+            detail: 'advanceClaimReviewDetail',
+            setData: advanceManageStore.setAdvanceClaimReview,
+        },
     },
-    review: {
-        detail: 'advanceClaimReviewDetail',
-        setData: advanceManageStore.setAdvanceClaimReview,
+    sale: {
+        apply: {
+            detail: 'saleAdvanceClaimApplyDetail',
+            setData: saleAdvanceManageStore.setSaleAdvanceClaimApply,
+        },
+        review: {
+            detail: 'saleAdvanceClaimReviewDetail',
+            setData: saleAdvanceManageStore.setSaleAdvanceClaimReview,
+        },
     },
 };
-const Index = ({ type }: Props) => {
+const Index = ({ type, module }: Props) => {
     const { addTabKeys } = tabsStore;
     const [activeKey, setActiveKey] = useState<string>('-1');
     const [loading, setLoading] = useState<boolean>(false);
@@ -90,13 +103,13 @@ const Index = ({ type }: Props) => {
     };
 
     const goDetail = (id: string) => {
-        typeMap[type].setData({
+        typeMap[module][type].setData({
             id,
             type,
             activeKey,
             list: getAdvanceList,
         });
-        addTabKeys(typeMap[type].detail);
+        addTabKeys(typeMap[module][type].detail);
     };
 
     const tabChange = (key: string) => {
@@ -147,7 +160,14 @@ const Index = ({ type }: Props) => {
                     requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
-                <Button type={type} activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={getAdvanceList} />
+                <Button
+                    type={type}
+                    module={module}
+                    typeMap={typeMap}
+                    activeKey={activeKey}
+                    selectedRowKeys={selectedRowKeys}
+                    list={getAdvanceList}
+                />
             </Table>
         );
     }, [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys]);

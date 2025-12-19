@@ -130,9 +130,23 @@ export const componentTabs: ObjType = {
   saleReverseWriteOffApplyDetail: "销售核销管理-收款反核销申请详情",
   saleReverseWriteOffReview: "销售核销管理-收款反核销审核",
   saleReverseWriteOffReviewDetail: "销售核销管理-收款反核销审核详情",
+  saleReceiptData: "销售预收管理-收款单数据",
+  saleAdvanceClaimApply: "销售预收管理-垫款认领申请",
+  saleAdvanceClaimReview: "销售预收管理-垫款认领审核",
+  saleReceiptDataDetail: "销售预收管理-收款单数据-垫款认领申请详情",
+  saleAdvanceClaimApplyDetail: "销售预收管理-垫款认领申请详情",
+  saleAdvanceClaimReviewDetail: "销售预收管理-垫款认领审核详情",
+  saleReceivableData: "销售应收管理-应收数据",
+  saleReceivableDataDetail: "销售应收管理-应收数据详情",
+  saleBadDebtApply: "销售应收管理-坏账申请",
+  saleBadDebtApplyDetail: "销售应收管理-坏账申请详情",
+  saleBadDebtReview: "销售应收管理-坏账审核",
+  saleBadDebtReviewDetail: "销售应收管理-坏账审核详情",
 };
 
 export const componentSet: ObjType = import.meta.glob([
+  "@/pages/saleReceivableManage/*/index.tsx",
+  "@/pages/saleAdvanceManage/*/index.tsx",
   "@/pages/saleWriteOffManage/*/index.tsx",
   "@/pages/saleCreditManage/*/index.tsx",
   "@/pages/saleAddedValueManage/*/index.tsx",

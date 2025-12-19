@@ -10,6 +10,7 @@ import ContractNoModal from './contractCodeModal';
 import InvoiceNoModal from './invoiceNoModal';
 import TaskCodeModal from './taskCodeModal';
 import request, { apiMap } from '@/server';
+import { getItem } from '@/utils/tools';
 import { formItems, headerStyle } from './data';
 
 const getDisabled = (type: string, activeKey: string = '-1') => {
@@ -26,12 +27,13 @@ const components: Record<string, any> = {
 };
 
 interface Props {
+    module: string;
     type: string; // receipt-收款创建、create-创建、apply-申请、review-审核
     name_cn?: string; // 收款单位
     part_b_company?: string; // 付款单位
     payment_date?: string; // 付款日期
-    receipt_amount?: string; // 收款金额
-    un_verification_amount?: string; // 未核销金额
+    receipt_amount?: number; // 收款金额
+    un_verification_amount?: number; // 未核销金额
     receipt_no?: React.Key; // 未核销金额
     remark?: string; // 收款单备注
     id?: string; // 申请单id
@@ -61,6 +63,21 @@ const Index = (props: Props) => {
         // 垫款创建
         if (props.type === 'create') {
             form.resetFields();
+            if (props.module === 'sale') {
+                // 当遇到多个部门时去第一个值，产品要求的
+                const { deptList = [], userInfo = {} } = getItem('useStore');
+                form.setFieldsValue({
+                    ...form.getFieldsValue(),
+                    sale_man_id: userInfo.id,
+                    sale_dept: deptList[0].name_cn,
+                    // sale_dept: deptList.length > 1? '': deptList[0].name_cn,
+                });
+                setSaleManInfo({
+                    user_name: userInfo.name_cn,
+                    dept_id: deptList[0].id,
+                    // dept_id:  deptList.length > 1? '': deptList[0].id,
+                });
+            }
         }
 
         // 申请和审核列表

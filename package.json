@@ -7,6 +7,7 @@
         "start": "vite --host",
         "dev": "tsc && vite build --mode dev",
         "test": "tsc && vite build --mode test",
+        "uat": "tsc && vite build --mode uat",
         "build": "tsc && vite build",
         "lint": "eslint .",
         "preview": "vite preview"

@@ -8,7 +8,10 @@ import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
 import { columns, fieldsMap } from './data';
 
-const Index = () => {
+interface Props {
+    page?: string;
+}
+const Index = ({ page = 'receivableData' }: Props) => {
     const [activeKey, setActiveKey] = useState<string>('0');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -113,6 +116,7 @@ const Index = () => {
                 })}
             >
                 <Button
+                    page={page}
                     activeKey={activeKey}
                     selectedRowKeys={selectedRowKeys}
                     selectedRows={selectedRows}

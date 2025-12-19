@@ -6,25 +6,38 @@ import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
-import { tabsStore, receivableManageStore } from '@/stores';
+import { tabsStore, receivableManageStore, saleReceivableManageStore } from '@/stores';
 import { columnsMap, activeKeyMap, labelMap } from './data';
 
 const typeStoreMap: Record<string, any> = {
-    apply: {
-        detail: 'badDebtApplyDetail',
-        setData: receivableManageStore.setBadDebtApply,
+    business: {
+        apply: {
+            detail: 'badDebtApplyDetail',
+            setData: receivableManageStore.setBadDebtApply,
+        },
+        review: {
+            detail: 'badDebtReviewDetail',
+            setData: receivableManageStore.setBadDebtReview,
+        },
     },
-    review: {
-        detail: 'badDebtReviewDetail',
-        setData: receivableManageStore.setBadDebtReview,
+    sale: {
+        apply: {
+            detail: 'saleBadDebtApplyDetail',
+            setData: saleReceivableManageStore.setSaleBadDebtApply,
+        },
+        review: {
+            detail: 'saleBadDebtReviewDetail',
+            setData: saleReceivableManageStore.setSaleBadDebtReview,
+        },
     },
 };
 
 interface IProps {
+    module: string;
     type: string;
 }
 
-const Index = ({ type }: IProps) => {
+const Index = ({ module, type }: IProps) => {
     const { addTabKeys } = tabsStore;
     const [activeKey, setActiveKey] = useState<string>('0');
     const [loading, setLoading] = useState<boolean>(false);
@@ -80,13 +93,13 @@ const Index = ({ type }: IProps) => {
     };
     // 去详情
     const goDetail = (id: string) => {
-        typeStoreMap[type].setData({
+        typeStoreMap[module][type].setData({
             id,
             type,
             activeKey,
             list: badDebtApplyAuditList,
         });
-        addTabKeys(typeStoreMap[type].detail);
+        addTabKeys(typeStoreMap[module][type].detail);
     };
 
     const tabChange = (key: string) => {
@@ -132,8 +145,9 @@ const Index = ({ type }: IProps) => {
                 })}
             >
                 <Button
-                    activeKey={activeKey}
                     type={type}
+                    activeKey={activeKey}
+                    pageData={typeStoreMap[module][type]}
                     selectedRowKeys={selectedRowKeys}
                     list={badDebtApplyAuditList}
                 />
