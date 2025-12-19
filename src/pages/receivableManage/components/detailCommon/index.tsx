@@ -6,6 +6,7 @@ import Button from './button';
 import ApplyContent from './applyContent';
 import TableComponent from './tableComponent';
 import request, { apiMap } from '@/server';
+import { getItem } from '@/utils/tools';
 import { marginBottom, IProps, headerStyle, projectColumns, invoiceColumns } from './data';
 
 const Index = (props: IProps) => {
@@ -19,7 +20,25 @@ const Index = (props: IProps) => {
     const [saleNameInfo, setSaleNameInfo] = useState<ObjType>({});
 
     useEffect(() => {
-        if (props.type !== 'create') {
+        if (props.type === 'create') {
+            form.resetFields();
+            if (props.module === 'sale') {
+                // 当遇到多个部门时去第一个值，产品要求的
+                const { deptList = [], userInfo } = getItem('userStore');
+                console.log(deptList);
+                form.setFieldsValue({
+                    ...form.getFieldsValue(),
+                    sale_id: userInfo?.id,
+                    dept_name: deptList[0]?.name_cn,
+                    // dept_name: deptList.length > 1 ? '' : deptList[0].name_cn,
+                });
+                setSaleNameInfo({
+                    sale_name: userInfo?.name_cn,
+                    dept_name_id: deptList[0]?.id,
+                    // dept_name_id: deptList.length > 1 ? '' : deptList[0].id,
+                });
+            }
+        } else {
             badDebtApplyDetail(props.id);
         }
     }, [props]);
@@ -124,6 +143,7 @@ const Index = (props: IProps) => {
                             children: (
                                 <ApplyContent
                                     form={form}
+                                    module={props.module}
                                     type={props.type}
                                     activeKey={props.activeKey}
                                     setSaleNameInfo={setSaleNameInfo}
@@ -143,6 +163,7 @@ const Index = (props: IProps) => {
                                       children: (
                                           <TableComponent
                                               form={form}
+                                              module={props.module}
                                               type={props.type}
                                               tableType="project"
                                               ids={contractIds}

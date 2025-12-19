@@ -7,15 +7,23 @@ import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 import { getItem, getPermission } from '@/utils/tools';
 
-const typeMap: Record<string, string> = {
-    create: 'badDebtApplyDetail',
-    apply: 'badDebtApplyDetail',
-    review: 'badDebtReviewDetail',
+const typeMap: ObjType = {
+    business: {
+        create: 'badDebtApplyDetail',
+        apply: 'badDebtApplyDetail',
+        review: 'badDebtReviewDetail',
+    },
+    sale: {
+        create: 'saleBadDebtApplyDetail',
+        apply: 'saleBadDebtApplyDetail',
+        review: 'saleBadDebtReviewDetail',
+    },
 };
 
 interface Apply {
     type: string;
     activeKey: string;
+    module: string;
     id?: string;
     list?: () => void;
     form: FormInstance;
@@ -32,6 +40,7 @@ const deleteWithdrawApis: Record<string, string> = {
 };
 
 const ApplyButton = ({
+    module,
     type,
     activeKey,
     id,
@@ -77,6 +86,14 @@ const ApplyButton = ({
 
     // 保存接口
     const save = async (k: string, remark?: string) => {
+        // if (module === 'sale') {
+        //     // 销售多个部门时阻断
+        //     const { deptList = [] } = getItem('userStore');
+        //     if (deptList.length > 1) {
+        //         message.warning('申请人存在多个部门！');
+        //         return;
+        //     }
+        // }
         setSpinning(true);
         const formValues = form.getFieldsValue();
         const { fileInfo, bad_debt_amount, ...rest } = formValues;
@@ -118,22 +135,33 @@ const ApplyButton = ({
 
     // 提交接口
     const submit = async ({ id, remark, rest }: ObjType) => {
+        const { bad_debt_amount, ...other } = rest;
+        const badDebtAmount =
+            typeof bad_debt_amount === 'string' ? Number(bad_debt_amount.replace(/,/g, '')) : bad_debt_amount;
         const { status, msg } = await request.post(apiMap.badDebtApplySubmit, {
             datas: {
                 remark,
                 p_baddebt: {
                     id,
-                    ...rest,
+                    ...other,
                     sale_name: saleNameInfo.user_name,
                     dept_id: saleNameInfo.dept_id,
+                    bad_debt_amount: badDebtAmount,
                 },
-                p_baddebt_contract: contractData,
+                p_baddebt_contract: contractData.map(
+                    ({ new_id, index, contract_status, return_status, increment_status, ...rest }) => ({
+                        ...rest,
+                        contract_status: contract_status?.value,
+                        return_status: return_status?.value,
+                        increment_status: increment_status?.value,
+                    })
+                ),
                 p_baddebt_invoice: invoiceData,
             },
         });
         if (status.value === 200) {
             list?.();
-            removeTabKeys(typeMap[type]);
+            removeTabKeys(typeMap[module][type]);
             message.success('提交成功！');
         } else {
             message.error(msg);
@@ -147,7 +175,7 @@ const ApplyButton = ({
             setSpinning(false);
             badDebtApplyDetail(id);
             message.success('保存成功！');
-            // removeTabKeys(typeMap[type]);
+            // removeTabKeys(typeMap[module][type]);
         } else {
             submit({ id, remark, rest });
         }
@@ -164,7 +192,7 @@ const ApplyButton = ({
             });
             if (status.value === 200) {
                 list?.();
-                removeTabKeys(typeMap[type]);
+                removeTabKeys(typeMap[module][type]);
             } else {
                 message.error(msg);
             }
@@ -215,7 +243,7 @@ const ApplyButton = ({
     );
 };
 
-const ReviewButton = ({ type, activeKey, id, list, form, setSpinning, contractData, invoiceData }: Apply) => {
+const ReviewButton = ({ module, type, activeKey, id, list, form, setSpinning, contractData, invoiceData }: Apply) => {
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState<boolean>(false);
     const [formValues, setFormValues] = useState<ObjType>({});
@@ -264,7 +292,7 @@ const ReviewButton = ({ type, activeKey, id, list, form, setSpinning, contractDa
         });
         if (status.value === 200) {
             list?.();
-            removeTabKeys(typeMap[type]);
+            removeTabKeys(typeMap[module][type]);
             message.success(`${formData ? '通过' : '退回'}成功！`);
         } else {
             message.error(msg);

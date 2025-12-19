@@ -6,12 +6,24 @@ import ReceiptNoApplyModal from './receiptNoApplyModal';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams, getPermission } from '@/utils/tools';
-import { tabsStore, advanceManageStore } from '@/stores';
+import { tabsStore, advanceManageStore, saleAdvanceManageStore } from '@/stores';
 import { columns } from './data';
 
-const Index = () => {
+const pageMap: ObjType = {
+    receiptData: {
+        detail: 'receiptDataDetail',
+        setData: advanceManageStore.setReceiptData,
+    },
+    saleReceiptData: {
+        detail: 'saleReceiptDataDetail',
+        setData: saleAdvanceManageStore.setSaleReceiptData,
+    },
+};
+interface Props {
+    page?: string;
+}
+const Index = ({ page = 'receiptData' }: Props) => {
     const { addTabKeys } = tabsStore;
-    const { setReceiptApply } = advanceManageStore;
     const [open, setOpen] = useState<boolean>(false);
     const [receiptNo, setReceiptNo] = useState<string>('');
     const [activeKey, setActiveKey] = useState<string>('0');
@@ -239,7 +251,7 @@ const Index = () => {
                                 message.warning('请选择要操作的数据！');
                                 return;
                             }
-                            setReceiptApply({
+                            pageMap[page].setData({
                                 type: 'receipt',
                                 name_cn: selectedRows[0].name_cn,
                                 part_b_company: selectedRows[0].part_b_company,
@@ -251,7 +263,7 @@ const Index = () => {
                                 receipt_no: selectedRowKeys[0],
                                 list: getAdvanceReceiptList,
                             });
-                            addTabKeys('receiptDataDetail');
+                            addTabKeys(pageMap[page].detail);
                         }}
                     >
                         垫款认领

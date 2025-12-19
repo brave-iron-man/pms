@@ -1,20 +1,31 @@
 import React, { Fragment } from 'react';
 import { BaseButton } from '@/uiComponents';
-import { receivableManageStore, tabsStore } from '@/stores';
+import { receivableManageStore, saleReceivableManageStore, tabsStore } from '@/stores';
 import { message } from 'antd';
 import { getPermission } from '@/utils/tools';
 
 const invoicingArr = ['0', '2'];
 
+const pageMap: ObjType = {
+    receivableData: {
+        detail: 'receivableDataDetail',
+        setData: receivableManageStore.setReceivableData,
+    },
+    saleReceivableData: {
+        detail: 'saleReceivableDataDetail',
+        setData: saleReceivableManageStore.setSaleReceivableData,
+    },
+};
+
 type Props = {
+    page: string;
     activeKey: string;
     selectedRowKeys: React.Key[];
     selectedRows: Record<string, any>[];
     list: () => void;
 };
-const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
+const Index = ({ page, activeKey, selectedRowKeys, selectedRows, list }: Props) => {
     const { addTabKeys } = tabsStore;
-    const { setReceivableData } = receivableManageStore;
 
     // 催开票和回款
     const onChange = (type: string) => {
@@ -53,13 +64,13 @@ const Index = ({ activeKey, selectedRowKeys, selectedRows, list }: Props) => {
                     return;
                 }
             }
-            setReceivableData({
+            pageMap[page].setData({
                 type,
                 list,
                 activeKey,
                 ids: selectedRowKeys,
             });
-            addTabKeys('receivableDataDetail');
+            addTabKeys(pageMap[page].detail);
         };
     };
     return (

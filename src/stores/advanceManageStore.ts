@@ -21,7 +21,7 @@ interface ApplyData {
 
 
 class AdvanceManage {
-    receiptApply: ApplyData = {
+    receiptData: ApplyData = {
         type: 'receipt',
         name_cn: '',
         part_b_company: '',
@@ -49,7 +49,7 @@ class AdvanceManage {
         makePersistable(this, {
             name: "advanceManageStore",
             properties: [
-                "receiptApply",
+                "receiptData",
                 "advanceClaimApply",
                 "advanceClaimReview",
             ],
@@ -58,8 +58,8 @@ class AdvanceManage {
         });
     }
 
-    setReceiptApply = (data: ApplyData) => {
-        this.receiptApply = data;
+    setReceiptData = (data: ApplyData) => {
+        this.receiptData = data;
     };
     setAdvanceClaimApply = (data: ApplyData) => {
         this.advanceClaimApply = data;

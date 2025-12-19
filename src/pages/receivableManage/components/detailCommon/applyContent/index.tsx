@@ -10,6 +10,7 @@ const getDisabled = (type: string, activeKey: string) => {
 };
 interface Props {
     type: string;
+    module: string;
     form: FormInstance;
     activeKey: string;
     setContractSelectedRowKeys: (value: React.Key[]) => void;
@@ -21,6 +22,7 @@ interface Props {
 const Index = ({
     form,
     type,
+    module,
     activeKey,
     setContractSelectedRowKeys,
     setInvoiceSelectedRowKeys,
@@ -64,7 +66,7 @@ const Index = ({
                             deptNos={[3]}
                             isRandom={false}
                             callback={saleNameInfoChange}
-                            disabled={getDisabled(type, activeKey)}
+                            disabled={module === 'sale' || getDisabled(type, activeKey)}
                         />
                     </Form.Item>
                 </Col>
