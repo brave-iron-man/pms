@@ -5,7 +5,7 @@ import { FormInstance } from "antd/lib";
 import AddHistoryButton from "../../components/addHistoryButton";
 import OtherDataAnalysis from "../../components/otherDataAnalysis";
 import { analyzeManageStore } from "@/stores";
-import httpClient, { apiMap } from "@/server";
+import request, { apiMap } from "@/server";
 
 interface IProps {
   form: FormInstance;
@@ -46,7 +46,7 @@ const Index: React.FC<IProps> = (props) => {
 
   const getCloudSystemOptions = async () => {
     try {
-      const { data } = await httpClient.post(apiMap.cloudSystemList, {
+      const { data } = await request.post(apiMap.cloudSystemList, {
         datas: {
           type: "proposal_cloud_system",
         },
@@ -158,7 +158,7 @@ const Index: React.FC<IProps> = (props) => {
 
                       try {
                         // 使用统一请求封装，HttpClient内部已经处理了请求取消
-                        const data = await httpClient.get(
+                        const data = await request.get(
                           `https://www.genescloud.cn/api/v1/user/userunique/${value}`
                         );
                         if (data?.code === 2000) {
