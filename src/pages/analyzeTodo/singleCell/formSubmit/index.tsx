@@ -204,7 +204,7 @@ const Index: React.FC<IProps> = (props) => {
 
                       try {
                         // 使用统一请求封装，HttpClient内部已经处理了请求取消
-                        const { data } = await request.get(
+                        const data = await request.get(
                           `https://www.genescloud.cn/api/v1/user/userunique/${value}`
                         );
                         if (data?.code === 2000) {

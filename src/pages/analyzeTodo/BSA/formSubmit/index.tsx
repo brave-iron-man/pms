@@ -155,7 +155,7 @@ const Index: React.FC<IProps> = (props) => {
                       }
 
                       try {
-                        const { data } = await request.get(
+                        const data = await request.get(
                           `https://www.genescloud.cn/api/v1/user/userunique/${value}`
                         );
                         if (data?.code === 2000) {
