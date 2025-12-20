@@ -1,4 +1,5 @@
 import { tabsStore, writeOffManageStore } from "@/stores";
+import { Popover } from "antd";
 
 const { addTabKeys } = tabsStore;
 const { setReverseWriteOffReviewDetail } = writeOffManageStore;
@@ -52,11 +53,7 @@ export const columns = (tab: string) => {
     },
     {
       title: "销售区域",
-      // dataIndex: "",
-      // props: {
-      //   tableName: "p_cancelverification",
-      //   singleSearch: true,
-      // },
+      dataIndex: "sale_dept",
       width: 120,
     },
     {
@@ -75,25 +72,63 @@ export const columns = (tab: string) => {
         tableName: "m_product",
         singleSearch: true,
       },
-      width: 120,
+      width: 200,
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
+      },
     },
     {
-      title: "产品线",
-      dataIndex: "productline_name", // name_cn
+      title: "寄送日期",
+      dataIndex: "out_send_time",
       props: {
-        tableName: "m_productline",
+        tableName: "l_outorder",
         showTime: true,
       },
       width: 170,
     },
     {
-      title: "外包单位",
+      title: "物流单号",
+      dataIndex: "out_express_code",
+      props: {
+        tableName: "l_outorder",
+        showTime: true,
+      },
+      width: 170,
+    },
+    {
+      title: "委外单位",
       dataIndex: "outsource_unit", // name_cn
       props: {
         tableName: "m_outsource",
         showTime: true,
       },
-      width: 120,
+      width: 200,
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
+      },
+    },
+    {
+      title: "委外联系人",
+      dataIndex: "contact_name",
+      props: {
+        tableName: "m_outsource",
+        showTime: true,
+      },
+      width: 170,
     },
     {
       title: "操作人员",
@@ -106,7 +141,7 @@ export const columns = (tab: string) => {
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "operate_remark",
       props: {
         tableName: "pl_operaterecord",
         showTime: true,
@@ -222,16 +257,21 @@ export const columns = (tab: string) => {
       },
     },
     {
-      title: "销售区域",
-      // dataIndex: "",
-      // props: {
-      //   tableName: "p_cancelverification",
-      //   singleSearch: true,
-      // },
+      title: "销售部门",
+      dataIndex: "sale_dept",
       width: 120,
     },
     {
       title: "入库样本数量",
+      dataIndex: "total_num",
+      props: {
+        tableName: "l_sampleorder",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "终止样本数量",
       dataIndex: "total_num",
       props: {
         tableName: "l_sampleorder",
@@ -250,39 +290,49 @@ export const columns = (tab: string) => {
     },
     {
       title: "寄送日期",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
+      dataIndex: "out_send_time",
+      props: {
+        tableName: "l_outorder",
+        singleSearch: true,
+      },
       width: 120,
     },
     {
       title: "物流单号",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
-      width: 120,
+      dataIndex: "out_express_code",
+      props: {
+        tableName: "l_outorder",
+        singleSearch: true,
+      },
+      width: 170,
     },
     {
       title: "外包单位",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
-      width: 120,
+      dataIndex: "outsource_unit", // name_cn
+      props: {
+        tableName: "m_outsource",
+        showTime: true,
+      },
+      width: 170,
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
+      },
     },
     {
-      title: "外包联系人",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
-      width: 120,
+      title: "委外联系人",
+      dataIndex: "contact_name",
+      props: {
+        tableName: "m_outsource",
+        singleSearch: true,
+      },
+      width: 170,
     },
     {
       title: "操作人员",
@@ -295,7 +345,7 @@ export const columns = (tab: string) => {
     },
     {
       title: "备注",
-      dataIndex: "remark",
+      dataIndex: "operate_remark",
       props: {
         tableName: "pl_operaterecord",
         showTime: true,

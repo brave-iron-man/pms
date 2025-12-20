@@ -33,22 +33,34 @@ const Index = () => {
       if (status.value === 200) {
         console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
+          // 安全获取嵌套对象属性，添加空值检查和默认值
+          const o_ordertask = item.o_ordertask || {};
+          const l_sampleorder = item.l_sampleorder || {};
+          const m_product = item.m_product || {};
+          const m_outsource = item.m_outsource || {};
+          const pl_operaterecord = item.pl_operaterecord || {};
+          const l_outorder = item.l_outorder || {};
+
           return {
-            id: item.o_ordertask.id,
-            storage_code: item.o_ordertask.storage_code,
-            project_code: item.o_ordertask.project_code,
-            customer_name: item.l_sampleorder.customer_name,
-            sale_name: item.l_sampleorder.sale_name,
-            total_num: item.l_sampleorder.total_num,
-            name_cn: item.m_product.name_cn,
-            outsource_unit: item.m_outsource.outsource_unit,
-            contact_name: item.m_outsource.contact_name,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            remark: item.pl_operaterecord.remark,
-            operate_time: item.pl_operaterecord.operate_time,
-            is_send: item.o_ordertask.is_send,
-            detection_time: item.o_ordertask.detection_time,
-            result: item.o_ordertask.result,
+            id: o_ordertask.id || "",
+            storage_code: o_ordertask.storage_code || "",
+            contract_code: o_ordertask.contract_code || "",
+            project_code: o_ordertask.project_code || "",
+            customer_name: l_sampleorder.customer_name || "",
+            sale_name: l_sampleorder.sale_name || "",
+            total_num: l_sampleorder.total_num || 0,
+            name_cn: m_product.name_cn || "",
+            outsource_unit: m_outsource.name_cn || "",
+            contact_name: m_outsource.contact_name || "",
+            operate_user_name: pl_operaterecord.operate_user_name || "",
+            operate_remark: pl_operaterecord.operate_remark || "",
+            operate_time: pl_operaterecord.operate_time || "",
+            is_send: o_ordertask.is_send || 0,
+            detection_time: o_ordertask.detection_time || "",
+            result: o_ordertask.result || "",
+            out_send_time: l_outorder.out_send_time || "",
+            out_express_code: l_outorder.out_express_code || "",
+            sale_dept: item.sale_dept || "",
           };
         });
         setDataSource(dataArr);
@@ -194,7 +206,7 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={columns("2")}
+            columns={columns("1")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
