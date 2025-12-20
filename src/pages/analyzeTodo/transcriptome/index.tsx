@@ -12,6 +12,7 @@ import request, { apiMap } from "@/server";
 import analyzeManageStore, {
   GroupTableType,
 } from "@/stores/analyzeManageStore";
+import { observer } from "mobx-react-lite";
 import { nanoid } from "nanoid";
 import style from "../styles/index.module.scss";
 
@@ -292,5 +293,4 @@ const Index = () => {
   );
 };
 
-export default Index;
-
+export default observer(Index);

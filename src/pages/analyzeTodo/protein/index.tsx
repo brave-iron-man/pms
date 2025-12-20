@@ -13,7 +13,6 @@ import Buttons from "../components/buttons";
 import { observer } from "mobx-react-lite";
 import { nanoid } from "nanoid";
 import style from "../styles/index.module.scss";
-import { toJS } from "mobx";
 
 const Index = () => {
   const [form] = Form.useForm();

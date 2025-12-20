@@ -74,7 +74,6 @@ const Index: React.FC<IProps> = ({ value, onChange }) => {
       <Input
         placeholder={"请选择入库单号"}
         value={inputValue}
-        disabled={true}
         addonAfter={
           <PlusOutlined
             onClick={() => setVisible(true)}
