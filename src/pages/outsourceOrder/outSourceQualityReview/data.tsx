@@ -169,7 +169,7 @@ export const columns = (tab: string) => {
     },
     {
       title: "质检结果",
-      dataIndex: "detection_level",
+      dataIndex: "result",
       width: 150,
       props: {
         tableName: "o_ordertask",
