@@ -209,9 +209,19 @@ const Index = () => {
 
   useEffect(() => {
     if (groupTableDetail?.metabolism?.id) {
+      // 重置组件本地状态，确保每次加载新数据时都是干净的状态
+      setSampleList([]);
+      setFullSampleList([]);
+      setCompareGroupData([]);
+      setVennData([]);
+      setOutSourceLink("");
+      // 重置表单
+      form.resetFields();
+      remarkForm.resetFields();
+      // 获取新数据
       getFormData(groupTableDetail?.metabolism?.id);
     }
-  }, [groupTableDetail?.metabolism]);
+  }, [groupTableDetail?.metabolism?.id]); // 直接依赖id而不是整个对象
 
   return (
     <div className={"global-container"}>

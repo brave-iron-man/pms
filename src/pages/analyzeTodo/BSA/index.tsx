@@ -93,7 +93,8 @@ const Index = () => {
 
   const submitForm = async (callBack?: () => Promise<void>) => {
     try {
-      const { order_code, contract_code, product, lib_type, ...values } = await form.validateFields();
+      const { order_code, contract_code, product, lib_type, ...values } =
+        await form.validateFields();
       const compareFieldsData = extractFamilyFields(values);
       setCompareFields(compareFieldsData);
       const { data } = await request.post(apiMap.groupMangeSave, {
@@ -270,9 +271,26 @@ const Index = () => {
 
   useEffect(() => {
     if (groupTableDetail?.BSA?.id) {
+      // 重置组件本地状态，确保每次加载新数据时都是干净的状态
+      setSampleList([]);
+      setFullSampleList([]);
+      setOutSourceLink("");
+      setCompareFields({});
+      setFormList({
+        father: [],
+        son: [],
+        wildFather: [],
+        mutationFather: [],
+        wildSon: [],
+        mutationSon: [],
+      });
+      // 重置表单
+      form.resetFields();
+      remarkForm.resetFields();
+      // 获取新数据
       getFormData(groupTableDetail?.BSA?.id);
     }
-  }, [groupTableDetail?.BSA]);
+  }, [groupTableDetail?.BSA?.id]); // 直接依赖id而不是整个对象
 
   return (
     <div className={"global-container"}>
