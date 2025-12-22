@@ -22,13 +22,13 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
         size: 100,
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
-        p_credittask: {
-            process_state: {
-                values: [0, -1, -2],
-                is_null: -1,
-                is_precision: 1,
-            },
-        },
+        // p_credittask: {
+        //     process_state: {
+        //         values: [0, -1, -2],
+        //         is_null: -1,
+        //         is_precision: 1,
+        //     },
+        // },
     });
 
     // 待提交列表
@@ -126,23 +126,24 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
         });
 
         const PARAM_MAP: Record<string, ObjType> = {
+            // 后端要求去掉为了统一状态（审批流）
             '1': {
-                p_credittask: {
-                    process_state: {
-                        values: [0, -1, -2],
-                        is_null: -1,
-                        is_precision: 1,
-                    },
-                },
+                // p_credittask: {
+                //     process_state: {
+                //         values: [0, -1, -2],
+                //         is_null: -1,
+                //         is_precision: 1,
+                //     },
+                // },
             },
             '2': {
-                p_credittask: {
-                    process_state: {
-                        value: 1,
-                        is_null: -1,
-                        is_precision: 1,
-                    },
-                },
+                // p_credittask: {
+                //     process_state: {
+                //         value: 1,
+                //         is_null: -1,
+                //         is_precision: 1,
+                //     },
+                // },
                 pl_operaterecord: {
                     tab_status: {
                         value: 0,

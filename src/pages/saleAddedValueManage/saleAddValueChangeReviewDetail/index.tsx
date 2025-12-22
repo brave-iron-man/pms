@@ -5,7 +5,7 @@ import { saleAddValueManageStore } from '@/stores';
 
 const Index = () => {
     const { saleAddValueChangeReview } = saleAddValueManageStore;
-    return <ApplyDetailCommon {...saleAddValueChangeReview} />;
+    return <ApplyDetailCommon {...saleAddValueChangeReview} module="sale" />;
 };
 
 export default observer(Index);

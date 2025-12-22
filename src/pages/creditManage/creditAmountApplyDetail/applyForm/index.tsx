@@ -10,6 +10,7 @@ import dayjs from 'dayjs';
 interface IProps {
     form: FormInstance;
     type: string;
+    page: string;
     credit_type?: number;
     baseInfo: ObjType;
     selectedSale: ObjType;
@@ -23,6 +24,7 @@ interface IProps {
 const Index: React.FC<IProps> = (props) => {
     const {
         form,
+        page,
         type,
         credit_type,
         targetId,
@@ -52,6 +54,14 @@ const Index: React.FC<IProps> = (props) => {
     };
 
     const saveForm = async () => {
+        // if (module === 'sale') {
+        //     // 销售多个部门时阻断
+        //     const { deptList = [] } = getItem('userStore');
+        //     if (deptList.length > 1) {
+        //         message.warning('申请人存在多个部门！');
+        //         return;
+        //     }
+        // }
         try {
             const formValues = form.getFieldsValue();
             if (formValues) {
@@ -62,7 +72,7 @@ const Index: React.FC<IProps> = (props) => {
                             ...formValues,
                             id: targetId,
                             depart_id: selectedSale.dept_id,
-                            apply_user_id: selectedSale.id,
+                            // apply_user_id: selectedSale.id,
                             detail_id: '',
                             sampleorder_id: '',
                             proposaltask_id: '',
@@ -104,10 +114,14 @@ const Index: React.FC<IProps> = (props) => {
             if (status.value === 200) {
                 form.setFieldsValue({
                     ...data.baseInfo,
-                    apply_user: data.baseInfo.apply_user_id,
+                    apply_user_id: data.baseInfo.apply_user_id,
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });
-                setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
+                setSelectedSale({
+                    ...selectedSale,
+                    id: data.baseInfo.apply_user_id,
+                    user_name: data.baseInfo.apply_user,
+                });
             } else {
                 message.error(msg);
             }
@@ -128,10 +142,14 @@ const Index: React.FC<IProps> = (props) => {
                 <Col span={5} offset={1}>
                     <Form.Item
                         label={'所属销售'}
-                        name={'apply_user'}
+                        name={'apply_user_id'}
                         rules={[{ required: true, message: '请输入所属销售' }]}
                     >
-                        <UserAllListByDeptNo deptNos={[3]} callback={saleChange} />
+                        <UserAllListByDeptNo
+                            deptNos={[3]}
+                            callback={saleChange}
+                            disabled={page === 'saleCreditAmountApplyDetail'}
+                        />
                     </Form.Item>
                 </Col>
 

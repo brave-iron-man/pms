@@ -648,6 +648,7 @@ export interface IProps {
     type: string; // 节点类型：apply-申请、review-审核
     module: string; // business-商务、sale-销售
     activeKey: string;
+    workflow_node?: number; // 工作节点
     list?: () => void;
 }
 

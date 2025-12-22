@@ -11,6 +11,7 @@ import WriteOffCodeModal from './writeOffCodeModal';
 import dayjs from 'dayjs';
 import { observer } from 'mobx-react-lite';
 import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
+import { getItem } from '@/utils/tools';
 
 interface Props {
     page?: string;
@@ -28,6 +29,7 @@ const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
 
     const cancel_amount_value = Form.useWatch('cancel_amount', form);
     const isRedo = Form.useWatch('is_redo', form);
+
     const detailData = async (id: string) => {
         try {
             const { data } = await request.get(apiMap.getWriteOffDetail + id);
@@ -36,7 +38,8 @@ const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
                 // 使用可选链和空值合并操作符进行判空处理
                 setTargetSale({
                     id: values.p_cancelverification.sale_id,
-                    sale_name: values.p_cancelverification?.sale_name || '',
+                    user_name: values.p_cancelverification?.sale_name || '',
+                    // dept_id: values.p_cancelverification?.dept_id, // 后面目前没要求要
                 });
                 if (['edit', 'add'].includes(type)) {
                     setContractData(values.contract2?.contract_code || '');
@@ -85,6 +88,14 @@ const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
     };
 
     const saveForm = async () => {
+        // if (module === 'sale') {
+        //     // 销售多个部门时阻断
+        //     const { deptList = [] } = getItem('userStore');
+        //     if (deptList.length > 1) {
+        //         message.warning('申请人存在多个部门！');
+        //         return;
+        //     }
+        // }
         try {
             const values = await form.validateFields();
             const { status, data } = await request.post(apiMap.writeOffDetailSave, {
@@ -169,6 +180,24 @@ const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
             setContractData({});
             setTargetSale({});
         }
+
+        // 针对销售中心模块
+        if (page === 'saleReverseWriteOffApplyDetail' && type === 'add') {
+            // 当遇到多个部门时取第一个值，产品要求的
+            const { userInfo = {}, deptList = [] } = getItem('userStore');
+            form.setFieldsValue({
+                ...form.getFieldsValue(),
+                sale_id: userInfo.id,
+                dept_name: deptList[0]?.name_cn,
+                // dept_name: deptList.length > 1 ? '': deptList[0]?.name_cn,
+            });
+            setTargetSale({
+                id: userInfo.id,
+                user_name: userInfo.name_cn,
+                // dept_id: deptList[0]?.id,// 后面目前没要求要
+                // dept_id: deptList.length > 1 ? '': deptList[0]?.id,
+            });
+        }
         setTargetId(ids[0]);
     }, [ids[0]]);
 
@@ -214,7 +243,11 @@ const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
                             valuePropName="value"
                             rules={[{ required: true, message: '请选择所属销售' }]}
                         >
-                            <UserAllListByDeptNo deptNos={[3]} callback={saleChange} />
+                            <UserAllListByDeptNo
+                                deptNos={[3]}
+                                callback={saleChange}
+                                disabled={page === 'saleReverseWriteOffApplyDetail'}
+                            />
                         </Form.Item>
                     </Col>
 

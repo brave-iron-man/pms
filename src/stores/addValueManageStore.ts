@@ -15,6 +15,8 @@ interface AddValueDataActivity {
   sale_man?: string; // 销售
   sub_type?: number; //0：提前启用；1：启用；
 
+  workflow_node?: number; // 工作流节点
+  list?: () => void;
 }
 class AddValueManageStore {
   addValueDataActivity: AddValueDataActivity = {

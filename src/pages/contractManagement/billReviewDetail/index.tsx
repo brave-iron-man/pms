@@ -25,8 +25,6 @@ const Index = () => {
     const [formData, setFormData] = useState<ObjType>({});
     const [form] = Form.useForm();
 
-    console.log(billReviewDetail);
-
     const [resultList, setResultList] = useState<ListDataType>({
         invoiceInfo: [],
         contractInfo: [],

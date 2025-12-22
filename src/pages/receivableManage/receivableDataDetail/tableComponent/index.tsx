@@ -84,7 +84,6 @@ const Index = ({ tableType }: Props) => {
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             setPagesObj={setPagesObj}
-            paginationPosition={'bottom'}
             scroll={{ x: 1800, y: 600 }}
             rowSelection={{
                 selectedRowKeys: selectedRowKeys,

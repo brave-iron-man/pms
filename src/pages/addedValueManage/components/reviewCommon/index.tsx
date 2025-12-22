@@ -31,7 +31,7 @@ const typeMap: Record<string, any> = {
         },
         changeReview: {
             title: '增值变更审核详情',
-            detail: pageDetailMap['salesale'].changeReview,
+            detail: pageDetailMap['sale'].changeReview,
             setData: saleAddValueManageStore.setSaleAddValueChangeReview,
         },
     },

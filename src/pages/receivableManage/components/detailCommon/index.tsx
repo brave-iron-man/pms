@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Form, message, Spin } from 'antd';
 import HeaderDetail from '@/components/headerDetail';
 import Collapse from '@/components/collapse';
+import WorkflowPreview from '@/components/workflowPreview';
 import Button from './button';
 import ApplyContent from './applyContent';
 import TableComponent from './tableComponent';
@@ -23,18 +24,18 @@ const Index = (props: IProps) => {
         if (props.type === 'create') {
             form.resetFields();
             if (props.module === 'sale') {
-                // 当遇到多个部门时去第一个值，产品要求的
-                const { deptList = [], userInfo } = getItem('userStore');
+                // 当遇到多个部门时取第一个值，产品要求的
+                const { deptList = [], userInfo = {} } = getItem('userStore');
                 console.log(deptList);
                 form.setFieldsValue({
                     ...form.getFieldsValue(),
                     sale_id: userInfo?.id,
-                    dept_name: deptList[0]?.name_cn,
+                    dept_name: deptList[0].name_cn,
                     // dept_name: deptList.length > 1 ? '' : deptList[0].name_cn,
                 });
                 setSaleNameInfo({
-                    sale_name: userInfo?.name_cn,
-                    dept_name_id: deptList[0]?.id,
+                    sale_name: userInfo.name_cn,
+                    dept_name_id: deptList[0].id,
                     // dept_name_id: deptList.length > 1 ? '' : deptList[0].id,
                 });
             }
@@ -123,6 +124,7 @@ const Index = (props: IProps) => {
     return (
         <Spin spinning={spinning}>
             <div className="detail-container">
+                <WorkflowPreview business_id={props.id!} workflow_id={props.workflow_node!} />
                 <HeaderDetail title="坏账审核详情" containerStyle={headerStyle}>
                     <Button
                         {...props}

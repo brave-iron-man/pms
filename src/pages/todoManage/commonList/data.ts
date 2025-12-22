@@ -1,11 +1,29 @@
-import { tabsStore, addValueManageStore, contractManageStore, creditManageStore, writeOffManageStore, advanceManageStore, receivableManageStore } from "@/stores";
+import {
+    tabsStore,
+    contractManageStore,
+    addValueManageStore,
+    saleAddValueManageStore,
+    creditManageStore,
+    saleCreditManageStore,
+    writeOffManageStore,
+    saleWriteOffManageStore,
+    advanceManageStore,
+    saleAdvanceManageStore,
+    receivableManageStore,
+    saleReceivableManageStore
+} from "@/stores";
 const { addTabKeys, removeTabKeys } = tabsStore;
-const { setContractDetail, setContractReturnDetail, setBillApplicationDetail, setBillReviewDetail } = contractManageStore;
+const { setContractDetail, setContractReturnDetail, setBillReviewDetail } = contractManageStore;
 const { setAddValueReview, setAddValueChangeReview } = addValueManageStore;
+const { setSaleAddValueReview, setSaleAddValueChangeReview } = saleAddValueManageStore;
 const { setCreditAmountReviewDetail } = creditManageStore;
+const { setSaleCreditAmountReviewDetail } = saleCreditManageStore;
 const { setReverseWriteOffReviewDetail } = writeOffManageStore;
+const { setSaleReverseWriteOffReviewDetail } = saleWriteOffManageStore;
 const { setAdvanceClaimReview } = advanceManageStore;
+const { setSaleAdvanceClaimReview } = saleAdvanceManageStore;
 const { setBadDebtReview } = receivableManageStore;
+const { setSaleBadDebtReview } = saleReceivableManageStore;
 
 // 流程ID
 // 200是合同管理-关闭按钮
@@ -15,9 +33,9 @@ const { setBadDebtReview } = receivableManageStore;
 // 500是对账单提交
 
 // 700是增值启用
-// 800是增值禁用
-// 900是增值重新启用
 // 1000是增值提前启用
+// 800是增值禁用
+// 900是增值重新启用（增值禁用管理的启用）
 // 1100是增值变更
 
 // 1400是信用额申请
@@ -32,12 +50,12 @@ export const workflowChange = ({
     workflow_node,
     business_id,
     business_no,
-    curr_node,
     department,
     list,
 }: ObjType) => {
 
     if (workflow_node === 200 || workflow_node === 400) {
+        // 合同数据-启用和关闭
         setContractDetail({
             list,
             workflow_node,
@@ -49,6 +67,7 @@ export const workflowChange = ({
         });
         addTabKeys('contractDetail')
     } else if (workflow_node === 100 || workflow_node === 300) {
+        // 合同返还-无需返还和退回
         setContractReturnDetail({
             list,
             workflow_node,
@@ -60,6 +79,7 @@ export const workflowChange = ({
         });
         addTabKeys('contractReturnDetail');
     } else if (workflow_node === 500) {
+        // 对账单审核
         setBillReviewDetail({
             list,
             ids: [business_id],
@@ -69,44 +89,70 @@ export const workflowChange = ({
         addTabKeys('billReviewDetail');
 
     } else if (workflow_node === 800) {
-        addTabKeys('addValueDisableReview');
+        // 禁用
+        addTabKeys(department === '商务部' ? 'addValueDisableReview' : 'saleAddValueDisableReview');
     } else if (workflow_node === 700 || workflow_node === 900 || workflow_node === 1000 || workflow_node === 1100) {
-        const setState = workflow_node === 1100 ? setAddValueChangeReview : setAddValueReview;
+        // 启用、提前启用、重新启用以及变更
+        const setState = workflow_node === 1100 ?
+            department === '商务部' ? setAddValueChangeReview : setSaleAddValueChangeReview
+            : department === '商务部' ? setAddValueReview : setSaleAddValueReview;
         setState({
+            list,
+            workflow_node,
             id: business_id,
             activeKey: page === 'todoHandle' ? '-1' : '0',
             page: workflow_node === 1100 ? 'changeReview' : 'addValueReview',
             title: workflow_node === 1100 ? '增值变更审核详情' : '增值启用审核详情',
         });
-        addTabKeys(workflow_node === 1100 ? 'addValueChangeReviewDetail' : 'addValueReviewDetail');
+        addTabKeys(workflow_node === 1100 ?
+            department === '商务部' ? 'addValueChangeReviewDetail' : 'saleAddValueChangeReviewDetail'
+            : department === '商务部' ? 'addValueReviewDetail' : 'saleAddValueReviewDetail');
     } else if (workflow_node === 1400) {
-        setCreditAmountReviewDetail({
+        // 信用
+        const setState = department === '商务部' ? setCreditAmountReviewDetail : setSaleCreditAmountReviewDetail;
+        setState({
+            list,
+            workflow_node,
             ids: [business_id],
             type: 'view',
-            subNode: 'pending',
+            subNode: 'processed',
             node: 'approval',
-            credit_type: 0, // 看代码没用到
+            credit_type: 0, // 待定-下周一等让智杰传给元广
+            removeChange: () => { removeTabKeys(department === '商务部' ? 'creditAmountReviewDetail' : 'saleCreditAmountReviewDetail'); }
         });
-        addTabKeys('creditAmountReviewDetail');
+        addTabKeys(department === '商务部' ? 'creditAmountReviewDetail' : 'saleCreditAmountReviewDetail');
     } else if (workflow_node === 1700) {
-        setReverseWriteOffReviewDetail({
+        // 核销
+        const setState = department === '商务部' ? setReverseWriteOffReviewDetail : setSaleReverseWriteOffReviewDetail;
+        setState({
+            list,
+            workflow_node,
             ids: [business_id],
+            removeChange: () => { removeTabKeys(department === '商务部' ? 'reverseWriteOffReviewDetail' : 'saleReverseWriteOffReviewDetail'); },
         });
-        addTabKeys('reverseWriteOffReviewDetail');
+        addTabKeys(department === '商务部' ? 'reverseWriteOffReviewDetail' : 'saleReverseWriteOffReviewDetail');
     } else if (workflow_node === 1800) {
-        setAdvanceClaimReview({
+        // 预收
+        const setState = department === '商务部' ? setAdvanceClaimReview : setSaleAdvanceClaimReview;
+        setState({
+            list,
+            workflow_node,
             id: business_id,
             type: 'review',
             activeKey: page === 'todoHandle' ? '-1' : '0',
         })
-        addTabKeys('advanceClaimReviewDetail');
+        addTabKeys(department === '商务部' ? 'advanceClaimReviewDetail' : 'saleAdvanceClaimReviewDetail');
     } else if (workflow_node === 2100) {
-        setBadDebtReview({
+        // 应收
+        const setState = department === '商务部' ? setBadDebtReview : setSaleBadDebtReview;
+        setState({
+            list,
+            workflow_node,
             id: business_id,
             type: 'review',
             activeKey: page === 'todoHandle' ? '0' : '1',
         })
-        addTabKeys('badDebtReviewDetail')
+        addTabKeys(department === '商务部' ? 'badDebtReviewDetail' : 'saleBadDebtReviewDetail');
     }
 };
 

@@ -14,7 +14,8 @@ interface AddValueDataActivity {
   contract_id?: string; // 合同id
   sale_man?: string; // 销售
   sub_type?: number; //0：提前启用；1：启用；
-
+  list?: () => void;
+  workflow_node?: number; // 工作流节点
 }
 class AddValueManageStore {
   saleAddValueDataActivity: AddValueDataActivity = {
