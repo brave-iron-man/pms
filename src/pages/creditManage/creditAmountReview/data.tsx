@@ -30,7 +30,7 @@ export const columns = (tab: string, page: string): any => {
               e.preventDefault();
               pageMap[page].setData({
                 ids: [record.id],
-                type: "view",
+                type: "edit",
                 subNode: "pending",
                 node: "approval",
                 credit_type: record.credit_type?.value || 0,

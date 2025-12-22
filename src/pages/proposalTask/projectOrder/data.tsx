@@ -228,7 +228,7 @@ export const columns = [
       showTime: true,
     },
     width: 150,
-    render: (data: ObjType) => data?.label,
+    render: (data: ObjType) => data?.type,
   },
   {
     title: "实验平台",
