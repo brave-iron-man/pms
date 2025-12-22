@@ -21,7 +21,7 @@ const Index = ({ page = 'creditAmountReview' }: Props) => {
         size: 100,
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
-        // 后端要求去掉为了统一状态（审批）
+        // 后端要求去掉为了统一状态（审批流）
         // p_credittask: {
         //     approval_state: {
         //         value: 0,
@@ -128,6 +128,7 @@ const Index = ({ page = 'creditAmountReview' }: Props) => {
         });
 
         const reviewStatus = {
+            // 后端要求去掉为了统一状态（审批流）
             // p_credittask: {
             //     approval_state: {
             //         value: key === '1' ? 0 : 1,

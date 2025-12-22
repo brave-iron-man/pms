@@ -233,38 +233,40 @@ const Index: React.FC<IProps> = (props) => {
         title={"样本列表"}
         className={style.card}
       >
-        <>
-          <AddSampleButton
-            fullSampleList={fullSampleList}
-            restData={restData}
-            onChange={addSampleData}
-          />
-          <BaseButton
-            type="danger"
-            icon={"icon-del_samples1"}
-            style={{ marginRight: "16px" }}
-            onClick={deleteSample}
-          >
-            删除样品
-          </BaseButton>
-          <BaseButton
-            type="cancel"
-            style={{ marginRight: "16px" }}
-            onClick={() => {
-              setImportModal(true);
-            }}
-            icon={"icon-import_file"}
-          >
-            在线导入
-          </BaseButton>
-          <BaseButton
-            type="cancel"
-            icon={"icon-down"}
-            onClick={handleExportData}
-          >
-            导出数据
-          </BaseButton>
-        </>
+        {groupTableDetail.transcriptome.tab === 1 && (
+          <>
+            <AddSampleButton
+              fullSampleList={fullSampleList}
+              restData={restData}
+              onChange={addSampleData}
+            />
+            <BaseButton
+              type="danger"
+              icon={"icon-del_samples1"}
+              style={{ marginRight: "16px" }}
+              onClick={deleteSample}
+            >
+              删除样品
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              style={{ marginRight: "16px" }}
+              onClick={() => {
+                setImportModal(true);
+              }}
+              icon={"icon-import_file"}
+            >
+              在线导入
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              icon={"icon-down"}
+              onClick={handleExportData}
+            >
+              导出数据
+            </BaseButton>
+          </>
+        )}
         <ImportDataTableModal
           isHeader={true}
           dataSource={sampleList}

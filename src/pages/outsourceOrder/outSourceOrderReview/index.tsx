@@ -1,9 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { BaseButton, BaseTabs } from "@/uiComponents";
+import React, { useCallback, useEffect, useState } from "react";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { contractManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
 import ReviewModalButton from "./reviewModalButton";
 import SelfProductModalButton from "./selfProductModalButton";
@@ -56,6 +55,11 @@ const Index = () => {
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
+            sale_dept: item.sale_dept,
+            out_send_time: item.l_outorder.out_send_time,
+            outsource_name: item.m_outsource.name_cn,
+            contact_name: item.m_outsource.contact_name,
+            out_express_code: item.l_outorder.out_express_code,
           };
         });
         setDataSource(dataArr);

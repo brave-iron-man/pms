@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Card, message } from "antd";
 import { BaseButton } from "@/uiComponents";
 import EditTable from "../../components/editTable";
 import AddSampleButton from "./addSampleButton";
 import ImportDataTableModal from "@/components/importDataTableModal";
 import { SAMPNAME_GROUP_NAME_RE } from "@/utils/regular";
+import { analyzeManageStore } from "@/stores";
 import style from "./index.module.scss";
 
 interface IProps {
@@ -21,6 +22,7 @@ const Index: React.FC<IProps> = (props) => {
     size: 10,
   });
   const [importModal, setImportModal] = useState<boolean>(false);
+  const { groupTableDetail } = analyzeManageStore;
 
   const columns: ObjType[] = [
     {
@@ -229,46 +231,46 @@ const Index: React.FC<IProps> = (props) => {
       });
   };
 
-
-
   return (
     <>
       <Card
         title={"样本列表"}
         className={style.card}
       >
-        <>
-          <AddSampleButton
-            fullSampleList={fullSampleList}
-            restData={restData}
-            onChange={addSampleData}
-          />
-          <BaseButton
-            type="danger"
-            icon={"icon-del_samples1"}
-            style={{ marginRight: "16px" }}
-            onClick={deleteSample}
-          >
-            删除样品
-          </BaseButton>
-          <BaseButton
-            type="cancel"
-            style={{ marginRight: "16px" }}
-            onClick={() => {
-              setImportModal(true);
-            }}
-            icon={"icon-import_file"}
-          >
-            在线导入
-          </BaseButton>
-          <BaseButton
-            type="cancel"
-            icon={"icon-down"}
-            onClick={handleExportData}
-          >
-            导出数据
-          </BaseButton>
-        </>
+        {groupTableDetail.metagenomeMetatranscriptome.tab === 1 && (
+          <>
+            <AddSampleButton
+              fullSampleList={fullSampleList}
+              restData={restData}
+              onChange={addSampleData}
+            />
+            <BaseButton
+              type="danger"
+              icon={"icon-del_samples1"}
+              style={{ marginRight: "16px" }}
+              onClick={deleteSample}
+            >
+              删除样品
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              style={{ marginRight: "16px" }}
+              onClick={() => {
+                setImportModal(true);
+              }}
+              icon={"icon-import_file"}
+            >
+              在线导入
+            </BaseButton>
+            <BaseButton
+              type="cancel"
+              icon={"icon-down"}
+              onClick={handleExportData}
+            >
+              导出数据
+            </BaseButton>
+          </>
+        )}
         <ImportDataTableModal
           isHeader={true}
           dataSource={sampleList}

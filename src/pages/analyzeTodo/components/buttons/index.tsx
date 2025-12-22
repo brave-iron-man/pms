@@ -2,6 +2,7 @@ import React from "react";
 import { BaseButton } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import { FormInstance, message } from "antd";
+import { observer } from "mobx-react-lite";
 import { analyzeManageStore, tabsStore } from "@/stores";
 import { GroupTableType } from "@/stores/analyzeManageStore";
 
@@ -76,4 +77,4 @@ const Index: React.FC<IProps> = (props) => {
   );
 };
 
-export default Index;
+export default observer(Index);

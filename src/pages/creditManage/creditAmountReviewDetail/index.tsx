@@ -25,7 +25,7 @@ interface Props {
 }
 const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
     const [form] = Form.useForm();
-    const { type, credit_type, ids, node, subNode, workflow_node, removeChange, list } =
+    const { type, credit_type, ids, node, subNode, workflow_node } =
         page === 'creditAmountReviewDetail'
             ? creditManageStore.creditAmountReviewDetail
             : saleCreditManageStore.saleCreditAmountReviewDetail;
@@ -108,10 +108,8 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         <div className="detail-container">
             <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
-                {getPermission('pms_business_credit_audit_approve') && (
+                {getPermission('pms_business_credit_audit_approve') && type !== 'view' && (
                     <SubmitButtonModal
-                        removeChange={removeChange}
-                        list={list}
                         type={'approved'}
                         form={form}
                         node={'approval'}
@@ -123,10 +121,8 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                         id={ids[0]}
                     />
                 )}
-                {getPermission('pms_business_credit_audit_reject') && (
+                {getPermission('pms_business_credit_audit_reject') && type !== 'view' && (
                     <SubmitButtonModal
-                        removeChange={removeChange}
-                        list={list}
                         type={'back'}
                         form={form}
                         node={'approval'}

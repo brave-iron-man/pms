@@ -12,6 +12,7 @@ import request, { apiMap } from "@/server";
 import analyzeManageStore, {
   GroupTableType,
 } from "@/stores/analyzeManageStore";
+import { observer } from "mobx-react-lite";
 import { nanoid } from "nanoid";
 import style from "../styles/index.module.scss";
 
@@ -224,9 +225,19 @@ const Index = () => {
 
   useEffect(() => {
     if (groupTableDetail?.transcriptome?.id) {
+      // 重置组件本地状态，确保每次加载新数据时都是干净的状态
+      setSampleList([]);
+      setFullSampleList([]);
+      setCompareGroupData([]);
+      setVennData([]);
+      setOutSourceLink("");
+      // 重置表单
+      form.resetFields();
+      remarkForm.resetFields();
+      // 获取新数据
       getFormData(groupTableDetail?.transcriptome?.id);
     }
-  }, [groupTableDetail?.transcriptome]);
+  }, [groupTableDetail?.transcriptome?.id]); // 直接依赖id而不是整个对象
 
   return (
     <div className={"global-container"}>
@@ -282,4 +293,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default observer(Index);

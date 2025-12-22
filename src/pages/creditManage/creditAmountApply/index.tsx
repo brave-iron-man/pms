@@ -126,7 +126,7 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
         });
 
         const PARAM_MAP: Record<string, ObjType> = {
-            // 后端要求去掉为了统一状态（审批）
+            // 后端要求去掉为了统一状态（审批流）
             '1': {
                 // p_credittask: {
                 //     process_state: {

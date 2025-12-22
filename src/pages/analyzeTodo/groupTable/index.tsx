@@ -22,7 +22,7 @@ const Index: React.FC = () => {
     filterParams: { storage_code: "", proposal_code: "" },
     sortParams: [
       {
-        column: "insert_time",
+        column: "update_time",
         asc: false,
       },
     ],

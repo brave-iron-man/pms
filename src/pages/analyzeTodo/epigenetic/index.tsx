@@ -7,7 +7,7 @@ import CompareGroup from "./compareGroup";
 import CompareExplain from "./compareExplain";
 import RelationList from "./relationList";
 import FormSubmit from "./formSubmit";
-import httpClient, { apiMap } from "@/server";
+import request, { apiMap } from "@/server";
 import style from "../styles/index.module.scss";
 import { nanoid } from "nanoid";
 import { analyzeManageStore } from "@/stores";
@@ -39,7 +39,7 @@ const Index = () => {
       const { order_code, contract_code, name_cn, project_type, ...values } =
         await form.validateFields();
 
-      const { data } = await httpClient.post(apiMap.groupMangeSave, {
+      const { data } = await request.post(apiMap.groupMangeSave, {
         l_grouporder: {
           id: groupTableDetail?.epigenetic?.id,
           type: groupTableDetail?.epigenetic?.type,
@@ -88,7 +88,7 @@ const Index = () => {
 
   const getFormData = async (id: string) => {
     try {
-      const { data } = await httpClient.get(apiMap.groupManageDetail + id);
+      const { data } = await request.get(apiMap.groupManageDetail + id);
       console.log("详情数据", data);
       // 安全地解析groupexp_json
       let groupexp_json: ObjType = {};
@@ -212,9 +212,19 @@ const Index = () => {
 
   useEffect(() => {
     if (groupTableDetail?.epigenetic?.id) {
+      // 重置组件本地状态，确保每次加载新数据时都是干净的状态
+      setSampleList([]);
+      setFullSampleList([]);
+      setCompareGroupData([]);
+      setRelationList([]);
+      setOutSourceLink("");
+      // 重置表单
+      form.resetFields();
+      remarkForm.resetFields();
+      // 获取新数据
       getFormData(groupTableDetail?.epigenetic?.id);
     }
-  }, [groupTableDetail?.epigenetic]);
+  }, [groupTableDetail?.epigenetic?.id]); // 直接依赖id而不是整个对象
 
   return (
     <div className={"global-container"}>

@@ -131,13 +131,13 @@ export const columns: any = (
     {
       title: "操作人员",
       sorter: true,
-      dataIndex: "check_remark",
+      dataIndex: "update_username",
       width: 160,
     },
     {
       title: "备注",
       sorter: true,
-      dataIndex: "check_remark",
+      dataIndex: tab === 1 ? "remark" : "check_remark",
       width: 160,
     },
     {

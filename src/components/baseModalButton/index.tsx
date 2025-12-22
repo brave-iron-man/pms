@@ -67,14 +67,14 @@ const Index: React.FC<IProps> = (props) => {
             }
           : undefined,
       });
-      const { status } = res;
+      const { status, msg } = res;
       if (status.value === 200) {
         message.success(operateText + "成功");
         refreshList?.();
         resetKeys?.();
         setOpen(false);
       } else {
-        message.error(operateText + "失败");
+        message.error(msg ? msg : operateText + "失败");
       }
     } catch (err) {
       console.log(err);
