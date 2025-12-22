@@ -205,6 +205,7 @@ const ApplyButton = ({
             type="cancel"
             icon="icon-bad_debt_back"
             title="确定要把已提交的单据撤回"
+            selectedRowKeys={[id!]}
             list={deleteWithdraw('withdraw')}
         />
     ) : (
@@ -326,6 +327,7 @@ const ReviewButton = ({ module, type, activeKey, id, list, form, setSpinning, co
                         icon="icon-back1-copy"
                         title="确定要把订单退回到上一个页面"
                         buttonStyle={{ marginRight: 0 }}
+                        selectedRowKeys={[id!]}
                         list={badDebtAuditDetail}
                     />
                 )}

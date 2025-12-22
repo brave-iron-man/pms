@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import DetailHeader from '@/components/detailHeader';
 import { BaseButton } from '@/uiComponents';
+import WorkflowPreview from '@/components/workflowPreview';
 import { Form, message } from 'antd';
 import DetailForm from './detailForm';
 import SubTitle from '@/components/subTitle';
@@ -13,7 +14,7 @@ interface IProps {
     page?: string;
 }
 const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
-    const { ids } =
+    const { ids, workflow_node, removeChange, list } =
         page === 'reverseWriteOffReviewDetail'
             ? writeOffManageStore.reverseWriteOffReviewDetail
             : saleWriteOffManageStore.saleReverseWriteOffReviewDetail;
@@ -66,6 +67,8 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
             });
             if (status.value === 200) {
                 message.success('审核成功！');
+                list?.();
+                removeChange?.();
             } else {
                 message.error('审核失败:' + msg);
             }
@@ -84,6 +87,8 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
             });
             if (status.value === 200) {
                 message.success('退回成功');
+                list?.();
+                removeChange?.();
             } else {
                 message.error('退回失败:' + msg);
             }
@@ -98,6 +103,7 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
 
     return (
         <div className="detail-container">
+            <WorkflowPreview business_id={ids?.[0]} workflow_id={workflow_node!} />
             <DetailHeader text="对账单审核详情">
                 {getPermission('pms_business_verification_reverse_audit_approve') && (
                     <BaseButton type="primary" icon={'icon-approve'} onClick={approve} style={{ marginRight: '10px' }}>

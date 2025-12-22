@@ -56,7 +56,6 @@ const Index = ({ page }: Props) => {
                                     workflow_node: item.workflow_id,
                                     business_id: item.business_id,
                                     business_no: item.business_no,
-                                    curr_node: item.curr_node_id,
                                     list: workflowList,
                                 })
                             }

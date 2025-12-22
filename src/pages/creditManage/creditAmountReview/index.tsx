@@ -21,13 +21,14 @@ const Index = ({ page = 'creditAmountReview' }: Props) => {
         size: 100,
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
-        p_credittask: {
-            approval_state: {
-                value: 0,
-                is_null: -1,
-                is_precision: 1,
-            },
-        },
+        // 后端要求去掉为了统一状态（审批）
+        // p_credittask: {
+        //     approval_state: {
+        //         value: 0,
+        //         is_null: -1,
+        //         is_precision: 1,
+        //     },
+        // },
         pl_operaterecord: {
             tab_status: {
                 value: -1,
@@ -127,13 +128,13 @@ const Index = ({ page = 'creditAmountReview' }: Props) => {
         });
 
         const reviewStatus = {
-            p_credittask: {
-                approval_state: {
-                    value: key === '1' ? 0 : 1,
-                    is_null: -1,
-                    is_precision: 1,
-                },
-            },
+            // p_credittask: {
+            //     approval_state: {
+            //         value: key === '1' ? 0 : 1,
+            //         is_null: -1,
+            //         is_precision: 1,
+            //     },
+            // },
             pl_operaterecord: {
                 tab_status: {
                     value: key === '1' ? -1 : 0,

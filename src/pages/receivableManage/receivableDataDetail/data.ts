@@ -365,23 +365,24 @@ export const invoiceColumns = [
     },
 ];
 
+// TODO：部分字段等文静那边确认好再改（新的原型与老的原型字段有差异）
 export const projectColumns = [
     {
         title: '开题单号',
         dataIndex: 'task_code',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
     {
-        title: '项目状态状态',
+        title: '项目状态',
         dataIndex: 'project_status',
         width: 150,
         render: (data: ObjType) => data?.label,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             checkboxOptions: [
                 // {
                 //     label: '待处理',
@@ -423,7 +424,7 @@ export const projectColumns = [
         dataIndex: 'sub_project_code',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
@@ -432,7 +433,7 @@ export const projectColumns = [
         dataIndex: 'task_type',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
@@ -441,7 +442,7 @@ export const projectColumns = [
         dataIndex: 'sample_num',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },
@@ -451,7 +452,7 @@ export const projectColumns = [
         dataIndex: 'storage_codes',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
     },
@@ -460,7 +461,7 @@ export const projectColumns = [
         dataIndex: 'collect_date',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             showTime: true,
         },
     },
@@ -469,7 +470,7 @@ export const projectColumns = [
         dataIndex: 'proposal_start',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             showTime: true,
         },
     },
@@ -478,7 +479,7 @@ export const projectColumns = [
         dataIndex: 'proposal_end',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             showTime: true,
         },
     },
@@ -523,7 +524,7 @@ export const projectColumns = [
         dataIndex: 'rec_age',
         width: 150,
         props: {
-            tableName: 'p_stateproposaltask',
+            tableName: 'o_proposaltask',
             singleSearch: true,
             searchTypeValue: 'number',
         },

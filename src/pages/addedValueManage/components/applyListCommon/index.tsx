@@ -6,7 +6,7 @@ import Button from './button';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams, getItem } from '@/utils/tools';
-import { tabsStore, addValueManageStore } from '@/stores';
+import { tabsStore, addValueManageStore, saleAddValueManageStore } from '@/stores';
 import { operateType, pageDetailMap } from '@/pages/addedValueManage/data';
 import { columsMap, fieldsMap } from './data';
 
@@ -19,6 +19,16 @@ const typeMap: Record<string, any> = {
         changeApply: {
             detail: pageDetailMap['business'].changeApply,
             setData: addValueManageStore.setAddValueChangeApply,
+        },
+    },
+    sale: {
+        apply: {
+            detail: pageDetailMap['sale'].apply,
+            setData: saleAddValueManageStore.setSaleAddValueApply,
+        },
+        changeApply: {
+            detail: pageDetailMap['sale'].changeApply,
+            setData: saleAddValueManageStore.setSaleAddValueChangeApply,
         },
     },
 };

@@ -12,6 +12,7 @@ import dayjs from 'dayjs';
 import SubmitButtonModal from './submitButtonModal';
 import { observer } from 'mobx-react-lite';
 import BaseModalButton from '@/components/baseModalButton';
+import { getItem } from '@/utils/tools';
 
 const CREDIT_DETAIL_NAME = {
     0: '开题信用金额明细',
@@ -31,6 +32,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
     const [selectedSale, setSelectedSale] = useState<ObjType>({
         dept_id: '',
         id: '',
+        user_name: '',
     });
     const [selectedOrder, setSelectedOrder] = useState<ObjType>({
         id: '',
@@ -58,10 +60,14 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
                 setDetailValues(data);
                 form.setFieldsValue({
                     ...data.baseInfo,
-                    apply_user: data.baseInfo.apply_user_id,
+                    apply_user_id: data.baseInfo.apply_user_id,
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });
-                setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
+                setSelectedSale({
+                    ...selectedSale,
+                    id: data.baseInfo.apply_user_id,
+                    user_name: data.baseInfo.apply_user,
+                });
             } else {
                 message.error(msg);
             }
@@ -71,11 +77,27 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
     };
 
     const resetAllData = useCallback(() => {
+        let formObj = {};
+        let saleObj = { dept_id: '', id: '', apply_user: '' };
+        const { userInfo = {}, deptList = [] } = getItem('userStore');
+        // 当遇到多个部门时取第一个值，产品要求的
+        if (page === 'saleCreditAmountApplyDetail') {
+            formObj = {
+                ...form.getFieldsValue(),
+                depart: deptList[0].name_cn,
+                // depart: deptList.length > 1 ? '' : deptList[0].name_cn,
+                apply_user_id: userInfo.user_name,
+            };
+            saleObj = {
+                id: userInfo.id,
+                dept_id: deptList[0].id,
+                // dept_id: deptList.length > 1 ? '' : deptList[0].id,
+                apply_user: userInfo.user_name,
+            };
+        }
         form.resetFields();
-        setSelectedSale({
-            dept_id: '',
-            id: '',
-        });
+        form.setFieldsValue(formObj);
+        setSelectedSale(saleObj);
 
         setSelectedOrder({
             id: '',
@@ -157,6 +179,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
             <ApplyForm
                 form={form}
                 type={type}
+                page={page}
                 credit_type={credit_type}
                 targetId={targetId}
                 contractId={contractId}

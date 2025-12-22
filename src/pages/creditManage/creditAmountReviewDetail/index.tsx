@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Form, message } from 'antd';
 import DetailHeader from '@/components/detailHeader';
 import SubTitle from '@/components/subTitle';
+import WorkflowPreview from '@/components/workflowPreview';
 import ApplyForm from './applyForm';
 import ContractList from './contractList';
 import PContractList from './pcontractList';
@@ -24,7 +25,7 @@ interface Props {
 }
 const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
     const [form] = Form.useForm();
-    const { type, credit_type, ids, node, subNode } =
+    const { type, credit_type, ids, node, subNode, workflow_node, removeChange, list } =
         page === 'creditAmountReviewDetail'
             ? creditManageStore.creditAmountReviewDetail
             : saleCreditManageStore.saleCreditAmountReviewDetail;
@@ -105,9 +106,12 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
 
     return (
         <div className="detail-container">
+            <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
                 {getPermission('pms_business_credit_audit_approve') && (
                     <SubmitButtonModal
+                        removeChange={removeChange}
+                        list={list}
                         type={'approved'}
                         form={form}
                         node={'approval'}
@@ -121,6 +125,8 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                 )}
                 {getPermission('pms_business_credit_audit_reject') && (
                     <SubmitButtonModal
+                        removeChange={removeChange}
+                        list={list}
                         type={'back'}
                         form={form}
                         node={'approval'}
