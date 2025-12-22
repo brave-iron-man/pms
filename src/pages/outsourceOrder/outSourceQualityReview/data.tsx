@@ -85,7 +85,7 @@ export const columns = (tab: string) => {
       dataIndex: "out_send_time",
       props: {
         tableName: "l_outorder",
-        showTime: true,
+        singleSearch: true,
       },
       width: 170,
     },
@@ -94,7 +94,7 @@ export const columns = (tab: string) => {
       dataIndex: "out_express_code",
       props: {
         tableName: "l_outorder",
-        showTime: true,
+        singleSearch: true,
       },
       width: 170,
     },
@@ -103,7 +103,7 @@ export const columns = (tab: string) => {
       dataIndex: "outsource_unit", // name_cn
       props: {
         tableName: "m_outsource",
-        showTime: true,
+        singleSearch: true,
       },
       width: 200,
       render: (text: string) => {
@@ -122,7 +122,7 @@ export const columns = (tab: string) => {
       dataIndex: "contact_name",
       props: {
         tableName: "m_outsource",
-        showTime: true,
+        singleSearch: true,
       },
       width: 170,
     },
@@ -131,7 +131,7 @@ export const columns = (tab: string) => {
       dataIndex: "operate_user_name",
       props: {
         tableName: "pl_operaterecord",
-        showTime: true,
+        singleSearch: true,
       },
       width: 150,
     },
@@ -154,7 +154,7 @@ export const columns = (tab: string) => {
       width: 150,
       props: {
         tableName: "o_ordertask",
-        showTime: true,
+        singleSearch: true,
       },
       render: (num: string) => {
         const NUM_MAP: ObjType = {
