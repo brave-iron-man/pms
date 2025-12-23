@@ -53,7 +53,7 @@ const Index: React.FC<IProps> = (props) => {
               ...baseInfo,
               ...formValues,
               id: targetId,
-              depart_id: selectedSale.dept_id,
+              depart_id: selectedSale.dept_id || baseInfo.depart_id,
               apply_user_id: selectedSale.id,
               detail_id: "",
               sampleorder_id: "",
