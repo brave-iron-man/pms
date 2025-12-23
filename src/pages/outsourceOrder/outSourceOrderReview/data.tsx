@@ -15,7 +15,7 @@ export const columns = (tab: string) => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {
@@ -113,7 +113,7 @@ export const columns = (tab: string) => {
       width: 150,
       props: {
         tableName: "o_ordertask",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {

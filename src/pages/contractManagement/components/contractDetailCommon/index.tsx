@@ -5,6 +5,7 @@ import InvoiceVerification from './invoiceVerification';
 import ContractList from './contractList';
 import InvoiceList from './invoiceList';
 import ItemList from './itemList';
+import TransferList from './transferList';
 import WorkflowPreview from '@/components/workflowPreview';
 import WorkflowButton from '@/components/workflowButton';
 import request, { apiMap } from '@/server';
@@ -91,7 +92,7 @@ const Index = ({
             <InvoiceVerification resultList={resultList} setResultList={setResultList} />
 
             <SubTitle title={'转款列表'} />
-            <InvoiceVerification resultList={resultList} setResultList={setResultList} />
+            <TransferList resultList={resultList} setResultList={setResultList} />
         </div>
     );
 };
