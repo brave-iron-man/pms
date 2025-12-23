@@ -95,14 +95,14 @@ const Index: React.FC<IProps> = (props) => {
 
     return (
         <Form form={form} style={{ padding: '20px' }} layout="vertical">
-            <Row>
-                <Col span={5}>
+            <Row gutter={16}>
+                <Col span={6}>
                     <Form.Item label="申请单号" name="flow_no">
                         <Input placeholder="请输入申请单号" disabled />
                     </Form.Item>
                 </Col>
 
-                <Col span={5} offset={1}>
+                <Col span={6}>
                     <Form.Item
                         label="所属销售"
                         name="apply_user"
@@ -117,13 +117,13 @@ const Index: React.FC<IProps> = (props) => {
                     </Form.Item>
                 </Col>
 
-                <Col span={5} offset={1}>
+                <Col span={6}>
                     <Form.Item label="用户部门" name="depart">
                         <Input disabled placeholder="自动带出" />
                     </Form.Item>
                 </Col>
 
-                <Col span={5} offset={1}>
+                <Col span={6}>
                     <Form.Item
                         label="开题金额"
                         name="proposal_amount"
@@ -133,7 +133,7 @@ const Index: React.FC<IProps> = (props) => {
                     </Form.Item>
                 </Col>
 
-                <Col span={5}>
+                <Col span={6}>
                     <Form.Item
                         label="申请信用金额"
                         name="apply_credit_amount"
@@ -143,7 +143,7 @@ const Index: React.FC<IProps> = (props) => {
                     </Form.Item>
                 </Col>
 
-                <Col span={5} offset={1}>
+                <Col span={6}>
                     <Form.Item
                         label="预计核销日期"
                         name="verif_date"
@@ -158,7 +158,7 @@ const Index: React.FC<IProps> = (props) => {
                 </Col>
 
                 {credit_type !== 1 && (
-                    <Col span={5} offset={1}>
+                    <Col span={6}>
                         <Form.Item
                             label="入库单号"
                             name="storage_code"
@@ -178,7 +178,7 @@ const Index: React.FC<IProps> = (props) => {
                     </Col>
                 )}
                 {credit_type === 1 && (
-                    <Col span={5} offset={1}>
+                    <Col span={6}>
                         <Form.Item
                             label="开题单号"
                             name="task_code"
@@ -198,8 +198,8 @@ const Index: React.FC<IProps> = (props) => {
                 )}
 
                 {creditAmountList.map((item) => (
-                    <Col span={5} offset={1} key={item.label}>
-                        <Form.Item label={item.label} name={item.name}>
+                    <Col span={6} key={item.label}>
+                        <Form.Item {...item}>
                             <Input placeholder={item.name} disabled={true} />
                         </Form.Item>
                     </Col>

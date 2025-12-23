@@ -116,7 +116,7 @@ export const workflowChange = ({
             workflow_node,
             ids: [business_id],
             type: 'view',
-            subNode: 'processed',
+            subNode: page === 'todoHandle' ? 'pending' : 'processed',
             node: 'approval',
             credit_type: businsess_json.credit_type,
             removeChange: () => { removeTabKeys(department === '商务部' ? 'creditAmountReviewDetail' : 'saleCreditAmountReviewDetail'); }

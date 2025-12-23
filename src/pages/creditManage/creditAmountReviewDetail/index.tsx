@@ -20,12 +20,29 @@ const CREDIT_DETAIL_NAME = {
     2: '原始数据释放信用明细',
 };
 
+const creditAmountMap: ObjType = {
+    2: {
+        total_amount: '区域总开题信用金额',
+        used_amount: '区域使用中开题信用金额',
+        rest_amount: '区域可使用开题信用金额',
+    },
+    1: {
+        total_amount: '大区总开题信用金额',
+        used_amount: '大区使用中开题信用金额',
+        rest_amount: '大区可使用开题信用金额',
+    },
+    0: {
+        total_amount: '分部总开题信用金额',
+        used_amount: '分部使用中开题信用金额',
+        rest_amount: '分部可使用开题信用金额',
+    },
+};
+
 interface Props {
     page?: string;
 }
 const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
     const [form] = Form.useForm();
-    const [creditAmountList, setCreditAmountList] = useState<ObjType[]>([]);
     const { type, credit_type, ids, node, subNode, workflow_node } =
         page === 'creditAmountReviewDetail'
             ? creditManageStore.creditAmountReviewDetail
@@ -45,6 +62,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         contractInfo: {},
         creditInfo: {},
     });
+    const [creditAmountList, setCreditAmountList] = useState<ObjType[]>([]);
 
     const getDetailData = async () => {
         try {
@@ -63,7 +81,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                 });
                 setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
                 if (workflow_node && ids.length && page === 'saleCreditAmountReviewDetail') {
-                    workflowNodePreview(data);
+                    workflowNodePreview(data.deptInfoList);
                 }
             } else {
                 message.error(msg);
@@ -72,9 +90,10 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
             console.log(err);
         }
     };
+
     // TODO：不应该这么做-业务逻辑判断应该有专门的接口
     // 审批数据
-    const workflowNodePreview = (value: ObjType) => {
+    const workflowNodePreview = (deptInfoList: ObjType[] = []) => {
         request
             .post(apiMap.workflowNodePreview + `?random=${Math.random()}`, {
                 businessId: ids[0],
@@ -82,29 +101,67 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                 userId: getItem('userStore')?.userInfo?.id,
             })
             .then(({ code, msg, data }: ObjType) => {
-                const arr: ObjType[] = [];
+                let arr: ObjType[] = [];
                 if (code === 200) {
+                    if (!data.length) {
+                        setCreditAmountList(arr);
+                        return;
+                    }
+                    const lastData = data[data.length - 1];
                     // 从大区开始
-                    if (data[1]?.dept_level === 1) {
-                        if (data[1]?.dept_level === 1 && data[1]?.dept_level === 0) {
+                    if (lastData[1]?.dept_level === 1) {
+                        if (lastData[1]?.dept_level === 1 && lastData[1]?.state === 0) {
                             // 大区
-                        } else if (data[2]?.dept_level === 0 && data[1]?.dept_level === 0) {
+                            arr = getCreditAmountData(deptInfoList, lastData[1]?.dept_level);
+                        } else if (lastData[2]?.dept_level === 0 && data[2]?.state === 0) {
                             // 部门
+                            arr = getCreditAmountData(deptInfoList, lastData[2]?.dept_level);
                         }
                     } else {
                         // 从区域开始
-                        if (data[1]?.dept_level === 2 && data[1]?.dept_level === 0) {
-                        } else if (data[2]?.dept_level === 1 && data[1]?.dept_level === 0) {
+                        if (lastData[1]?.dept_level === 2 && lastData[1]?.state === 0) {
+                            // 区域
+                            arr = getCreditAmountData(deptInfoList, lastData[1]?.dept_level);
+                        } else if (lastData[2]?.dept_level === 1 && lastData[2]?.state === 0) {
                             // 大区
-                        } else if (data[3]?.dept_level === 0 && data[1]?.dept_level === 0) {
+                            arr = getCreditAmountData(deptInfoList, lastData[2]?.dept_level);
+                        } else if (lastData[3]?.dept_level === 0 && lastData[3]?.state === 0) {
                             // 部门
+                            arr = getCreditAmountData(deptInfoList, lastData[3]?.dept_level);
                         }
                     }
                 } else {
                     message.error(msg);
                 }
+                setCreditAmountList(arr);
             })
             .catch(() => {});
+    };
+
+    const getCreditAmountData = (deptInfoList: ObjType[] = [], dept_level: number) => {
+        const arr: ObjType[] = [];
+        const tmp = deptInfoList.filter((item) => item.dept_level >= dept_level);
+        tmp.forEach((item, i) => {
+            const value = creditAmountMap[dept_level];
+            arr.push(
+                {
+                    label: value.total_amount,
+                    name: `total_amount_${i}`,
+                    initialValue: item.total_amount,
+                },
+                {
+                    label: value.used_amount,
+                    name: `used_amount_${i}`,
+                    initialValue: item.used_amount,
+                },
+                {
+                    label: value.rest_amount,
+                    name: `rest_amount_${i}`,
+                    initialValue: item.rest_amount,
+                }
+            );
+        });
+        return arr;
     };
 
     const resetAllData = useCallback(() => {
@@ -146,7 +203,8 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         <div className="detail-container">
             <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
-                {getPermission('pms_business_credit_audit_approve') && type !== 'view' && (
+                {/* {getPermission('pms_business_credit_audit_approve') && type !== 'view' && ( */}
+                {getPermission('pms_business_credit_audit_approve') && subNode !== 'processed' && (
                     <SubmitButtonModal
                         type={'approved'}
                         form={form}
@@ -159,7 +217,8 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                         id={ids[0]}
                     />
                 )}
-                {getPermission('pms_business_credit_audit_reject') && type !== 'view' && (
+                {/* {getPermission('pms_business_credit_audit_reject') && type !== 'view' && ( */}
+                {getPermission('pms_business_credit_audit_reject') && subNode !== 'processed' && (
                     <SubmitButtonModal
                         type={'back'}
                         form={form}
