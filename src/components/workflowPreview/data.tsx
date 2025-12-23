@@ -43,9 +43,12 @@ export const getTag = (item: ObjType[], subItem: ObjType, j: number) => {
     return j + 1 === item.length ? undefined : (
         <Tag
             style={{
+                width: 52,
+                textAlign: 'center',
                 marginRight: 0,
                 cursor: 'default',
             }}
+            bordered={false}
             color={j ? tagColorMap[subItem.state] : tagColorMap[1]}
         >
             {j ? tagTextMap[subItem.state] : tagTextMap[1]}
@@ -81,8 +84,8 @@ export const getSubTitle = (item: ObjType[], subItem: ObjType, j: number) => {
 
 // 描述-建议
 export const getDescription = (item: ObjType[], subItem: ObjType, j: number) => {
-    // 审批流结束、已跳过和正常节点建议
-    return j + 1 === item.length || subItem.state === 4 ? undefined : subItem.suggestion;
+    // 审批流结束、已跳过和正常节点建议（最后给个空格增加上下间隙）
+    return j + 1 === item.length || subItem.state === 4 ? undefined : subItem.suggestion || ' ';
 };
 
 export interface Props {

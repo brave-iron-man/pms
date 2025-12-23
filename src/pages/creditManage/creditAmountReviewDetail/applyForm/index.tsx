@@ -197,8 +197,8 @@ const Index: React.FC<IProps> = (props) => {
                     </Col>
                 )}
 
-                {creditAmountList.map((item) => (
-                    <Col span={6} key={item.label}>
+                {creditAmountList.map((item, i: number) => (
+                    <Col span={6} key={i}>
                         <Form.Item {...item}>
                             <Input placeholder={item.name} disabled={true} />
                         </Form.Item>

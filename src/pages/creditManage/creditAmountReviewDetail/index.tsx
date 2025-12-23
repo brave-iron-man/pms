@@ -142,7 +142,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         const arr: ObjType[] = [];
         const tmp = deptInfoList.filter((item) => item.dept_level >= dept_level);
         tmp.forEach((item, i) => {
-            const value = creditAmountMap[dept_level];
+            const value = creditAmountMap[item.dept_level];
             arr.push(
                 {
                     label: value.total_amount,
