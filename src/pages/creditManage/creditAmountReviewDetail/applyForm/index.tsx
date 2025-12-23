@@ -11,6 +11,7 @@ interface IProps {
     credit_type: number;
     baseInfo: ObjType;
     selectedSale: ObjType;
+    creditAmountList: ObjType[];
     setSelectedOrder: (value: ObjType) => void;
     setSelectedSale: (value: ObjType) => void;
 }
@@ -21,7 +22,8 @@ interface IOptionType {
 }
 
 const Index: React.FC<IProps> = (props) => {
-    const { form, type, credit_type, baseInfo, setSelectedOrder, selectedSale, setSelectedSale } = props;
+    const { form, type, credit_type, baseInfo, creditAmountList, setSelectedOrder, selectedSale, setSelectedSale } =
+        props;
     const [salesOption, setSalesOption] = useState<IOptionType[]>([]);
     const [flowNo, setFlowNo] = useState<string>('');
     const [employeeData, setEmployeeData] = useState<ObjType[]>([]);
@@ -194,6 +196,14 @@ const Index: React.FC<IProps> = (props) => {
                         </Form.Item>
                     </Col>
                 )}
+
+                {creditAmountList.map((item) => (
+                    <Col span={5} offset={1} key={item.label}>
+                        <Form.Item label={item.label} name={item.name}>
+                            <Input placeholder={item.name} disabled={true} />
+                        </Form.Item>
+                    </Col>
+                ))}
 
                 <Col span={24}>
                     <Form.Item

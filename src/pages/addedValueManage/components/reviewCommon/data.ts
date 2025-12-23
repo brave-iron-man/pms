@@ -11,6 +11,33 @@ export const reviewColumns = [
     },
   },
   {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: '待提交',
+          value: -1,
+        },
+        {
+          label: '审批中',
+          value: 0,
+        },
+        {
+          label: '审批通过',
+          value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
     title: "申请人员",
     dataIndex: "insert_username",
     width: 150,
@@ -195,6 +222,33 @@ export const changeReviewColumns = [
       tableName: "p_increment",
       singleSearch: true,
     },
+  },
+  {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: '待提交',
+          value: -1,
+        },
+        {
+          label: '审批中',
+          value: 0,
+        },
+        {
+          label: '审批通过',
+          value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "申请人员",
@@ -401,6 +455,33 @@ export const disabledReviewColumns = [
       tableName: "p_increment",
       singleSearch: true,
     },
+  },
+  {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: '待提交',
+          value: -1,
+        },
+        {
+          label: '审批中',
+          value: 0,
+        },
+        {
+          label: '审批通过',
+          value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "申请人员",

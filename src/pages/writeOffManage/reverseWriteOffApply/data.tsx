@@ -30,6 +30,33 @@ export const columns = (tab: string, page: string, pageMap: ObjType): any => {
             },
         },
         {
+            title: '审核状态',
+            dataIndex: 'status',
+            width: 150,
+            props: {
+                tableName: 'p_cancelverification',
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
+            },
+            render: (data: ObjType) => data?.label,
+        },
+        {
             title: '所属销售',
             dataIndex: 'sale_name',
             width: 160,
@@ -238,10 +265,27 @@ export const columns = (tab: string, page: string, pageMap: ObjType): any => {
         {
             title: '审核状态',
             dataIndex: 'status',
-            width: 120,
+            width: 150,
             props: {
                 tableName: 'p_cancelverification',
-                singleSearch: true,
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
             },
             render: (data: ObjType) => data?.label,
         },

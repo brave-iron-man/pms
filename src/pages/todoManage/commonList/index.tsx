@@ -56,6 +56,7 @@ const Index = ({ page }: Props) => {
                                     workflow_node: item.workflow_id,
                                     business_id: item.business_id,
                                     business_no: item.business_no,
+                                    businsess_json: JSON.parse(item.businsess_json || '{}'),
                                     list: workflowList,
                                 })
                             }

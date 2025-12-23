@@ -62,7 +62,7 @@ const Index = ({
 
     useEffect(() => {
         getContractDetail();
-    }, []);
+    }, [list]);
 
     return (
         <div className="detail-container">

@@ -12,7 +12,7 @@ import request, { apiMap } from '@/server';
 import dayjs from 'dayjs';
 import SubmitButtonModal from './submitButtonModal';
 import { observer } from 'mobx-react-lite';
-import { getPermission } from '@/utils/tools';
+import { getPermission, getItem } from '@/utils/tools';
 
 const CREDIT_DETAIL_NAME = {
     0: '开题信用金额申请明细',
@@ -25,6 +25,7 @@ interface Props {
 }
 const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
     const [form] = Form.useForm();
+    const [creditAmountList, setCreditAmountList] = useState<ObjType[]>([]);
     const { type, credit_type, ids, node, subNode, workflow_node } =
         page === 'creditAmountReviewDetail'
             ? creditManageStore.creditAmountReviewDetail
@@ -61,12 +62,49 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });
                 setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
+                if (workflow_node && ids.length && page === 'saleCreditAmountReviewDetail') {
+                    workflowNodePreview(data);
+                }
             } else {
                 message.error(msg);
             }
         } catch (err) {
             console.log(err);
         }
+    };
+    // TODO：不应该这么做-业务逻辑判断应该有专门的接口
+    // 审批数据
+    const workflowNodePreview = (value: ObjType) => {
+        request
+            .post(apiMap.workflowNodePreview + `?random=${Math.random()}`, {
+                businessId: ids[0],
+                workflowId: workflow_node!,
+                userId: getItem('userStore')?.userInfo?.id,
+            })
+            .then(({ code, msg, data }: ObjType) => {
+                const arr: ObjType[] = [];
+                if (code === 200) {
+                    // 从大区开始
+                    if (data[1]?.dept_level === 1) {
+                        if (data[1]?.dept_level === 1 && data[1]?.dept_level === 0) {
+                            // 大区
+                        } else if (data[2]?.dept_level === 0 && data[1]?.dept_level === 0) {
+                            // 部门
+                        }
+                    } else {
+                        // 从区域开始
+                        if (data[1]?.dept_level === 2 && data[1]?.dept_level === 0) {
+                        } else if (data[2]?.dept_level === 1 && data[1]?.dept_level === 0) {
+                            // 大区
+                        } else if (data[3]?.dept_level === 0 && data[1]?.dept_level === 0) {
+                            // 部门
+                        }
+                    }
+                } else {
+                    message.error(msg);
+                }
+            })
+            .catch(() => {});
     };
 
     const resetAllData = useCallback(() => {
@@ -139,6 +177,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
             <ApplyForm
                 form={form}
                 type={type}
+                creditAmountList={creditAmountList}
                 credit_type={credit_type}
                 setSelectedOrder={setSelectedOrder}
                 baseInfo={detailValues.baseInfo}

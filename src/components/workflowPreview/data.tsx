@@ -6,6 +6,7 @@ export const tagColorMap: Record<string, string> = {
     1: 'processing',
     2: 'success',
     3: 'error',
+    4: 'default',
 };
 
 // tag标签值
@@ -14,6 +15,7 @@ export const tagTextMap: Record<string, string> = {
     1: '申请',
     2: '通过',
     3: '驳回',
+    4: '已跳过',
 };
 
 // 圆圈颜色
@@ -22,6 +24,7 @@ export const stepMap: ObjType = {
     1: 'process',
     2: 'process',
     3: 'error',
+    4: 'wait',
 };
 
 // 发起人和审批人以及结束节点
@@ -71,15 +74,17 @@ export const getSubTitle = (item: ObjType[], subItem: ObjType, j: number) => {
     if (j + 1 === item.length) {
         return;
     } else {
-        return j ? subItem.deal_time : subItem.create_time;
+        // 跳过、发起以及正常节点时间
+        return j ? (subItem.state === 4 ? '已跳过' : subItem.deal_time) : subItem.create_time;
     }
 };
 
 // 描述-建议
 export const getDescription = (item: ObjType[], subItem: ObjType, j: number) => {
-    // 审批流结束和正常节点建议
-    return j + 1 === item.length ? undefined : subItem.suggestion;
+    // 审批流结束、已跳过和正常节点建议
+    return j + 1 === item.length || subItem.state === 4 ? undefined : subItem.suggestion;
 };
+
 export interface Props {
     business_id: string;
     workflow_id: number;
