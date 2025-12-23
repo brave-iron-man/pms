@@ -48,7 +48,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
     return (
         business_id &&
         workflow_id &&
-        dataSource.length && (
+        !!dataSource.length && (
             <Fragment>
                 <div
                     id={`workflow-container-${timeRef.current}`}
