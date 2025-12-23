@@ -50,6 +50,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
     const [selectedSale, setSelectedSale] = useState<ObjType>({
         dept_id: '',
         id: '',
+        user_name: '',
     });
     const [selectedOrder, setSelectedOrder] = useState<ObjType>({
         id: '',
@@ -79,7 +80,11 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                     ...data.baseInfo,
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });
-                setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
+                setSelectedSale({
+                    ...selectedSale,
+                    id: data.baseInfo.apply_user_id,
+                    user_name: data.baseInfo.apply_user,
+                });
                 if (workflow_node && ids.length && page === 'saleCreditAmountReviewDetail') {
                     workflowNodePreview(data.deptInfoList);
                 }
@@ -170,6 +175,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         setSelectedSale({
             dept_id: '',
             id: '',
+            user_name: '',
         });
 
         setSelectedOrder({
@@ -203,8 +209,8 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         <div className="detail-container">
             <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
-                {/* {getPermission('pms_business_credit_audit_approve') && type !== 'view' && ( */}
                 {getPermission('pms_business_credit_audit_approve') && subNode !== 'processed' && (
+                    //   type !== "view" && (
                     <SubmitButtonModal
                         type={'approved'}
                         form={form}
@@ -217,8 +223,8 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                         id={ids[0]}
                     />
                 )}
-                {/* {getPermission('pms_business_credit_audit_reject') && type !== 'view' && ( */}
                 {getPermission('pms_business_credit_audit_reject') && subNode !== 'processed' && (
+                    //   type !== "view" && (
                     <SubmitButtonModal
                         type={'back'}
                         form={form}
