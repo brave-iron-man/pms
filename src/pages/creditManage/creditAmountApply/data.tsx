@@ -43,6 +43,33 @@ export const columns = (tab: string, page: string): any => {
             ),
         },
         {
+            title: '审核状态',
+            dataIndex: 'process_state',
+            width: 150,
+            props: {
+                tableName: 'p_credittask',
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
+            },
+            render: (data: ObjType) => data?.label,
+        },
+        {
             title: '信用金额类型',
             dataIndex: 'credit_type',
             width: 150,
@@ -194,10 +221,27 @@ export const columns = (tab: string, page: string): any => {
         {
             title: '审核状态',
             dataIndex: 'approval_state',
-            width: 120,
+            width: 150,
             props: {
                 tableName: 'p_credittask',
-                singleSearch: true,
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
             },
             render: (data: ObjType) => data?.label,
         },

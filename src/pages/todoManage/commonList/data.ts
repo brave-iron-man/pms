@@ -51,6 +51,7 @@ export const workflowChange = ({
     business_id,
     business_no,
     department,
+    businsess_json,
     list,
 }: ObjType) => {
 
@@ -117,7 +118,7 @@ export const workflowChange = ({
             type: 'view',
             subNode: 'processed',
             node: 'approval',
-            credit_type: 0, // 待定-下周一等让智杰传给元广
+            credit_type: businsess_json.credit_type,
             removeChange: () => { removeTabKeys(department === '商务部' ? 'creditAmountReviewDetail' : 'saleCreditAmountReviewDetail'); }
         });
         addTabKeys(department === '商务部' ? 'creditAmountReviewDetail' : 'saleCreditAmountReviewDetail');

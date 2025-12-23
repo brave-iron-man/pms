@@ -11,6 +11,33 @@ export const applyColumns = [
     },
   },
   {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: '待提交',
+          value: -1,
+        },
+        {
+          label: '审批中',
+          value: 0,
+        },
+        {
+          label: '审批通过',
+          value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
     title: "申请人员",
     dataIndex: "insert_username",
     width: 150,
@@ -204,16 +231,20 @@ export const applyColumnsed = [
       tableName: "p_increment",
       checkboxOptions: [
         {
-          label: "待提交",
+          label: '待提交',
           value: -1,
         },
         {
-          label: "待审核",
+          label: '审批中',
           value: 0,
         },
         {
-          label: "已审核",
+          label: '审批通过',
           value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
         },
       ],
     },
@@ -245,29 +276,6 @@ export const applyColumnsed = [
       tableName: "m_contract",
       showTime: true,
     },
-  },
-  {
-    title: '审核状态',
-    dataIndex: 'status',
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      checkboxOptions: [
-        {
-          label: "待提交",
-          value: -1,
-        },
-        {
-          label: "待审核",
-          value: 0,
-        },
-        {
-          label: "已审核",
-          value: 1,
-        },
-      ],
-    },
-    render: (data: ObjType) => data?.label,
   },
   {
     title: "增值状态",
@@ -427,6 +435,33 @@ export const changeApplyColumns = [
       tableName: "p_increment",
       singleSearch: true,
     },
+  },
+  {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: '待提交',
+          value: -1,
+        },
+        {
+          label: '审批中',
+          value: 0,
+        },
+        {
+          label: '审批通过',
+          value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "申请人员",
@@ -642,16 +677,20 @@ export const changeApplyColumnsed = [
       tableName: "p_increment",
       checkboxOptions: [
         {
-          label: "待提交",
+          label: '待提交',
           value: -1,
         },
         {
-          label: "待审核",
+          label: '审批中',
           value: 0,
         },
         {
-          label: "已审核",
+          label: '审批通过',
           value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
         },
       ],
     },
@@ -683,29 +722,6 @@ export const changeApplyColumnsed = [
       tableName: "m_contract",
       showTime: true,
     },
-  },
-  {
-    title: '审核状态',
-    dataIndex: 'status',
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      checkboxOptions: [
-        {
-          label: "待提交",
-          value: -1,
-        },
-        {
-          label: "待审核",
-          value: 0,
-        },
-        {
-          label: "已审核",
-          value: 1,
-        },
-      ],
-    },
-    render: (data: ObjType) => data?.label,
   },
   {
     title: "增值状态",
@@ -887,6 +903,33 @@ export const disabledApplyColumns = [
     },
   },
   {
+    title: '审核状态',
+    dataIndex: 'status',
+    width: 150,
+    props: {
+      tableName: "p_increment",
+      checkboxOptions: [
+        {
+          label: '待提交',
+          value: -1,
+        },
+        {
+          label: '审批中',
+          value: 0,
+        },
+        {
+          label: '审批通过',
+          value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
+        },
+      ],
+    },
+    render: (data: ObjType) => data?.label,
+  },
+  {
     title: "申请人员",
     dataIndex: "insert_username",
     width: 150,
@@ -1062,16 +1105,20 @@ export const disabledApplyColumnsed = [
       tableName: "p_increment",
       checkboxOptions: [
         {
-          label: "待提交",
+          label: '待提交',
           value: -1,
         },
         {
-          label: "待审核",
+          label: '审批中',
           value: 0,
         },
         {
-          label: "已审核",
+          label: '审批通过',
           value: 1,
+        },
+        {
+          label: '审批驳回',
+          value: 2,
         },
       ],
     },
@@ -1103,29 +1150,6 @@ export const disabledApplyColumnsed = [
       tableName: "m_contract",
       showTime: true,
     },
-  },
-  {
-    title: '审核状态',
-    dataIndex: 'status',
-    width: 150,
-    props: {
-      tableName: "p_increment",
-      checkboxOptions: [
-        {
-          label: "待提交",
-          value: -1,
-        },
-        {
-          label: "待审核",
-          value: 0,
-        },
-        {
-          label: "已审核",
-          value: 1,
-        },
-      ],
-    },
-    render: (data: ObjType) => data?.label,
   },
   {
     title: "增值状态",

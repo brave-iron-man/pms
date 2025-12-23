@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { Drawer, message, Steps, Tag } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
 import request, { apiMap } from '@/server';
@@ -7,6 +7,7 @@ import styles from './index.module.scss';
 import { getCreateUser, getTag, getStatus, getSubTitle, getDescription, Props } from './data';
 
 const Index = ({ business_id, workflow_id }: Props) => {
+    const timeRef = useRef<number>(new Date().getTime());
     const [open, setOpen] = useState(true);
     const [dataSource, setDataSource] = useState<ObjType[][]>([]);
 
@@ -35,7 +36,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
                 userId: getItem('userStore')?.userInfo?.id,
             })
             .then(({ code, msg, data }: ObjType) => {
-                if (code == 200) {
+                if (code === 200) {
                     setDataSource(data);
                 } else {
                     message.error(msg);
@@ -50,7 +51,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
         dataSource.length && (
             <Fragment>
                 <div
-                    id="workflow-container"
+                    id={`workflow-container-${timeRef.current}`}
                     className={`${styles.container} ${open ? styles.workflowOpen : styles.workflowClose}`}
                     onClick={() => setOpen(!open)}
                 >
@@ -63,7 +64,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
                     width={450}
                     destroyOnHidden={true}
                     rootStyle={{ position: 'fixed' }}
-                    getContainer="#workflow-container"
+                    getContainer={`#workflow-container-${timeRef.current}`}
                     onClose={() => setOpen(false)}
                 >
                     {dataSource.map((item: ObjType[], i: number) => (
