@@ -3,10 +3,13 @@ import { message } from 'antd';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { BaseButton } from '@/uiComponents';
 import request, { apiMap } from '@/server';
-import { advanceManageStore, tabsStore } from '@/stores';
+import { tabsStore } from '@/stores';
 import { getPermission } from '@/utils/tools';
 
 type Apply = {
+    type: string;
+    module: string;
+    typeMap: ObjType;
     activeKey: string;
     selectedRowKeys: React.Key[];
     list: () => void;
@@ -19,13 +22,12 @@ const apis: Record<string, string> = {
     check: apiMap.getAdvanceApplyCheck,
     back: apiMap.getAdvanceApplyBack,
 };
-const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
+const ApplyButton = ({ type, module, typeMap, activeKey, selectedRowKeys, list }: Apply) => {
     const { addTabKeys } = tabsStore;
-    const { setAdvanceClaimApply } = advanceManageStore;
 
     const createChange = () => {
-        addTabKeys('advanceClaimApplyDetail');
-        setAdvanceClaimApply({ type: 'create', activeKey, list });
+        addTabKeys(typeMap[module][type].detail);
+        typeMap[module][type].setData({ type: 'create', activeKey, list });
     };
 
     // 提交、删除、撤回
@@ -92,8 +94,10 @@ const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
 
 interface Props extends Apply {
     type: string;
+    module: string;
+    typeMap: ObjType;
 }
-const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
+const Index = ({ type, module, typeMap, activeKey, selectedRowKeys, list }: Props) => {
     // 审核通过、退回
     const checkBack = (k: string) => {
         return async (remark?: string) => {
@@ -111,7 +115,14 @@ const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
     };
 
     return type === 'apply' ? (
-        <ApplyButton activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={list} />
+        <ApplyButton
+            type={type}
+            module={module}
+            typeMap={typeMap}
+            activeKey={activeKey}
+            selectedRowKeys={selectedRowKeys}
+            list={list}
+        />
     ) : (
         activeKey === '-1' && (
             <Fragment>

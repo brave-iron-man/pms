@@ -3,11 +3,15 @@ import { makePersistable } from "mobx-persist-store";
 
 interface DetailDataType {
   ids: string[];
+
   type: "add" | "edit" | "view";
   subNode: "pending" | "processed";
   node?: "apply" | "approval";
   credit_type: 0 | 1 | 2;
   tab?: 1 | 2;
+  workflow_node?: number; // 工作节点
+  list?: () => void;
+  removeChange?: () => void;
 }
 
 class CreditManageStore {

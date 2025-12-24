@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Form, Table, message, Spin } from 'antd';
 import HeaderDetial from '@/components/headerDetail';
 import Collapse from '@/components/collapse';
+import WorkflowPreview from '@/components/workflowPreview';
 import ApplyContent from './applyContent';
 import Button from './button';
 import request, { apiMap } from '@/server';
@@ -12,6 +13,7 @@ import { contractColumns, writeOffColumns, proposalColumns, marginBottom } from 
 interface Props {
     id?: string; // 申请单id
     page: string; // 从哪个列表进入的类型
+    module?: string; // 模块类型
     title: string; // 详情标题
     activeKey: string;
     sale_man?: string;
@@ -21,6 +23,7 @@ interface Props {
     increment_ratio?: number; // 增值启用比例
     increment_amount?: number; // 增值启用金额
     sub_type?: number; // 0-提前启用，1-启用
+    workflow_node?: number; // 审批流节点
     list?: () => void; // 列表接口
 }
 const Index = (props: Props) => {
@@ -153,6 +156,7 @@ const Index = (props: Props) => {
     return (
         <Spin spinning={spinning}>
             <div className="detail-container">
+                <WorkflowPreview business_id={props.id!} workflow_id={props.workflow_node!} />
                 <HeaderDetial title={props.title}>
                     <Button
                         {...props}

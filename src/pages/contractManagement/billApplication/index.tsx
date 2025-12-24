@@ -144,13 +144,13 @@ const Index = () => {
         });
 
         const submitStatus = {
-            p_statement: {
-                process_state: {
-                    values: key === '2' ? [0] : [1],
-                    is_null: -1,
-                    is_precision: 1,
-                },
-            },
+            // p_statement: {
+            //     process_state: {
+            //         values: key === '2' ? [0] : [1],
+            //         is_null: -1,
+            //         is_precision: 1,
+            //     },
+            // },
             pl_operaterecord: {
                 tab_status: {
                     value: key === '2' ? -1 : 0,

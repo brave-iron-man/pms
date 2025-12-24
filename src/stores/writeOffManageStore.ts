@@ -3,6 +3,9 @@ import { makePersistable } from "mobx-persist-store";
 
 interface DetailDataType {
   ids: string[];
+  workflow_node?: number; // 工作节点
+  removeChange?: () => void;
+  list?: () => void;
 }
 
 interface ApplyDetailType {

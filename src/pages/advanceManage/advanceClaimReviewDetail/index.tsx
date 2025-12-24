@@ -5,6 +5,6 @@ import { advanceManageStore } from '@/stores';
 
 const Index = () => {
     const { advanceClaimReview } = advanceManageStore;
-    return <DetailCommon {...advanceClaimReview} />;
+    return <DetailCommon {...advanceClaimReview} module="business" />;
 };
 export default observer(Index);

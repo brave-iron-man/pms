@@ -2,11 +2,12 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Form, message } from "antd";
 import DetailHeader from "@/components/detailHeader";
 import SubTitle from "@/components/subTitle";
+import WorkflowPreview from "@/components/workflowPreview";
 import ApplyForm from "./applyForm";
 import ContractList from "./contractList";
 import PContractList from "./pcontractList";
 import AmountDetailTable from "./amountDetailTable";
-import { creditManageStore } from "@/stores";
+import { creditManageStore, saleCreditManageStore } from "@/stores";
 import request, { apiMap } from "@/server";
 import dayjs from "dayjs";
 import SubmitButtonModal from "./submitButtonModal";
@@ -19,10 +20,15 @@ const CREDIT_DETAIL_NAME = {
   2: "原始数据释放信用明细",
 };
 
-const Index = () => {
+interface Props {
+  page?: string;
+}
+const Index = ({ page = "creditAmountReviewDetail" }: Props) => {
   const [form] = Form.useForm();
-  const { creditAmountReviewDetail } = creditManageStore;
-  const { credit_type, ids, node, subNode } = creditAmountReviewDetail;
+  const { type, credit_type, ids, node, subNode, workflow_node } =
+    page === "creditAmountReviewDetail"
+      ? creditManageStore.creditAmountReviewDetail
+      : saleCreditManageStore.saleCreditAmountReviewDetail;
   const [selectedSale, setSelectedSale] = useState<ObjType>({
     dept_id: "",
     id: "",
@@ -90,50 +96,58 @@ const Index = () => {
   }, [credit_type, form]);
 
   useEffect(() => {
-    if (creditAmountReviewDetail.ids[0]) {
+    if (ids.length) {
       getDetailData();
     }
-  }, [creditAmountReviewDetail.ids]);
+  }, [ids]);
 
   useEffect(() => {
-    if (creditAmountReviewDetail.type === "add") {
+    if (type === "add") {
       resetAllData();
     }
-  }, [creditAmountReviewDetail.type]);
+  }, [type]);
 
   return (
     <div className="detail-container">
+      <WorkflowPreview
+        business_id={ids[0]}
+        workflow_id={workflow_node!}
+      />
       <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
-        {getPermission("pms_business_credit_audit_approve") && (
-          <SubmitButtonModal
-            type={"approved"}
-            form={form}
-            node={"approval"}
-            selectedOrder={selectedOrder}
-            selectedSale={selectedSale}
-            baseInfo={detailValues.baseInfo}
-            credit_type={credit_type}
-            contractId={contractId}
-            id={ids[0]}
-          />
-        )}
-        {getPermission("pms_business_credit_audit_reject") && (
-          <SubmitButtonModal
-            type={"back"}
-            form={form}
-            node={"approval"}
-            selectedOrder={selectedOrder}
-            selectedSale={selectedSale}
-            baseInfo={detailValues.baseInfo}
-            credit_type={credit_type}
-            contractId={contractId}
-            id={ids[0]}
-          />
-        )}
+        {getPermission("pms_business_credit_audit_approve") &&
+          type !== "view" && (
+            <SubmitButtonModal
+              type={"approved"}
+              form={form}
+              node={"approval"}
+              selectedOrder={selectedOrder}
+              selectedSale={selectedSale}
+              baseInfo={detailValues.baseInfo}
+              credit_type={credit_type}
+              contractId={contractId}
+              id={ids[0]}
+            />
+          )}
+        {getPermission("pms_business_credit_audit_reject") &&
+          type !== "view" && (
+            <SubmitButtonModal
+              type={"back"}
+              form={form}
+              node={"approval"}
+              selectedOrder={selectedOrder}
+              selectedSale={selectedSale}
+              baseInfo={detailValues.baseInfo}
+              credit_type={credit_type}
+              contractId={contractId}
+              id={ids[0]}
+            />
+          )}
       </DetailHeader>
       <SubTitle title={"申请内容"} />
       <ApplyForm
         form={form}
+        type={type}
+        credit_type={credit_type}
         setSelectedOrder={setSelectedOrder}
         baseInfo={detailValues.baseInfo}
         selectedSale={selectedSale}

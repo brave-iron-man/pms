@@ -5,6 +5,6 @@ import { receivableManageStore } from '@/stores';
 
 const Index = () => {
     const { badDebtReview } = receivableManageStore;
-    return <DetailCommon {...badDebtReview} />;
+    return <DetailCommon {...badDebtReview} module="business" />;
 };
 export default observer(Index);

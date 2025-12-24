@@ -4,12 +4,14 @@ import { BaseIcon } from '@/uiComponents';
 import HeaderDetail from '@/components/headerDetail';
 import FileLocalUpload from '@/components/filesLocalUpload';
 import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
+import WorkflowPreview from '@/components/workflowPreview';
 import Button from './button';
 import ReceiptNoModal from './receiptNoModal';
 import ContractNoModal from './contractCodeModal';
 import InvoiceNoModal from './invoiceNoModal';
 import TaskCodeModal from './taskCodeModal';
 import request, { apiMap } from '@/server';
+import { getItem } from '@/utils/tools';
 import { formItems, headerStyle } from './data';
 
 const getDisabled = (type: string, activeKey: string = '-1') => {
@@ -26,6 +28,7 @@ const components: Record<string, any> = {
 };
 
 interface Props {
+    module: string;
     type: string; // receipt-收款创建、create-创建、apply-申请、review-审核
     name_cn?: string; // 收款单位
     part_b_company?: string; // 付款单位
@@ -36,6 +39,7 @@ interface Props {
     remark?: string; // 收款单备注
     id?: string; // 申请单id
     activeKey?: string;
+    workflow_node?: number; // 工作节点
     list?: () => void;
 }
 
@@ -49,24 +53,7 @@ const Index = (props: Props) => {
     const [saleManInfo, setSaleManInfo] = useState<ObjType>({}); // 存储销售信息
 
     useEffect(() => {
-        // 收款创建
-        if (props.type === 'receipt') {
-            const { list, type, ...rest } = props;
-            form.setFieldsValue({
-                ...form.getFieldsValue(),
-                ...rest,
-            });
-        }
-
-        // 垫款创建
-        if (props.type === 'create') {
-            form.resetFields();
-        }
-
-        // 申请和审核列表
-        if (props.type === 'apply' || props.type === 'review') {
-            getAdvanceApplyDetail(props.id);
-        }
+        getSaleManInfo();
     }, [props]);
 
     // 获取垫款申请详情
@@ -99,6 +86,43 @@ const Index = (props: Props) => {
         }
     };
 
+    // 当从销售中心进入时
+    const getSaleManInfo = () => {
+        const { list, type, module, ...rest } = props;
+        // 申请和审核列表
+        if (type === 'apply' || type === 'review') {
+            getAdvanceApplyDetail(rest.id);
+        } else {
+            if (type === 'receipt') {
+                // 收款创建
+                form.setFieldsValue({
+                    ...form.getFieldsValue(),
+                    ...rest,
+                });
+            } else if (type === 'create') {
+                // 垫款创建
+                form.resetFields();
+            }
+
+            // 销售中心
+            if (module === 'sale') {
+                // 当遇到多个部门时取第一个值，产品要求的
+                const { deptList = [], userInfo = {} } = getItem('userStore');
+                form.setFieldsValue({
+                    ...form.getFieldsValue(),
+                    sale_man_id: userInfo.id,
+                    sale_dept: deptList[0].name_cn,
+                    // sale_dept: deptList.length > 1? '': deptList[0].name_cn,
+                });
+                setSaleManInfo({
+                    user_name: userInfo.name_cn,
+                    dept_id: deptList[0].id,
+                    // dept_id:  deptList.length > 1? '': deptList[0].id,
+                });
+            }
+        }
+    };
+
     // 切换销售时获取信息
     const saleManInfoChange = (info: ObjType) => {
         form.setFieldsValue({
@@ -119,6 +143,7 @@ const Index = (props: Props) => {
     return (
         <Spin spinning={spinning}>
             <div className="detail-container">
+                <WorkflowPreview business_id={props.id!} workflow_id={props.workflow_node!} />
                 <HeaderDetail title="垫款认领申请详情" containerStyle={headerStyle}>
                     <Button
                         {...props}
@@ -136,9 +161,10 @@ const Index = (props: Props) => {
                             let obj: ObjType = {};
                             const Com = components[type];
                             let customDisabled = disabled || getDisabled(props.type, props.activeKey);
-                            if (props.type !== 'receipt' && rest.name === 'sale_man') {
+                            if (props.module === 'sale' && rest.name === 'sale_man_id') {
                                 customDisabled = true;
                             }
+
                             if (props.type === 'receipt' && rest.name === 'receipt_no') {
                                 customDisabled = props.type === 'receipt';
                             }

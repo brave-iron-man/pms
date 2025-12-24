@@ -16,12 +16,13 @@ interface ApplyData {
     // disabled?: boolean
     activeKey?: string;
     type: string; // receipt-收款创建、create-创建、apply-申请、review-审核
+    workflow_node?: number; // 工作节点
     list?: () => void;
 }
 
 
 class AdvanceManage {
-    receiptApply: ApplyData = {
+    receiptData: ApplyData = {
         type: 'receipt',
         name_cn: '',
         part_b_company: '',
@@ -49,7 +50,7 @@ class AdvanceManage {
         makePersistable(this, {
             name: "advanceManageStore",
             properties: [
-                "receiptApply",
+                "receiptData",
                 "advanceClaimApply",
                 "advanceClaimReview",
             ],
@@ -58,8 +59,8 @@ class AdvanceManage {
         });
     }
 
-    setReceiptApply = (data: ApplyData) => {
-        this.receiptApply = data;
+    setReceiptData = (data: ApplyData) => {
+        this.receiptData = data;
     };
     setAdvanceClaimApply = (data: ApplyData) => {
         this.advanceClaimApply = data;

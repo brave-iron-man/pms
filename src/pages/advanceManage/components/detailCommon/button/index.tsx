@@ -7,11 +7,19 @@ import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 import { getPermission, getItem } from '@/utils/tools';
 
-const typeMap: Record<string, string> = {
-    receipt: 'receiptDataDetail',
-    create: 'advanceClaimApplyDetail',
-    apply: 'advanceClaimApplyDetail',
-    review: 'advanceClaimReviewDetail',
+const typeMap: ObjType = {
+    business: {
+        receipt: 'receiptDataDetail',
+        create: 'advanceClaimApplyDetail',
+        apply: 'advanceClaimApplyDetail',
+        review: 'advanceClaimReviewDetail',
+    },
+    sale: {
+        receipt: 'saleReceiptDataDetail',
+        create: 'saleAdvanceClaimApplyDetail',
+        apply: 'saleAdvanceClaimApplyDetail',
+        review: 'saleAdvanceClaimReviewDetail',
+    },
 };
 
 const apis: Record<string, string> = {
@@ -24,6 +32,7 @@ const apis: Record<string, string> = {
 };
 
 type Appy = {
+    module: string;
     form: FormInstance;
     type: string; // receipt-收款创建、create-创建、apply-申请、review-审核
     name_cn?: string; // 收款单位
@@ -39,7 +48,17 @@ type Appy = {
     saleManInfo: ObjType; // 销售信息
     getAdvanceApplyDetail: (id: string) => void;
 };
-const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo, getAdvanceApplyDetail }: Appy) => {
+const ApplyButton = ({
+    module,
+    type,
+    activeKey,
+    id,
+    list,
+    setSpinning,
+    form,
+    saleManInfo,
+    getAdvanceApplyDetail,
+}: Appy) => {
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState(false);
     const [applyId, setApplyId] = useState(id);
@@ -74,6 +93,14 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
 
     // 保存接口
     const save = async (k: string, remark?: string) => {
+        // if (module === 'sale') {
+        //     // 销售多个部门时阻断
+        //     const { deptList = [] } = getItem('userStore');
+        //     if (deptList.length > 1) {
+        //         message.warning('申请人存在多个部门！');
+        //         return;
+        //     }
+        // }
         setSpinning(true);
         const { fileInfo = [], ...rest } = form.getFieldsValue();
         const fileArr = fileInfo.filter((item: any) => item instanceof File);
@@ -142,7 +169,7 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
         });
         if (status.value === 200) {
             list?.();
-            removeTabKeys(typeMap[type]);
+            removeTabKeys(typeMap[module][type]);
             message.success('提交成功！');
         } else {
             message.error(msg);
@@ -155,7 +182,7 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
             list?.();
             setSpinning(false);
             getAdvanceApplyDetail(id);
-            // removeTabKeys(typeMap[type]);
+            // removeTabKeys(typeMap[module][type]);
             message.success('保存成功！');
         } else {
             submit({ id, remark });
@@ -173,7 +200,7 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
             });
             if (status.value === 200) {
                 list?.();
-                removeTabKeys(typeMap[type]);
+                removeTabKeys(typeMap[module][type]);
             } else {
                 message.error(msg);
             }
@@ -219,7 +246,7 @@ const ApplyButton = ({ type, activeKey, id, list, setSpinning, form, saleManInfo
     );
 };
 
-const ReviewButton = ({ list, id, activeKey, type }: Appy) => {
+const ReviewButton = ({ module, list, id, activeKey, type }: Appy) => {
     const { removeTabKeys } = tabsStore;
     // 审核通过、退回
     const checkBack = (k: string) => {
@@ -231,7 +258,7 @@ const ReviewButton = ({ list, id, activeKey, type }: Appy) => {
 
             if (status.value === 200) {
                 list?.();
-                removeTabKeys(typeMap[type]);
+                removeTabKeys(typeMap[module][type]);
             } else {
                 message.error(msg);
             }

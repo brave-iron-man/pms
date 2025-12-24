@@ -3,10 +3,11 @@ import { message } from 'antd';
 import { BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import request, { apiMap } from '@/server';
-import { tabsStore, receivableManageStore } from '@/stores';
+import { tabsStore } from '@/stores';
 import { getPermission } from '@/utils/tools';
 
 interface Apply {
+    pageData: ObjType;
     activeKey: string;
     selectedRowKeys: React.Key[];
     list: () => void;
@@ -17,9 +18,8 @@ const apis: Record<string, string> = {
     delete: apiMap.badDebtApplyListDelete,
     withdraw: apiMap.badDebtApplyListWithdraw,
 };
-const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
+const ApplyButton = ({ pageData, activeKey, selectedRowKeys, list }: Apply) => {
     const { addTabKeys } = tabsStore;
-    const { setBadDebtApply } = receivableManageStore;
 
     // 提交、删除、撤回
     const onChange = (type: string) => {
@@ -46,12 +46,12 @@ const ApplyButton = ({ activeKey, selectedRowKeys, list }: Apply) => {
                     iconType="font"
                     style={{ marginRight: 16 }}
                     onClick={() => {
-                        setBadDebtApply({
+                        pageData.setData({
                             list,
                             type: 'create',
                             activeKey,
                         });
-                        addTabKeys('badDebtApplyDetail');
+                        addTabKeys(pageData.detail);
                     }}
                 >
                     新建申请
@@ -134,15 +134,16 @@ const ReviewButton = ({ activeKey, selectedRowKeys, list }: Review) => {
 
 interface Props {
     type: string;
+    pageData: ObjType;
     activeKey: string;
     selectedRowKeys: React.Key[];
     list: () => void;
 }
-const Index = ({ type, activeKey, selectedRowKeys, list }: Props) => {
+const Index = ({ type, pageData, activeKey, selectedRowKeys, list }: Props) => {
     return type === 'review' ? (
         <ReviewButton activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={list} />
     ) : (
-        <ApplyButton activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={list} />
+        <ApplyButton pageData={pageData} activeKey={activeKey} selectedRowKeys={selectedRowKeys} list={list} />
     );
 };
 

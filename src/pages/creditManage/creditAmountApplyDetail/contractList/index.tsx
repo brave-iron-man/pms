@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Table } from "antd";
-import { BaseButton } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 
 interface IProps {

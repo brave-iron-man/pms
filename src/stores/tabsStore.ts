@@ -23,7 +23,7 @@ class TabsStore {
   };
   removeTabKeys = (key: string) => {
     if (!this.tabKeys.length) return;
-    this.tabKeys = this.tabKeys.filter(item => item !== key)
+    this.tabKeys = this.tabKeys.filter((item) => item !== key);
     this.activeKey = this.tabKeys.at(-1)!;
   };
 

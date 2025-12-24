@@ -4,15 +4,28 @@ import HeaderDetail from '@/components/headerDetail';
 import Collapse from '@/components/collapse';
 import Table from './tableComponent';
 import Button from './button';
-import { tabsStore, receivableManageStore } from '@/stores';
+import { tabsStore, receivableManageStore, saleReceivableManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
 import { marginBottom } from './data';
-const Index = () => {
-    const { removeTabKeys } = tabsStore;
-    const { receivableData } = receivableManageStore;
+
+const pageMap: ObjType = {
+    receivableData: {
+        detail: 'receivableDataDetail',
+        data: receivableManageStore.receivableData,
+    },
+    saleReceivableData: {
+        detail: 'saleReceivableDataDetail',
+        data: saleReceivableManageStore.saleReceivableData,
+    },
+};
+interface Props {
+    page?: string;
+}
+const Index = ({ page = 'receivableData' }: Props) => {
+    const { type, ids, activeKey } = pageMap[page].data;
 
     const items = useMemo(() => {
-        return receivableData.activeKey === '0' || receivableData.activeKey === '3'
+        return activeKey === '0' || activeKey === '3'
             ? [
                   {
                       key: '1',
@@ -32,7 +45,7 @@ const Index = () => {
                       children: <Table tableType="project" />,
                   },
               ]
-            : receivableData.activeKey === '1'
+            : activeKey === '1'
             ? [
                   {
                       key: '1',
@@ -60,11 +73,11 @@ const Index = () => {
                       children: <Table tableType="project" />,
                   },
               ];
-    }, [receivableData]);
+    }, [pageMap[page].data]);
     return (
         <div className="detail-container">
             <HeaderDetail title="应收数据详情">
-                <Button />
+                <Button type={type} ids={ids} activeKey={activeKey} detail={pageMap[page].detail} />
             </HeaderDetail>
             <Collapse defaultActiveKey={['1', '2', '3']} items={items} />
         </div>

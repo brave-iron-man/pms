@@ -9,54 +9,42 @@ import {
   FormInstance,
   message,
 } from "antd";
-import { creditManageStore } from "@/stores";
 import StorageCodeModal from "./storageCodeModal";
 import ProposalTaskCodeModal from "./proposaltaskCodeModal";
 import FilesUpload from "@/components/filesUpload";
 import request, { apiMap } from "@/server";
+import UserAllListByUserDept from "@/components/userAllListByUserDept";
 
 interface IProps {
   form: FormInstance;
+  type: string;
+  credit_type: number;
   baseInfo: ObjType;
   selectedSale: ObjType;
   setSelectedOrder: (value: ObjType) => void;
   setSelectedSale: (value: ObjType) => void;
 }
-
-interface IOptionType {
-  label: string;
-  value: string;
-}
-
 const Index: React.FC<IProps> = (props) => {
-  const { form, baseInfo, setSelectedOrder, selectedSale, setSelectedSale } =
-    props;
-  const { creditAmountReviewDetail } = creditManageStore;
-  const { credit_type } = creditAmountReviewDetail;
-  const [salesOption, setSalesOption] = useState<IOptionType[]>([]);
+  const {
+    form,
+    type,
+    credit_type,
+    baseInfo,
+    setSelectedOrder,
+    selectedSale,
+    setSelectedSale,
+  } = props;
   const [flowNo, setFlowNo] = useState<string>("");
-  const [employeeData, setEmployeeData] = useState<ObjType[]>([]);
-  const getSalesData = async () => {
+  const saleChange = async (info: ObjType) => {
     try {
-      const { data, status } = await request.get(apiMap.getEmployeeInfo, {
-        employee_id: "",
-        depart_ids: "",
-      });
-      if (status.value === 200) {
-        const salesArr = data.employee.map((item: ObjType) => {
-          return {
-            value: item.name_cn,
-            label: item.name_cn,
-          };
-        });
-        setEmployeeData(data.employee);
-        setSalesOption(salesArr);
+      setSelectedSale(info);
+      if (info) {
+        form.setFieldValue("depart", info.dept_name);
       }
     } catch (error) {
       console.log(error);
     }
   };
-
   // 获取申请单号
   const getApplyNo = async () => {
     try {
@@ -74,32 +62,10 @@ const Index: React.FC<IProps> = (props) => {
     }
   };
 
-  const saleChange = async (value: string) => {
-    try {
-      const user = employeeData.find((item) => item.name_cn === value);
-      if (!user) {
-        return;
-      }
-      setSelectedSale(user);
-      const { data, status } = await request.get(apiMap.getDepartmentInfo, {
-        depart_id: user.dept_id,
-      });
-      if (status.value === 200) {
-        const target = data.department[0];
-        if (target) {
-          form.setFieldValue("depart", target.name_cn);
-        }
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
   useEffect(() => {
     if (!baseInfo?.apply_user_id) {
       getApplyNo();
     }
-    getSalesData();
   }, [baseInfo?.apply_user_id]);
 
   return (
@@ -130,11 +96,9 @@ const Index: React.FC<IProps> = (props) => {
             name="apply_user"
             rules={[{ required: true, message: "请输入所属销售" }]}
           >
-            <Select
-              placeholder="选择人员"
-              disabled={creditAmountReviewDetail.type === "view"}
-              options={salesOption}
-              onChange={saleChange}
+            <UserAllListByUserDept
+              callback={saleChange}
+              disabled={true}
             />
           </Form.Item>
         </Col>
@@ -165,7 +129,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <Input
               placeholder="请输入开题金额"
-              disabled={creditAmountReviewDetail.type === "view"}
+              disabled={type === "view"}
             />
           </Form.Item>
         </Col>
@@ -178,7 +142,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <Input
               placeholder="请输入申请信用金额"
-              disabled={creditAmountReviewDetail.type === "view"}
+              disabled={type === "view"}
             />
           </Form.Item>
         </Col>
@@ -195,7 +159,7 @@ const Index: React.FC<IProps> = (props) => {
             <DatePicker
               placeholder="请选择预计核销日期"
               style={{ width: "100%" }}
-              disabled={creditAmountReviewDetail.type === "view"}
+              disabled={type === "view"}
             />
           </Form.Item>
         </Col>
@@ -212,7 +176,7 @@ const Index: React.FC<IProps> = (props) => {
             >
               <StorageCodeModal
                 employee_id={selectedSale?.id}
-                disabled={creditAmountReviewDetail.type === "view"}
+                disabled={type === "view"}
                 onChange={(value: string, id?: string) => {
                   console.log(id);
                   setSelectedOrder((preValue: ObjType) => {
@@ -235,7 +199,7 @@ const Index: React.FC<IProps> = (props) => {
             >
               <ProposalTaskCodeModal
                 employee_id={selectedSale?.id}
-                disabled={creditAmountReviewDetail.type === "view"}
+                disabled={type === "view"}
                 onChange={(value: string, id?: string) => {
                   setSelectedOrder((preValue: ObjType) => {
                     return { ...preValue, code: value, id };
@@ -254,7 +218,7 @@ const Index: React.FC<IProps> = (props) => {
           >
             <Input.TextArea
               placeholder="请输入申请原因"
-              disabled={creditAmountReviewDetail.type === "view"}
+              disabled={type === "view"}
             />
           </Form.Item>
         </Col>
@@ -267,7 +231,7 @@ const Index: React.FC<IProps> = (props) => {
             <FilesUpload
               id={flowNo}
               path={"pms.credit.approval"}
-              disabled={creditAmountReviewDetail.type === "view"}
+              disabled={type === "view"}
             />
           </Form.Item>
         </Col>

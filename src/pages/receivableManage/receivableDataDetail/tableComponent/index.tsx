@@ -55,7 +55,7 @@ const Index = ({ tableType }: Props) => {
                         ? { id: index.toString() }
                         : { id: index.toString() };
                 columnsMap[tableType].forEach((subItem: ObjType) => {
-                    obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
+                    obj[subItem.dataIndex] = item[subItem.props.tableName]?.[subItem.alias || subItem.dataIndex];
                 });
                 arr.push(obj);
             });
@@ -84,7 +84,6 @@ const Index = ({ tableType }: Props) => {
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             setPagesObj={setPagesObj}
-            paginationPosition={'bottom'}
             scroll={{ x: 1800, y: 600 }}
             rowSelection={{
                 selectedRowKeys: selectedRowKeys,

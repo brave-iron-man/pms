@@ -202,8 +202,17 @@ export const apiMap: ApisMap = {
   // 分析待办
   getAnalysisList: "/pms/analysis/getAnalysisList", // 分析待办（待处理）自产
   exportAnalysisList: "/pms/analysis/excelAnalysisList", // 导出分析列表
+  // 分组表
+  groupOrderPage: "/pms/analysis/groupOrderPage", // 分组表-获取分组表列表
+  exportGroupOrderList: "/pms/analysis/groupOrderExport", // 分组表-导出分组表列表
+  getStorageCodesList: "/pms/analysis/orderList", // 入库单号
+  saveGroupOrder: "/pms/analysis/saveGroupOrder", // 分组表-创建分组表
+  cloudSystemList: "/pms/maindata/dict/list", // 云平台系统列表
+  groupManageDetail: "/css/GroupMange/detail/", // {id}分组表查看
+  dictList: "/pms/maindata/dict/list", // 字典列表
+  groupOrderCheck: "/pms/analysis/groupOrderCheck", // 分组表审核列表--审核
+  groupMangeSave: "/css/GroupMange/save", // 分组表保存
   // 开题管理-异常处理
-  exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取异常处理-分析异常审核列表
   analysisExceptionReview: "/pms/exception/analysis/audit", // 异常处理-分析异常审核
   exportAnalysisExceptionReviewList: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
   analysisExceptionTerminate: "/pms/exception/analysis/complete", // 终止并结算-分析异常
@@ -297,4 +306,17 @@ export const apiMap: ApisMap = {
   fetchCompletedTasks: "/workflow/workflowBusiness/fetchCompletedTasks", // 查询已办流程
   workflowAudit: "/pms/workflow/audit", // 商务审批流 审批通过或驳回
   workflowNodePreview: "/workflow/workflowBusiness/details", // 审批流预览
+
+  // 分析、实验异常审核
+  exceptionList: "/pms/exception/lab/list/", // {tag} 获取实验异常审核列表
+  exceptionExport: "/pms/exception/lab/export/", // {tag} 实验异常审核列表 导出
+  exceptionAudit: "/pms/exception/lab/audit", // 实验异常审核-审核通过
+  exceptionComplete: "/pms/exception/lab/complete", // 实验异常审核-终止并结算
+  exceptionBack: "/pms/exception/lab/back", // 实验异常审核-退回
+
+  exceptionAnalysisList: "/pms/exception/analysis/list/", // {tag} 获取分析异常审核列表
+  exceptionAnalysisExport: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
+  exceptionAnalysisAudit: "/pms/exception/analysis/audit", // 审核-分析异常
+  exceptionAnalysisComplete: "/pms/exception/analysis/complete", // 终止并结算-分析异常
+  exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
 };

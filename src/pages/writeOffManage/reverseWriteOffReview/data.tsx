@@ -1,9 +1,19 @@
-import { tabsStore, writeOffManageStore } from '@/stores';
+import { tabsStore, writeOffManageStore, saleWriteOffManageStore } from '@/stores';
 
 const { addTabKeys } = tabsStore;
-const { setReverseWriteOffReviewDetail } = writeOffManageStore;
 
-export const columns = (tab: string): any => {
+const pageMap: ObjType = {
+    reverseWriteOffReview: {
+        detail: 'reverseWriteOffReviewDetail',
+        setData: writeOffManageStore.setReverseWriteOffReviewDetail,
+    },
+    saleReverseWriteOffReview: {
+        detail: 'saleReverseWriteOffReviewDetail',
+        setData: saleWriteOffManageStore.setSaleReverseWriteOffReviewDetail,
+    },
+};
+
+export const columns = (tab: string, page: string): any => {
     const reviewColumn = [
         {
             title: '申请单号',
@@ -18,11 +28,11 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setReverseWriteOffReviewDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
                             });
                             setTimeout(() => {
-                                addTabKeys('reverseWriteOffReviewDetail');
+                                addTabKeys(pageMap[page].detail);
                             });
                         }}
                     >

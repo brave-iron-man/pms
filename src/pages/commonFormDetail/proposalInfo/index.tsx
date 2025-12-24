@@ -79,7 +79,7 @@ const Index = ({
             getDictList('proposal_outsource_task_type', setTaskType);
         }
         getDictList('proposal_task_level', setTaskLevel);
-    }, []);
+    }, [type, analyzeTodoType, isOrderOutsource, proposal_type]);
 
     // 基础数据
     const getDictList = async (value: string, setData: (value: SelectProps['options']) => void) => {

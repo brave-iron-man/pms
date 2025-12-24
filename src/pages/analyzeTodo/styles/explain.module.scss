@@ -1,0 +1,31 @@
+.explain {
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 4px;
+  background-color: #f2f7fd;
+
+  p {
+    padding: 0;
+    margin: 0;
+    line-height: 24px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.85);
+
+    .redStar {
+      color: red;
+    }
+  }
+
+  .title {
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+
+    .redStar {
+      color: red;
+    }
+  }
+}
