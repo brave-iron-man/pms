@@ -273,6 +273,7 @@ const ReviewButton = ({ module, list, id, activeKey, type }: Appy) => {
                         type="cancel"
                         icon="icon-audit_submit"
                         title="确定要把订单通过审核"
+                        selectedRowKeys={[id!]}
                         list={checkBack('check')}
                     />
                 )}
@@ -283,6 +284,7 @@ const ReviewButton = ({ module, list, id, activeKey, type }: Appy) => {
                         icon="icon-back1-copy"
                         title="确定要把订单退回到上一个页面"
                         list={checkBack('back')}
+                        selectedRowKeys={[id!]}
                         buttonStyle={{ marginRight: 0 }}
                     />
                 )}

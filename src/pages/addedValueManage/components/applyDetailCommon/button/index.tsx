@@ -182,6 +182,7 @@ const Index = ({
     addValueApplyDetail,
     list,
 }: IProps) => {
+    console.log(module);
     if (page !== 'data' && activeKey === '0') return;
     return page === 'review' || page === 'changeReview' ? (
         <ReviewButton
@@ -197,6 +198,7 @@ const Index = ({
         <ApplyButton
             form={form}
             page={page}
+            module={module}
             saleManInfo={saleManInfo}
             activeKey={activeKey}
             subActiveKey={subActiveKey}
