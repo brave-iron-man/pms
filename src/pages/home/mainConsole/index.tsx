@@ -1,6 +1,7 @@
 import { Layout, Menu, MenuProps } from 'antd';
 import { useRouter } from '@/hooks';
 import { routers } from '@/routers';
+import { getItem } from '@/utils/tools';
 import { LoadingComponent } from '@/components';
 import { useEffect, useState } from 'react';
 
@@ -20,7 +21,7 @@ const menuStyle: React.CSSProperties = {
 
 type MenuItem = Required<MenuProps>['items'][number];
 
-const getItem = (
+const getRouteItem = (
     label: React.ReactNode,
     key: React.Key,
     icon?: React.ReactNode,
@@ -41,7 +42,7 @@ const renderItems = (routers: IRouterModule[]): MenuItem[] | undefined => {
 
     routers.forEach((item: IRouterModule) => {
         if (!item.key || item.hidden) return;
-        const menuItem = getItem(
+        const menuItem = getRouteItem(
             item.label,
             item.key as React.Key,
             item.icon,
@@ -67,9 +68,18 @@ const Index = () => {
     };
 
     useEffect(() => {
+        const { isAdmin, permissions = [] } = getItem('userStore');
         const key = location.pathname.split('/');
         if (location.pathname === '/pms') {
-            navigate('/pms/contractManagement');
+            if (isAdmin) {
+                navigate('/pms/contractManagement');
+            } else if (permissions.some((item: ObjType) => item.startsWith('pms_business'))) {
+                navigate('/pms/contractManagement');
+            } else if (permissions.some((item: ObjType) => item.startsWith('pms_operation'))) {
+                navigate('/pms/openingTask');
+            } else if (permissions.some((item: ObjType) => item.startsWith('pms_sale'))) {
+                navigate('/pms/saleContractManagement');
+            }
         }
         setSelectKeys([key[2]]);
     }, [location]);
