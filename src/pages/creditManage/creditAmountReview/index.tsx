@@ -58,6 +58,7 @@ const Index = ({ page = 'creditAmountReview' }: Props) => {
                     return {
                         id: item.p_credittask.id,
                         flow_no: item.p_credittask.flow_no,
+                        approval_state: item?.p_credittask?.approval_state || '',
                         credit_type: item.p_credittask.credit_type,
                         apply_user: item.p_credittask.apply_user,
                         contract_code: item.p_creditcontract.contract_code,

@@ -41,10 +41,7 @@ export const columns = [
         "1": "是",
       };
       return (
-        <a
-          href="javascript:;"
-          style={num === -1 ? { color: "red" } : { color: "#4099ff" }}
-        >
+        <a style={num === -1 ? { color: "red" } : { color: "#4099ff" }}>
           {NAME_MAP[num]}
         </a>
       );

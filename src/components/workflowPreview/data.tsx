@@ -86,7 +86,7 @@ export const getDescription = (item: ObjType[], j: number) => {
         return;
     }
     // 已跳过和正常节点建议
-    return item[j].state === 4 ? '已跳过' : item[j].suggestion || '待审批';
+    return item[j].state === 4 ? '已跳过' : item[j].state === 0 ? '待审批' : item[j].suggestion || ' ';
 };
 
 export interface Props {

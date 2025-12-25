@@ -90,8 +90,9 @@ export const workflowChange = ({
         addTabKeys('billReviewDetail');
 
     } else if (workflow_node === 800) {
-        // 禁用
-        addTabKeys(department === '商务部' ? 'addValueDisableReview' : 'saleAddValueDisableReview');
+        // 禁用-没有禁用
+        addTabKeys('addValueDisableReview');
+        // addTabKeys(department === '商务部' ? 'addValueDisableReview' : 'saleAddValueDisableReview');
     } else if (workflow_node === 700 || workflow_node === 900 || workflow_node === 1000 || workflow_node === 1100) {
         // 启用、提前启用、重新启用以及变更
         const setState = workflow_node === 1100 ?
@@ -102,7 +103,7 @@ export const workflowChange = ({
             workflow_node,
             id: business_id,
             activeKey: page === 'todoHandle' ? '-1' : '0',
-            page: workflow_node === 1100 ? 'changeReview' : 'addValueReview',
+            page: workflow_node === 1100 ? 'changeReview' : 'review',
             title: workflow_node === 1100 ? '增值变更审核详情' : '增值启用审核详情',
         });
         addTabKeys(workflow_node === 1100 ?

@@ -135,28 +135,10 @@ const ApplyButton = ({
 
     // 提交接口
     const submit = async ({ id, remark, rest }: ObjType) => {
-        const { bad_debt_amount, ...other } = rest;
-        const badDebtAmount =
-            typeof bad_debt_amount === 'string' ? Number(bad_debt_amount.replace(/,/g, '')) : bad_debt_amount;
-        const { status, msg } = await request.post(apiMap.badDebtApplySubmit, {
+        const { status, msg } = await request.post(apiMap.badDebtApplyListSubmit, {
+            ids: [id],
             datas: {
                 remark,
-                p_baddebt: {
-                    id,
-                    ...other,
-                    sale_name: saleNameInfo.user_name,
-                    dept_id: saleNameInfo.dept_id,
-                    bad_debt_amount: badDebtAmount,
-                },
-                p_baddebt_contract: contractData.map(
-                    ({ new_id, index, contract_status, return_status, increment_status, ...rest }) => ({
-                        ...rest,
-                        contract_status: contract_status?.value,
-                        return_status: return_status?.value,
-                        increment_status: increment_status?.value,
-                    })
-                ),
-                p_baddebt_invoice: invoiceData,
             },
         });
         if (status.value === 200) {

@@ -44,12 +44,12 @@ const Index = () => {
   const getSummaryList = async () => {
     try {
       const data_params = JSON.parse(JSON.stringify(requestParams));
-      if (data_params.m_project.product_name) {
+      if (data_params?.m_project?.product_name) {
         data_params.m_project.name_cn = {
           ...data_params.m_project.product_name,
         };
         delete data_params.m_project.product_name;
-      } else if (data_params.m_productline.productline_name) {
+      } else if (data_params?.m_productline?.productline_name) {
         data_params.m_project.name_cn = {
           ...data_params.m_productline.productline_name,
         };
