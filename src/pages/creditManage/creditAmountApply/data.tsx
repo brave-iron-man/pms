@@ -44,7 +44,7 @@ export const columns = (tab: string, page: string): any => {
         },
         {
             title: '审核状态',
-            dataIndex: 'process_state',
+            dataIndex: 'approval_state',
             width: 150,
             props: {
                 tableName: 'p_credittask',
