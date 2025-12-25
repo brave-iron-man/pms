@@ -58,13 +58,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "销售区域",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_contact",
-      //   singleSearch: true,
-      // },
-      width: 120,
-      render: () => "待定",
+      dataIndex: "sale_area",
+      props: {
+        tableName: "l_sampleorder",
+        singleSearch: true,
+      },
+      width: 160,
     },
     {
       title: "入库样本数量",
@@ -287,8 +286,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "销售区域",
-      width: 120,
-      render: () => "待定",
+      width: 160,
+      dataIndex: "sale_area",
+      props: {
+        tableName: "l_sampleorder",
+        singleSearch: true,
+      },
     },
     {
       title: "入库样本数量",
@@ -363,7 +366,7 @@ export const columns = (tab: string): any => {
         tableName: "m_product",
         singleSearch: true,
       },
-      width: 170,
+      width: 190,
     },
     {
       title: "产品线",
@@ -372,7 +375,7 @@ export const columns = (tab: string): any => {
         tableName: "m_productline",
         singleSearch: true,
       },
-      width: 150,
+      width: 190,
     },
     {
       title: "订单类型",

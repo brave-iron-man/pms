@@ -59,6 +59,7 @@ const Index = () => {
             project_code: item.l_sampleorder.project_code,
             customer_name: item.l_sampleorder.customer_name,
             sale_name: item.l_sampleorder.sale_name,
+            sale_area: item.l_sampleorder.sale_area,
             total_num: item.l_sampleorder.total_num,
             sample_num: item.o_ordertask.sample_num,
             proposal_finish_num: item.o_ordertask.proposal_finish_num,

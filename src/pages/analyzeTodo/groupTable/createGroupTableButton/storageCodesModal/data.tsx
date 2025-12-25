@@ -37,7 +37,7 @@ export const columns = [
   },
   {
     title: "销售姓名",
-    dataIndex: "sale_man",
+    dataIndex: "sale_name",
     props: {
       tableName: "l_sampleorder",
       singleSearch: true,

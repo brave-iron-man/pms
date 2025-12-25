@@ -32,6 +32,7 @@ const Index: React.FC<PropsType> = (props) => {
 
   const handleOk = async () => {
     try {
+      setOpen(false);
       const values = await form.validateFields();
       const { status } = await request.post(apiMap.reviewOutsourceOrder, {
         ids: ids,
@@ -41,7 +42,6 @@ const Index: React.FC<PropsType> = (props) => {
       });
       if (status.value === 200) {
         message.success("操作成功！");
-        setOpen(false);
         refreshList();
       }
     } catch (err) {
