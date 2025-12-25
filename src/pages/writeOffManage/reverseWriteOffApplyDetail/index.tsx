@@ -10,7 +10,7 @@ import InvoiceCodeModal from './invoiceCodeModal';
 import WriteOffCodeModal from './writeOffCodeModal';
 import dayjs from 'dayjs';
 import { observer } from 'mobx-react-lite';
-import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
+import UserAllListByUserDept from '@/components/userAllListByUserDept';
 import { getItem } from '@/utils/tools';
 
 interface Props {
@@ -243,8 +243,7 @@ const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
                             valuePropName="value"
                             rules={[{ required: true, message: '请选择所属销售' }]}
                         >
-                            <UserAllListByDeptNo
-                                deptNos={[3]}
+                            <UserAllListByUserDept
                                 callback={saleChange}
                                 disabled={page === 'saleReverseWriteOffApplyDetail'}
                             />

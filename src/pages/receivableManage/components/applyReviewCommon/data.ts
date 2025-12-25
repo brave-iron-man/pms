@@ -12,6 +12,33 @@ export const applyColumns = [
         },
     },
     {
+        title: '审核状态',
+        dataIndex: 'status',
+        width: 150,
+        props: {
+            tableName: 'p_baddebt',
+            checkboxOptions: [
+                {
+                    label: '待提交',
+                    value: -1,
+                },
+                {
+                    label: '审批中',
+                    value: 0,
+                },
+                {
+                    label: '审批通过',
+                    value: 1,
+                },
+                {
+                    label: '审批驳回',
+                    value: 2,
+                },
+            ],
+        },
+        render: (data: ObjType) => data?.label,
+    },
+    {
         title: '申请坏账金额',
         dataIndex: 'bad_debt_amount',
         width: 150,
@@ -101,7 +128,6 @@ export const applyColumnsed = [
         title: '审核状态',
         dataIndex: 'status',
         width: 150,
-        render: (data: ObjType) => data?.label,
         props: {
             tableName: 'p_baddebt',
             checkboxOptions: [
@@ -110,15 +136,20 @@ export const applyColumnsed = [
                     value: -1,
                 },
                 {
-                    label: '待审核',
+                    label: '审批中',
                     value: 0,
                 },
                 {
-                    label: '已审核',
+                    label: '审批通过',
                     value: 1,
+                },
+                {
+                    label: '审批驳回',
+                    value: 2,
                 },
             ],
         },
+        render: (data: ObjType) => data?.label,
     },
     {
         title: '申请坏账金额',

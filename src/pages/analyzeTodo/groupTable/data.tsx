@@ -118,7 +118,7 @@ export const columns: any = (
     {
       title: "销售部门",
       sorter: true,
-      dataIndex: "contract_code",
+      dataIndex: "sale_dept",
       width: 140,
     },
     {

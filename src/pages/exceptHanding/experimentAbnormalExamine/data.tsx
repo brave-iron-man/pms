@@ -100,7 +100,7 @@ export const columns: ObjType[] = [
   },
   {
     title: "销售部门",
-    dataIndex: "node_flow",
+    dataIndex: "sales_department",
     props: {
       tableName: "m_contract",
       singleSearch: true

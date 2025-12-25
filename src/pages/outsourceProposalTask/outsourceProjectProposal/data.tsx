@@ -176,7 +176,7 @@ export const columns = (tab: string): any => {
       dataIndex: "operate_time",
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true,
+        showTime: true,
       },
       width: 120,
     },

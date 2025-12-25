@@ -64,7 +64,8 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });
                 setSelectedSale({
-                    ...selectedSale,
+                    // ...selectedSale,
+                    dept_id: data.baseInfo.depart_id,
                     id: data.baseInfo.apply_user_id,
                     user_name: data.baseInfo.apply_user,
                 });
@@ -78,7 +79,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
 
     const resetAllData = useCallback(() => {
         let formObj = {};
-        let saleObj = { dept_id: '', id: '', apply_user: '' };
+        let saleObj = {};
         const { userInfo = {}, deptList = [] } = getItem('userStore');
         // 当遇到多个部门时取第一个值，产品要求的
         if (page === 'saleCreditAmountApplyDetail') {
@@ -86,13 +87,13 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
                 ...form.getFieldsValue(),
                 depart: deptList[0].name_cn,
                 // depart: deptList.length > 1 ? '' : deptList[0].name_cn,
-                apply_user_id: userInfo.user_name,
+                apply_user_id: userInfo.id,
             };
             saleObj = {
                 id: userInfo.id,
                 dept_id: deptList[0].id,
                 // dept_id: deptList.length > 1 ? '' : deptList[0].id,
-                apply_user: userInfo.user_name,
+                user_name: userInfo.name_cn,
             };
         }
         form.resetFields();
@@ -124,6 +125,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
             resetAllData();
         }
     }, [type]);
+    console.log(selectedSale);
 
     return (
         <div className="detail-container">
