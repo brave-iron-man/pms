@@ -52,6 +52,7 @@ const Index = ({ page = 'reverseWriteOffReview' }: Props) => {
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         remark: item.p_cancelverification.remark,
                         operate_time: item.pl_operaterecord.operate_time,
+                        status: item.p_cancelverification?.status?.label,
                     };
                 });
                 setDataSource(dataArr);
