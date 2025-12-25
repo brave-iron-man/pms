@@ -70,6 +70,7 @@ const Index = ({ page = 'reverseWriteOffApply' }: Props) => {
                             operate_user_name: item.pl_operaterecord.operate_user_name,
                             remark: item.p_cancelverification.remark,
                             operate_time: item.pl_operaterecord.operate_time,
+                            status: item.p_cancelverification?.status?.label,
                         };
                     } else {
                         return {
@@ -94,7 +95,7 @@ const Index = ({ page = 'reverseWriteOffApply' }: Props) => {
                             operate_user_name: item.pl_operaterecord.operate_user_name,
                             operate_remark: item.pl_operaterecord.operate_remark,
                             operate_time: item.pl_operaterecord.operate_time,
-                            status: item.pl_operaterecord.status,
+                            status: item.p_cancelverification?.status?.label,
                         };
                     }
                 });
