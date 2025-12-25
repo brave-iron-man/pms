@@ -103,7 +103,7 @@ export const workflowChange = ({
             workflow_node,
             id: business_id,
             activeKey: page === 'todoHandle' ? '-1' : '0',
-            page: workflow_node === 1100 ? 'changeReview' : 'addValueReview',
+            page: workflow_node === 1100 ? 'changeReview' : 'review',
             title: workflow_node === 1100 ? '增值变更审核详情' : '增值启用审核详情',
         });
         addTabKeys(workflow_node === 1100 ?

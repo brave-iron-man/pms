@@ -1,7 +1,7 @@
 import React, { Fragment, useEffect, useState } from 'react';
 import { FormInstance, Form, Row, Col, Input, InputNumber, Select, message } from 'antd';
 import FilesUpload from '@/components/filesLocalUpload';
-import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
+import UserAllListByUserDept from '@/components/userAllListByUserDept';
 import { decimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import request, { apiMap } from '@/server';
@@ -61,7 +61,7 @@ const Index = ({ page, totalAmount, activeKey, incrementInfoRest }: Props) => {
                     //     },
                     // ]}
                 >
-                    <UserAllListByDeptNo deptNos={[3]} disabled isRandom={false} />
+                    <UserAllListByUserDept disabled isRandom={false} />
                 </Form.Item>
             </Col>
             {((page === 'data' && activeKey !== '1') || page == 'apply' || page === 'review') && (
