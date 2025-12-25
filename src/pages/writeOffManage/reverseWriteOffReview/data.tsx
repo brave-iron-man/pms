@@ -14,6 +14,7 @@ const pageMap: ObjType = {
 };
 
 export const columns = (tab: string, page: string): any => {
+    
     const reviewColumn = [
         {
             title: '申请单号',
