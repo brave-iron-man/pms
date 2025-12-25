@@ -48,7 +48,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
     return (
         business_id &&
         workflow_id &&
-        dataSource.length && (
+        !!dataSource.length && (
             <Fragment>
                 <div
                     id={`workflow-container-${timeRef.current}`}
@@ -78,16 +78,14 @@ const Index = ({ business_id, workflow_id }: Props) => {
                                     <div className={styles.stepTitleBox} key={j}>
                                         <div className={styles.stepTitleBlock}>
                                             <span className={styles.stepTitleNode}>{subItem.node_name}</span>
-                                            <span className={styles.stepTitleName}>
-                                                {getCreateUser(item, subItem, j)}
-                                            </span>
+                                            <span className={styles.stepTitleName}>{getCreateUser(item, j)}</span>
                                         </div>
-                                        {getTag(item, subItem, j)}
+                                        {getTag(item, j)}
                                     </div>
                                 ),
-                                status: getStatus(item, subItem, j),
-                                subTitle: getSubTitle(item, subItem, j),
-                                description: getDescription(item, subItem, j),
+                                status: getStatus(item, j),
+                                subTitle: getSubTitle(item, j),
+                                description: getDescription(item, j),
                             }))}
                         />
                     ))}

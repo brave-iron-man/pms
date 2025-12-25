@@ -30,7 +30,8 @@ export const columns = (tab: string, page: string): any => {
                             e.preventDefault();
                             pageMap[page].setData({
                                 ids: [record.id],
-                                type: 'edit',
+                                // type: 'edit',
+                                type: 'view', // 产品要求不可编辑，说能编辑太乱了
                                 subNode: 'pending',
                                 node: 'approval',
                                 credit_type: record.credit_type?.value || 0,
