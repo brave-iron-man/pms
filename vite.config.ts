@@ -37,7 +37,7 @@ export default defineConfig(({ mode, command }) => {
       minify: "terser",
       terserOptions: {
         compress: {
-          // drop_console: mode !== "development",
+          drop_console: mode !== "development",
           drop_debugger: mode !== "development",
         },
       },

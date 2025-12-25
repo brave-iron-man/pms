@@ -69,8 +69,6 @@ const Index = ({ page }: Props) => {
                         <span
                             style={taskCodeStyle}
                             onClick={() => {
-                                console.log(page);
-                                console.log(page);
                                 pageMap[page].setData({
                                     contract_code: item.m_contract.contract_code,
                                 });
