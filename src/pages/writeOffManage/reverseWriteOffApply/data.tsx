@@ -20,6 +20,7 @@ export const columns = (tab: string, page: string, pageMap: ObjType): any => {
                             pageMap[page].setData({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
+                                workflow_node: 1700,
                             });
                             setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
@@ -253,6 +254,7 @@ export const columns = (tab: string, page: string, pageMap: ObjType): any => {
                             pageMap[page].setData({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
+                                workflow_node: 1700,
                             });
                             setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
