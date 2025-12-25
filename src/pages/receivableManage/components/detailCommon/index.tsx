@@ -19,14 +19,16 @@ const Index = (props: IProps) => {
     const [contractSelectedRowKeys, setContractSelectedRowKeys] = useState<React.Key[]>([]);
     const [contractIds, setContractIds] = useState<string[]>([]);
     const [saleNameInfo, setSaleNameInfo] = useState<ObjType>({});
+    const [isEdit, setIsEdit] = useState<boolean>(false);
 
     useEffect(() => {
-        if (props.type === 'create') {
+        setIsEdit(false);
+        const { id, type, module, activeKey, workflow_node } = props;
+        if (type === 'create') {
             form.resetFields();
-            if (props.module === 'sale') {
+            if (module === 'sale') {
                 // 当遇到多个部门时取第一个值，产品要求的
                 const { deptList = [], userInfo = {} } = getItem('userStore');
-                console.log(deptList);
                 form.setFieldsValue({
                     ...form.getFieldsValue(),
                     sale_id: userInfo?.id,
@@ -40,7 +42,12 @@ const Index = (props: IProps) => {
                 });
             }
         } else {
-            badDebtApplyDetail(props.id);
+            badDebtApplyDetail(id);
+        }
+
+        // 根据审批流只有商务总监且是待办的可以修改
+        if (id && workflow_node && type === 'review' && module === 'business' && activeKey === '0') {
+            workflowNodePreview();
         }
     }, [props]);
 
@@ -121,6 +128,24 @@ const Index = (props: IProps) => {
         }
     };
 
+    // 审批数据
+    const workflowNodePreview = () => {
+        request
+            .post(apiMap.workflowNodePreview, {
+                businessId: props.id,
+                workflowId: props.workflow_node,
+                userId: getItem('userStore')?.userInfo?.id,
+            })
+            .then(({ code, msg, data }: ObjType) => {
+                if (code === 200) {
+                    // 流程固定死的第四个节点是商务总监，所有只要判断第三个节点是否通过或跳过即可
+                    setIsEdit(data[2].state === 2 || data[2].state === 4);
+                } else {
+                    message.error(msg);
+                }
+            })
+            .catch(() => {});
+    };
     return (
         <Spin spinning={spinning}>
             <div className="detail-container">
@@ -165,7 +190,7 @@ const Index = (props: IProps) => {
                                       children: (
                                           <TableComponent
                                               form={form}
-                                              module={props.module}
+                                              isEdit={isEdit}
                                               type={props.type}
                                               tableType="project"
                                               ids={contractIds}
@@ -187,6 +212,7 @@ const Index = (props: IProps) => {
                                       children: (
                                           <TableComponent
                                               form={form}
+                                              isEdit={isEdit}
                                               type={props.type}
                                               tableType="invoice"
                                               ids={contractIds}
@@ -209,6 +235,7 @@ const Index = (props: IProps) => {
                                       children: (
                                           <TableComponent
                                               form={form}
+                                              isEdit={isEdit}
                                               type={props.type}
                                               tableType="project"
                                               ids={contractIds}

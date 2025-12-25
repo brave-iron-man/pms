@@ -90,8 +90,9 @@ export const workflowChange = ({
         addTabKeys('billReviewDetail');
 
     } else if (workflow_node === 800) {
-        // 禁用
-        addTabKeys(department === '商务部' ? 'addValueDisableReview' : 'saleAddValueDisableReview');
+        // 禁用-没有禁用
+        addTabKeys('addValueDisableReview');
+        // addTabKeys(department === '商务部' ? 'addValueDisableReview' : 'saleAddValueDisableReview');
     } else if (workflow_node === 700 || workflow_node === 900 || workflow_node === 1000 || workflow_node === 1100) {
         // 启用、提前启用、重新启用以及变更
         const setState = workflow_node === 1100 ?
