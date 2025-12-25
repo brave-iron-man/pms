@@ -131,7 +131,7 @@ const Index = (props: IProps) => {
     // 审批数据
     const workflowNodePreview = () => {
         request
-            .post(apiMap.workflowNodePreview, {
+            .post(apiMap.workflowNodePreview + `?random=${Math.random()}`, {
                 businessId: props.id,
                 workflowId: props.workflow_node,
                 userId: getItem('userStore')?.userInfo?.id,
@@ -139,7 +139,7 @@ const Index = (props: IProps) => {
             .then(({ code, msg, data }: ObjType) => {
                 if (code === 200) {
                     // 流程固定死的第四个节点是商务总监，所有只要判断第三个节点是否通过或跳过即可
-                    setIsEdit(data[2].state === 2 || data[2].state === 4);
+                    setIsEdit(data[0][2].state === 2 || data[0][2].state === 4);
                 } else {
                     message.error(msg);
                 }
