@@ -102,7 +102,7 @@ export const componentTabs: ObjType = {
   sampleOperateSettlementDetail: "样品管理-样品结算详情",
   orderStore: "样品管理-订单库列表",
   saleContractData: "销售合同管理-合同数据",
-  saleContractDataDetail: "销售合同管理-合同数据详情",
+  saleContractDetail: "销售合同管理-合同数据详情",
   saleContractReturn: "销售合同管理-合同返还",
   saleContractReturnDetail: "销售合同管理-合同返还详情",
   saleAddValueData: "销售增值管理-增值数据",
