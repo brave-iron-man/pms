@@ -21,6 +21,7 @@ export const columns = (tab: string): any => {
                             setBillReviewDetail({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
+                                workflow_node: 500,
                             });
                             setTimeout(() => {
                                 addTabKeys('billReviewDetail');

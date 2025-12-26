@@ -259,6 +259,7 @@ export const columns = (tab: string): any => {
                             setBillApplicationDetail({
                                 ids: [record.id],
                                 type: 'edit',
+                                workflow_node: 500,
                             });
                             setTimeout(() => {
                                 addTabKeys('billApplicationDetail');
@@ -471,6 +472,7 @@ export const columns = (tab: string): any => {
                             setBillApplicationDetail({
                                 ids: [record.id],
                                 type: 'view',
+                                workflow_node: 500,
                             });
                             setTimeout(() => {
                                 addTabKeys('billApplicationDetail');

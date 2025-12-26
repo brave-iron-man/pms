@@ -12,8 +12,9 @@ interface IProps {
     selectedRows: ObjType[];
 }
 const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
-    const [closeMsg, setCloseMsg] = useState<string>('');
+    const [customMsg, setCustomMsg] = useState<string>('');
     const [nodeState, setNodeState] = useState<number | undefined>(undefined);
+
     // 启用、冻结、关闭、归档
     const contractOpenChange = (type: string) => {
         const apis: Record<string, string> = {
@@ -30,19 +31,34 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
             });
             if (status.value === 200) {
                 list();
-                setNodeState(undefined);
             } else {
                 message.error(msg);
             }
+            setNodeState(undefined);
         };
     };
 
+    // 下载合同
+    const contractDown = async (down_type: string) => {
+        if (selectedRowKeys.length > 100) {
+            message.warning('防止下载超时，每次最多只能下载100条数据！');
+            return;
+        }
+        const { data, status, msg } = await request.post(apiMap.contractDown, {
+            down_type,
+            ids: selectedRowKeys,
+        });
+        if (status.value === 200) {
+            message.success('下载成功！');
+            location.href = data.url;
+        } else {
+            message.error(msg);
+        }
+    };
+
+    // 关闭
     const closeChange = () => {
-        if (!selectedRowKeys.length) {
-            message.warning('请选择操作内容！');
-            return true;
-        } else if (selectedRowKeys.length > 1) {
-            message.warning('请选择单条操作内容！');
+        if (customValidator()) {
             return true;
         }
         // 无转款时：合同金额 == 已开题金额 == 已结题金额 == 已开票金额 == 已收款金额
@@ -66,10 +82,10 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 total_amount === collected_amount
             ) {
                 setNodeState(2);
-                setCloseMsg('确定要关闭合同吗？');
+                setCustomMsg('确定要关闭合同吗？');
             } else {
                 setNodeState(1);
-                setCloseMsg('合同不满足关闭条件，确定要关闭合同吗？');
+                setCustomMsg('合同不满足关闭条件，确定要关闭合同吗？');
             }
         } else {
             // 有转款
@@ -80,10 +96,10 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 invoiced_amount === collected_amount
             ) {
                 setNodeState(2);
-                setCloseMsg('确定要关闭合同吗？');
+                setCustomMsg('确定要关闭合同吗？');
             } else {
                 setNodeState(1);
-                setCloseMsg('合同不满足关闭条件，确定要关闭合同吗？');
+                setCustomMsg('合同不满足关闭条件，确定要关闭合同吗？');
             }
         }
     };
@@ -95,23 +111,6 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
         } else if (selectedRowKeys.length > 1) {
             message.warning('请选择单条操作内容！');
             return true;
-        }
-    };
-    // 下载合同
-    const contractDown = async (down_type: string) => {
-        if (selectedRowKeys.length > 100) {
-            message.warning('防止下载超时，每次最多只能下载100条数据！');
-            return;
-        }
-        const { data, status, msg } = await request.post(apiMap.contractDown, {
-            down_type,
-            ids: selectedRowKeys,
-        });
-        if (status.value === 200) {
-            message.success('下载成功！');
-            location.href = data.url;
-        } else {
-            message.error(msg);
         }
     };
 
@@ -139,7 +138,14 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                     code={item.code}
                     selectedRowKeys={selectedRowKeys}
                     list={contractOpenChange(item.buttonType)}
-                    customValidator={customValidator}
+                    customValidator={() => {
+                        if (customValidator()) {
+                            return true;
+                        }
+                        setNodeState(
+                            item.buttonType === 'open' ? (selectedRows[0].contract_status?.value ? 1 : 2) : undefined
+                        );
+                    }}
                 />
             ))}
             <ButtonRemarkModal
@@ -149,7 +155,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 title="关闭操作"
                 titleIcon="icon-o_terminate"
                 code="pms_business_contract_data_close"
-                content={closeMsg}
+                content={customMsg}
                 list={contractOpenChange('close')}
                 customValidator={closeChange}
             />
