@@ -1,8 +1,3 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
-
-const { addTabKeys } = tabsStore;
-const { setReverseWriteOffApplyDetail } = writeOffManageStore;
-
 export const columns: ObjType[] = [
   {
     title: "开题单号",
@@ -36,11 +31,11 @@ export const columns: ObjType[] = [
   {
     title: "合同编号",
     dataIndex: "contract_num",
-    width: 120,
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
     },
+    width: 120,
   },
   {
     title: "子项目编号",
@@ -49,7 +44,7 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 170,
+    width: 150,
   },
   {
     title: "合同名称",
@@ -58,12 +53,12 @@ export const columns: ObjType[] = [
       tableName: "m_contract",
       singleSearch: true,
     },
-    width: 170,
+    width: 120,
   },
   {
     title: "客户名称",
     dataIndex: "customer_name",
-    width: 150,
+    width: 120,
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
@@ -76,7 +71,7 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 170,
+    width: 120,
   },
   {
     title: "开题样本数量",
@@ -92,9 +87,15 @@ export const columns: ObjType[] = [
     dataIndex: "is_topspeed",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true,
+      checkboxOptions: [
+        { value: "1", label: "是" },
+        { value: "-1", label: "否" },
+      ],
     },
     width: 150,
+    render: (text: string) => {
+      return text === "1" ? "是" : "否";
+    },
   },
   {
     title: "项目状态",
@@ -112,7 +113,7 @@ export const columns: ObjType[] = [
       tableName: "m_project",
       singleSearch: true,
     },
-    width: 170,
+    width: 180,
   },
   {
     title: "产品线",
@@ -131,6 +132,7 @@ export const columns: ObjType[] = [
       singleSearch: true,
     },
     width: 160,
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "测序策略",
@@ -148,7 +150,7 @@ export const columns: ObjType[] = [
       tableName: "m_project",
       singleSearch: true,
     },
-    width: 170,
+    width: 200,
   },
   {
     title: "任务单类型",
@@ -157,16 +159,17 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 150,
+    width: 140,
   },
   {
     title: "分析类型",
     dataIndex: "analysis_type",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_product",
       singleSearch: true,
     },
-    width: 150,
+    width: 120,
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "操作人员",
@@ -175,7 +178,7 @@ export const columns: ObjType[] = [
       tableName: "pl_operaterecord",
       singleSearch: true,
     },
-    width: 150,
+    width: 120,
   },
   {
     title: "备注",
@@ -193,6 +196,6 @@ export const columns: ObjType[] = [
       tableName: "pl_operaterecord",
       showTime: true,
     },
-    width: 150,
+    width: 160,
   },
 ];
