@@ -146,7 +146,7 @@ const Index = ({ page }: Props) => {
                     requestParams: requestParams,
                 })}
             >
-                {page === 'contractReturnDetail' && (
+                {page === 'contractReturn' && (
                     <Button
                         activeKey={activeKey}
                         selectedRowKeys={selectedRowKeys}
