@@ -24,7 +24,7 @@ const components: Record<string, any> = {
     inputNumber: InputNumber,
     textarea: Input.TextArea,
     select: Select,
-    userAllListByDeptNo: UserAllListByUserDept,
+    userAllListByUserDept: UserAllListByUserDept,
 };
 
 interface Props {
@@ -160,6 +160,7 @@ const Index = (props: Props) => {
                             const { enterButton, disabled, ...comRest } = componentProps;
                             let obj: ObjType = {};
                             const Com = components[type];
+
                             let customDisabled = disabled || getDisabled(props.type, props.activeKey);
                             if (props.module === 'sale' && rest.name === 'sale_man_id') {
                                 customDisabled = true;

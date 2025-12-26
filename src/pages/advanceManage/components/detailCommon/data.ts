@@ -11,7 +11,7 @@ export const formItems = [
         }
     },
     {
-        type: 'UserAllListByUserDept',
+        type: 'userAllListByUserDept',
         label: '所属销售',
         name: 'sale_man_id',
         rules: [{ required: true, message: '请选择所属销售' }],
