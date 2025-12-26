@@ -67,6 +67,7 @@ const Index = () => {
                         id: item.o_proposaltask.id,
                         task_code: (
                             <span
+                                className="global-highlight-entry"
                                 onClick={() => {
                                     setTerminateProposalSettle({
                                         web_operate_type: 5,
