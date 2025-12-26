@@ -133,10 +133,10 @@ const Index = () => {
 
     return (
         <div className="detail-container">
-            {/* <WorkflowPreview
+            <WorkflowPreview
                 business_id={billApplicationDetail.ids?.[0]}
                 workflow_id={billApplicationDetail?.workflow_node!}
-            /> */}
+            />
             <DetailHeader text="对账单申请详情">
                 {getPermission('pms_business_contract_apply_save') && billApplicationDetail.type !== 'view' && (
                     <SubmitButtonModal form={form} resultList={resultList} type={'save'} />
