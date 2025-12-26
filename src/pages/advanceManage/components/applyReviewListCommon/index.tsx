@@ -108,6 +108,7 @@ const Index = ({ type, module }: Props) => {
             type,
             activeKey,
             list: getAdvanceList,
+            workflow_node: 1800,
         });
         addTabKeys(typeMap[module][type].detail);
     };

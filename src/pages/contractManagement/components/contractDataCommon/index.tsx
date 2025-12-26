@@ -122,7 +122,9 @@ const Index = ({ page }: Props) => {
                     requestParams: handleRequestParams(requestParams, fieldsMap),
                 })}
             >
-                <Button selectedRowKeys={selectedRowKeys} selectedRows={selectedRows} list={contractList} />
+                {page === 'contractData' && (
+                    <Button selectedRowKeys={selectedRowKeys} selectedRows={selectedRows} list={contractList} />
+                )}
             </Table>
         </div>
     );

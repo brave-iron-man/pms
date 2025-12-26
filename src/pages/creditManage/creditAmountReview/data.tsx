@@ -34,6 +34,7 @@ export const columns = (tab: string, page: string): any => {
                 type: "view", // 产品要求不可编辑，说能编辑太乱了
                 subNode: "pending",
                 node: "approval",
+                workflow_node: 1400,
                 credit_type: record.credit_type?.value || 0,
               });
               setTimeout(() => addTabKeys(pageMap[page].detail));
@@ -210,6 +211,7 @@ export const columns = (tab: string, page: string): any => {
                 type: "view",
                 subNode: "processed",
                 node: "approval",
+                workflow_node: 1400,
                 credit_type: record.credit_type?.value || 0,
               });
               setTimeout(() => addTabKeys(pageMap[page].detail));
@@ -316,7 +318,7 @@ export const columns = (tab: string, page: string): any => {
       width: 150,
       props: {
         tableName: "p_creditcontract",
-        multiSearch: true,
+        singleSearch: true,
       },
     },
     {

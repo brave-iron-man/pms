@@ -74,58 +74,58 @@ const Index = () => {
     };
 
     const getDetectionCounts = async () => {
-        const res: any = await request.post('/lib/geneHome/getGeneCounts', {
-            page: 1,
-            page_size: 10,
-            data_params: {
-                vl_genecount: {
-                    gene_platform: {
-                        value: '鉴定',
-                        is_null: -1,
-                        is_precision: 1,
-                    },
-                },
+        // const res: any = await request.post('/lib/geneHome/getGeneCounts', {
+        //     page: 1,
+        //     page_size: 10,
+        //     data_params: {
+        //         vl_genecount: {
+        //             gene_platform: {
+        //                 value: '鉴定',
+        //                 is_null: -1,
+        //                 is_precision: 1,
+        //             },
+        //         },
+        //     },
+        // });
+        // const { data, status, msg } = res;
+        // if (status.value === 200) {
+        const entryTabs: ObjType[] = [];
+        const dataset = [
+            {
+                task_name: 'addValueData',
             },
-        });
-        const { data, status, msg } = res;
-        if (status.value === 200) {
-            const entryTabs: ObjType[] = [];
-            const dataset = [
-                {
-                    task_name: 'addValueData',
-                },
-                {
-                    task_name: 'addValueApply',
-                },
-                {
-                    task_name: 'addValueReview',
-                },
-                {
-                    task_name: 'addValueChangeApply',
-                },
-                {
-                    task_name: 'addValueChangeReview',
-                },
-                {
-                    task_name: 'addValueDisableApply',
-                },
-                {
-                    task_name: 'addValueDisableReview',
-                },
-            ];
+            {
+                task_name: 'addValueApply',
+            },
+            {
+                task_name: 'addValueReview',
+            },
+            {
+                task_name: 'addValueChangeApply',
+            },
+            {
+                task_name: 'addValueChangeReview',
+            },
+            {
+                task_name: 'addValueDisableApply',
+            },
+            {
+                task_name: 'addValueDisableReview',
+            },
+        ];
 
-            dataset.forEach((item) => {
-                if (getPermission(TAB_DATAMAP[item.task_name].code)) {
-                    entryTabs.push({
-                        ...item,
-                        ...TAB_DATAMAP[item.task_name],
-                    });
-                }
-            });
-            setList(entryTabs);
-        } else {
-            message.error(msg);
-        }
+        dataset.forEach((item) => {
+            if (getPermission(TAB_DATAMAP[item.task_name].code)) {
+                entryTabs.push({
+                    ...item,
+                    ...TAB_DATAMAP[item.task_name],
+                });
+            }
+        });
+        setList(entryTabs);
+        // } else {
+        //     message.error(msg);
+        // }
     };
 
     useEffect(() => {

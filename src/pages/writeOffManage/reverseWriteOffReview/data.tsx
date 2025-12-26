@@ -14,7 +14,6 @@ const pageMap: ObjType = {
 };
 
 export const columns = (tab: string, page: string): any => {
-    
     const reviewColumn = [
         {
             title: '申请单号',
@@ -31,6 +30,7 @@ export const columns = (tab: string, page: string): any => {
                             e.preventDefault();
                             pageMap[page].setData({
                                 ids: [record.id],
+                                workflow_node: 1700,
                             });
                             setTimeout(() => {
                                 addTabKeys(pageMap[page].detail);
