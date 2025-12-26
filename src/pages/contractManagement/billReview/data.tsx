@@ -37,6 +37,7 @@ export const columns = (tab: string): any => {
             title: '审核状态',
             dataIndex: 'approval_state',
             width: 120,
+            render: (data: ObjType) => data?.label,
             props: {
                 tableName: 'p_statement',
                 checkboxOptions: [
