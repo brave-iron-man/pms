@@ -67,55 +67,55 @@ const Index = () => {
     };
 
     const getDetectionCounts = async () => {
-        const res: any = await request.post('/lib/geneHome/getGeneCounts', {
-            page: 1,
-            page_size: 10,
-            data_params: {
-                vl_genecount: {
-                    gene_platform: {
-                        value: '鉴定',
-                        is_null: -1,
-                        is_precision: 1,
-                    },
-                },
+        // const res: any = await request.post('/lib/geneHome/getGeneCounts', {
+        //     page: 1,
+        //     page_size: 10,
+        //     data_params: {
+        //         vl_genecount: {
+        //             gene_platform: {
+        //                 value: '鉴定',
+        //                 is_null: -1,
+        //                 is_precision: 1,
+        //             },
+        //         },
+        //     },
+        // });
+        // const { data, status, msg } = res;
+        // if (status.value === 200) {
+        const entryTabs: ObjType[] = [];
+        const dataset = [
+            {
+                task_name: 'creditAmountWriteOff',
             },
-        });
-        const { data, status, msg } = res;
-        if (status.value === 200) {
-            const entryTabs: ObjType[] = [];
-            const dataset = [
-                {
-                    task_name: 'creditAmountWriteOff',
-                },
-                {
-                    task_name: 'creditAmountApply',
-                },
-                {
-                    task_name: 'creditAmountReview',
-                },
-                {
-                    task_name: 'creditAmountShare',
-                },
-                {
-                    task_name: 'creditAmountUseLedger',
-                },
-                {
-                    task_name: 'groupCreditAmountLedger',
-                },
-            ];
+            {
+                task_name: 'creditAmountApply',
+            },
+            {
+                task_name: 'creditAmountReview',
+            },
+            {
+                task_name: 'creditAmountShare',
+            },
+            {
+                task_name: 'creditAmountUseLedger',
+            },
+            {
+                task_name: 'groupCreditAmountLedger',
+            },
+        ];
 
-            dataset.forEach((item) => {
-                if (getPermission(TAB_DATAMAP[item.task_name].code)) {
-                    entryTabs.push({
-                        ...item,
-                        ...TAB_DATAMAP[item.task_name],
-                    });
-                }
-            });
-            setList(entryTabs);
-        } else {
-            message.error(msg);
-        }
+        dataset.forEach((item) => {
+            if (getPermission(TAB_DATAMAP[item.task_name].code)) {
+                entryTabs.push({
+                    ...item,
+                    ...TAB_DATAMAP[item.task_name],
+                });
+            }
+        });
+        setList(entryTabs);
+        // } else {
+        //     message.error(msg);
+        // }
     };
 
     useEffect(() => {
