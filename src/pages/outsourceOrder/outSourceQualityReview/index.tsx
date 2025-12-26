@@ -19,7 +19,13 @@ const Index = () => {
     page: 1,
     size: 100,
   });
-  const [requestParams, setRequestParams] = useState<ObjType>({});
+  const [requestParams, setRequestParams] = useState<ObjType>({
+    pl_operaterecord: {
+      operate_time: {
+        order_type: "DESC",
+      },
+    },
+  });
 
   // 待提交列表
   const getReviewList = useCallback(async () => {
