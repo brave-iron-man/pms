@@ -146,12 +146,14 @@ const Index = ({ page }: Props) => {
                     requestParams: requestParams,
                 })}
             >
-                <Button
-                    activeKey={activeKey}
-                    selectedRowKeys={selectedRowKeys}
-                    selectedRows={selectedRows}
-                    list={contractReturnList}
-                />
+                {page === 'contractReturnDetail' && (
+                    <Button
+                        activeKey={activeKey}
+                        selectedRowKeys={selectedRowKeys}
+                        selectedRows={selectedRows}
+                        list={contractReturnList}
+                    />
+                )}
             </Table>
         );
     }, [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys]);
