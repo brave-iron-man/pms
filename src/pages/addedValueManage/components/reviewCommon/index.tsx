@@ -57,6 +57,28 @@ const getDefaultParams = ({ page, activeKey }: ObjType) => {
     };
 };
 
+const getWorkflowNode = ({ page, sub_type }: ObjType) => {
+    // // type与sub_type都是按钮类型
+    // // type: 0-启用、1-变更、2-禁用
+    // // sub_type: 0-提前启用、1-启用、2-重新启用
+    // 700是增值启用
+    // 1000是增值提前启用
+    // 800是增值禁用
+    // 900是增值重新启用（增值禁用管理的启用）
+    // 1100是增值变更
+    if (page === 'review') {
+        // 重新启用、启用和提前启用
+        return sub_type === 2 ? 900 : sub_type === 1 ? 700 : 1000;
+    } else if (page === 'changeReview') {
+        // 变更
+        return 1100;
+    }
+    // else if (page === 'disabledReview') {
+    //     // 禁用
+    //     return 800;
+    // }
+};
+
 type Props = {
     page: string;
     module?: string;
@@ -112,14 +134,14 @@ const Index = ({ page, module = 'business' }: Props) => {
         return (
             <span
                 className="global-highlight-entry"
-                onClick={() => goDetail(item.p_increment.id, item.m_contract.contract_code)}
+                onClick={() => goDetail(item.p_increment.id, item.m_contract.contract_code, item.p_increment.sub_type)}
             >
                 {item[subItem.props.tableName][subItem.alias || subItem.dataIndex]}
             </span>
         );
     };
     // 去详情
-    const goDetail = (id: string, contract_code: string) => {
+    const goDetail = (id: string, contract_code: string, sub_type: number) => {
         if (['review', 'changeReview'].includes(page) && id) {
             console.log(activeKey);
             console.log(page);
@@ -130,6 +152,10 @@ const Index = ({ page, module = 'business' }: Props) => {
                 activeKey,
                 list: applyPage,
                 title: typeMap[module][page].title,
+                workflow_node: getWorkflowNode({
+                    page,
+                    sub_type,
+                }),
             });
             setTimeout(() => addTabKeys(typeMap[module][page]?.detail));
         }

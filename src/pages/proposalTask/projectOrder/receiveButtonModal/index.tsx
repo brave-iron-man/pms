@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from "react";
-import { Select, Form, message } from "antd";
+import React, { useState } from "react";
+import { Form, message } from "antd";
+import UserAllListByUserDept from "@/components/userAllListByUserDept";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 
@@ -12,13 +13,8 @@ interface IProps {
 const Index: React.FC<IProps> = (props) => {
   const { ids, refreshList, resetKeys } = props;
   const [open, setOpen] = useState<boolean>(false);
+  const [userName, setUserName] = useState<string>("");
 
-  const [userOptions, setUserOptions] = useState<
-    { value: string; label: string }[]
-  >([]);
-  const [userId, setUserId] = useState<string>("");
-
-  const [userData, setUserData] = useState<ObjType>([]);
   const [form] = Form.useForm();
   const handleOK = async () => {
     try {
@@ -26,8 +22,8 @@ const Index: React.FC<IProps> = (props) => {
       const { status } = await request.post(apiMap.acceptOrderTask, {
         ids: ids,
         datas: {
-          receive_user: userId,
-          receive_username: values.name,
+          receive_user: values.id,
+          receive_username: userName,
         },
       });
       if (status.value === 200) {
@@ -41,32 +37,10 @@ const Index: React.FC<IProps> = (props) => {
     }
   };
 
-  const getUsers = async () => {
-    try {
-      const { data, status } = await request.post(apiMap.getEmployeeInfo, {
-        id: "",
-      });
-      if (status.value === 200) {
-        const dataArr = data.map((item: ObjType) => {
-          return {
-            value: item.user_name,
-            label: item.user_name,
-          };
-        });
-        setUserData(data);
-        setUserOptions(dataArr);
-      }
-    } catch (error) {
-      console.log(error);
-    }
+  const userChange = (info: ObjType) => {
+    setUserName(info.user_name);
   };
 
-  const userChange = (value: ObjType) => {
-    const targetUser = userData.find(
-      (item: ObjType) => item.user_name === value
-    );
-    setUserId(targetUser.id);
-  };
   const openModal = () => {
     if (ids.length < 1) {
       message.warning("请选择要接收的订单");
@@ -74,12 +48,6 @@ const Index: React.FC<IProps> = (props) => {
     }
     setOpen(true);
   };
-
-  useEffect(() => {
-    if (open) {
-      getUsers();
-    }
-  }, [open]);
 
   return (
     <>
@@ -93,16 +61,10 @@ const Index: React.FC<IProps> = (props) => {
         <Form form={form}>
           <Form.Item
             label="接收人"
-            name="name"
+            name="id"
             rules={[{ required: true, message: "请选择接收人" }]}
           >
-            <Select
-              showSearch
-              placeholder="请选择接收人"
-              style={{ width: "100%" }}
-              options={userOptions}
-              onChange={userChange}
-            />
+            <UserAllListByUserDept setUserInfo={userChange} />
           </Form.Item>
         </Form>
       </BaseModal>

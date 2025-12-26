@@ -97,6 +97,7 @@ const Index = ({ module, type }: IProps) => {
             id,
             type,
             activeKey,
+            workflow_node: 2100,
             list: badDebtApplyAuditList,
         });
         addTabKeys(typeStoreMap[module][type].detail);
