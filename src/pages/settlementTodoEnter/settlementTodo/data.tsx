@@ -51,7 +51,7 @@ export const columns = (tab: string) => {
       dataIndex: "storage_codes",
       props: {
         tableName: "o_proposaltask",
-        singleSearch: true,
+        multiSearch: true,
       },
       width: 120,
     },
@@ -201,7 +201,7 @@ export const columns = (tab: string) => {
       dataIndex: "storage_codes",
       props: {
         tableName: "o_proposaltask",
-        singleSearch: true,
+        multiSearch: true,
       },
       width: 120,
     },
@@ -359,7 +359,7 @@ export const columns = (tab: string) => {
       dataIndex: "storage_codes",
       props: {
         tableName: "o_proposaltask",
-        singleSearch: true,
+        multiSearch: true,
       },
       width: 120,
     },

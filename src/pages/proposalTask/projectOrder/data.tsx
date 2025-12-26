@@ -15,7 +15,7 @@ export const columns = [
     width: 150,
     props: {
       tableName: "p_credittask",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {

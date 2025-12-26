@@ -5,8 +5,8 @@ export const columns: ObjType[] = [
     width: 120,
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "入库单号",
@@ -14,26 +14,26 @@ export const columns: ObjType[] = [
     width: 120,
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
-    }
+      multiSearch: true,
+    },
   },
   {
     title: "异常提交人",
     dataIndex: "",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 170
+    width: 170,
   },
   {
     title: "异常提交节点",
     dataIndex: "",
     props: {
       tableName: "m_contract",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 170
+    width: 170,
   },
   {
     title: "异常提交时间",
@@ -41,62 +41,62 @@ export const columns: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "任务单级别",
     dataIndex: "task_level",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 150
+    width: 150,
   },
   {
     title: "分析截止日期",
     dataIndex: "analysis_finish_time",
     props: {
       tableName: "o_proposalanalysis",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 160
+    width: 160,
   },
   {
     title: "分析类型",
     dataIndex: "analysis_type",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   {
     title: "合同编号",
     dataIndex: "contract_num",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   {
     title: "客户姓名",
     dataIndex: "customer_name",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   {
     title: "销售姓名",
     dataIndex: "sale_man",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   // {
   //   title: "销售区域",
@@ -112,44 +112,44 @@ export const columns: ObjType[] = [
     dataIndex: "name_cn",
     props: {
       tableName: "m_product",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   {
     title: "技术支持",
     dataIndex: "support_man",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   {
     title: "操作人员",
     dataIndex: "operate_user_name",
     props: {
       tableName: "pl_operaterecord",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   {
     title: "备注",
     dataIndex: "operate_remark",
     props: {
       tableName: "pl_operaterecord",
-      singleSearch: true
+      singleSearch: true,
     },
-    width: 120
+    width: 120,
   },
   {
     title: "操作时间",
     dataIndex: "operate_time",
     props: {
       tableName: "pl_operaterecord",
-      showTime: true
+      showTime: true,
     },
-    width: 120
-  }
+    width: 120,
+  },
 ];

@@ -6,7 +6,7 @@ export const columns = (tab: string) => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -104,7 +104,7 @@ export const columns = (tab: string) => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {

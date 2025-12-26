@@ -5,7 +5,7 @@ export const columns = [
     width: 120,
     props: {
       tableName: "l_sampleorder",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {

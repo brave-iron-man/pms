@@ -44,7 +44,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
       width: 140,
       props: {
         tableName: "o_proposaltask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {

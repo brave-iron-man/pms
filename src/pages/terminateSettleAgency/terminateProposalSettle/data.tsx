@@ -14,7 +14,7 @@ export const columns: ObjType[] = [
     width: 120,
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {

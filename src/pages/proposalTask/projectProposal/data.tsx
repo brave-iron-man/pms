@@ -8,7 +8,7 @@ export const columns = (tab: string): any => {
       width: 140,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -227,7 +227,7 @@ export const columns = (tab: string): any => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -459,7 +459,7 @@ export const columns = (tab: string): any => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {

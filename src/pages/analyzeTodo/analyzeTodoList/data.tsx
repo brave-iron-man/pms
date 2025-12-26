@@ -16,7 +16,7 @@ export const columns = (tab: "1" | "2") => {
       width: 120,
       props: {
         tableName: "o_proposaltask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {

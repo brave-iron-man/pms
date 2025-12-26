@@ -25,6 +25,11 @@ const Index = () => {
         is_precision: 1,
       },
     },
+    pl_operaterecord: {
+      operate_time: {
+        order_type: "DESC",
+      },
+    },
   });
 
   const getSummaryList = useCallback(async () => {
@@ -103,7 +108,7 @@ const Index = () => {
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
           dataSource={dataSource}
-          scroll={{ x: 500, y: "calc(100vh - 340px)" }}
+          scroll={{ x: true, y: "calc(100vh - 340px)" }}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
             onChange: onSelectChange,

@@ -6,7 +6,7 @@ export const columns = (tab: string): any => {
       width: 120,
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -189,7 +189,7 @@ export const columns = (tab: string): any => {
       width: 120,
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true,
+        multiSearch: true,
       },
       render: (text: string, record: ObjType) => {
         return <a>{text}</a>;
