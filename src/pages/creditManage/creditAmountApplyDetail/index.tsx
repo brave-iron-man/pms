@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Form, message } from 'antd';
 import DetailHeader from '@/components/detailHeader';
 import SubTitle from '@/components/subTitle';
+import WorkflowPreview from '@/components/workflowPreview';
 import ApplyForm from './applyForm';
 import ContractList from './contractList';
 import PContractList from './pcontractList';
@@ -25,7 +26,7 @@ interface Props {
 }
 const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
     const [form] = Form.useForm();
-    const { credit_type, ids, type, node, subNode, tab } =
+    const { credit_type, ids, type, node, subNode, tab, workflow_node } =
         page === 'creditAmountApplyDetail'
             ? creditManageStore.creditAmountApplyDetail
             : saleCreditManageStore.saleCreditAmountApplyDetail;
@@ -129,6 +130,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
 
     return (
         <div className="detail-container">
+            <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
                 {tab === 1 && (
                     <SubmitButtonModal

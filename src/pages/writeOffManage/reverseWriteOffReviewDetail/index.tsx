@@ -9,6 +9,7 @@ import request, { apiMap } from '@/server';
 import { writeOffManageStore, saleWriteOffManageStore } from '@/stores';
 import dayjs from 'dayjs';
 import { getPermission } from '@/utils/tools';
+import { observer } from 'mobx-react-lite';
 
 interface IProps {
     page?: string;
@@ -122,4 +123,4 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
     );
 };
 
-export default Index;
+export default observer(Index);

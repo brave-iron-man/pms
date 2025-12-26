@@ -5,6 +5,7 @@ import { Form, Input, Select, Row, Col, Upload, DatePicker, InputNumber, message
 import SubTitle from '@/components/subTitle';
 import { writeOffManageStore, saleWriteOffManageStore } from '@/stores';
 import request, { apiMap } from '@/server';
+import WorkflowPreview from '@/components/workflowPreview';
 import ContractCodeModal from './contractCodeModal';
 import InvoiceCodeModal from './invoiceCodeModal';
 import WriteOffCodeModal from './writeOffCodeModal';
@@ -18,7 +19,7 @@ interface Props {
 }
 const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
     const [form] = Form.useForm();
-    const { type, ids } =
+    const { type, ids, workflow_node } =
         page === 'reverseWriteOffApplyDetail'
             ? writeOffManageStore.reverseWriteOffApplyDetail
             : saleWriteOffManageStore.saleReverseWriteOffApplyDetail;
@@ -213,6 +214,7 @@ const Index: React.FC<Props> = ({ page = 'reverseWriteOffApplyDetail' }) => {
 
     return (
         <div className="detail-container">
+            <WorkflowPreview business_id={ids?.[0]} workflow_id={workflow_node!} />
             <DetailHeader text="反核销申请详情">
                 <BaseButton
                     type="success"

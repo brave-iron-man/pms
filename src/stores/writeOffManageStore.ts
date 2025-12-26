@@ -11,6 +11,7 @@ interface DetailDataType {
 interface ApplyDetailType {
   ids: string[];
   type: "add" | "edit" | "view";
+  workflow_node?: number; // 工作节点
 }
 class WriteOffManageStore {
   reverseWriteOffApplyDetail: ApplyDetailType = {
