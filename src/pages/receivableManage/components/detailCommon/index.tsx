@@ -138,8 +138,13 @@ const Index = (props: IProps) => {
             })
             .then(({ code, msg, data }: ObjType) => {
                 if (code === 200) {
-                    // 流程固定死的第四个节点是商务总监，所有只要判断第三个节点是否通过或跳过即可
-                    setIsEdit(data[0][2].state === 2 || data[0][2].state === 4);
+                    const { userInfo = {} } = getItem('userStore');
+                    // 流程固定死的第四个节点是商务总监，所有只要判断第三个节点是否通过或跳过且第四个节点在待审核
+                    setIsEdit(
+                        (data[0][2].state === 2 || data[0][2].state === 4) &&
+                            data[0][3].state === 0 &&
+                            userInfo.name_cn === data[0][3].deal_user_name
+                    );
                 } else {
                     message.error(msg);
                 }

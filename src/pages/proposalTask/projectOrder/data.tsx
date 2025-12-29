@@ -213,7 +213,7 @@ export const columns = [
     dataIndex: "productline_name", // name_cn
     props: {
       tableName: "m_productline",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
@@ -222,17 +222,17 @@ export const columns = [
     dataIndex: "order_type",
     props: {
       tableName: "l_sampleorder",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
-    render: (data: ObjType) => data?.type,
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "实验平台",
     dataIndex: "task_platform",
     props: {
       tableName: "o_ordertask",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
@@ -241,7 +241,7 @@ export const columns = [
     dataIndex: "seq_name",
     props: {
       tableName: "o_ordertask",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
@@ -250,7 +250,7 @@ export const columns = [
     dataIndex: "pms_proj_type",
     props: {
       tableName: "m_product",
-      showTime: true,
+      singleSearch: true,
     },
     width: 190,
   },
@@ -259,7 +259,7 @@ export const columns = [
     dataIndex: "analysis_type",
     props: {
       tableName: "m_product",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
     render: (data: ObjType) => data?.label,
@@ -269,7 +269,7 @@ export const columns = [
     dataIndex: "update_username",
     props: {
       tableName: "o_ordertask",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
@@ -278,7 +278,7 @@ export const columns = [
     dataIndex: "remark",
     props: {
       tableName: "o_ordertask",
-      showTime: true,
+      singleSearch: true,
     },
     width: 150,
   },
