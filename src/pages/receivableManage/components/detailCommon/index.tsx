@@ -138,9 +138,13 @@ const Index = (props: IProps) => {
             })
             .then(({ code, msg, data }: ObjType) => {
                 if (code === 200) {
+                    const { userInfo = {} } = getItem('userStore');
                     // 流程固定死的第四个节点是商务总监，所有只要判断第三个节点是否通过或跳过且第四个节点在待审核
-                    // 上面这种做法存在一个问题：加入到商务总监审批了但当不是商务总监账号登录查看也是能编辑的，目前只能通过菜单权限控制（只有商务总监才有审核按钮）或者以后后端写个接口来判断
-                    setIsEdit((data[0][2].state === 2 || data[0][2].state === 4) && data[0][3] === 0);
+                    setIsEdit(
+                        (data[0][2].state === 2 || data[0][2].state === 4) &&
+                            data[0][3].state === 0 &&
+                            userInfo.name_cn === data[0][3].deal_user_name
+                    );
                 } else {
                     message.error(msg);
                 }
