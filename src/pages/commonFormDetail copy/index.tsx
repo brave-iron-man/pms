@@ -85,6 +85,7 @@ const Index = ({
     const [isOrderOutsource, setIsOrderOutsource] = useState<boolean>(false); // 终止订单-是否委外
     const [supportManLabel, setSupportManLabel] = useState<string>(''); // 支持人-名称
     const [openProposalCreditAmt, setOpenProposalCreditAmt] = useState<number>(0); // 可开题信用金额
+    const [webOperateType, setWebOperateType] = useState<number>(0);
 
     useEffect(() => {
         if (
@@ -135,70 +136,40 @@ const Index = ({
                 open_proposal_amt,
                 ...rest
             } = data.contractInfo || {};
-
+            // 页面节点类型
+            data.proposalTask.web_operate_type = web_operate_type ?? data.proposalTask.web_operate_type;
+            // 开题单类型
             data.proposalTask.proposal_type = proposalType ?? data.proposalTask.proposal_type?.value;
+            // 开题时间
             data.proposalTask.proposal_time = data.proposalTask.proposal_time
                 ? dayjs(data.proposalTask.proposal_time)
                 : now;
+            // data.proposalTask.proposal_finish_time = dayjs(data.proposalTask.proposal_finish_time);
             data.proposalAnalysis.analysis_start_time = data.proposalAnalysis.analysis_start_time
                 ? dayjs(data.proposalAnalysis.analysis_start_time)
                 : now;
+            data.proposalAnalysis.analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
 
-            if (data.proposalTask.proposal_type === 7) {
-                data.proposalTask.task_type = '仅收费';
-                data.proposalTask.task_level = '无';
-                data.proposalTask.project_cycle = '0';
-                data.proposalTask.proposal_finish_time = data.proposalTask.proposal_time.format('YYYY-MM-DD HH:mm:ss');
-            } else {
-                data.proposalTask.proposal_finish_time = dayjs(data.proposalTask.proposal_finish_time);
-                data.proposalAnalysis.analysis_finish_time = dayjs(data.proposalAnalysis.analysis_finish_time);
-                // const task_cycle = data.proposalTask.proposal_finish_time.diff(data.proposalTask.proposal_time, 'day');
-                // const analysis_cycle = data.proposalAnalysis.analysis_finish_time.diff(
-                //     data.proposalTask.proposal_finish_time,
-                //     'day'
-                // );
-                // if (data.proposalTask.proposal_finish_time) {
-                //     form.setFieldValue('task_cycle', task_cycle);
-                //     if (data.proposalAnalysis.analysis_finish_time) {
-                //         form.setFieldValue('analysis_cycle', analysis_cycle);
-                //         form.setFieldValue('audit_cycle', analysis_cycle);
-                //         form.setFieldValue('project_cycle', task_cycle + analysis_cycle);
-                //     }
-                // }
+            // 项目开题
+            if (data.proposalTask.web_operate_type === 0) {
+                if (data.proposalTask.proposal_type === 7) {
+                    // 仅收费
+                    data.proposalTask.task_type = '仅收费';
+                    data.proposalTask.task_level = '无';
+                    data.proposalTask.proposal_cycle = 0;
+                    data.proposalTask.credit_amount = 0;
+                } else if (data.proposalTask.proposal_type === 4) {
+                    // 仅分析-项目整体周期
+                    data.proposalAnalysis.project_cycle = data.proposalAnalysis.analysis_cycle;
+                } else {
+                    // 高通量、蛋白代谢、基因工程、仅测序-项目整体周期
+                    if (!Number.isNaN(data.proposalTask.proposal_cycle + data.proposalAnalysis.analysis_cycle)) {
+                        data.proposalAnalysis.project_cycle =
+                            data.proposalTask.proposal_cycle + data.proposalAnalysis.analysis_cycle;
+                    }
+                }
             }
 
-            // 终止订单-委外
-            // if (type === 'terminateOrderSettle') {
-            //     setIsOrderOutsource(!!data.proposalTask?.outsource_code);
-            //     data.proposalTask.task_type = proposalType
-            //         ? outsourceTypeMap[proposalType]
-            //         : data.proposalTask.task_type;
-            //     data.proposalTask.project_cycle = 0;
-            //     data.proposalTask.task_level = '无';
-            //     data.proposalTask.task_type = '终止结算';
-            //     data.proposalTask.proposal_finish_time =
-            //         data.proposalTask.task_finish_time || proposal_time.format('YYYY-MM-DD HH:mm:ss');
-            // }
-
-            // const propsData = getProposalData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
-            // const analysisData = getAnalysisData({ type, proposal_type: data.proposalTask.proposal_type, isRedo });
-            // propsData.forEach((item: ObjType) => {
-            //     if (!excludeProposalFields.includes(item.name)) {
-            //         let value = data.proposalTask[item.name];
-            //         if (item.name === 'node_flow') {
-            //             value = value?.value;
-            //         } else if (item.name.includes('amount')) {
-            //             value = value ?? 0;
-            //         }
-            //         obj[item.name] = value;
-            //     }
-            // });
-            // analysisData.forEach((item: ObjType) => {
-            //     if (!excludeAnalysisFields.includes(item.name)) {
-            //         let value = data.proposalAnalysis[item.name];
-            //         obj[item.name] = item.name.includes('amount') ? value ?? 0 : value;
-            //     }
-            // });
             setMixInfo(data.mixInfo);
             setProposalAnalysisId(data.proposalAnalysis?.id);
             setProposalProjectInfo(data.proposalProjectInfo);
@@ -207,6 +178,7 @@ const Index = ({
             setIsNeedGroup(data.proposalAnalysis?.need_group === 1);
             setIsCloud(data.proposalAnalysis?.is_cloud === 1);
             setOpenProposalCreditAmt(data.contractInfo.open_proposal_credit_amt ?? 0);
+            setWebOperateType(data.proposalTask.web_operate_type);
 
             form.setFieldsValue({
                 ...obj,
