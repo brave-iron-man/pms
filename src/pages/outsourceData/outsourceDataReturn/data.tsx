@@ -24,7 +24,7 @@ export const columns = [
     dataIndex: "storage_codes",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true,
+      multiSearch: true,
     },
     width: 170,
   },

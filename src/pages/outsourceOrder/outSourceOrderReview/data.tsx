@@ -6,7 +6,7 @@ export const columns = (tab: string) => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -15,7 +15,7 @@ export const columns = (tab: string) => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {
@@ -47,12 +47,8 @@ export const columns = (tab: string) => {
     },
     {
       title: "销售区域",
-      dataIndex: "cancel_contact_name",
-      props: {
-        tableName: "p_cancelverification",
-        singleSearch: true,
-      },
-      width: 120,
+      dataIndex: "sale_dept",
+      width: 190,
     },
     {
       title: "入库样本数量",
@@ -70,7 +66,7 @@ export const columns = (tab: string) => {
         tableName: "m_product",
         singleSearch: true,
       },
-      width: 120,
+      width: 190,
     },
     {
       title: "操作人员",
@@ -108,7 +104,7 @@ export const columns = (tab: string) => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -117,7 +113,7 @@ export const columns = (tab: string) => {
       width: 150,
       props: {
         tableName: "o_ordertask",
-        showTime: true,
+        singleSearch: true,
       },
     },
     {
@@ -127,7 +123,7 @@ export const columns = (tab: string) => {
         tableName: "o_ordertask",
         singleSearch: true,
       },
-      width: 170,
+      width: 190,
     },
     {
       title: "客户姓名",
@@ -136,7 +132,7 @@ export const columns = (tab: string) => {
         tableName: "l_sampleorder",
         singleSearch: true,
       },
-      width: 170,
+      width: 190,
     },
     {
       title: "销售姓名",
@@ -149,12 +145,8 @@ export const columns = (tab: string) => {
     },
     {
       title: "销售区域",
-      // dataIndex: "cancel_contact_name",
-      // props: {
-      //   tableName: "p_cancelverification",
-      //   singleSearch: true,
-      // },
-      width: 170,
+      dataIndex: "sale_dept",
+      width: 190,
     },
     {
       title: "入库样本数量",
@@ -172,45 +164,43 @@ export const columns = (tab: string) => {
         tableName: "m_product",
         singleSearch: true,
       },
-      width: 150,
+      width: 190,
     },
     {
       title: "寄送日期",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
+      dataIndex: "out_send_time",
+      props: {
+        tableName: "l_outorder",
+        singleSearch: true,
+      },
       width: 120,
     },
     {
       title: "物流单号",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
+      dataIndex: "out_express_code",
+      props: {
+        tableName: "l_outorder",
+        singleSearch: true,
+      },
       width: 120,
     },
     {
       title: "委外单位",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
+      dataIndex: "outsource_name",
+      props: {
+        tableName: "m_outsource",
+        singleSearch: true,
+      },
       width: 120,
-      render: () => "待定",
     },
     {
       title: "委外联系人",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_product",
-      //   singleSearch: true,
-      // },
-      width: 120,
-      render: () => "待定",
+      dataIndex: "contact_name",
+      props: {
+        tableName: "m_outsource",
+        singleSearch: true,
+      },
+      width: 160,
     },
     {
       title: "操作人员",

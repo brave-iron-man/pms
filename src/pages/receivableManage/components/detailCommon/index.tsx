@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { Form, message, Spin } from 'antd';
 import HeaderDetail from '@/components/headerDetail';
 import Collapse from '@/components/collapse';
+import WorkflowPreview from '@/components/workflowPreview';
 import Button from './button';
 import ApplyContent from './applyContent';
 import TableComponent from './tableComponent';
 import request, { apiMap } from '@/server';
+import { getItem } from '@/utils/tools';
 import { marginBottom, IProps, headerStyle, projectColumns, invoiceColumns } from './data';
 
 const Index = (props: IProps) => {
@@ -17,10 +19,35 @@ const Index = (props: IProps) => {
     const [contractSelectedRowKeys, setContractSelectedRowKeys] = useState<React.Key[]>([]);
     const [contractIds, setContractIds] = useState<string[]>([]);
     const [saleNameInfo, setSaleNameInfo] = useState<ObjType>({});
+    const [isEdit, setIsEdit] = useState<boolean>(false);
 
     useEffect(() => {
-        if (props.type !== 'create') {
-            badDebtApplyDetail(props.id);
+        setIsEdit(false);
+        const { id, type, module, activeKey, workflow_node } = props;
+        if (type === 'create') {
+            form.resetFields();
+            if (module === 'sale') {
+                // 当遇到多个部门时取第一个值，产品要求的
+                const { deptList = [], userInfo = {} } = getItem('userStore');
+                form.setFieldsValue({
+                    ...form.getFieldsValue(),
+                    sale_id: userInfo?.id,
+                    dept_name: deptList[0].name_cn,
+                    // dept_name: deptList.length > 1 ? '' : deptList[0].name_cn,
+                });
+                setSaleNameInfo({
+                    sale_name: userInfo.name_cn,
+                    dept_name_id: deptList[0].id,
+                    // dept_name_id: deptList.length > 1 ? '' : deptList[0].id,
+                });
+            }
+        } else {
+            badDebtApplyDetail(id);
+        }
+
+        // 根据审批流只有商务总监且是待办的可以修改
+        if (id && workflow_node && type === 'review' && module === 'business' && activeKey === '0') {
+            workflowNodePreview();
         }
     }, [props]);
 
@@ -101,9 +128,33 @@ const Index = (props: IProps) => {
         }
     };
 
+    // 审批数据
+    const workflowNodePreview = () => {
+        request
+            .post(apiMap.workflowNodePreview + `?random=${Math.random()}`, {
+                businessId: props.id,
+                workflowId: props.workflow_node,
+                userId: getItem('userStore')?.userInfo?.id,
+            })
+            .then(({ code, msg, data }: ObjType) => {
+                if (code === 200) {
+                    const { userInfo = {} } = getItem('userStore');
+                    // 流程固定死的第四个节点是商务总监，所有只要判断第三个节点是否通过或跳过且第四个节点在待审核
+                    setIsEdit(
+                        (data[0][2].state === 2 || data[0][2].state === 4) &&
+                            data[0][3].state === 0 &&
+                            userInfo.name_cn === data[0][3].deal_user_name
+                    );
+                } else {
+                    message.error(msg);
+                }
+            })
+            .catch(() => {});
+    };
     return (
         <Spin spinning={spinning}>
             <div className="detail-container">
+                <WorkflowPreview business_id={props.id!} workflow_id={props.workflow_node!} />
                 <HeaderDetail title="坏账审核详情" containerStyle={headerStyle}>
                     <Button
                         {...props}
@@ -124,6 +175,7 @@ const Index = (props: IProps) => {
                             children: (
                                 <ApplyContent
                                     form={form}
+                                    module={props.module}
                                     type={props.type}
                                     activeKey={props.activeKey}
                                     setSaleNameInfo={setSaleNameInfo}
@@ -143,6 +195,7 @@ const Index = (props: IProps) => {
                                       children: (
                                           <TableComponent
                                               form={form}
+                                              isEdit={isEdit}
                                               type={props.type}
                                               tableType="project"
                                               ids={contractIds}
@@ -164,6 +217,7 @@ const Index = (props: IProps) => {
                                       children: (
                                           <TableComponent
                                               form={form}
+                                              isEdit={isEdit}
                                               type={props.type}
                                               tableType="invoice"
                                               ids={contractIds}
@@ -186,6 +240,7 @@ const Index = (props: IProps) => {
                                       children: (
                                           <TableComponent
                                               form={form}
+                                              isEdit={isEdit}
                                               type={props.type}
                                               tableType="project"
                                               ids={contractIds}

@@ -1,12 +1,14 @@
+import { Popover } from "antd";
+
 export const columns = (tab: string): any => {
   const waitProposalColumn = [
     {
       title: "入库单号",
       dataIndex: "storage_code",
-      width: 120,
+      width: 140,
       props: {
-        tableName: "l_sampleorder",
-        singleSearch: true,
+        tableName: "o_ordertask",
+        multiSearch: true,
       },
     },
     {
@@ -56,13 +58,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "销售区域",
-      // dataIndex: "name_cn",
-      // props: {
-      //   tableName: "m_contact",
-      //   singleSearch: true,
-      // },
-      width: 120,
-      render: () => "待定",
+      dataIndex: "sale_area",
+      props: {
+        tableName: "l_sampleorder",
+        singleSearch: true,
+      },
+      width: 160,
     },
     {
       title: "入库样本数量",
@@ -174,12 +175,11 @@ export const columns = (tab: string): any => {
     },
     {
       title: "建库类型/项目类型",
-      dataIndex: "pms_proj_type",
-      props: {
-        tableName: "m_product_relation",
-        singleSearch: true,
-      },
+      dataIndex: "pms_proj_type_dict",
       width: 190,
+      render: (data: ObjType) => {
+        return <Popover content={data?.label}>{data?.label}</Popover>;
+      },
     },
     {
       title: "分析类型",
@@ -226,8 +226,8 @@ export const columns = (tab: string): any => {
       dataIndex: "storage_code",
       width: 120,
       props: {
-        tableName: "l_sampleorder",
-        singleSearch: true,
+        tableName: "o_ordertask",
+        multiSearch: true,
       },
     },
     {
@@ -286,8 +286,12 @@ export const columns = (tab: string): any => {
     },
     {
       title: "销售区域",
-      width: 120,
-      render: () => "待定",
+      width: 160,
+      dataIndex: "sale_area",
+      props: {
+        tableName: "l_sampleorder",
+        singleSearch: true,
+      },
     },
     {
       title: "入库样本数量",
@@ -362,7 +366,7 @@ export const columns = (tab: string): any => {
         tableName: "m_product",
         singleSearch: true,
       },
-      width: 170,
+      width: 190,
     },
     {
       title: "产品线",
@@ -371,7 +375,7 @@ export const columns = (tab: string): any => {
         tableName: "m_productline",
         singleSearch: true,
       },
-      width: 150,
+      width: 190,
     },
     {
       title: "订单类型",
@@ -403,12 +407,11 @@ export const columns = (tab: string): any => {
     },
     {
       title: "建库类型/项目类型",
-      dataIndex: "pms_proj_type",
-      props: {
-        tableName: "m_product_relation",
-        singleSearch: true,
-      },
+      dataIndex: "pms_proj_type_dict",
       width: 190,
+      render: (data: ObjType) => {
+        return <Popover content={data?.label}>{data?.label}</Popover>;
+      },
     },
     {
       title: "分析类型",
@@ -455,8 +458,8 @@ export const columns = (tab: string): any => {
       dataIndex: "storage_code",
       width: 120,
       props: {
-        tableName: "l_sampleorder",
-        singleSearch: true,
+        tableName: "o_ordertask",
+        multiSearch: true,
       },
     },
     {

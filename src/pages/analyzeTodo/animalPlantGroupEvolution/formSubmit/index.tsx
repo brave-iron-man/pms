@@ -1,0 +1,231 @@
+import { useEffect, useState } from "react";
+import { Card, Col, Form, Input, Radio, Row, Select, message } from "antd";
+import { FormInstance } from "antd/lib";
+import AddHistoryButton from "../../components/addHistoryButton";
+import OtherDataAnalysis from "../../components/otherDataAnalysis";
+import SpeciesExplain from "../speciesExplain";
+import { BaseButton } from "@/uiComponents";
+import { analyzeManageStore } from "@/stores";
+
+interface IProps {
+  form: FormInstance;
+  otherDataChange: (data: ObjType) => void;
+  setHistoryProjectData: (data: ObjType[]) => void;
+}
+
+const options = [
+  { label: "是", value: 1 },
+  { label: "否", value: -1 },
+];
+const Index: React.FC<IProps> = (props) => {
+  const { form, setHistoryProjectData, otherDataChange } = props;
+  const [isOtherData, setIsOtherData] = useState<boolean>(false);
+
+  const init_historyData = Form.useWatch("is_his", form);
+  const init_isPara = Form.useWatch("is_para", form);
+  const sample_bath = Form.useWatch("sample_bath", form);
+  const { groupTableDetail } = analyzeManageStore;
+
+  return (
+    <Form
+      form={form}
+      layout={"horizontal"}
+    >
+      <Card title={"项目信息"}>
+        <Row>
+          <Col span={7}>
+            <Form.Item
+              label={"订单编号"}
+              name={"sample_bath"}
+              rules={[{ required: true, message: "请输入订单编号" }]}
+            >
+              <Input
+                placeholder="请输入订单编号"
+                disabled={true}
+              />
+            </Form.Item>
+          </Col>
+
+          <Col
+            span={7}
+            offset={1}
+          >
+            <Form.Item
+              label="合同编号"
+              name={"contract_code"}
+              rules={[{ required: true, message: "请输入合同编号" }]}
+            >
+              <Input
+                placeholder="请输入合同编号"
+                disabled={true}
+              />
+            </Form.Item>
+          </Col>
+
+          <Col
+            span={7}
+            offset={1}
+          >
+            <Form.Item
+              label="产品类型"
+              name="name_cn"
+              rules={[{ required: true, message: "请输入产品名称" }]}
+            >
+              <Input
+                placeholder="请输入产品名称"
+                disabled={true}
+              />
+            </Form.Item>
+          </Col>
+
+          <Col span={7}>
+            <Form.Item
+              label="建库类型"
+              name="project_type"
+              rules={[{ required: true, message: "请输入建库类型" }]}
+            >
+              <Input
+                placeholder="请输入建库类型"
+                disabled={true}
+              />
+            </Form.Item>
+          </Col>
+          <Col
+            span={13}
+            offset={1}
+          >
+            <Form.Item
+              label="是否跟历史项目一起分析"
+              name="is_his"
+              rules={[{ required: true, message: "请选择" }]}
+            >
+              <Select
+                placeholder="请选择"
+                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                options={options}
+              />
+            </Form.Item>
+          </Col>
+          {init_historyData === 1 && (
+            <AddHistoryButton
+              sample_bath={sample_bath}
+              disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+              onChange={(data) =>
+                setHistoryProjectData(((preData: any) => [
+                  ...data,
+                  ...preData,
+                ]) as any)
+              }
+            />
+          )}
+
+          <Col span={16}>
+            <Form.Item
+              label="是否跟其他来源数据一起分析"
+              name="is_other_sources"
+              rules={[{ required: true, message: "请选择" }]}
+            >
+              <Select
+                placeholder="请选择"
+                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                options={options}
+                onChange={(value) => setIsOtherData(value === 1)}
+              />
+            </Form.Item>
+          </Col>
+        </Row>
+        <OtherDataAnalysis
+          open={isOtherData}
+          sample_bath={sample_bath}
+          onChange={otherDataChange}
+          setOpen={setIsOtherData}
+        />
+      </Card>
+      <SpeciesExplain />
+      <Card
+        title={"物种信息"}
+        style={{ marginTop: "20px" }}
+      >
+        <Row>
+          <Col span={7}>
+            <Form.Item
+              label="物种中文名"
+              name="spec_name"
+              rules={[{ required: true, message: "请输入物种中文名" }]}
+            >
+              <Input
+                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                placeholder="请输入物种中文名"
+              />
+            </Form.Item>
+          </Col>
+
+          <Col
+            span={7}
+            offset={1}
+          >
+            <Form.Item
+              label="物种拉丁名"
+              name="spec_ld"
+              rules={[{ required: true, message: "请输入物种中文名" }]}
+            >
+              <Input
+                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                placeholder="请输入物种中文名"
+              />
+            </Form.Item>
+          </Col>
+
+          <Col span={24}>
+            <Form.Item
+              label="是否有参"
+              name="is_para"
+            >
+              <Radio.Group
+                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                options={options}
+              />
+            </Form.Item>
+          </Col>
+          {init_isPara === 1 && (
+            <Col span={16}>
+              <Form.Item
+                label="有参链接"
+                name="para_link"
+              >
+                <Input
+                  disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                  placeholder="链接：有参转录组，必填，请在参考基因组列表中选择，有则写编号，无则写自己确认好的链接"
+                />
+              </Form.Item>
+            </Col>
+          )}
+          {init_isPara === 1 && (
+            <>
+              <Col span={24}></Col>
+              <Col
+                span={7}
+                offset={2}
+              >
+                <BaseButton
+                  type={"cancel"}
+                  icon={"icon-down"}
+                  onClick={() => {
+                    const link = document.createElement("a");
+                    link.href = "/files/BSA.xlsx";
+                    link.download = "动植物基因组参考基因组链接.xlsx";
+                    link.click();
+                  }}
+                >
+                  参考基因组列表.excel
+                </BaseButton>
+              </Col>
+            </>
+          )}
+        </Row>
+      </Card>
+    </Form>
+  );
+};
+
+export default Index;

@@ -52,9 +52,11 @@ const Index = ({ page }: Props) => {
                             onClick={() =>
                                 workflowChange({
                                     page,
+                                    department: item.department,
                                     workflow_node: item.workflow_id,
                                     business_id: item.business_id,
                                     business_no: item.business_no,
+                                    businsess_json: JSON.parse(item.businsess_json || '{}'),
                                     list: workflowList,
                                 })
                             }
@@ -63,7 +65,7 @@ const Index = ({ page }: Props) => {
                         </span>
                     ),
                     subject: (
-                        <Tooltip title={subject} >
+                        <Tooltip title={subject}>
                             <span>{subject}</span>
                         </Tooltip>
                     ),

@@ -1,9 +1,18 @@
-import { tabsStore, creditManageStore } from "@/stores";
+import { tabsStore, creditManageStore, saleCreditManageStore } from "@/stores";
 
 const { addTabKeys } = tabsStore;
-const { setCreditAmountApplyDetail } = creditManageStore;
 
-export const columns = (tab: string): any => {
+const pageMap: ObjType = {
+  creditAmountApply: {
+    detail: "creditAmountApplyDetail",
+    setData: creditManageStore.setCreditAmountApplyDetail,
+  },
+  saleCreditAmountApply: {
+    detail: "saleCreditAmountApplyDetail",
+    setData: saleCreditManageStore.setSaleCreditAmountApplyDetail,
+  },
+};
+export const columns = (tab: string, page: string): any => {
   const waitApplyColumn = [
     {
       title: "申请单号",
@@ -17,7 +26,8 @@ export const columns = (tab: string): any => {
         <a
           onClick={(e) => {
             e.preventDefault();
-            setCreditAmountApplyDetail({
+            pageMap[page].setData({
+              page: pageMap[page].detail,
               ids: [record.id],
               type: "edit",
               subNode: "pending",
@@ -25,12 +35,39 @@ export const columns = (tab: string): any => {
               credit_type: record.credit_type?.value || 0,
               tab: 1,
             });
-            setTimeout(() => addTabKeys("creditAmountApplyDetail"));
+            setTimeout(() => addTabKeys(pageMap[page].detail));
           }}
         >
           {text}
         </a>
       ),
+    },
+    {
+      title: "审核状态",
+      dataIndex: "approval_state",
+      width: 150,
+      props: {
+        tableName: "p_credittask",
+        checkboxOptions: [
+          {
+            label: "待提交",
+            value: -1,
+          },
+          {
+            label: "审批中",
+            value: 0,
+          },
+          {
+            label: "审批通过",
+            value: 1,
+          },
+          {
+            label: "审批驳回",
+            value: 2,
+          },
+        ],
+      },
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "信用金额类型",
@@ -102,7 +139,7 @@ export const columns = (tab: string): any => {
       dataIndex: "storage_code",
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true,
+        multiSearch: true,
       },
       width: 150,
     },
@@ -166,7 +203,7 @@ export const columns = (tab: string): any => {
         <a
           onClick={(e) => {
             e.preventDefault();
-            setCreditAmountApplyDetail({
+            pageMap[page].setData({
               ids: [record.id],
               type: "view",
               subNode: "processed",
@@ -174,7 +211,7 @@ export const columns = (tab: string): any => {
               credit_type: record.credit_type?.value || 0,
               tab: 2,
             });
-            setTimeout(() => addTabKeys("creditAmountApplyDetail"));
+            setTimeout(() => addTabKeys(pageMap[page].detail));
           }}
         >
           {text}
@@ -184,10 +221,27 @@ export const columns = (tab: string): any => {
     {
       title: "审核状态",
       dataIndex: "approval_state",
-      width: 120,
+      width: 150,
       props: {
         tableName: "p_credittask",
-        singleSearch: true,
+        checkboxOptions: [
+          {
+            label: "待提交",
+            value: -1,
+          },
+          {
+            label: "审批中",
+            value: 0,
+          },
+          {
+            label: "审批通过",
+            value: 1,
+          },
+          {
+            label: "审批驳回",
+            value: 2,
+          },
+        ],
       },
       render: (data: ObjType) => data?.label,
     },
@@ -261,7 +315,7 @@ export const columns = (tab: string): any => {
       width: 150,
       props: {
         tableName: "p_creditcontract",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {

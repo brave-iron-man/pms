@@ -1,9 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { BaseButton, BaseTabs } from "@/uiComponents";
+import React, { useCallback, useEffect, useState } from "react";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { contractManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
 import ReceiveButtonModal from "./receiveButtonModal";
 import { columns } from "./data";
@@ -24,6 +23,11 @@ const Index = () => {
     o_ordertask: {
       data_status: {
         value: 0,
+        is_null: -1,
+        is_precision: 1,
+      },
+      is_outsource: {
+        value: -1,
         is_null: -1,
         is_precision: 1,
       },
@@ -185,12 +189,8 @@ const Index = () => {
     },
   ];
 
-  const getTableList = () => {
-    withLoading(getOrderList());
-  };
-
   useEffect(() => {
-    getTableList();
+    withLoading(getOrderList());
   }, [pagesObj, requestParams]);
 
   return (

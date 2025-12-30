@@ -1,12 +1,16 @@
-import React, { useCallback, useEffect, useState } from "react";
-import { message, Dropdown } from "antd";
+import React, { Fragment, useCallback, useEffect, useState } from "react";
+import { message, Dropdown, Popover } from "antd";
 import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
-import { tabsStore, settlementManageStore } from "@/stores";
+import {
+  tabsStore,
+  settlementManageStore,
+  proposalManageStore,
+} from "@/stores";
 import { getPermission } from "@/utils/tools";
 
 const Index = () => {
@@ -18,6 +22,7 @@ const Index = () => {
   const [listData, setListData] = useState<TableListType>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
   const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
+  const { setProjectProposal } = proposalManageStore;
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 100,
@@ -46,9 +51,49 @@ const Index = () => {
         is_null: -1,
         is_precision: 1,
       },
+      operate_time: {
+        order_type: "DESC",
+      },
     },
   });
 
+  const getProposalCodes = (proposalCodes: string, proposalIds: string) => {
+    const codes = proposalCodes?.split(";") || [];
+    const ids = proposalIds?.split(";") || [];
+    const arr = codes.map((item, i) => (
+      <div style={{ color: "#1677ff" }}>
+        <a
+          key={item}
+          onClick={(e) => {
+            e.preventDefault();
+            setProjectProposal({
+              disabled: true,
+              proposalId: ids[i],
+            });
+            addTabKeys("projectProposalDetail");
+          }}
+        >
+          {item}
+        </a>
+        {codes.length - 1 === i ? "" : ";"}
+      </div>
+    ));
+    return (
+      <Popover content={<Fragment>{arr}</Fragment>}>
+        <a
+          style={{
+            display: "inline-block",
+            width: "100%",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+          }}
+        >
+          {proposalCodes}
+        </a>
+      </Popover>
+    );
+  };
   // 待结算列表
   const getWaitSettleList = useCallback(async () => {
     try {
@@ -62,7 +107,10 @@ const Index = () => {
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.o_proposaltask.id,
-            task_code: item.o_proposaltask.task_code,
+            task_code: getProposalCodes(
+              item.o_proposaltask.task_code,
+              item.o_proposaltask.id
+            ),
             sample_num: item.o_proposaltask.sample_num,
             total_collected_amount: item.m_contract.total_collected_amount,
             invoiced_amount: item.m_contract.invoiced_amount,
@@ -70,12 +118,14 @@ const Index = () => {
             contract_num: item.o_proposaltask.contract_num,
             sub_project_code: item.o_proposaltask.sub_project_code,
             name_cn: item.m_contact.name_cn,
-            part_b_contact: item.m_contract.part_b_contact,
+            sale_man: item.m_contract.sale_man,
             product_name: item.m_product.name_cn,
             productline_name: item.m_productline.name_cn,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
+            total_proposal_amount: item.o_proposaltask.total_proposal_amount,
+            sale_dept: item.sale_dept,
           };
         });
         setDataSource(dataArr);
@@ -110,13 +160,14 @@ const Index = () => {
             invoiced_amount: item.m_contract.invoiced_amount,
             sub_project_code: item.p_settlement.sub_project_code,
             name_cn: item.m_contact.name_cn,
-            part_b_contact: item.m_contract.part_b_contact,
+            sale_man: item.m_contract.sale_man,
             product_name: item.m_product.name_cn,
             productline_name: item.m_productline.name_cn,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
             change_type: item.o_proposaltask.change_type?.value,
+            sale_dept: item.sale_dept,
           };
         });
         setDataSource(dataArr);
@@ -346,7 +397,7 @@ const Index = () => {
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
-          onRefresh={getWaitSettleList}
+          onRefresh={getPreSettleList}
           requestParams={requestParams}
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}

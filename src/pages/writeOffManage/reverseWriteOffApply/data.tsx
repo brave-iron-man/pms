@@ -1,10 +1,8 @@
-import { tabsStore, writeOffManageStore } from '@/stores';
-import { render } from 'react-dom';
+import { tabsStore } from '@/stores';
 
 const { addTabKeys } = tabsStore;
-const { setReverseWriteOffApplyDetail } = writeOffManageStore;
 
-export const columns = (tab: string): any => {
+export const columns = (tab: string, page: string, pageMap: ObjType): any => {
     const waitSubmitColumn = [
         {
             title: '申请单号',
@@ -19,17 +17,45 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setReverseWriteOffApplyDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
+                                workflow_node: 1700,
                             });
-                            setTimeout(() => addTabKeys('reverseWriteOffApplyDetail'));
+                            setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
                     >
                         {text}
                     </a>
                 );
             },
+        },
+        {
+            title: '审核状态',
+            dataIndex: 'status',
+            width: 150,
+            props: {
+                tableName: 'p_cancelverification',
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
+            },
+            render: (data: ObjType) => data?.label,
         },
         {
             title: '所属销售',
@@ -225,11 +251,12 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setReverseWriteOffApplyDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
+                                workflow_node: 1700,
                             });
-                            setTimeout(() => addTabKeys('reverseWriteOffApplyDetail'));
+                            setTimeout(() => addTabKeys(pageMap[page].detail));
                         }}
                     >
                         {text}
@@ -240,10 +267,27 @@ export const columns = (tab: string): any => {
         {
             title: '审核状态',
             dataIndex: 'status',
-            width: 120,
+            width: 150,
             props: {
                 tableName: 'p_cancelverification',
-                singleSearch: true,
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
             },
             render: (data: ObjType) => data?.label,
         },

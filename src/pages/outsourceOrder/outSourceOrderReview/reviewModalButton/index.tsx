@@ -9,13 +9,16 @@ interface PropsType {
   refreshList: () => void;
 }
 
+interface OptionsType {
+  label: string;
+  value: string;
+}
+
 const Index: React.FC<PropsType> = (props) => {
   const { ids, refreshList } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [unitData, setUnitData] = useState<ObjType[]>([]);
-  const [unitOptions, setOptions] = useState<
-    { label: string; value: string }[]
-  >([]);
+  const [showOptions, setShowOptions] = useState<OptionsType[]>([]);
   const [form] = Form.useForm();
 
   const openModal = () => {
@@ -32,6 +35,7 @@ const Index: React.FC<PropsType> = (props) => {
 
   const handleOk = async () => {
     try {
+      setOpen(false);
       const values = await form.validateFields();
       const { status } = await request.post(apiMap.reviewOutsourceOrder, {
         ids: ids,
@@ -41,7 +45,6 @@ const Index: React.FC<PropsType> = (props) => {
       });
       if (status.value === 200) {
         message.success("操作成功！");
-        setOpen(false);
         refreshList();
       }
     } catch (err) {
@@ -63,7 +66,7 @@ const Index: React.FC<PropsType> = (props) => {
           };
         });
         setUnitData(dataArr);
-        setOptions(options);
+        setShowOptions(options);
       }
     } catch (err) {
       console.log(err);
@@ -117,9 +120,17 @@ const Index: React.FC<PropsType> = (props) => {
                 label="委外单位"
               >
                 <Select
-                  placeholder="请选择委外单位"
-                  options={unitOptions}
+                  placeholder={"请选择委外单位"}
+                  options={showOptions}
                   onChange={unitChange}
+                  showSearch
+                  allowClear
+                  filterOption={(input, option) =>
+                    (option?.label ?? "")
+                      .toString()
+                      .toLowerCase()
+                      .includes(input.toLowerCase())
+                  }
                 />
               </Form.Item>
             </Col>

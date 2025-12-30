@@ -12,6 +12,7 @@ interface BadDebtApply {
     id?: string;
     activeKey: string
     type: string; // create-创建、apply-申请、review-审核
+    workflow_node?: number; // 工作节点
     list?: () => void;
 }
 

@@ -9,8 +9,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "保存方式",
@@ -18,8 +18,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "样品处理类型",
@@ -28,8 +28,8 @@ export const getColumns = (activeKey: string = "0") => {
             render: (data: ObjType) => data?.label,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "返样类型",
@@ -38,8 +38,8 @@ export const getColumns = (activeKey: string = "0") => {
             render: (data: ObjType) => data?.label,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           ...(activeKey === "0"
             ? [
@@ -50,9 +50,9 @@ export const getColumns = (activeKey: string = "0") => {
                   render: (value: any) => (value === 1 ? "是" : "否"),
                   props: {
                     tableName: "p_archiveinfo",
-                    singleSearch: true
-                  }
-                }
+                    singleSearch: true,
+                  },
+                },
               ]
             : []),
           {
@@ -61,8 +61,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "核酸剩余情况",
@@ -70,8 +70,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "其他衍生物剩余情况",
@@ -79,8 +79,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "入库单号",
@@ -88,8 +88,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              multiSearch: true,
+            },
           },
           {
             title: "开题单号",
@@ -97,8 +97,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "o_ordertask",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "订单质检结果",
@@ -106,8 +106,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "客户姓名",
@@ -115,8 +115,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "客户单位",
@@ -124,8 +124,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "课题组",
@@ -133,8 +133,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "m_group",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "合同编号",
@@ -142,8 +142,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "样本个数",
@@ -151,8 +151,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "返还地址",
@@ -160,8 +160,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 140,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "返还联系人",
@@ -169,8 +169,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "联系人方式",
@@ -178,8 +178,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           ...(activeKey === "0"
             ? [
@@ -191,8 +191,8 @@ export const getColumns = (activeKey: string = "0") => {
                     value === 1 ? "返样" : value === 2 ? "延期保存" : "",
                   props: {
                     tableName: "p_archiveinfo",
-                    singleSearch: true
-                  }
+                    singleSearch: true,
+                  },
                 },
                 {
                   title: "申请通过日期",
@@ -200,9 +200,9 @@ export const getColumns = (activeKey: string = "0") => {
                   width: 120,
                   props: {
                     tableName: "p_archiveinfo",
-                    singleSearch: true
-                  }
-                }
+                    singleSearch: true,
+                  },
+                },
               ]
             : []),
           ...(activeKey === "1"
@@ -213,8 +213,8 @@ export const getColumns = (activeKey: string = "0") => {
                   width: 120,
                   props: {
                     tableName: "",
-                    singleSearch: true
-                  }
+                    singleSearch: true,
+                  },
                 },
                 {
                   title: "总保存天数",
@@ -222,8 +222,8 @@ export const getColumns = (activeKey: string = "0") => {
                   width: 120,
                   props: {
                     tableName: "",
-                    singleSearch: true
-                  }
+                    singleSearch: true,
+                  },
                 },
                 {
                   title: "延期最后申请通过时间",
@@ -231,11 +231,11 @@ export const getColumns = (activeKey: string = "0") => {
                   width: 160,
                   props: {
                     tableName: "l_sampleorder",
-                    showTime: true
-                  }
-                }
+                    showTime: true,
+                  },
+                },
               ]
-            : [])
+            : []),
         ]
       : // 预处理+已处理
         [
@@ -247,8 +247,8 @@ export const getColumns = (activeKey: string = "0") => {
                   width: 150,
                   props: {
                     tableName: "p_archiveinfo",
-                    singleSearch: true
-                  }
+                    singleSearch: true,
+                  },
                 },
                 {
                   title: "申请状态",
@@ -257,9 +257,9 @@ export const getColumns = (activeKey: string = "0") => {
                   render: (data: ObjType) => data?.label,
                   props: {
                     tableName: "p_archiveinfo",
-                    singleSearch: true
-                  }
-                }
+                    singleSearch: true,
+                  },
+                },
               ]
             : [
                 {
@@ -268,9 +268,9 @@ export const getColumns = (activeKey: string = "0") => {
                   width: 150,
                   props: {
                     tableName: "",
-                    singleSearch: true
-                  }
-                }
+                    singleSearch: true,
+                  },
+                },
               ]),
 
           {
@@ -281,8 +281,8 @@ export const getColumns = (activeKey: string = "0") => {
               value === 1 ? "返样" : value === 2 ? "延期保存" : "",
             props: {
               tableName: activeKey === "2" ? "p_archiveinfo" : "p_relief",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "返样收费",
@@ -291,8 +291,8 @@ export const getColumns = (activeKey: string = "0") => {
             render: (data: ObjType) => data?.label,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "保存方式",
@@ -300,8 +300,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
 
           {
@@ -311,8 +311,8 @@ export const getColumns = (activeKey: string = "0") => {
             render: (data: ObjType) => data?.label,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "入库单号",
@@ -320,8 +320,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              multiSearch: true,
+            },
           },
           {
             title: "返样批次号",
@@ -329,8 +329,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 180,
             props: {
               tableName: "l_handler",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "客户姓名",
@@ -338,8 +338,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "客户单位",
@@ -347,8 +347,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 150,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "课题组",
@@ -356,8 +356,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "m_group",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "合同编号",
@@ -365,8 +365,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "样本个数",
@@ -374,8 +374,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "返还地址",
@@ -383,8 +383,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 140,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "返还联系人",
@@ -392,8 +392,8 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
+              singleSearch: true,
+            },
           },
           {
             title: "联系人方式",
@@ -401,9 +401,9 @@ export const getColumns = (activeKey: string = "0") => {
             width: 120,
             props: {
               tableName: "l_sampleorder",
-              singleSearch: true
-            }
-          }
+              singleSearch: true,
+            },
+          },
         ];
 
   return baseColumns;
@@ -414,5 +414,5 @@ export const columns = getColumns("0");
 export const fieldsMap: Record<string, string> = {
   contractName: "name_cn",
   customerName: "name_cn",
-  contactName: "name_cn"
+  contactName: "name_cn",
 };

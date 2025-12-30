@@ -1,5 +1,5 @@
 import { tabsStore, proposalManageStore } from "@/stores";
-
+import { Popover } from "antd";
 const { addTabKeys } = tabsStore;
 const { setProposalAgency } = proposalManageStore;
 
@@ -15,31 +15,36 @@ export const columns = (tab: string, refreshList?: () => void): any => {
       },
       render: (text: string, record: ObjType) => {
         return (
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              setProposalAgency({
-                list: refreshList,
-                web_operate_type: 1,
-                proposalId: record.id,
-                disabled: tab !== "1",
-                isRedo: record.task_code.includes("-"),
-              });
-              setTimeout(() => addTabKeys("proposalAgencyDetail"));
-            }}
+          <Popover
+            content={text}
+            trigger="hover"
           >
-            {text}
-          </a>
+            <a
+              onClick={(e) => {
+                e.preventDefault();
+                setProposalAgency({
+                  list: refreshList,
+                  web_operate_type: 1,
+                  proposalId: record.id,
+                  disabled: tab !== "1",
+                  isRedo: record.task_code.includes("-"),
+                });
+                setTimeout(() => addTabKeys("proposalAgencyDetail"));
+              }}
+            >
+              {text}
+            </a>
+          </Popover>
         );
       },
     },
     {
       title: "入库单号",
       dataIndex: "storage_codes",
-      width: 120,
+      width: 140,
       props: {
         tableName: "o_proposaltask",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -59,6 +64,16 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         singleSearch: true,
       },
       width: 170,
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
+      },
     },
     {
       title: "子项目编号",
@@ -68,6 +83,16 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         singleSearch: true,
       },
       width: 170,
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
+      },
     },
     {
       title: "合同名称",
@@ -76,6 +101,16 @@ export const columns = (tab: string, refreshList?: () => void): any => {
       props: {
         tableName: "m_contract",
         singleSearch: true,
+      },
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
       },
     },
     {
@@ -151,7 +186,17 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         tableName: "m_project",
         singleSearch: true,
       },
-      width: 160,
+      width: 200,
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
+      },
     },
     {
       title: "产品线",
@@ -161,6 +206,16 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         singleSearch: true,
       },
       width: 170,
+      render: (text: string) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            {text}
+          </Popover>
+        );
+      },
     },
     {
       title: "节点流向",

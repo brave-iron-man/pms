@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Form, Input, Row, Col, DatePicker, FormInstance, message } from 'antd';
-import { creditManageStore } from '@/stores';
 import StorageCodeModal from './storageCodeModal';
 import ProposalTaskCodeModal from './proposaltaskCodeModal';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
-import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
 import dayjs from 'dayjs';
+import UserAllListByUserDept from '@/components/userAllListByUserDept';
 
 interface IProps {
     form: FormInstance;
+    type: string;
+    page: string;
+    credit_type?: number;
     baseInfo: ObjType;
     selectedSale: ObjType;
     selectedOrder: ObjType;
@@ -20,11 +22,20 @@ interface IProps {
 }
 
 const Index: React.FC<IProps> = (props) => {
-    const { form, targetId, baseInfo, contractId, setSelectedOrder, selectedSale, setSelectedSale, selectedOrder } =
-        props;
+    const {
+        form,
+        page,
+        type,
+        credit_type,
+        targetId,
+        baseInfo,
+        contractId,
+        setSelectedOrder,
+        selectedSale,
+        setSelectedSale,
+        selectedOrder,
+    } = props;
 
-    const { creditAmountApplyDetail } = creditManageStore;
-    const { credit_type } = creditAmountApplyDetail;
     const flowNo = Form.useWatch('flow_no', form);
 
     const saleChange = async (info: ObjType) => {
@@ -43,6 +54,14 @@ const Index: React.FC<IProps> = (props) => {
     };
 
     const saveForm = async () => {
+        // if (module === 'sale') {
+        //     // 销售多个部门时阻断
+        //     const { deptList = [] } = getItem('userStore');
+        //     if (deptList.length > 1) {
+        //         message.warning('申请人存在多个部门！');
+        //         return;
+        //     }
+        // }
         try {
             const formValues = form.getFieldsValue();
             if (formValues) {
@@ -53,7 +72,7 @@ const Index: React.FC<IProps> = (props) => {
                             ...formValues,
                             id: targetId,
                             depart_id: selectedSale.dept_id,
-                            apply_user_id: selectedSale.id,
+                            // apply_user_id: selectedSale.id,
                             detail_id: '',
                             sampleorder_id: '',
                             proposaltask_id: '',
@@ -95,10 +114,15 @@ const Index: React.FC<IProps> = (props) => {
             if (status.value === 200) {
                 form.setFieldsValue({
                     ...data.baseInfo,
-                    apply_user: data.baseInfo.apply_user_id,
+                    apply_user_id: data.baseInfo.apply_user_id,
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });
-                setSelectedSale({ ...selectedSale, id: data.baseInfo.apply_user_id });
+                setSelectedSale({
+                    // ...selectedSale,
+                    dept_id: data.baseInfo.depart_id,
+                    id: data.baseInfo.apply_user_id,
+                    user_name: data.baseInfo.apply_user,
+                });
             } else {
                 message.error(msg);
             }
@@ -119,10 +143,13 @@ const Index: React.FC<IProps> = (props) => {
                 <Col span={5} offset={1}>
                     <Form.Item
                         label={'所属销售'}
-                        name={'apply_user'}
+                        name={'apply_user_id'}
                         rules={[{ required: true, message: '请输入所属销售' }]}
                     >
-                        <UserAllListByDeptNo deptNos={[3]} callback={saleChange} />
+                        <UserAllListByUserDept
+                            callback={saleChange}
+                            disabled={page === 'saleCreditAmountApplyDetail'}
+                        />
                     </Form.Item>
                 </Col>
 
@@ -145,7 +172,7 @@ const Index: React.FC<IProps> = (props) => {
                     >
                         <Input
                             placeholder={credit_type === 0 ? '请输入开题金额' : '系统自动带出'}
-                            disabled={creditAmountApplyDetail.type === 'view' || credit_type !== 0}
+                            disabled={type === 'view' || credit_type !== 0}
                         />
                     </Form.Item>
                 </Col>
@@ -156,7 +183,7 @@ const Index: React.FC<IProps> = (props) => {
                         name="apply_credit_amount"
                         rules={[{ required: true, message: '请输入申请信用金额' }]}
                     >
-                        <Input placeholder="请输入申请信用金额" disabled={creditAmountApplyDetail.type === 'view'} />
+                        <Input placeholder="请输入申请信用金额" disabled={type === 'view'} />
                     </Form.Item>
                 </Col>
 
@@ -169,7 +196,7 @@ const Index: React.FC<IProps> = (props) => {
                         <DatePicker
                             placeholder="请选择预计核销日期"
                             style={{ width: '100%' }}
-                            disabled={creditAmountApplyDetail.type === 'view'}
+                            disabled={type === 'view'}
                         />
                     </Form.Item>
                 </Col>
@@ -183,7 +210,7 @@ const Index: React.FC<IProps> = (props) => {
                         >
                             <StorageCodeModal
                                 employee_id={selectedSale?.id}
-                                disabled={creditAmountApplyDetail.type === 'view'}
+                                disabled={type === 'view'}
                                 onChange={(storage_code: string, data?: ObjType) => {
                                     setSelectedOrder((preValue: ObjType) => {
                                         return { ...preValue, code: storage_code, id: data?.id };
@@ -202,7 +229,7 @@ const Index: React.FC<IProps> = (props) => {
                         >
                             <ProposalTaskCodeModal
                                 employee_id={selectedSale?.id}
-                                disabled={creditAmountApplyDetail.type === 'view'}
+                                disabled={type === 'view'}
                                 onChange={(value: string, record?: ObjType) => {
                                     setSelectedOrder((preValue: ObjType) => {
                                         return { ...preValue, code: value, id: record?.id };
@@ -222,10 +249,7 @@ const Index: React.FC<IProps> = (props) => {
                         name="apply_reason"
                         rules={[{ required: true, message: '请输入申请原因!' }]}
                     >
-                        <Input.TextArea
-                            placeholder="请输入申请原因"
-                            disabled={creditAmountApplyDetail.type === 'view'}
-                        />
+                        <Input.TextArea placeholder="请输入申请原因" disabled={type === 'view'} />
                     </Form.Item>
                 </Col>
 

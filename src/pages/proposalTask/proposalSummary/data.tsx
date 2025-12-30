@@ -1,7 +1,4 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
-
-const { addTabKeys } = tabsStore;
-const { setReverseWriteOffApplyDetail } = writeOffManageStore;
+import { Popover } from "antd";
 
 export const columns: ObjType[] = [
   {
@@ -30,17 +27,17 @@ export const columns: ObjType[] = [
     width: 120,
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
     title: "合同编号",
     dataIndex: "contract_num",
-    width: 120,
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
     },
+    width: 120,
   },
   {
     title: "子项目编号",
@@ -49,7 +46,7 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 170,
+    width: 150,
   },
   {
     title: "合同名称",
@@ -58,15 +55,47 @@ export const columns: ObjType[] = [
       tableName: "m_contract",
       singleSearch: true,
     },
-    width: 170,
+    width: 120,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "客户名称",
     dataIndex: "customer_name",
-    width: 150,
+    width: 120,
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,
+    },
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
     },
   },
   {
@@ -76,7 +105,23 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 170,
+    width: 120,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "开题样本数量",
@@ -85,14 +130,48 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 160,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 140,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "是否极速项目",
     dataIndex: "is_topspeed",
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true,
+      checkboxOptions: [
+        { value: "1", label: "是" },
+        { value: "-1", label: "否" },
+      ],
+    },
+    render: (text: string) => {
+      return (
+        <Popover content={text === "1" ? "是" : "否"}>
+          <div
+            style={{
+              width: 150,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text === "1" ? "是" : "否"}
+          </div>
+        </Popover>
+      );
     },
     width: 150,
   },
@@ -103,7 +182,23 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 150,
+    width: 120,
+    render: (data: ObjType) => {
+      return (
+        <Popover content={data?.label || ""}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {data?.label || ""}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "产品名称",
@@ -112,7 +207,23 @@ export const columns: ObjType[] = [
       tableName: "m_project",
       singleSearch: true,
     },
-    width: 170,
+    width: 120,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "产品线",
@@ -122,6 +233,22 @@ export const columns: ObjType[] = [
       singleSearch: true,
     },
     width: 130,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "节点流向",
@@ -130,7 +257,21 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 160,
+    width: 120,
+    render: (data: ObjType) => (
+      <Popover content={data?.label || ""}>
+        <div
+          style={{
+            width: 120,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {data?.label || ""}
+        </div>
+      </Popover>
+    ),
   },
   {
     title: "测序策略",
@@ -139,7 +280,23 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 170,
+    width: 120,
+    render: (text: string) => {
+      return (
+        <Popover content={text || ""}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text || ""}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "建库类型/项目类型",
@@ -148,7 +305,22 @@ export const columns: ObjType[] = [
       tableName: "m_project",
       singleSearch: true,
     },
-    width: 170,
+    render: (text: string) => {
+      return (
+        <Popover content={text || ""}>
+          <div
+            style={{
+              width: 160,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text || ""}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "任务单类型",
@@ -157,16 +329,48 @@ export const columns: ObjType[] = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 150,
+    width: 140,
+    render: (text: string) => {
+      return (
+        <Popover content={text || ""}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text || ""}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "分析类型",
     dataIndex: "analysis_type",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_product",
       singleSearch: true,
     },
-    width: 150,
+    width: 120,
+    render: (data: ObjType) => {
+      return (
+        <Popover content={data?.label || ""}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {data?.label || ""}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "操作人员",
@@ -175,7 +379,23 @@ export const columns: ObjType[] = [
       tableName: "pl_operaterecord",
       singleSearch: true,
     },
-    width: 150,
+    width: 120,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "备注",
@@ -185,14 +405,47 @@ export const columns: ObjType[] = [
       singleSearch: true,
     },
     width: 120,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "操作时间",
     dataIndex: "operate_time",
+    fixed: "right",
     props: {
       tableName: "pl_operaterecord",
       showTime: true,
     },
-    width: 150,
+    width: 130,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
 ];

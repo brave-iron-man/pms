@@ -6,7 +6,7 @@ export const columns = (tab: string): any => {
       width: 120,
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true,
+        multiSearch: true,
       },
     },
     {
@@ -176,7 +176,7 @@ export const columns = (tab: string): any => {
       dataIndex: "operate_time",
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true,
+        showTime: true,
       },
       width: 120,
     },
@@ -189,7 +189,7 @@ export const columns = (tab: string): any => {
       width: 120,
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true,
+        multiSearch: true,
       },
       render: (text: string, record: ObjType) => {
         return <a>{text}</a>;

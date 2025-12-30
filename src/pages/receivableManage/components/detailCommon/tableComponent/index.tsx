@@ -10,6 +10,7 @@ interface Props {
     ids: string[];
     form: FormInstance;
     type: string;
+    isEdit: boolean;
     tableType: string;
     activeKey: string;
     selectedRowKeys: React.Key[];
@@ -23,6 +24,7 @@ interface Props {
 const Index = ({
     ids,
     form,
+    isEdit,
     scroll,
     type,
     tableType,
@@ -62,7 +64,8 @@ const Index = ({
     };
 
     const newColumns = columnsMap[tableType].map(({ editable, ...rest }: ObjType) => {
-        if (type !== 'review' || (type === 'review' && activeKey === '1')) {
+        if (!isEdit) {
+            // if (type !== 'review' || (type === 'review' && activeKey === '1') ) {
             return rest;
         }
 

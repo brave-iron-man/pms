@@ -1,5 +1,3 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
-
 export const columns: ObjType[] = [
   {
     title: "开题单号",
@@ -16,36 +14,36 @@ export const columns: ObjType[] = [
     width: 120,
     props: {
       tableName: "o_proposaltask",
+      multiSearch: true,
+    },
+  },
+  {
+    title: "异常提交人",
+    dataIndex: "",
+    props: {
+      tableName: "o_proposaltask",
+      singleSearch: true,
+    },
+    width: 170,
+  },
+  {
+    title: "异常提交节点",
+    dataIndex: "",
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
+    },
+    width: 170,
+  },
+  {
+    title: "异常提交时间",
+    dataIndex: "",
+    width: 150,
+    props: {
+      tableName: "o_proposaltask",
       singleSearch: true,
     },
   },
-  // {
-  //   title: "异常提交人",
-  //   dataIndex: "sub_project_code",
-  //   props: {
-  //     tableName: "o_proposaltask",
-  //     singleSearch: true,
-  //   },
-  //   width: 170,
-  // },
-  // {
-  //   title: "异常提交节点",
-  //   dataIndex: "name_cn",
-  //   props: {
-  //     tableName: "m_contract",
-  //     singleSearch: true,
-  //   },
-  //   width: 170,
-  // },
-  // {
-  //   title: "异常提交时间",
-  //   dataIndex: "customer_name",
-  //   width: 150,
-  //   props: {
-  //     tableName: "o_proposaltask",
-  //     singleSearch: true,
-  //   },
-  // },
   {
     title: "任务单级别",
     dataIndex: "task_level",

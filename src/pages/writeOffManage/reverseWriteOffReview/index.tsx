@@ -3,12 +3,14 @@ import { BaseButton, BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
-import { contractManageStore, tabsStore } from '@/stores';
 import BaseModalButton from '@/components/baseModalButton';
 import { columns } from './data';
 import { getPermission } from '@/utils/tools';
 
-const Index = () => {
+interface Props {
+    page?: string;
+}
+const Index = ({ page = 'reverseWriteOffReview' }: Props) => {
     const [activeKey, setActiveKey] = useState<string>('3');
     const [loading, withLoading] = useLoading();
     const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -50,6 +52,7 @@ const Index = () => {
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         remark: item.p_cancelverification.remark,
                         operate_time: item.pl_operaterecord.operate_time,
+                        status: item.p_cancelverification?.status,
                     };
                 });
                 setDataSource(dataArr);
@@ -82,7 +85,7 @@ const Index = () => {
                 children: (
                     <Table
                         style={{ marginTop: '20px' }}
-                        columns={columns('1')}
+                        columns={columns('1', page)}
                         loading={loading}
                         listData={listData}
                         pageSize={pagesObj}
@@ -143,7 +146,7 @@ const Index = () => {
                 children: (
                     <Table
                         style={{ marginTop: '20px' }}
-                        columns={columns('2')}
+                        columns={columns('2', page)}
                         loading={loading}
                         listData={listData}
                         pageSize={pagesObj}

@@ -77,7 +77,7 @@ const Index = ({
             getDictList('proposal_outsource_analysis_type', setAnalysisType);
         }
         getDictList('proposal_cloud_system', setCloudSystem);
-    }, []);
+    }, [type, analyzeTodoType, isOrderOutsource, proposal_type]);
 
     // 基础数据
     const getDictList = async (value: string, setData: (value: SelectProps['options']) => void) => {

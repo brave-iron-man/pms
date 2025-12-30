@@ -1,21 +1,29 @@
 import React, { useEffect } from 'react';
 import DetailHeader from '@/components/detailHeader';
 import { BaseButton } from '@/uiComponents';
+import WorkflowPreview from '@/components/workflowPreview';
 import { Form, message } from 'antd';
 import DetailForm from './detailForm';
 import SubTitle from '@/components/subTitle';
 import request, { apiMap } from '@/server';
-import { writeOffManageStore } from '@/stores';
+import { writeOffManageStore, saleWriteOffManageStore } from '@/stores';
 import dayjs from 'dayjs';
 import { getPermission } from '@/utils/tools';
+import { observer } from 'mobx-react-lite';
 
-const Index: React.FC = () => {
-    const { reverseWriteOffReviewDetail } = writeOffManageStore;
+interface IProps {
+    page?: string;
+}
+const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
+    const { ids, workflow_node, removeChange, list } =
+        page === 'reverseWriteOffReviewDetail'
+            ? writeOffManageStore.reverseWriteOffReviewDetail
+            : saleWriteOffManageStore.saleReverseWriteOffReviewDetail;
     const [form] = Form.useForm();
 
     const detailData = async () => {
         try {
-            const { data } = await request.get(apiMap.getWriteOffDetail + reverseWriteOffReviewDetail.ids[0]);
+            const { data } = await request.get(apiMap.getWriteOffDetail + ids[0]);
             const values = data.result[0];
             if (values) {
                 form.setFieldsValue({
@@ -52,7 +60,7 @@ const Index: React.FC = () => {
             const values = await form.validateFields();
             console.log(values);
             const { status, msg } = await request.post(apiMap.writeOffReview, {
-                ids: reverseWriteOffReviewDetail.ids,
+                ids,
                 datas: {
                     tab_status: 0,
                     remark: '',
@@ -60,6 +68,8 @@ const Index: React.FC = () => {
             });
             if (status.value === 200) {
                 message.success('审核成功！');
+                list?.();
+                removeChange?.();
             } else {
                 message.error('审核失败:' + msg);
             }
@@ -71,13 +81,15 @@ const Index: React.FC = () => {
     const backData = async () => {
         try {
             const { status, msg } = await request.post(apiMap.unsubmit, {
-                ids: reverseWriteOffReviewDetail.ids,
+                ids,
                 datas: {
                     remark: '',
                 },
             });
             if (status.value === 200) {
                 message.success('退回成功');
+                list?.();
+                removeChange?.();
             } else {
                 message.error('退回失败:' + msg);
             }
@@ -88,10 +100,11 @@ const Index: React.FC = () => {
 
     useEffect(() => {
         detailData();
-    }, [reverseWriteOffReviewDetail]);
+    }, [ids]);
 
     return (
         <div className="detail-container">
+            <WorkflowPreview business_id={ids?.[0]} workflow_id={workflow_node!} />
             <DetailHeader text="对账单审核详情">
                 {getPermission('pms_business_verification_reverse_audit_approve') && (
                     <BaseButton type="primary" icon={'icon-approve'} onClick={approve} style={{ marginRight: '10px' }}>
@@ -110,4 +123,4 @@ const Index: React.FC = () => {
     );
 };
 
-export default Index;
+export default observer(Index);

@@ -62,5 +62,11 @@
 
     .ant-steps-item-description {
         color: #555 !important;
+        word-break: break-all;
+    }
+
+    .ant-tag-default {
+        color: rgba(0, 0, 0, 0.6) !important;
+        background: #eee !important;
     }
 }

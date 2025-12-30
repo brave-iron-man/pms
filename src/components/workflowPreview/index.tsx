@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState, useRef } from 'react';
 import { Drawer, message, Steps, Tag } from 'antd';
 import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
 import request, { apiMap } from '@/server';
@@ -7,6 +7,7 @@ import styles from './index.module.scss';
 import { getCreateUser, getTag, getStatus, getSubTitle, getDescription, Props } from './data';
 
 const Index = ({ business_id, workflow_id }: Props) => {
+    const timeRef = useRef<number>(new Date().getTime());
     const [open, setOpen] = useState(true);
     const [dataSource, setDataSource] = useState<ObjType[][]>([]);
 
@@ -35,7 +36,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
                 userId: getItem('userStore')?.userInfo?.id,
             })
             .then(({ code, msg, data }: ObjType) => {
-                if (code == 200) {
+                if (code === 200) {
                     setDataSource(data);
                 } else {
                     message.error(msg);
@@ -47,10 +48,10 @@ const Index = ({ business_id, workflow_id }: Props) => {
     return (
         business_id &&
         workflow_id &&
-        dataSource.length && (
+        !!dataSource.length && (
             <Fragment>
                 <div
-                    id="workflow-container"
+                    id={`workflow-container-${timeRef.current}`}
                     className={`${styles.container} ${open ? styles.workflowOpen : styles.workflowClose}`}
                     onClick={() => setOpen(!open)}
                 >
@@ -63,7 +64,7 @@ const Index = ({ business_id, workflow_id }: Props) => {
                     width={450}
                     destroyOnHidden={true}
                     rootStyle={{ position: 'fixed' }}
-                    getContainer="#workflow-container"
+                    getContainer={`#workflow-container-${timeRef.current}`}
                     onClose={() => setOpen(false)}
                 >
                     {dataSource.map((item: ObjType[], i: number) => (
@@ -77,16 +78,14 @@ const Index = ({ business_id, workflow_id }: Props) => {
                                     <div className={styles.stepTitleBox} key={j}>
                                         <div className={styles.stepTitleBlock}>
                                             <span className={styles.stepTitleNode}>{subItem.node_name}</span>
-                                            <span className={styles.stepTitleName}>
-                                                {getCreateUser(item, subItem, j)}
-                                            </span>
+                                            <span className={styles.stepTitleName}>{getCreateUser(item, j)}</span>
                                         </div>
-                                        {getTag(item, subItem, j)}
+                                        {getTag(item, j)}
                                     </div>
                                 ),
-                                status: getStatus(item, subItem, j),
-                                subTitle: getSubTitle(item, subItem, j),
-                                description: getDescription(item, subItem, j),
+                                status: getStatus(item, j),
+                                subTitle: getSubTitle(item, j),
+                                description: getDescription(item, j),
                             }))}
                         />
                     ))}

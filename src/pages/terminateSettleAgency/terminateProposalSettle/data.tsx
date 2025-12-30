@@ -14,7 +14,7 @@ export const columns: ObjType[] = [
     width: 120,
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true,
+      multiSearch: true,
     },
   },
   {
@@ -25,6 +25,7 @@ export const columns: ObjType[] = [
     //   singleSearch: true,
     // },
     width: 120,
+    render: () => "待定",
   },
   // {
   //   title: "提交终止时间",
@@ -73,7 +74,7 @@ export const columns: ObjType[] = [
   },
   {
     title: "销售姓名",
-    dataIndex: "part_b_contact",
+    dataIndex: "sale_man",
     props: {
       tableName: "m_contract",
       singleSearch: true,
@@ -82,11 +83,7 @@ export const columns: ObjType[] = [
   },
   {
     title: "销售区域",
-    // dataIndex: "sale_man",
-    // props: {
-    //   tableName: "o_proposaltask",
-    //   singleSearch: true,
-    // },
+    dataIndex: "sale_dept",
     width: 120,
   },
   {
@@ -105,7 +102,7 @@ export const columns: ObjType[] = [
       tableName: "m_project",
       singleSearch: true,
     },
-    width: 120,
+    width: 200,
   },
   {
     title: "产品线",
@@ -114,7 +111,25 @@ export const columns: ObjType[] = [
       tableName: "m_productline",
       singleSearch: true,
     },
-    width: 120,
+    width: 180,
+  },
+  {
+    title: "开题总金额",
+    dataIndex: "proposed_amount",
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
+    },
+    width: 160,
+  },
+  {
+    title: "总收款金额",
+    dataIndex: "total_collected_amount",
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
+    },
+    width: 160,
   },
   {
     title: "操作人员",

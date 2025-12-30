@@ -31,44 +31,44 @@ const Index = () => {
     };
 
     const getDetectionCounts = async () => {
-        const res: any = await request.post('/lib/geneHome/getGeneCounts', {
-            page: 1,
-            page_size: 10,
-            data_params: {
-                vl_genecount: {
-                    gene_platform: {
-                        value: '鉴定',
-                        is_null: -1,
-                        is_precision: 1,
-                    },
-                },
+        // const res: any = await request.post('/lib/geneHome/getGeneCounts', {
+        //     page: 1,
+        //     page_size: 10,
+        //     data_params: {
+        //         vl_genecount: {
+        //             gene_platform: {
+        //                 value: '鉴定',
+        //                 is_null: -1,
+        //                 is_precision: 1,
+        //             },
+        //         },
+        //     },
+        // });
+        // const { data, status, msg } = res;
+        // if (status.value === 200) {
+        const dataset = [
+            {
+                task_name: 'sampleOperateSettlement',
             },
-        });
-        const { data, status, msg } = res;
-        if (status.value === 200) {
-            const dataset = [
-                {
-                    task_name: 'sampleOperateSettlement',
-                },
-            ];
+        ];
 
-            const entryTabs: ObjType[] = [];
-            dataset.forEach((item) => {
-                return entryTabs.push({
-                    ...item,
-                    ...TAB_DATAMAP[item.task_name],
-                });
-                // if (getPermission(TAB_DATAMAP[item.task_name].code)) {
-                //     entryTabs.push({
-                //         ...item,
-                //         ...TAB_DATAMAP[item.task_name],
-                //     });
-                // }
+        const entryTabs: ObjType[] = [];
+        dataset.forEach((item) => {
+            return entryTabs.push({
+                ...item,
+                ...TAB_DATAMAP[item.task_name],
             });
-            setList(entryTabs);
-        } else {
-            message.error(msg);
-        }
+            // if (getPermission(TAB_DATAMAP[item.task_name].code)) {
+            //     entryTabs.push({
+            //         ...item,
+            //         ...TAB_DATAMAP[item.task_name],
+            //     });
+            // }
+        });
+        setList(entryTabs);
+        // } else {
+        //     message.error(msg);
+        // }
     };
 
     useEffect(() => {

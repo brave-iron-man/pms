@@ -1,6 +1,6 @@
 import { Form, Row, Col, Input, InputNumber, FormInstance } from 'antd';
 import FilesLocalUpload from '@/components/filesLocalUpload';
-import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
+import UserAllListByUserDept from '@/components/userAllListByUserDept';
 import { decimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import React from 'react';
@@ -10,6 +10,7 @@ const getDisabled = (type: string, activeKey: string) => {
 };
 interface Props {
     type: string;
+    module: string;
     form: FormInstance;
     activeKey: string;
     setContractSelectedRowKeys: (value: React.Key[]) => void;
@@ -21,6 +22,7 @@ interface Props {
 const Index = ({
     form,
     type,
+    module,
     activeKey,
     setContractSelectedRowKeys,
     setInvoiceSelectedRowKeys,
@@ -60,11 +62,10 @@ const Index = ({
                             },
                         ]}
                     >
-                        <UserAllListByDeptNo
-                            deptNos={[3]}
+                        <UserAllListByUserDept
                             isRandom={false}
                             callback={saleNameInfoChange}
-                            disabled={getDisabled(type, activeKey)}
+                            disabled={module === 'sale' || getDisabled(type, activeKey)}
                         />
                     </Form.Item>
                 </Col>
@@ -120,7 +121,8 @@ const Index = ({
                 <Col span={24}>
                     <Form.Item label="附件" name="fileInfo" valuePropName="fileInfo">
                         <FilesLocalUpload
-                            disabled={(type === 'apply' || type === 'review') && activeKey === '1'}
+                            disabled={(type === 'apply' && activeKey === '1') || type === 'review'}
+                            // disabled={(type === 'apply' || type === 'review') && activeKey === '1'}
                             fileType="allFiles"
                         />
                     </Form.Item>

@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState, Fragment } from 'react';
+import React, { useCallback, useEffect, useState, Fragment } from 'react';
 import { Popover } from 'antd';
-import { BaseButton, BaseTabs } from '@/uiComponents';
+import { BaseTabs } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
-import { contractManageStore, tabsStore, outsourceManageStore } from '@/stores';
+import { tabsStore, outsourceManageStore } from '@/stores';
 import BaseModalButton from '@/components/baseModalButton';
 import CopyOrderModalButton from './copyOrderModalButton';
 import ProposalButton from './proposalButton';
@@ -14,7 +14,6 @@ import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
-    const { setBillApplicationDetail } = contractManageStore;
     const { setOutsourceProjectProposal } = outsourceManageStore;
     const [activeKey, setActiveKey] = useState<string>('1');
     const [loading, withLoading] = useLoading();
@@ -28,6 +27,11 @@ const Index = () => {
     });
     const [requestParams, setRequestParams] = useState<ObjType>({
         o_ordertask: {},
+        pl_operaterecord: {
+            operate_time: {
+                order_type: 'DESC',
+            },
+        },
     });
 
     // 待提交列表
@@ -63,6 +67,9 @@ const Index = () => {
                         update_username: item.pl_operaterecord.update_username,
                         remark: item.pl_operaterecord.remark,
                         update_time: item.pl_operaterecord.update_time,
+                        operate_user_name: item.pl_operaterecord.operate_user_name,
+                        operate_remark: item.pl_operaterecord.remark,
+                        operate_time: item.pl_operaterecord.operate_time,
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,
                             item.o_ordertask.proposal_ids

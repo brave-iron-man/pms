@@ -21,6 +21,7 @@ export const columns = (tab: string): any => {
                             setBillReviewDetail({
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
+                                workflow_node: 500,
                             });
                             setTimeout(() => {
                                 addTabKeys('billReviewDetail');
@@ -36,9 +37,27 @@ export const columns = (tab: string): any => {
             title: '审核状态',
             dataIndex: 'approval_state',
             width: 120,
+            render: (data: ObjType) => data?.label,
             props: {
                 tableName: 'p_statement',
-                singleSearch: true,
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
             },
         },
         {
@@ -372,17 +391,19 @@ export const columns = (tab: string): any => {
         },
     ];
 
-    const reviewColumn = reviewedColumn.filter((item) => item.dataIndex !== 'approval_state');
+    // const reviewColumn = reviewedColumn.filter((item) => item.dataIndex !== 'approval_state');
 
     const COLUMN_MAP: Record<string, any> = {
-        '1': reviewColumn,
+        '1': reviewedColumn,
+        // '1': reviewColumn,
         '2': reviewedColumn,
         '3': sendColumn,
     };
+    return COLUMN_MAP[tab];
 
-    if (COLUMN_MAP[tab]) {
-        return COLUMN_MAP[tab];
-    }
+    // if (COLUMN_MAP[tab]) {
+    //     return COLUMN_MAP[tab];
+    // }
 
-    return reviewColumn;
+    // return reviewColumn;
 };

@@ -1,9 +1,19 @@
-import { tabsStore, writeOffManageStore } from '@/stores';
+import { tabsStore, writeOffManageStore, saleWriteOffManageStore } from '@/stores';
 
 const { addTabKeys } = tabsStore;
-const { setReverseWriteOffReviewDetail } = writeOffManageStore;
 
-export const columns = (tab: string): any => {
+const pageMap: ObjType = {
+    reverseWriteOffReview: {
+        detail: 'reverseWriteOffReviewDetail',
+        setData: writeOffManageStore.setReverseWriteOffReviewDetail,
+    },
+    saleReverseWriteOffReview: {
+        detail: 'saleReverseWriteOffReviewDetail',
+        setData: saleWriteOffManageStore.setSaleReverseWriteOffReviewDetail,
+    },
+};
+
+export const columns = (tab: string, page: string): any => {
     const reviewColumn = [
         {
             title: '申请单号',
@@ -18,11 +28,12 @@ export const columns = (tab: string): any => {
                     <a
                         onClick={(e) => {
                             e.preventDefault();
-                            setReverseWriteOffReviewDetail({
+                            pageMap[page].setData({
                                 ids: [record.id],
+                                workflow_node: 1700,
                             });
                             setTimeout(() => {
-                                addTabKeys('reverseWriteOffReviewDetail');
+                                addTabKeys(pageMap[page].detail);
                             });
                         }}
                     >
@@ -33,8 +44,30 @@ export const columns = (tab: string): any => {
         },
         {
             title: '审核状态',
-            width: 120,
-            dataIndex: 'process_state',
+            dataIndex: 'status',
+            width: 150,
+            props: {
+                tableName: 'p_cancelverification',
+                checkboxOptions: [
+                    {
+                        label: '待提交',
+                        value: -1,
+                    },
+                    {
+                        label: '审批中',
+                        value: 0,
+                    },
+                    {
+                        label: '审批通过',
+                        value: 1,
+                    },
+                    {
+                        label: '审批驳回',
+                        value: 2,
+                    },
+                ],
+            },
+            render: (data: ObjType) => data?.label,
         },
         {
             title: '所属销售',
