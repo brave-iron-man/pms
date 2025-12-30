@@ -57,7 +57,7 @@ const Index = ({ page }: Props) => {
         const arr: ObjType[] = [];
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
-                let obj: ObjType = { id: item.m_contract.id };
+                let obj: ObjType = { id: item.m_contract.id, return_status: item.m_contract.return_status?.value };
                 columns.forEach((subItem: ObjType) => {
                     obj[subItem.dataIndex] = subItem.props?.tableName
                         ? item[subItem.props.tableName][subItem.alias || subItem.dataIndex]
