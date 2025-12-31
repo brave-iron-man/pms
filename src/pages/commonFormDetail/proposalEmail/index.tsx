@@ -8,26 +8,25 @@ import SubmitModal from './../submitModal';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 
-// 写的报告名和接口返回的对不上
-const listModelNames = [
-    'PMS运营开题单微生物微',
-    // 'PMS运营开题单微生物微生物多样性产品线/微生物宏组学产品线',
-    'PMS运营开题单基因组',
-    // 'PMS运营开题单基因组人基因组产品线/动植物基因组产品线',
-    'PMS运营开题单基因组微生物基因组产品线',
-    // 'PMS运营开题单基因组微生物基因组产品线',
-    'PMS运营开题单转录组',
-    // 'PMS运营开题单转录组表观调控产品线/转录组产品线',
-    'PMS运营开题单仅测序',
-    // 'PMS运营开题单仅测序仅测序产品线',
-    'PMS运营开题单单细胞',
-    // 'PMS运营开题单单细胞单细胞产品线/空间转录组产品线',
-    'PMS运营开题单蛋白代谢',
-    // 'PMS运营开题单蛋白代谢蛋白组产品线/靶向代谢组产品线/非靶向代谢组产品线',
-    'PMS运营开题单仅分析',
-    'PMS运营开题单基因工程',
-    // 'PMS运营开题单基因工程基因工程产品线',
-];
+// const listModelNames = [
+//     '微生物多样性产品线/微生物宏组学产品线',
+//     // 'PMS运营开题单微生物微生物多样性产品线/微生物宏组学产品线',
+//     '人基因组产品线/动植物基因组产品线',
+//     // 'PMS运营开题单基因组人基因组产品线/动植物基因组产品线',
+//     '微生物基因组产品线',
+//     // 'PMS运营开题单基因组微生物基因组产品线',
+//     '表观调控产品线/转录组产品线',
+//     // 'PMS运营开题单转录组表观调控产品线/转录组产品线',
+//     '仅测序产品线',
+//     // 'PMS运营开题单仅测序仅测序产品线',
+//     '单细胞产品线/空间转录组产品线',
+//     // 'PMS运营开题单单细胞单细胞产品线/空间转录组产品线',
+//     '组产品线/靶向代谢组产品线/非靶向代谢组产品线',
+//     // 'PMS运营开题单蛋白代谢蛋白组产品线/靶向代谢组产品线/非靶向代谢组产品线',
+//     'PMS运营开题单仅分析',
+//     'PMS运营开题单基因工程',
+//     // 'PMS运营开题单基因工程基因工程产品线',
+// ];
 interface Props {
     type?: string;
     id: string;
@@ -55,11 +54,14 @@ const Index = ({
     const [emailRestValue, setEmailRestValue] = useState<Record<string, any>>({});
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
     const [submitOpen, setSubmitOpen] = useState<boolean>(false);
+    const [emailList, setEmailList] = useState<ObjType[]>([]);
+    const [proposalData, setProposalData] = useState<ObjType>({});
 
     useEffect(() => {
         if (open) {
             setIsSubmit(false);
             getProposalEmailInfo();
+            listmodel();
         }
     }, [open]);
     // 获取开题单邮件信息
@@ -68,27 +70,35 @@ const Index = ({
             id,
         });
         if (status.value === 200) {
-            listmodel(data);
+            setProposalData(data);
         } else {
             message.error(msg);
         }
     };
 
     // 获取邮件模版列表
-    const listmodel = async (proposalData: ObjType) => {
+    const listmodel = async () => {
+        const platform = 'PMS运营开题单';
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
             page_size: 10000,
-            model_name: listModelNames.find((item) => item.includes(proposalData.productline_name)),
+            platform,
         });
         if (status.value === 200) {
-            getEmailPreview(data.result[0].id, proposalData);
+            const arr: ObjType[] = [];
+            data.result.forEach((item: ObjType) => {
+                arr.push({
+                    label: item.model_name.substr(platform.length + 1),
+                    value: item.id,
+                });
+                setEmailList(arr);
+            });
         } else {
             message.error(msg);
         }
     };
     // 获取模板数据
-    const getEmailPreview = async (emailId: string, proposalData: ObjType) => {
+    const getEmailPreview = async (emailId: string) => {
         const { data, status, msg }: any = await request.get(apiMap.emailPreview + emailId);
         if (status.value === 200) {
             const { send_to, send_cc, email_subject, content, ...rest } = data;
@@ -218,6 +228,21 @@ const Index = ({
                 onOk={validatorChange}
             >
                 <Form form={form} colon={false} clearOnDestroy={true}>
+                    <Form.Item
+                        label="邮件模板"
+                        name="email_value"
+                        labelAlign="left"
+                        labelCol={{ span: 2 }}
+                        wrapperCol={{ span: 12 }}
+                        rules={[
+                            {
+                                required: true,
+                                message: '请选择邮件模板',
+                            },
+                        ]}
+                    >
+                        <Select options={emailList} placeholder="请选择邮件模板" onChange={getEmailPreview} />
+                    </Form.Item>
                     <Form.Item
                         label="收件人"
                         name="send_to"
