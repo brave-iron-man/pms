@@ -195,7 +195,7 @@ export const highThroughputData: ObjType[] = [
   {
     label: "技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -205,6 +205,7 @@ export const highThroughputData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: "请选择技术支持",
     },
   },
@@ -366,7 +367,7 @@ export const onlyAnalyzeData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -376,6 +377,7 @@ export const onlyAnalyzeData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -551,7 +553,7 @@ export const onlyChargedData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     valuePropName: "value",
     isSubmit: true,
     rules: [
@@ -561,6 +563,7 @@ export const onlyChargedData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -899,19 +902,17 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
   },
   {
     label: " 技术支持",
-    name: "support_man_id",
-    component: "userAllListByUserDept",
-    isSubmit: true,
-    valuePropName: "value",
+    name: "support_man",
+    component: "input",
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请输入技术支持",
       },
     ],
     props: {
       disabled: true,
-      placeholder: '请选择技术支持',
+      placeholder: "请输入技术支持",
     },
   },
   {
@@ -1106,7 +1107,7 @@ export const outsourceProjectProposalData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -1116,6 +1117,7 @@ export const outsourceProjectProposalData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -1290,22 +1292,18 @@ export const outsourceDataReturn: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
-    name: "support_man",
+    name: "support_man_id",
     component: "input",
-    // component: 'select',
     rules: [
       {
         required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        message: '请选择技术支持'
       },
     ],
     props: {
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: '请选择技术支持',
     },
   },
   {
@@ -1465,23 +1463,18 @@ export const analysisSelfhighThroughputData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man",
     component: "input",
-    // component: 'select',
     rules: [
       {
         required: true,
         message: "请输入技术支持",
-        // message: '请选择技术支持'
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
       placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
     },
   },
   {
@@ -1628,23 +1621,18 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man",
     component: "input",
-    // component: 'select',
     rules: [
       {
         required: true,
         message: "请输入技术支持",
-        // message: '请选择技术支持'
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
       placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
     },
   },
   {
@@ -1825,7 +1813,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -1835,6 +1823,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -1985,8 +1974,8 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
   },
   {
     label: " 技术支持",
-    name: "support_man",
-    component: "userAllListByUserDept",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
     valuePropName: "value",
     isSubmit: true,
     rules: [
@@ -1996,6 +1985,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -2183,23 +2173,18 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man",
     component: "input",
-    // component: 'select',
     rules: [
       {
         required: true,
         message: "请输入技术支持",
-        // message: '请选择技术支持'
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
       placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
     },
   },
   {
@@ -2714,23 +2699,18 @@ export const terminateHighThroughputData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man",
     component: "input",
-    // component: 'select',
     rules: [
       {
         required: true,
         message: "请输入技术支持",
-        // message: '请选择技术支持'
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
       placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
     },
   },
   {
@@ -2882,23 +2862,18 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     },
   },
   {
-    // TODO：目前没有人员架构接口
     label: " 技术支持",
     name: "support_man",
     component: "input",
-    // component: 'select',
     rules: [
       {
         required: true,
         message: "请输入技术支持",
-        // message: '请选择技术支持'
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
       placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
     },
   },
   {

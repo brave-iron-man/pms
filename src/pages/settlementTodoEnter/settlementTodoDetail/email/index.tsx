@@ -6,6 +6,7 @@ import MultiEmailInput from '@/components/multiEmailInput';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
 import { customerSettlementColumns } from '../data';
+import { platform } from 'os';
 
 interface Props {
     id: string; // 结算单id
@@ -143,7 +144,7 @@ const Index = ({
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
             page_size: 10000,
-            model_name: 'PMS运营结算订单' + emailParams.type,
+            platform: 'PMS运营结算订单' + emailParams.type,
         });
         if (status.value === 200) {
             getEmailPreview(data.result[0].id, settlementData);
