@@ -173,6 +173,7 @@ export const highThroughputData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       showSearch: true,
       placeholder: "请选择任务单类型",
     },
@@ -195,7 +196,7 @@ export const highThroughputData: ObjType[] = [
   {
     label: "技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -205,6 +206,7 @@ export const highThroughputData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: "请选择技术支持",
     },
   },
@@ -366,7 +368,7 @@ export const onlyAnalyzeData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -376,6 +378,7 @@ export const onlyAnalyzeData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -551,7 +554,7 @@ export const onlyChargedData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     valuePropName: "value",
     isSubmit: true,
     rules: [
@@ -561,6 +564,7 @@ export const onlyChargedData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -900,7 +904,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -911,6 +915,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     ],
     props: {
       disabled: true,
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -1106,7 +1111,7 @@ export const outsourceProjectProposalData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -1116,6 +1121,7 @@ export const outsourceProjectProposalData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -1825,7 +1831,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man_id",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     isSubmit: true,
     valuePropName: "value",
     rules: [
@@ -1835,6 +1841,7 @@ export const analysisCopyhighThroughputData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
@@ -1986,7 +1993,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
   {
     label: " 技术支持",
     name: "support_man",
-    component: "userAllListByUserDept",
+    component: "userAllListByDeptNo",
     valuePropName: "value",
     isSubmit: true,
     rules: [
@@ -1996,6 +2003,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
       },
     ],
     props: {
+      deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
   },
