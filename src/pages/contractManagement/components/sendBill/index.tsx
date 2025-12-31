@@ -60,7 +60,7 @@ const Index = ({
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
             page_size: 10000,
-            platform: modelName[biz_src],
+            model_name: modelName[biz_src],
         });
 
         if (status.value === 200) {

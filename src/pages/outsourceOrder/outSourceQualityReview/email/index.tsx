@@ -64,12 +64,14 @@ const Index = ({
         if (status.value === 200) {
             const arr: ObjType[] = [];
             data.result.forEach((item: ObjType) => {
-                arr.push({
-                    label: item.model_name.substr(str.length + 1),
-                    // label: item.platform.substr(str.length),
-                    value: item.id,
-                });
-                setEmailList(arr);
+                if (item.model_name.includes(str)) {
+                    arr.push({
+                        label: item.model_name.substr(str.length + 1),
+                        // label: item.platform.substr(str.length),
+                        value: item.id,
+                    });
+                    setEmailList(arr);
+                }
             });
         } else {
             message.error(msg);

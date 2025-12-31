@@ -244,7 +244,7 @@ export const proposalData: ObjType[] = [
     {
         label: ' 技术支持',
         name: 'support_man_id',
-        component: 'userAllListByDeptNo',
+        component: 'userAllListByUserDept',
         valuePropName: 'value',
         rules: [
             {
@@ -253,7 +253,6 @@ export const proposalData: ObjType[] = [
             }
         ],
         props: {
-            deptNos: [5, 8, 10, 21, 22],
             placeholder: '请选择技术支持',
         }
     },

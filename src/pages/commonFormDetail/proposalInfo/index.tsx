@@ -3,7 +3,7 @@ import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, S
 import dayjs, { Dayjs } from 'dayjs';
 import Big from 'big.js';
 import { BaseIcon } from '@/uiComponents';
-import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
+import UserAllListByUserDept from '@/components/userAllListByUserDept';
 import ProposalModal from '../proposalModal';
 import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getExtraDisabled } from './../data';
@@ -18,7 +18,7 @@ const typeMap: Record<string, React.FC> = {
     search: Input.Search,
     textarea: Input.TextArea,
     time: DatePicker,
-    userAllListByDeptNo: UserAllListByDeptNo,
+    userAllListByUserDept: UserAllListByUserDept,
 };
 
 const outsourceProposalTypes = [11, 12, 13];

@@ -6,7 +6,6 @@ import { useLoading } from "@/hooks";
 import BaseModalButton from "@/components/baseModalButton";
 import SendButton from "./sendButton";
 import { columns } from "./data";
-import StopSettleMent from "./stopSettleMent";
 import { getPermission } from "@/utils/tools";
 
 const Index = () => {
@@ -158,7 +157,7 @@ const Index = () => {
             setPagesObj={setPagesObj}
           >
             {getPermission("pms_operation_proposal_task_todo_terminate") && (
-              <StopSettleMent
+              <BaseModalButton
                 buttonType={"danger"}
                 buttonName={"终止并结算"}
                 buttonIcon={"icon-termination"}
@@ -166,6 +165,8 @@ const Index = () => {
                 modalTitle={"终止并结算"}
                 modalText={"确定对单据进行终止并结算吗？"}
                 requestUrl={apiMap.finishProposalTask}
+                is_remark={true}
+                inputField={"remark"}
                 refreshList={getSubmitList}
                 selectedKeys={selectedRowKeys}
                 operateText={"终止并结算"}
