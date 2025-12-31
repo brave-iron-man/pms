@@ -80,13 +80,12 @@ export const getSubTitle = (item: ObjType[], j: number) => {
 
 // 描述-建议
 export const getDescription = (item: ObjType[], j: number) => {
-    // workflow_status：1-不是结束节点、2-是结束节点
-    // 审批流结束但有时存在只有审批后才知道后续审批流程这个时候流程没有结束
-    if (j + 1 === item.length && item[j].workflow_status === 2) {
-        return;
-    }
-    // 已跳过和正常节点建议
-    return item[j].state === 4 ? '已跳过' : item[j].state === 0 ? '待审批' : item[j].suggestion || ' ';
+    // 已跳过和正常、结束节点建议点
+    return item[j].state === 4
+        ? '已跳过'
+        : item[j].state === 0
+        ? '待审批'
+        : item[j].suggestion || (j === item.length - 1 ? undefined : ' ');
 };
 
 export interface Props {

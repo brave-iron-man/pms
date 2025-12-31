@@ -56,6 +56,43 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
         }
     };
 
+    const customValidator = () => {
+        if (!selectedRowKeys.length) {
+            message.warning('请选择操作内容！');
+            return true;
+        } else if (selectedRowKeys.length > 1) {
+            message.warning('请选择单条操作内容！');
+            return true;
+        }
+    };
+
+    // 冻结
+    const freezeChange = () => {
+        if (customValidator()) {
+            return true;
+        }
+        const {
+            completed_amount, // 已结题金额
+            total_amount, // 合同金额
+            invoice_rec_amount, // 开票应收金额
+            proposal_rec_amount, // 开题应收金额
+            completed_rec_amount, // 结题应收金额
+        } = selectedRows[0];
+        // 冻结条件: 已结题金额> 0且<合同金额，目开票、开题、结题应收金额均为 0
+        if (
+            !(
+                completed_amount > 0 &&
+                completed_amount < total_amount &&
+                invoice_rec_amount === 0 &&
+                proposal_rec_amount === 0 &&
+                completed_rec_amount === 0
+            )
+        ) {
+            message.warning('合同不满足冻结条件!');
+            return true;
+        }
+    };
+
     // 关闭
     const closeChange = () => {
         if (customValidator()) {
@@ -104,12 +141,15 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
         }
     };
 
-    const customValidator = () => {
-        if (!selectedRowKeys.length) {
-            message.warning('请选择操作内容！');
+    // 归档
+    const fileChange = () => {
+        if (customValidator()) {
             return true;
-        } else if (selectedRowKeys.length > 1) {
-            message.warning('请选择单条操作内容！');
+        }
+        // 归档条件：关闭状态且合同已返还/无需返还
+        const { contract_status, return_status } = selectedRows[0];
+        if (!(contract_status?.value === 3 && (return_status === 1 || return_status === 2))) {
+            message.warning('合同不满足归档条件！');
             return true;
         }
     };
@@ -130,7 +170,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
 
     return (
         <Fragment>
-            {buttonData.map((item: any, index: number) => (
+            {/* {buttonData.map((item: any, index: number) => (
                 <ButtonRemarkModal
                     {...item}
                     key={index}
@@ -147,7 +187,33 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                         );
                     }}
                 />
-            ))}
+            ))} */}
+            <ButtonRemarkModal
+                code="pms_business_contract_data_enable"
+                icon="icon-enable"
+                titleIcon="icon-green_enable"
+                text="启用"
+                title="确定要启用合同"
+                type="success"
+                content={customMsg}
+                list={contractOpenChange('open')}
+                customValidator={() => {
+                    if (customValidator()) {
+                        return true;
+                    }
+                    setNodeState(selectedRows[0].contract_status?.value ? 1 : 2);
+                }}
+            />
+            <ButtonRemarkModal
+                code="pms_business_contract_data_freeze"
+                icon="icon-freeze"
+                titleIcon="icon-b_freeze"
+                text="冻结"
+                title="确定要冻结合同"
+                type="danger"
+                list={contractOpenChange('freeze')}
+                customValidator={freezeChange}
+            />
             <ButtonRemarkModal
                 type="warning"
                 text="关闭"
@@ -168,7 +234,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 code="pms_business_contract_data_archive"
                 selectedRowKeys={selectedRowKeys}
                 list={contractOpenChange('file')}
-                customValidator={customValidator}
+                customValidator={fileChange}
             />
             <SendEmail biz_src="contract" selectedRowKeys={selectedRowKeys} code="pms_business_contract_data_email" />
             <Dropdown menu={{ items }}>
