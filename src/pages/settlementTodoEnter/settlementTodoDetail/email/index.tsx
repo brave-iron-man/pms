@@ -143,7 +143,7 @@ const Index = ({
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
             page_size: 10000,
-            platform: 'PMS运营结算订单' + emailParams.type,
+            model_name: 'PMS运营结算订单' + emailParams.type,
         });
         if (status.value === 200) {
             getEmailPreview(data.result[0].id, settlementData);
@@ -166,12 +166,11 @@ const Index = ({
                 const ok = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; color: #fff; border-radius: 4px; background: #4099ff;`;
                 const button = `<a href="${url}/-1" style="${refuse}">拒绝</a>    <a href="${url}/1" style="${ok}">确认结算</a>`;
 
-                // TODO：此处邮箱暂定先用付玉莹的邮箱写死，其他的地方目前不是
                 obj = {
-                    send_to: send_to.replace('${customer_emails}', 'fuyy@personalbio.cn'),
-                    send_cc: 'fuyy@personalbio.cn',
-                    // send_to: send_to.replace('${customer_emails}', settlementData.customer_email),
-                    // send_cc: send_cc.replace('${sale_emails}', settlementData.sale_email),
+                    // send_to: send_to.replace('${customer_emails}', 'fuyy@personalbio.cn'),
+                    // send_cc: 'fuyy@personalbio.cn',
+                    send_to: send_to.replace('${customer_emails}', settlementData.customer_email),
+                    send_cc: send_cc.replace('${sale_emails}', settlementData.sale_email),
                     email_subject: email_subject
                         .replace('${contract_name}', settlementData.customer_name)
                         .replace('${contract_num}', settlementData.contract_num)
