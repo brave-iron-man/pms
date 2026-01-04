@@ -52,7 +52,8 @@ const Index = () => {
             if (status.value === 200) {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
-                        id: item.p_settlement.id,
+                        id: item.p_settlementchangetask.id,
+                        // id: item.p_settlement.id,
                         task_code: addHighlightEntrance(item),
                         status: item.p_settlementchangetask.status,
                         change_type: item.p_settlementchangetask.change_type,

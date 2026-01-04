@@ -9,8 +9,15 @@ const rulesChange = (title: React.ReactNode, type: string) => {
     if (type === 'input') {
         return [
             {
-                required: true,
+                required: false,
                 message: `请输入${title}`,
+            },
+        ];
+    } else if (type === 'select') {
+        return [
+            {
+                required: true,
+                message: `请选择${title}`,
             },
         ];
     } else if (type === 'number') {

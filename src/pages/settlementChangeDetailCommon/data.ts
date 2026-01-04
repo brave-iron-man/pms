@@ -223,7 +223,7 @@ export const applyProductColumns = [
     {
         title: '原产品名称',
         dataIndex: 'product_name',
-        width: 150,
+        width: 350,
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
@@ -233,7 +233,7 @@ export const applyProductColumns = [
     {
         title: '变更后产品名称',
         dataIndex: 'product_name_changed',
-        width: 150,
+        width: 350,
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
@@ -493,7 +493,7 @@ export const reviewProductColumns = [
     {
         title: '原产品名称',
         dataIndex: 'product_name',
-        width: 150,
+        width: 350,
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
@@ -503,7 +503,7 @@ export const reviewProductColumns = [
     {
         title: '变更后产品名称',
         dataIndex: 'product_name_changed',
-        width: 150,
+        width: 350,
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
