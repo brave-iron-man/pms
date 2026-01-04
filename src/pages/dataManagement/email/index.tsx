@@ -49,7 +49,7 @@ const Index = ({ id, deliveryType, analysisDelivery, rawDelivery, open, setOpen,
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
             page_size: 10000,
-            model_name: deliveryTypeMap[deliveryType],
+            platform: deliveryTypeMap[deliveryType],
         });
         if (status.value === 200) {
             getEmailPreview(data.result[0].id, emailData);
