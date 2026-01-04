@@ -1,5 +1,3 @@
-import { Popover } from "antd";
-
 export const columns = [
   {
     title: "入库单号",
@@ -8,7 +6,7 @@ export const columns = [
     fixed: "left",
     props: {
       tableName: "l_sampleorder",
-      multiSearch: true,
+      singleSearch: true,
     },
   },
   {
@@ -102,14 +100,7 @@ export const columns = [
       tableName: "m_contract",
       singleSearch: true,
     },
-    width: 200,
-    render: (text: string) => {
-      return (
-        <Popover content={text}>
-          <div style={{ width: 200 }}>{text}</div>
-        </Popover>
-      );
-    },
+    width: 320,
   },
   {
     title: "子项目编号",
@@ -119,13 +110,6 @@ export const columns = [
       singleSearch: true,
     },
     width: 160,
-    render: (text: string) => {
-      return (
-        <Popover content={text}>
-          <div style={{ width: 160 }}>{text}</div>
-        </Popover>
-      );
-    },
   },
   {
     title: "客户姓名",
@@ -134,14 +118,7 @@ export const columns = [
       tableName: "l_sampleorder",
       singleSearch: true,
     },
-    width: 120,
-    render: (text: string) => {
-      return (
-        <Popover content={text}>
-          <div style={{ width: 120 }}>{text}</div>
-        </Popover>
-      );
-    },
+    width: 170,
   },
   {
     title: "销售姓名",
@@ -229,14 +206,7 @@ export const columns = [
       tableName: "m_product",
       singleSearch: true,
     },
-    width: 200,
-    render: (text: string) => {
-      return (
-        <Popover content={text}>
-          <div style={{ width: 200 }}>{text}</div>
-        </Popover>
-      );
-    },
+    width: 300,
   },
   {
     title: "产品线",
@@ -246,13 +216,6 @@ export const columns = [
       singleSearch: true,
     },
     width: 150,
-    render: (text: string) => {
-      return (
-        <Popover content={text}>
-          <div style={{ width: 150 }}>{text}</div>
-        </Popover>
-      );
-    },
   },
   {
     title: "订单类型",
