@@ -66,9 +66,9 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
             const arr: ObjType[] = [];
             data.result.forEach((item: ObjType) => {
                 arr.push({
-                    ...item,
-                    label: item.name_cn,
-                    value: item.code,
+                    ...item.m_product,
+                    label: item.m_product.code,
+                    value: item.m_product.code,
                 });
             });
             setProductList(arr);
@@ -109,16 +109,15 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
 
     // 编辑后保存事件
     const handleSave = (row: ObjType) => {
-        console.log(row);
         const keys = Object.keys(row);
         dataSource.forEach((item: ObjType, index: number) => {
             editFields.forEach((k) => {
                 const key = k + '_' + index;
                 if (keys.includes(key)) {
                     item[k] = row[key];
-                    if (type === 'apply' && !change_type) {
+                    if (type === 'apply' && !change_type && k === 'product_code_changed') {
                         const obj = productList.find((item) => item.code === row[key]) || {};
-                        item.product_name_changed = obj.label;
+                        item.product_name_changed = obj.name_cn;
                         item.product_id_changed = item.id;
                     }
                 }
