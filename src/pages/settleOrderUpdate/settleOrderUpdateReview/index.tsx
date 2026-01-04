@@ -93,7 +93,7 @@ const Index = () => {
                 className="global-highlight-entry"
                 onClick={() => {
                     setSettlementChangeReview({
-                        id: item.p_settlement.id,
+                        id: item.p_settlementchangetask.id,
                         disabled: activeKey === '2',
                         change_type: item.p_settlementchangetask.change_type?.value,
                         list: getReviewList,
