@@ -25,6 +25,9 @@ const Index = () => {
                 is_null: -1,
                 is_precision: 1,
             },
+            insert_time: {
+                order_type: 'DESC',
+            },
         },
         pl_operaterecord: {
             operate_type: {
@@ -53,7 +56,6 @@ const Index = () => {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
                         id: item.p_settlementchangetask.id,
-                        // id: item.p_settlement.id,
                         task_code: addHighlightEntrance(item),
                         status: item.p_settlementchangetask.status,
                         change_type: item.p_settlementchangetask.change_type,
@@ -93,7 +95,7 @@ const Index = () => {
                 className="global-highlight-entry"
                 onClick={() => {
                     setSettlementChangeReview({
-                        id: item.p_settlement.id,
+                        id: item.p_settlementchangetask.id,
                         disabled: activeKey === '2',
                         change_type: item.p_settlementchangetask.change_type?.value,
                         list: getReviewList,
@@ -119,6 +121,9 @@ const Index = () => {
                     value: 0,
                     is_null: -1,
                     is_precision: 1,
+                },
+                insert_time: {
+                    order_type: 'DESC',
                 },
             },
             pl_operaterecord: {

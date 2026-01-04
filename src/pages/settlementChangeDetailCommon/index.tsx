@@ -78,28 +78,30 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
     };
 
     const getData = ({ msg, status, data = [] }: ObjType) => {
-        const arr: ObjType[] = [];
-        if (status.value === 200) {
-            // const amountKeys = getAmountFields(change_type);
-            data.forEach((item: ObjType) => {
-                // if (change_type) {
-                //     amountKeys.forEach((k) => {
-                //         if (type === 'apply') {
-                //             item[k] = getAmountThousandth({ value: item[k] });
-                //         } else {
-                //             item.settlementChangeList[k] = getAmountThousandth({ value: item.settlementChangeList[k] });
-                //         }
-                //     });
-                // }
-                arr.push({
-                    ...(type === 'apply' ? item : item.settlementChangeList),
-                });
-            });
-        } else {
+        // if (status.value === 200) {
+        //     // // const amountKeys = getAmountFields(change_type);
+        //     // data.forEach((item: ObjType) => {
+        //     //     // if (change_type) {
+        //     //     //     amountKeys.forEach((k) => {
+        //     //     //         if (type === 'apply') {
+        //     //     //             item[k] = getAmountThousandth({ value: item[k] });
+        //     //     //         } else {
+        //     //     //             item.settlementChangeList[k] = getAmountThousandth({ value: item.settlementChangeList[k] });
+        //     //     //         }
+        //     //     //     });
+        //     //     // }
+        //     //     arr.push({
+        //     //         ...(type === 'apply' ? item : item.settlementChangeList),
+        //     //     });
+        //     // });
+        // } else {
+        //     message.error(msg);
+        // }
+        if (status.value !== 200) {
             message.error(msg);
         }
         setLoading(false);
-        setDataSource(arr);
+        setDataSource(data);
         setSelectedRowKeys([]);
         setSelectedRows([]);
     };
@@ -117,8 +119,8 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
                     item[k] = row[key];
                     if (type === 'apply' && !change_type && k === 'product_code_changed') {
                         const obj = productList.find((item) => item.code === row[key]) || {};
+                        item.product_id_changed = obj.id;
                         item.product_name_changed = obj.name_cn;
-                        item.product_id_changed = item.id;
                     }
                 }
             });
@@ -183,7 +185,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
                 />
                 <Table
                     style={{ padding: '24px 12px 0 12px' }}
-                    rowKey="settlement_code"
+                    rowKey={type === 'apply' ? 'task_code' : 'detail_id'}
                     components={{
                         body: {
                             row: EditableRowHook(form),
