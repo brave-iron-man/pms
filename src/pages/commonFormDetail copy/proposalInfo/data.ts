@@ -1943,6 +1943,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
       placeholder: "提交后系统自动生成",
     },
   },
+  // 为了保持一致建议改为time组件
   {
     label: "开题时间",
     name: "proposal_time",
@@ -2841,6 +2842,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
       placeholder: "提交后系统自动生成",
     },
   },
+  // 未来保持一致建议改为time组件
   {
     label: "开题时间",
     name: "proposal_time",

@@ -527,7 +527,7 @@ export const analysisTodoData: ObjType[] = [
     },
     {
         label: '审核截止时间',
-        name: 'analysis_finish_time',
+        name: 'analysis_check_finish_time',
         component: 'input',
         isSubmit: true,
         props: {
@@ -628,7 +628,7 @@ export const terminateHighThroughputData: ObjType[] = [
     },
     {
         label: '审核截止时间',
-        name: 'analysis_finish_time',
+        name: 'analysis_check_finish_time',
         component: 'input',
         props: {
             disabled: true,
