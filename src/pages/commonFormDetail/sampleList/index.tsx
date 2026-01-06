@@ -532,6 +532,7 @@ const SampleButton = ({
             customValidator={disassemblyChange}
           />
           <UpdateListButton
+            disabled={disabled}
             type={proposal_type}
             selectedKeys={selectedRowKeys}
             refreshList={list}
