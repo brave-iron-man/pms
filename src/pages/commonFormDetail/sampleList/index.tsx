@@ -19,6 +19,7 @@ import {
   getMixedDisassemblyButton,
   getMixedTable,
 } from "./data";
+import UpdateListButton from "./updateListButton";
 
 interface MixedSampleTableProps {
   id: string;
@@ -28,6 +29,7 @@ interface MixedSampleTableProps {
   isRedo?: boolean;
   selectedRowKeys?: React.Key[];
   selectedRows?: ObjType[];
+  dataSource?: ObjType[];
   requestParams?: ObjType;
   setMixInfo?: (value: ObjType[]) => void;
   list: () => void;
@@ -421,6 +423,7 @@ const SampleButton = ({
       message.error(msg);
     }
   };
+
   // 删除
   const deleteProposalSample = async () => {
     const { status, msg } = await request.post(apiMap.deleteProposalSample, {
@@ -434,6 +437,7 @@ const SampleButton = ({
       message.error(msg);
     }
   };
+
   const getProposalInfo = async () => {
     const { data, status, msg } = await request.post(apiMap.getProposalInfo, {
       id,
@@ -471,6 +475,7 @@ const SampleButton = ({
       return true;
     }
   };
+
   return (
     <Fragment>
       {getExportButton(type) && (
@@ -525,6 +530,11 @@ const SampleButton = ({
             isRemark={false}
             list={disMixProposalSample}
             customValidator={disassemblyChange}
+          />
+          <UpdateListButton
+            type={proposal_type}
+            selectedKeys={selectedRowKeys}
+            refreshList={list}
           />
         </Fragment>
       )}
@@ -692,6 +702,7 @@ const Index = ({
                   selectedRowKeys={selectedRowKeys}
                   selectedRows={selectedRows}
                   list={getProposalSampleList}
+                  dataSource={dataSource}
                 />
               </BaseTable>
               {getMixedTable({ type, proposal_type, isRedo }) && (
