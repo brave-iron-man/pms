@@ -42,9 +42,6 @@ const Index = ({ id, form, type, change_type, disabled, dataSource, list }: Prop
     const [open, setOpen] = useState<boolean>(false);
     const [checkResult, setCheckResult] = useState<boolean>(false);
     const [inputValue, setInputValue] = useState<string>('');
-
-    console.log(change_type);
-
     // 提交
     const settleChangeSubmit = async () => {
         const { userInfo } = getItem('userStore');
