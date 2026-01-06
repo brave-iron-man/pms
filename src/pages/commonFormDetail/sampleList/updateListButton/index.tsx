@@ -68,13 +68,13 @@ const Index: React.FC<IProps> = (props) => {
           <Row>
             <Col span={11}>
               <Form.Item
-                label={[1, 6].includes(type) ? "项目类型" : "建库类型"}
+                label={[1, 5, 6].includes(type) ? "项目类型" : "建库类型"}
                 name={"lib_name"}
               >
                 <Input placeholder="请输入建库类型" />
               </Form.Item>
             </Col>
-            {type === 2 && (
+            {[2, 5].includes(type) && (
               <Col
                 span={11}
                 offset={2}
@@ -111,7 +111,7 @@ const Index: React.FC<IProps> = (props) => {
                 </Form.Item>
               </Col>
             )}
-            {type === 2 && (
+            {[2, 5].includes(type) && (
               <Col span={11}>
                 <Form.Item
                   label={"数据量要求"}
@@ -124,7 +124,7 @@ const Index: React.FC<IProps> = (props) => {
                 </Form.Item>
               </Col>
             )}
-            {type === 2 && (
+            {[2, 5].includes(type) && (
               <Col
                 span={11}
                 offset={2}
@@ -145,7 +145,7 @@ const Index: React.FC<IProps> = (props) => {
                 </Form.Item>
               </Col>
             )}
-            {type === 2 && (
+            {[2, 5].includes(type) && (
               <Col span={11}>
                 <Form.Item
                   label={"片段大小"}
@@ -158,7 +158,7 @@ const Index: React.FC<IProps> = (props) => {
                 </Form.Item>
               </Col>
             )}
-            {[1, 6, 2].includes(type) && (
+            {[1, 5, 6, 2].includes(type) && (
               <Col
                 span={11}
                 offset={2}
