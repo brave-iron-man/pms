@@ -38,6 +38,8 @@ const Index: React.FC<IProps> = (props) => {
       }
     } catch (err) {
       console.log(err);
+    } finally {
+      setOpen(false);
     }
   };
 
@@ -57,6 +59,7 @@ const Index: React.FC<IProps> = (props) => {
         open={open}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
+        afterClose={() => form.resetFields()}
       >
         <Form
           form={form}
