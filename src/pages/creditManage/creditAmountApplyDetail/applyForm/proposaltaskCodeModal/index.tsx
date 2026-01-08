@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Input, message, Table, Button, Space } from "antd";
+import { Input, message, Table, Button, Space, Popover } from "antd";
 import type { InputRef } from "antd";
 import type { FilterDropdownProps } from "antd/es/table/interface";
 import { BaseModal } from "@/uiComponents";
@@ -172,13 +172,42 @@ const Index: React.FC<IProps> = (props) => {
       key: "task_code",
       width: 120,
       ...getColumnSearchProps("task_code", "搜索开题单号"),
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "开题金额",
       dataIndex: "proposal_amount",
       key: "proposal_amount",
-      width: 150,
-      render: (text: any) => text || "-",
+      width: 120,
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "合同编号",
@@ -186,34 +215,105 @@ const Index: React.FC<IProps> = (props) => {
       key: "contract_num",
       width: 120,
       ...getColumnSearchProps("contract_num", "搜索合同编号"),
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "子项目编号",
       dataIndex: "sub_project_code",
       key: "sub_project_code",
       width: 120,
-      render: (text: any) => text || "-",
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "客户单位",
       dataIndex: "company_a_name",
       key: "company_a_name",
       width: 120,
-      render: (text: any) => text || "-",
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "客户姓名",
       dataIndex: "customer_name",
       key: "customer_name",
       width: 120,
-      render: (text: any) => text || "-",
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "销售姓名",
       dataIndex: "sale_man",
       key: "sale_man",
       width: 120,
-      render: (text: any) => text || "-",
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
   ];
 
