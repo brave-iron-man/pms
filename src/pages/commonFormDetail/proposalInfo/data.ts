@@ -1,6 +1,7 @@
-import { numRe, negativeDecimalNumRe, decimalNumRe } from "@/utils/regular";
+import { numRe, negativeDecimalNumRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from "@/utils/tools";
-const cycleChange = (title: string) => {
+// 周期
+export const cycleChange = (title: string) => {
   return [
     {
       required: true,
@@ -11,12 +12,13 @@ const cycleChange = (title: string) => {
           return Promise.reject(`${title}只能输入整数，请重新输入`);
         }
         return Promise.resolve();
-      },
-    },
-  ];
+      }
+    }
+  ]
 };
 
-const amountValidator = (value: number, msg: string) => {
+// 金额校验
+export const amountValidator = (value: number, msg: string) => {
   if (!value && value !== 0) {
     return Promise.reject(`请输入${msg}`);
   } else if (!negativeDecimalNumRe.test(value.toString())) {
@@ -25,17 +27,45 @@ const amountValidator = (value: number, msg: string) => {
   return Promise.resolve();
 };
 
-const getNumberProps = (placeholder: string, disabled = true) => {
+// 金额范围
+export const getNumberProps = ({
+  min,
+  placeholder,
+  disabled = true
+}: ObjType) => {
   return {
-    // min: 0,
+    min,
     step: 0.01,
     disabled,
     placeholder,
-    style: { width: "100%" },
-    formatter: (value: string | number) => getAmountThousandth({ value }),
-    parser: (value: string) => Number(value.replace(/,/g, "")),
-  };
-};
+    style: { width: '100%' },
+    formatter: (value: number | string) => getAmountThousandth({ value }),
+    parser: (value: string) => Number(value.replace(/,/g, ''))
+  }
+
+}
+
+export const getRuleProps = ({
+  msg,
+  min,
+  disabled = true
+}: ObjType) => {
+  return {
+    rules: [{
+      required: true,
+      validator: (rule: any, value: number) => amountValidator(value, msg)
+    }],
+    props: {
+      min,
+      step: 0.01,
+      disabled,
+      style: { width: '100%' },
+      placeholder: disabled ? msg : `请输入${msg}`,
+      formatter: (value: number | string) => getAmountThousandth({ value }),
+      parser: (value: string) => Number(value.replace(/,/g, ''))
+    }
+  }
+}
 
 const nodeFlow = [
   {
@@ -108,24 +138,22 @@ const nodeFlow = [
   },
 ];
 
-// 项目开题-高通量
+// 项目开题-高通量、仅测序
 export const highThroughputData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
     component: "search",
-    isSubmit: true,
     props: {
       readOnly: true,
       enterButton: "选择",
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -145,15 +173,14 @@ export const highThroughputData: ObjType[] = [
     label: "测序截止时间",
     name: "proposal_finish_time",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请选择测序截止时间",
+      placeholder: "测序截止时间",
     },
   },
   {
     label: "测序周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("测序周期"),
     props: {
@@ -165,7 +192,6 @@ export const highThroughputData: ObjType[] = [
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -173,7 +199,6 @@ export const highThroughputData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
       showSearch: true,
       placeholder: "请选择任务单类型",
     },
@@ -182,7 +207,6 @@ export const highThroughputData: ObjType[] = [
     label: "任务单级别",
     name: "task_level",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -197,7 +221,6 @@ export const highThroughputData: ObjType[] = [
     label: "技术支持",
     name: "support_man_id",
     component: "userAllListByDeptNo",
-    isSubmit: true,
     valuePropName: "value",
     rules: [
       {
@@ -214,7 +237,204 @@ export const highThroughputData: ObjType[] = [
     label: "节点流向",
     name: "node_flow",
     component: "select",
-    isSubmit: true,
+    rules: [
+      {
+        required: true,
+        message: "请选择节点流向",
+      },
+    ],
+    props: {
+      showSearch: true,
+      placeholder: "请选择节点流向",
+      options: nodeFlow,
+    },
+  },
+  {
+    label: "是否包lane",
+    name: "is_lane",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择是否包lane",
+      },
+    ],
+    props: {
+      placeholder: "请选择是否包lane",
+      options: [
+        {
+          label: '否',
+          value: -1
+        },
+        {
+          label: '是',
+          value: 1
+        },
+      ],
+    },
+  },
+  {
+    label: "开题金额",
+    name: "proposal_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    })
+  },
+  {
+    label: "增值金额",
+    name: "increment_amount",
+    component: "number",
+    ...getRuleProps({
+      min: 0,
+      msg: '增值金额',
+      disabled: false,
+    })
+  },
+  {
+    label: "信用金额 ",
+    name: "credit_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "信用金额" }),
+  },
+  {
+    label: "开题总金额",
+    name: "total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "开题总金额" }),
+  },
+  {
+    label: "实际开题金额",
+    name: "actual_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题金额" }),
+  },
+  {
+    label: "实际开题总金额",
+    name: "actual_total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
+  },
+  {
+    label: "入库单号",
+    name: "storage_codes",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "入库单号",
+    },
+  },
+  {
+    label: "开题备注",
+    name: "remark",
+    component: "textarea",
+    span: 24,
+    props: {
+      placeholder: "请输入开题备注",
+    },
+  },
+];
+
+// 项目开题-蛋白代谢、基因工程
+export const proteinMetabolismData: ObjType[] = [
+  {
+    label: "开题单号",
+    name: "task_code",
+    component: "search",
+    props: {
+      readOnly: true,
+      enterButton: "选择",
+      placeholder: "系统自动生成",
+    },
+  },
+  {
+    label: "开题时间",
+    name: "proposal_time",
+    component: "time",
+    rules: [
+      {
+        required: true,
+        message: "请选择开题时间",
+      },
+    ],
+    props: {
+      showNow: true,
+      showTime: true,
+      allowClear: false,
+      style: { width: "100%" },
+      format: "YYYY-MM-DD HH:mm:ss",
+      placeholder: "请选择开题时间",
+    },
+  },
+  {
+    label: "测序截止时间",
+    name: "proposal_finish_time",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "测序截止时间",
+    },
+  },
+  {
+    label: "测序周期",
+    name: "proposal_cycle",
+    component: "input",
+    rules: cycleChange("测序周期"),
+    props: {
+      addonAfter: "天",
+      placeholder: "请输入测序周期",
+    },
+  },
+  {
+    label: "任务单类型",
+    name: "task_type",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单类型",
+      },
+    ],
+    props: {
+      showSearch: true,
+      placeholder: "请选择任务单类型",
+    },
+  },
+  {
+    label: "任务单级别",
+    name: "task_level",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单级别",
+      },
+    ],
+    props: {
+      placeholder: "请选择任务单级别",
+    },
+  },
+  {
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
+    rules: [
+      {
+        required: false,
+        message: "请选择技术支持",
+      },
+    ],
+    props: {
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
+    },
+  },
+  {
+    label: "节点流向",
+    name: "node_flow",
+    component: "select",
     rules: [
       {
         required: true,
@@ -231,59 +451,44 @@ export const highThroughputData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "入信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -291,15 +496,15 @@ export const highThroughputData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
-    isSubmit: true,
+    span: 24,
+
     props: {
       placeholder: "请输入开题备注",
     },
@@ -312,18 +517,16 @@ export const onlyAnalyzeData: ObjType[] = [
     label: "开题单号",
     name: "task_code",
     component: "search",
-    isSubmit: true,
     props: {
       readOnly: true,
       enterButton: "添加",
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
     props: {
       disabled: true,
       showNow: true,
@@ -331,14 +534,13 @@ export const onlyAnalyzeData: ObjType[] = [
       allowClear: false,
       style: { width: "100%" },
       format: "YYYY-MM-DD HH:mm:ss",
-      placeholder: "请选择开题时间",
+      placeholder: "开题时间",
     },
   },
   {
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -354,7 +556,6 @@ export const onlyAnalyzeData: ObjType[] = [
     label: "任务单级别",
     name: "task_level",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -369,7 +570,6 @@ export const onlyAnalyzeData: ObjType[] = [
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByDeptNo",
-    isSubmit: true,
     valuePropName: "value",
     rules: [
       {
@@ -386,7 +586,6 @@ export const onlyAnalyzeData: ObjType[] = [
     label: "节点流向",
     name: "node_flow",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -403,59 +602,44 @@ export const onlyAnalyzeData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -463,15 +647,14 @@ export const onlyAnalyzeData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
-    isSubmit: true,
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
@@ -479,23 +662,22 @@ export const onlyAnalyzeData: ObjType[] = [
 ];
 
 // 项目开题-仅收费
+// 开题待办-重结算
 export const onlyChargedData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
     component: "search",
-    isSubmit: true,
     props: {
       readOnly: true,
       enterButton: "添加",
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -515,202 +697,19 @@ export const onlyChargedData: ObjType[] = [
     label: "截止时间",
     name: "proposal_finish_time",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请选择截止时间",
+      placeholder: "截止时间",
     },
   },
   {
     label: "项目周期",
-    name: "project_cycle",
+    name: "proposal_cycle",
     component: "input",
     props: {
       disabled: true,
       addonAfter: "天",
-      placeholder: "请输入项目周期",
-    },
-  },
-  {
-    label: "任务单类型",
-    name: "task_type",
-    component: "select",
-    isSubmit: true,
-    props: {
-      disabled: true,
-      placeholder: "请输入任务单类型",
-    },
-  },
-  {
-    label: "任务单级别",
-    name: "task_level",
-    component: "select",
-    isSubmit: true,
-    props: {
-      disabled: true,
-      placeholder: "请输入任务单级别",
-    },
-  },
-  {
-    label: " 技术支持",
-    name: "support_man_id",
-    component: "userAllListByDeptNo",
-    valuePropName: "value",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        message: '请选择技术支持'
-      },
-    ],
-    props: {
-      deptNos: [5, 8, 10, 21, 22],
-      placeholder: '请选择技术支持',
-    },
-  },
-  {
-    label: "仅收费类型",
-    name: "charge_type",
-    component: "select",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        message: "请选择收费类型",
-      },
-    ],
-    props: {
-      showSearch: true,
-      placeholder: "请选择仅收费类型",
-    },
-  },
-  {
-    label: "开题金额",
-    name: "proposal_amount",
-    component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
-  },
-  {
-    label: "增值金额",
-    name: "increment_amount",
-    component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
-      min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
-  },
-  {
-    label: "信用金额 ",
-    name: "credit_amount",
-    component: "number",
-    props: getNumberProps("请输入信用金额"),
-  },
-  {
-    label: "开题总金额",
-    name: "total_proposal_amount",
-    component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
-  },
-  {
-    label: "实际开题金额",
-    name: "actual_proposal_amount",
-    component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
-  },
-  {
-    label: "实际开题总金额",
-    name: "actual_total_proposal_amount",
-    component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
-  },
-  {
-    label: "关联单号",
-    name: "relation_number",
-    component: "input",
-    props: {
-      placeholder: "请输入关联单号",
-    },
-  },
-  {
-    label: "开题备注",
-    name: "remark",
-    component: "textarea",
-    span: 23,
-    isSubmit: true,
-    props: {
-      placeholder: "请输入开题备注",
-    },
-  },
-];
-
-// 开题待办-重结算
-export const resettlementData: ObjType[] = [
-  {
-    label: "开题单号",
-    name: "task_code",
-    component: "input",
-    props: {
-      disabled: true,
-      placeholder: "提交后系统自动生成",
-    },
-  },
-  {
-    label: "开题时间",
-    name: "proposal_time",
-    component: "time",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        message: "请选择开题时间",
-      },
-    ],
-    props: {
-      showNow: true,
-      showTime: true,
-      allowClear: false,
-      style: { width: "100%" },
-      format: "YYYY-MM-DD HH:mm:ss",
-      placeholder: "请选择开题时间",
-    },
-  },
-  {
-    label: "截止时间",
-    name: "proposal_finish_time",
-    component: "input",
-    isSubmit: true,
-    props: {
-      disabled: true,
-      placeholder: "请选择截止时间",
-    },
-  },
-  {
-    label: "项目周期",
-    name: "project_cycle",
-    component: "input",
-    props: {
-      disabled: true,
-      addonAfter: "天",
-      placeholder: "请输入项目周期",
+      placeholder: "项目周期",
     },
   },
   {
@@ -719,7 +718,7 @@ export const resettlementData: ObjType[] = [
     component: "select",
     props: {
       disabled: true,
-      placeholder: "请输入任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -728,16 +727,7 @@ export const resettlementData: ObjType[] = [
     component: "select",
     props: {
       disabled: true,
-      placeholder: "请输入任务单级别",
-    },
-  },
-  {
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
-    props: {
-      disabled: true,
-      placeholder: "请输入技术支持",
+      placeholder: "任务单级别",
     },
   },
   {
@@ -759,50 +749,50 @@ export const resettlementData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "关联单号",
     name: "relation_number",
     component: "input",
     props: {
-      disabled: true,
       placeholder: "请输入关联单号",
     },
   },
@@ -810,15 +800,14 @@ export const resettlementData: ObjType[] = [
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
-    isSubmit: true,
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
   },
 ];
 
-// 开题待办-重结算-高通量、蛋白代谢、基因工程
+// 开题待办-重生产-高通量
 export const proposalAgencyHighThroughputData: ObjType[] = [
   {
     label: "开题单号",
@@ -826,14 +815,13 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     component: "search",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -853,15 +841,14 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     label: "测序截止时间",
     name: "proposal_finish_time",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请选择测序截止时间",
+      placeholder: "测序截止时间",
     },
   },
   {
     label: "测序周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("测序周期"),
     props: {
@@ -882,14 +869,13 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
     label: "任务单级别",
     name: "task_level",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -898,14 +884,13 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByDeptNo",
-    isSubmit: true,
     valuePropName: "value",
     rules: [
       {
@@ -914,7 +899,6 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
       },
     ],
     props: {
-      disabled: true,
       deptNos: [5, 8, 10, 21, 22],
       placeholder: '请选择技术支持',
     },
@@ -923,7 +907,6 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     label: "节点流向",
     name: "node_flow",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -933,64 +916,73 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择节点流向",
+      placeholder: "节点流向",
       options: nodeFlow,
+    },
+  },
+  {
+    label: "是否包lane",
+    name: "is_lane",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择是否包lane",
+      },
+    ],
+    props: {
+      placeholder: "请选择是否包lane",
+      options: [
+        {
+          label: '否',
+          value: -1
+        },
+        {
+          label: '是',
+          value: 1
+        },
+      ],
     },
   },
   {
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额"),
+    ...getRuleProps({
+      msg: "开题金额",
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: getNumberProps("请输入增值金额"),
+    ...getRuleProps({
+      msg: "增值金额",
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -998,49 +990,218 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
-    isSubmit: true,
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
   },
 ];
 
-// 委外项目开题-委外测序/全委外、委外仅分析
-export const outsourceProjectProposalData: ObjType[] = [
+// 开题待办-重生产-蛋白代谢、基因工程
+export const proposalAgencyProteinMetabolismData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
     component: "search",
-    isSubmit: true,
     props: {
-      readOnly: true,
-      enterButton: "选择",
-      placeholder: "提交后系统自动生成",
-    },
-  },
-  {
-    label: "委外单号",
-    name: "outsource_code",
-    component: "input",
-    isSubmit: true,
-    props: {
-      readOnly: true,
-      placeholder: "提交后系统自动生成",
+      disabled: true,
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
+    rules: [
+      {
+        required: true,
+        message: "请选择开题时间",
+      },
+    ],
+    props: {
+      showNow: true,
+      showTime: true,
+      allowClear: false,
+      style: { width: "100%" },
+      format: "YYYY-MM-DD HH:mm:ss",
+      placeholder: "请选择开题时间",
+    },
+  },
+  {
+    label: "测序截止时间",
+    name: "proposal_finish_time",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "测序截止时间",
+    },
+  },
+  {
+    label: "测序周期",
+    name: "proposal_cycle",
+    component: "input",
+    rules: cycleChange("测序周期"),
+    props: {
+      addonAfter: "天",
+      placeholder: "请输入测序周期",
+    },
+  },
+  {
+    label: "任务单类型",
+    name: "task_type",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单类型",
+      },
+    ],
+    props: {
+      disabled: true,
+      showSearch: true,
+      placeholder: "任务单类型",
+    },
+  },
+  {
+    label: "任务单级别",
+    name: "task_level",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单级别",
+      },
+    ],
+    props: {
+      disabled: true,
+      placeholder: "任务单级别",
+    },
+  },
+  {
+    label: " 技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
+    rules: [
+      {
+        required: true,
+        message: '请选择技术支持'
+      },
+    ],
+    props: {
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: '请选择技术支持',
+    },
+  },
+  {
+    label: "节点流向",
+    name: "node_flow",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择节点流向",
+      },
+    ],
+    props: {
+      disabled: true,
+      showSearch: true,
+      placeholder: "节点流向",
+      options: nodeFlow,
+    },
+  },
+  {
+    label: "开题金额",
+    name: "proposal_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: "开题金额",
+    })
+  },
+  {
+    label: "增值金额",
+    name: "increment_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: "增值金额",
+    })
+  },
+  {
+    label: "信用金额 ",
+    name: "credit_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "信用金额" }),
+  },
+  {
+    label: "开题总金额",
+    name: "total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "开题总金额" }),
+  },
+  {
+    label: "实际开题金额",
+    name: "actual_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题金额" }),
+  },
+  {
+    label: "实际开题总金额",
+    name: "actual_total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
+  },
+  {
+    label: "入库单号",
+    name: "storage_codes",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "入库单号",
+    },
+  },
+  {
+    label: "开题备注",
+    name: "remark",
+    component: "textarea",
+    span: 24,
+    props: {
+      placeholder: "请输入开题备注",
+    },
+  },
+];
+
+// 委外项目开题-全委外、委外测序、委外仅分析
+export const outsourceProjectProposalData: ObjType[] = [
+  {
+    label: "开题单号",
+    name: "task_code",
+    component: "search",
+    props: {
+      readOnly: true,
+      enterButton: "选择",
+      placeholder: "系统自动生成",
+    },
+  },
+  {
+    label: "委外单号",
+    name: "outsource_code",
+    component: "input",
+    props: {
+      readOnly: true,
+      placeholder: "系统自动生成",
+    },
+  },
+  {
+    label: "开题时间",
+    name: "proposal_time",
+    component: "time",
     rules: [
       {
         required: true,
@@ -1060,15 +1221,14 @@ export const outsourceProjectProposalData: ObjType[] = [
     label: "截止时间",
     name: "proposal_finish_time",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请选择截止时间",
+      placeholder: "择截止时间",
     },
   },
   {
     label: "项目周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("项目周期"),
     props: {
@@ -1080,24 +1240,16 @@ export const outsourceProjectProposalData: ObjType[] = [
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
-    // rules: [
-    //     {
-    //         required: true,
-    //         message: '请选择任务单类型',
-    //     }
-    // ],
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
     label: "任务单级别",
     name: "task_level",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -1112,7 +1264,6 @@ export const outsourceProjectProposalData: ObjType[] = [
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByDeptNo",
-    isSubmit: true,
     valuePropName: "value",
     rules: [
       {
@@ -1129,59 +1280,44 @@ export const outsourceProjectProposalData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: "开题金额",
+      disabled: false,
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: "增值金额",
+      disabled: false,
+    }),
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -1189,22 +1325,21 @@ export const outsourceProjectProposalData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    isSubmit: true,
-    span: 23,
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
   },
 ];
 
-// 委外数据返回和委外数据审核-委外测序/全委外、委外仅分析
+// 委外数据返回和委外数据审核-全委外、委外测序、委外仅分析
 export const outsourceDataReturn: ObjType[] = [
   {
     label: "开题单号",
@@ -1212,7 +1347,7 @@ export const outsourceDataReturn: ObjType[] = [
     component: "search",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -1221,7 +1356,7 @@ export const outsourceDataReturn: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -1241,7 +1376,7 @@ export const outsourceDataReturn: ObjType[] = [
       allowClear: false,
       style: { width: "100%" },
       format: "YYYY-MM-DD HH:mm:ss",
-      placeholder: "请选择开题时间",
+      placeholder: "开题时间",
     },
   },
   {
@@ -1250,34 +1385,28 @@ export const outsourceDataReturn: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请选择截止时间",
+      placeholder: "择截止时间",
     },
   },
   {
     label: "项目周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("项目周期"),
     props: {
       disabled: true,
       addonAfter: "天",
-      placeholder: "请输入项目周期",
+      placeholder: "项目周期",
     },
   },
   {
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    // rules: [
-    //     {
-    //         required: true,
-    //         message: '请选择任务单类型',
-    //     }
-    // ],
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -1292,80 +1421,65 @@ export const outsourceDataReturn: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
-    // TODO：目前没有人员架构接口
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
-    // component: 'select',
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
     rules: [
       {
-        required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        required: false,
+        message: "请选择技术支持",
       },
     ],
     props: {
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      disabled: true,
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
     },
   },
   {
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额"),
+    ...getRuleProps({
+      msg: '开题金额'
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: getNumberProps("请输入增值金额"),
+    ...getRuleProps({
+      msg: '增值金额'
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -1373,30 +1487,30 @@ export const outsourceDataReturn: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
+    span: 24,
     props: {
       disabled: true,
-      placeholder: "请输入开题备注",
+      placeholder: "开题备注",
     },
   },
 ];
 
-// 分析待办-高通量
-export const analysisSelfhighThroughputData: ObjType[] = [
+// 分析待办-自产-高通量、仅测序
+export const analysisSelfHghThroughputData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
     component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -1416,7 +1530,7 @@ export const analysisSelfhighThroughputData: ObjType[] = [
       allowClear: false,
       style: { width: "100%" },
       format: "YYYY-MM-DD HH:mm:ss",
-      placeholder: "请选择开题时间",
+      placeholder: "开题时间",
     },
   },
   {
@@ -1425,18 +1539,18 @@ export const analysisSelfhighThroughputData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请选择测序截止时间",
+      placeholder: "测序截止时间",
     },
   },
   {
     label: "测序周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("测序周期"),
     props: {
       disabled: true,
       addonAfter: "天",
-      placeholder: "请输入测序周期",
+      placeholder: "测序周期",
     },
   },
   {
@@ -1452,7 +1566,7 @@ export const analysisSelfhighThroughputData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -1467,27 +1581,24 @@ export const analysisSelfhighThroughputData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
-    // TODO：目前没有人员架构接口
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
-    // component: 'select',
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
     rules: [
       {
-        required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        required: false,
+        message: "请选择技术支持",
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -1503,62 +1614,74 @@ export const analysisSelfhighThroughputData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择节点流向",
+      placeholder: "节点流向",
       options: nodeFlow,
+    },
+  },
+  {
+    label: "是否包lane",
+    name: "is_lane",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择是否包lane",
+      },
+    ],
+    props: {
+      disabled: true,
+      placeholder: "是否包lane",
+      options: [
+        {
+          label: '否',
+          value: -1
+        },
+        {
+          label: '是',
+          value: 1
+        },
+      ],
     },
   },
   {
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额"),
+    ...getRuleProps({
+      msg: '开题金额'
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: getNumberProps("请输入增值金额"),
+    ...getRuleProps({
+      msg: '增值金额'
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -1566,22 +1689,199 @@ export const analysisSelfhighThroughputData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
+    span: 24,
     props: {
       disabled: true,
-      placeholder: "请输入开题备注",
+      placeholder: "开题备注",
     },
   },
 ];
 
-// 分析待办-仅分析
+// 分析待办-自产-蛋白代谢、基因工程
+export const analysisSelfProteinMetabolismData: ObjType[] = [
+  {
+    label: "开题单号",
+    name: "task_code",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "系统自动生成",
+    },
+  },
+  {
+    label: "开题时间",
+    name: "proposal_time",
+    component: "time",
+    rules: [
+      {
+        required: true,
+        message: "请选择开题时间",
+      },
+    ],
+    props: {
+      disabled: true,
+      showNow: true,
+      showTime: true,
+      allowClear: false,
+      style: { width: "100%" },
+      format: "YYYY-MM-DD HH:mm:ss",
+      placeholder: "开题时间",
+    },
+  },
+  {
+    label: "测序截止时间",
+    name: "proposal_finish_time",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "测序截止时间",
+    },
+  },
+  {
+    label: "测序周期",
+    name: "proposal_cycle",
+    component: "input",
+    rules: cycleChange("测序周期"),
+    props: {
+      disabled: true,
+      addonAfter: "天",
+      placeholder: "测序周期",
+    },
+  },
+  {
+    label: "任务单类型",
+    name: "task_type",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单类型",
+      },
+    ],
+    props: {
+      disabled: true,
+      showSearch: true,
+      placeholder: "任务单类型",
+    },
+  },
+  {
+    label: "任务单级别",
+    name: "task_level",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单级别",
+      },
+    ],
+    props: {
+      disabled: true,
+      placeholder: "任务单级别",
+    },
+  },
+  {
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
+    rules: [
+      {
+        required: false,
+        message: "请选择技术支持",
+      },
+    ],
+    props: {
+      disabled: true,
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
+    },
+  },
+  {
+    label: "节点流向",
+    name: "node_flow",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择节点流向",
+      },
+    ],
+    props: {
+      disabled: true,
+      showSearch: true,
+      placeholder: "节点流向",
+      options: nodeFlow,
+    },
+  },
+  {
+    label: "开题金额",
+    name: "proposal_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '开题金额'
+    })
+  },
+  {
+    label: "增值金额",
+    name: "increment_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '增值金额'
+    })
+  },
+  {
+    label: "信用金额 ",
+    name: "credit_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "信用金额" }),
+  },
+  {
+    label: "开题总金额",
+    name: "total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "开题总金额" }),
+  },
+  {
+    label: "实际开题金额",
+    name: "actual_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题金额" }),
+  },
+  {
+    label: "实际开题总金额",
+    name: "actual_total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
+  },
+  {
+    label: "入库单号",
+    name: "storage_codes",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "入库单号",
+    },
+  },
+  {
+    label: "开题备注",
+    name: "remark",
+    component: "textarea",
+    span: 24,
+    props: {
+      disabled: true,
+      placeholder: "开题备注",
+    },
+  },
+];
+
+// 分析待办-自产-仅分析
 export const analysisSelfOnlyAnalyzeData: ObjType[] = [
   {
     label: "开题单号",
@@ -1589,7 +1889,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -1599,7 +1899,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     props: {
       disabled: true,
       style: { width: "100%" },
-      placeholder: "请选择开题时间",
+      placeholder: "开题时间",
     },
   },
   {
@@ -1615,7 +1915,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -1630,27 +1930,24 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
-    // TODO：目前没有人员架构接口
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
-    // component: 'select',
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
     rules: [
       {
-        required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        required: false,
+        message: "请选择技术支持",
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -1666,7 +1963,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择节点流向",
+      placeholder: "节点流向",
       options: nodeFlow,
     },
   },
@@ -1674,54 +1971,41 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额"),
+    ...getRuleProps({
+      msg: '开题金额'
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: getNumberProps("请输入增值金额"),
+    ...getRuleProps({
+      msg: '增值金额'
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -1729,39 +2013,37 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
+    span: 24,
     props: {
       disabled: true,
-      placeholder: "请输入开题备注",
+      placeholder: "开题备注",
     },
   },
 ];
 
-// 分析待办-高通量-复制
-export const analysisCopyhighThroughputData: ObjType[] = [
+// 分析待办-复制-高通量、仅测序
+export const analysisCopyHighThroughputData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
-    component: "input",
-    isSubmit: true,
+    component: "search",
     props: {
       readOnly: true,
       enterButton: "选择",
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -1781,15 +2063,14 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     label: "测序截止时间",
     name: "proposal_finish_time",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请选择测序截止时间",
+      placeholder: "测序截止时间",
     },
   },
   {
     label: "测序周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("测序周期"),
     props: {
@@ -1801,7 +2082,6 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -1817,7 +2097,6 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     label: "任务单级别",
     name: "task_level",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -1832,7 +2111,6 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     label: " 技术支持",
     name: "support_man_id",
     component: "userAllListByDeptNo",
-    isSubmit: true,
     valuePropName: "value",
     rules: [
       {
@@ -1849,7 +2127,6 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     label: "节点流向",
     name: "node_flow",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -1863,107 +2140,143 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     },
   },
   {
-    label: "开题金额",
-    name: "proposal_amount",
-    component: "number",
+    label: "是否包lane",
+    name: "is_lane",
+    component: "select",
     rules: [
       {
         required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
+        message: "请选择是否包lane",
       },
     ],
-    props: getNumberProps("请输入开题金额"),
+    props: {
+      placeholder: "请选择是否包lane",
+      options: [
+        {
+          label: '否',
+          value: -1
+        },
+        {
+          label: '是',
+          value: 1
+        },
+      ],
+    },
+  },
+  {
+    label: "开题金额",
+    name: "proposal_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '开题金额'
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: getNumberProps("请输入增值金额"),
+    ...getRuleProps({
+      msg: '增值金额'
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
     name: "storage_codes",
     component: "input",
-    isSubmit: true,
     props: {
-      disabled: true,
-      placeholder: "请输入入库单号",
+      // disabled: true,
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    isSubmit: true,
-    span: 23,
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
   },
 ];
 
-// 分析待办-仅分析-复制
-export const analysisCopyOnlyAnalyzeData: ObjType[] = [
+// 分析待办-复制-蛋白代谢、基因工程
+export const analysisCopyProteinMetabolismData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
-    component: "input",
-    isSubmit: true,
+    component: "search",
     props: {
       readOnly: true,
       enterButton: "选择",
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
-    component: "input",
-    isSubmit: true,
+    component: "time",
+    rules: [
+      {
+        required: true,
+        message: "请选择开题时间",
+      },
+    ],
     props: {
+      showNow: true,
+      showTime: true,
+      allowClear: false,
+      style: { width: "100%" },
+      format: "YYYY-MM-DD HH:mm:ss",
       placeholder: "请选择开题时间",
+    },
+  },
+  {
+    label: "测序截止时间",
+    name: "proposal_finish_time",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "测序截止时间",
+    },
+  },
+  {
+    label: "测序周期",
+    name: "proposal_cycle",
+    component: "input",
+    rules: cycleChange("测序周期"),
+    props: {
+      addonAfter: "天",
+      placeholder: "请输入测序周期",
     },
   },
   {
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -1979,7 +2292,6 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     label: "任务单级别",
     name: "task_level",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -1992,10 +2304,9 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
   },
   {
     label: " 技术支持",
-    name: "support_man",
+    name: "support_man_id",
     component: "userAllListByDeptNo",
     valuePropName: "value",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -2011,7 +2322,6 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     label: "节点流向",
     name: "node_flow",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -2028,71 +2338,198 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额"),
+    ...getRuleProps({
+      msg: '开题金额'
+    })
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: getNumberProps("请输入增值金额"),
+    ...getRuleProps({
+      msg: '增值金额'
+    })
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
     name: "storage_codes",
     component: "input",
-    isSubmit: true,
     props: {
-      disabled: true,
-      placeholder: "请输入入库单号",
+      // disabled: true,
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    isSubmit: true,
-    span: 23,
+    span: 24,
+    props: {
+      placeholder: "请输入开题备注",
+    },
+  },
+];
+
+// 分析待办-复制-仅分析
+export const analysisCopyOnlyAnalyzeData: ObjType[] = [
+  {
+    label: "开题单号",
+    name: "task_code",
+    component: "search",
+    props: {
+      readOnly: true,
+      enterButton: "选择",
+      placeholder: "系统自动生成",
+    },
+  },
+  // 为了保持一致建议改为time组件
+  {
+    label: "开题时间",
+    name: "proposal_time",
+    component: "time",
+    props: {
+      placeholder: "请选择开题时间",
+    },
+  },
+  {
+    label: "任务单类型",
+    name: "task_type",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单类型",
+      },
+    ],
+    props: {
+      showSearch: true,
+      placeholder: "请选择任务单类型",
+    },
+  },
+  {
+    label: "任务单级别",
+    name: "task_level",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单级别",
+      },
+    ],
+    props: {
+      placeholder: "请选择任务单级别",
+    },
+  },
+  {
+    label: " 技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
+    rules: [
+      {
+        required: true,
+        message: '请选择技术支持'
+      },
+    ],
+    props: {
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: '请选择技术支持',
+    },
+  },
+  {
+    label: "节点流向",
+    name: "node_flow",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择节点流向",
+      },
+    ],
+    props: {
+      showSearch: true,
+      placeholder: "请选择节点流向",
+      options: nodeFlow,
+    },
+  },
+  {
+    label: "开题金额",
+    name: "proposal_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '开题金额'
+    })
+  },
+  {
+    label: "增值金额",
+    name: "increment_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '增值金额'
+    })
+  },
+  {
+    label: "信用金额 ",
+    name: "credit_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "信用金额" }),
+  },
+  {
+    label: "开题总金额",
+    name: "total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "开题总金额" }),
+  },
+  {
+    label: "实际开题金额",
+    name: "actual_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题金额" }),
+  },
+  {
+    label: "实际开题总金额",
+    name: "actual_total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
+  },
+  {
+    label: "入库单号",
+    name: "storage_codes",
+    component: "input",
+    props: {
+      // disabled: true,
+      placeholder: "入库单号",
+    },
+  },
+  {
+    label: "开题备注",
+    name: "remark",
+    component: "textarea",
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
@@ -2107,7 +2544,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -2116,7 +2553,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -2136,7 +2573,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
       allowClear: false,
       style: { width: "100%" },
       format: "YYYY-MM-DD HH:mm:ss",
-      placeholder: "请选择开题时间",
+      placeholder: "开题时间",
     },
   },
   {
@@ -2145,15 +2582,16 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请选择截止时间",
+      placeholder: "截止时间",
     },
   },
   {
     label: "项目周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("项目周期"),
     props: {
+      disabled: true,
       addonAfter: "天",
       placeholder: "请输入项目周期",
     },
@@ -2162,17 +2600,10 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
-    // rules: [
-    //     {
-    //         required: true,
-    //         message: '请选择任务单类型',
-    //     }
-    // ],
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -2187,81 +2618,65 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
-    // TODO：目前没有人员架构接口
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
-    // component: 'select',
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
     rules: [
       {
-        required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        required: false,
+        message: "请选择技术支持",
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
     },
   },
   {
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额"),
+    ...getRuleProps({
+      msg: '开题金额'
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: getNumberProps("请输入增值金额"),
+    ...getRuleProps({
+      msg: '增值金额'
+    }),
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -2269,17 +2684,17 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
+    span: 24,
     props: {
       disabled: true,
-      placeholder: "请输入开题备注",
+      placeholder: "开题备注",
     },
   },
 ];
@@ -2290,17 +2705,16 @@ export const terminateOrderSettleSelfData: ObjType[] = [
     label: "开题单号",
     name: "task_code",
     component: "search",
-    isSubmit: true,
     props: {
-      disabled: true,
-      placeholder: "提交后系统自动生成",
+      readOnly: true,
+      enterButton: "选择",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -2320,47 +2734,43 @@ export const terminateOrderSettleSelfData: ObjType[] = [
     label: "截止时间",
     name: "proposal_finish_time",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请选择截止时间",
+      placeholder: "截止时间",
     },
   },
   {
     label: "项目整体周期",
-    name: "project_cycle",
+    name: "proposal_cycle",
     component: "input",
     props: {
       disabled: true,
       addonAfter: "天",
-      placeholder: "请输入项目整体周期",
+      placeholder: "项目整体周期",
     },
   },
   {
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请输入任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
     label: "任务单级别",
     name: "task_level",
     component: "select",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请输入任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
     label: "仅收费类型",
     name: "charge_type",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -2376,59 +2786,44 @@ export const terminateOrderSettleSelfData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    }),
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "关联单号",
@@ -2442,8 +2837,7 @@ export const terminateOrderSettleSelfData: ObjType[] = [
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
-    isSubmit: true,
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
@@ -2455,26 +2849,25 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
-    component: "input",
+    component: "search",
     props: {
-      disabled: true,
-      placeholder: "提交后系统自动生成",
+      readOnly: true,
+      enterButton: "选择",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "委外单号",
     name: "outsource_code",
     component: "input",
-    isSubmit: true,
     props: {
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
     component: "time",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -2494,38 +2887,30 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
     label: "截止时间",
     name: "proposal_finish_time",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请选择截止时间",
+      placeholder: "截止时间",
     },
   },
   {
     label: "项目周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("项目周期"),
     props: {
       disabled: true,
       addonAfter: "天",
-      placeholder: "请输入项目周期",
+      placeholder: "项目周期",
     },
   },
   {
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
-    // rules: [
-    //     {
-    //         required: true,
-    //         message: '请选择任务单类型',
-    //     }
-    // ],
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -2540,14 +2925,13 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
     label: "仅收费类型",
     name: "charge_type",
     component: "select",
-    isSubmit: true,
     rules: [
       {
         required: true,
@@ -2563,91 +2947,77 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    }),
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
     name: "storage_codes",
     component: "input",
-    isSubmit: true,
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    isSubmit: true,
-    span: 23,
+    span: 24,
     props: {
       placeholder: "请输入开题备注",
     },
   },
 ];
 
-// 终止开题单结算-高通量
+// 终止开题单结算
+// 项目开题（部分开题）：高通量、仅测序
+// 开题待办：高通量、仅测序、重生产（高通量）
+// 分析待办：自产和自产复制（高通量、仅测序）
 export const terminateHighThroughputData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
-    component: "search",
+    component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -2667,7 +3037,7 @@ export const terminateHighThroughputData: ObjType[] = [
       allowClear: false,
       style: { width: "100%" },
       format: "YYYY-MM-DD HH:mm:ss",
-      placeholder: "请选择开题时间",
+      placeholder: "开题时间",
     },
   },
   {
@@ -2676,18 +3046,18 @@ export const terminateHighThroughputData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请选择测序截止时间",
+      placeholder: "测序截止时间",
     },
   },
   {
     label: "测序周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
     rules: cycleChange("测序周期"),
     props: {
       disabled: true,
       addonAfter: "天",
-      placeholder: "请输入测序周期",
+      placeholder: "测序周期",
     },
   },
   {
@@ -2703,7 +3073,7 @@ export const terminateHighThroughputData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -2718,27 +3088,24 @@ export const terminateHighThroughputData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
-    // TODO：目前没有人员架构接口
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
-    // component: 'select',
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
     rules: [
       {
-        required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        required: false,
+        message: "请选择技术支持",
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -2754,67 +3121,77 @@ export const terminateHighThroughputData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择节点流向",
+      placeholder: "节点流向",
       options: nodeFlow,
+    },
+  },
+  {
+    label: "是否包lane",
+    name: "is_lane",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择是否包lane",
+      },
+    ],
+    props: {
+      disabled: true,
+      placeholder: "请选择是否包lane",
+      options: [
+        {
+          label: '否',
+          value: -1
+        },
+        {
+          label: '是',
+          value: 1
+        },
+      ],
     },
   },
   {
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    }),
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -2822,40 +3199,73 @@ export const terminateHighThroughputData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
-    isSubmit: true,
+    span: 24,
     props: {
       disabled: true,
-      placeholder: "请输入开题备注",
+      placeholder: "开题备注",
     },
   },
 ];
 
-// 终止开题单结算-仅分析
-export const terminateOnlyAnalyzeData: ObjType[] = [
+// 终止开题单结算
+// 项目开题（部分开题）：蛋白代谢、基因工程
+// 开题待办：蛋白代谢、基因工程、重生产（蛋白代谢、基因工程）
+// 分析待办：自产和自产复制（蛋白代谢、基因工程）
+export const terminateProteinMetabolismData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
-    component: "search",
+    component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
     },
   },
   {
     label: "开题时间",
     name: "proposal_time",
+    component: "time",
+    rules: [
+      {
+        required: true,
+        message: "请选择开题时间",
+      },
+    ],
+    props: {
+      disabled: true,
+      showNow: true,
+      showTime: true,
+      allowClear: false,
+      style: { width: "100%" },
+      format: "YYYY-MM-DD HH:mm:ss",
+      placeholder: "开题时间",
+    },
+  },
+  {
+    label: "测序截止时间",
+    name: "proposal_finish_time",
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请选择开题时间",
+      placeholder: "测序截止时间",
+    },
+  },
+  {
+    label: "测序周期",
+    name: "proposal_cycle",
+    component: "input",
+    rules: cycleChange("测序周期"),
+    props: {
+      disabled: true,
+      addonAfter: "天",
+      placeholder: "测序周期",
     },
   },
   {
@@ -2871,7 +3281,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "任务单类型",
     },
   },
   {
@@ -2886,27 +3296,24 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
-    // TODO：目前没有人员架构接口
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
-    // component: 'select',
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
     rules: [
       {
-        required: true,
-        message: "请输入技术支持",
-        // message: '请选择技术支持'
+        required: false,
+        message: "请选择技术支持",
       },
     ],
     props: {
       disabled: true,
-      // showSearch: true,
-      placeholder: "请输入技术支持",
-      // placeholder: '请选择技术支持',
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -2922,7 +3329,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择节点流向",
+      placeholder: "节点流向",
       options: nodeFlow,
     },
   },
@@ -2930,59 +3337,44 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    }),
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -2990,39 +3382,184 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
+    span: 24,
     props: {
       disabled: true,
-      placeholder: "请输入开题备注",
+      placeholder: "开题备注",
     },
   },
 ];
 
-// 终止开题单结算-委外测序/全委外、委外仅分析
-export const terminateOutsourceProposalData: ObjType[] = [
+// 终止开题单结算
+// 项目开题（部分开题）：仅分析
+// 开题待办：仅分析
+// 分析待办：自产和自产复制（仅分析）
+export const terminateOnlyAnalyzeData: ObjType[] = [
   {
     label: "开题单号",
     name: "task_code",
     component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "系统自动生成",
+    },
+  },
+  // 未来保持一致建议改为time组件
+  {
+    label: "开题时间",
+    name: "proposal_time",
+    component: "time",
+    props: {
+      disabled: true,
+      placeholder: "开题时间",
     },
   },
   {
-    label: "委外单号",
-    name: "outsource_code",
+    label: "任务单类型",
+    name: "task_type",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单类型",
+      },
+    ],
+    props: {
+      disabled: true,
+      showSearch: true,
+      placeholder: "任务单类型",
+    },
+  },
+  {
+    label: "任务单级别",
+    name: "task_level",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择任务单级别",
+      },
+    ],
+    props: {
+      disabled: true,
+      placeholder: "任务单级别",
+    },
+  },
+  {
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
+    rules: [
+      {
+        required: false,
+        message: "请选择技术支持",
+      },
+    ],
+    props: {
+      disabled: true,
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
+    },
+  },
+  {
+    label: "节点流向",
+    name: "node_flow",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择节点流向",
+      },
+    ],
+    props: {
+      disabled: true,
+      showSearch: true,
+      placeholder: "节点流向",
+      options: nodeFlow,
+    },
+  },
+  {
+    label: "开题金额",
+    name: "proposal_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    }),
+  },
+  {
+    label: "增值金额",
+    name: "increment_amount",
+    component: "number",
+    ...getRuleProps({
+      min: 0,
+      msg: '增值金额',
+      disabled: false,
+    }),
+  },
+  {
+    label: "信用金额 ",
+    name: "credit_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "信用金额" }),
+  },
+  {
+    label: "开题总金额",
+    name: "total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "开题总金额" }),
+  },
+  {
+    label: "实际开题金额",
+    name: "actual_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题金额" }),
+  },
+  {
+    label: "实际开题总金额",
+    name: "actual_total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
+  },
+  {
+    label: "入库单号",
+    name: "storage_codes",
     component: "input",
     props: {
       disabled: true,
-      placeholder: "提交后系统自动生成",
+      placeholder: "入库单号",
+    },
+  },
+  {
+    label: "开题备注",
+    name: "remark",
+    component: "textarea",
+    span: 24,
+    props: {
+      disabled: true,
+      placeholder: "开题备注",
+    },
+  },
+];
+
+// 终止开题单结算
+// 开题待办：重结算
+export const terminateOnlyChargedData: ObjType[] = [
+  {
+    label: "开题单号",
+    name: "task_code",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "系统自动生成",
     },
   },
   {
@@ -3051,35 +3588,186 @@ export const terminateOutsourceProposalData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请选择截止时间",
+      placeholder: "截止时间",
     },
   },
   {
     label: "项目周期",
-    name: "task_cycle",
+    name: "proposal_cycle",
     component: "input",
-    rules: cycleChange("项目周期"),
     props: {
       disabled: true,
       addonAfter: "天",
-      placeholder: "请输入项目周期",
+      placeholder: "项目周期",
     },
   },
   {
     label: "任务单类型",
     name: "task_type",
     component: "select",
-    isSubmit: true,
-    // rules: [
-    //     {
-    //         required: true,
-    //         message: '请选择任务单类型',
-    //     }
-    // ],
+    props: {
+      disabled: true,
+      placeholder: "任务单类型",
+    },
+  },
+  {
+    label: "任务单级别",
+    name: "task_level",
+    component: "select",
+    props: {
+      disabled: true,
+      placeholder: "任务单级别",
+    },
+  },
+  {
+    label: "仅收费类型",
+    name: "charge_type",
+    component: "select",
+    rules: [
+      {
+        required: true,
+        message: "请选择仅收费类型",
+      },
+    ],
     props: {
       disabled: true,
       showSearch: true,
-      placeholder: "请选择任务单类型",
+      placeholder: "仅收费类型",
+    },
+  },
+  {
+    label: "开题金额",
+    name: "proposal_amount",
+    component: "number",
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    })
+  },
+  {
+    label: "增值金额",
+    name: "increment_amount",
+    component: "number",
+    ...getRuleProps({
+      min: 0,
+      msg: '增值金额',
+      disabled: false,
+    })
+  },
+  {
+    label: "信用金额 ",
+    name: "credit_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "信用金额" }),
+  },
+  {
+    label: "开题总金额",
+    name: "total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "开题总金额" }),
+  },
+  {
+    label: "实际开题金额",
+    name: "actual_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题金额" }),
+  },
+  {
+    label: "实际开题总金额",
+    name: "actual_total_proposal_amount",
+    component: "number",
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
+  },
+  {
+    label: "关联单号",
+    name: "relation_number",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "关联单号",
+    },
+  },
+  {
+    label: "开题备注",
+    name: "remark",
+    component: "textarea",
+    span: 24,
+    props: {
+      disabled: true,
+      placeholder: "开题备注",
+    },
+  },
+];
+
+// 终止开题单结算
+// 委外项目开题（部分开题）和委外数据返回：委外测序/全委外、委外仅分析
+export const terminateOutsourceProposalData: ObjType[] = [
+  {
+    label: "开题单号",
+    name: "task_code",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "系统自动生成",
+    },
+  },
+  {
+    label: "委外单号",
+    name: "outsource_code",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "系统自动生成",
+    },
+  },
+  {
+    label: "开题时间",
+    name: "proposal_time",
+    component: "time",
+    rules: [
+      {
+        required: true,
+        message: "请选择开题时间",
+      },
+    ],
+    props: {
+      disabled: true,
+      showNow: true,
+      showTime: true,
+      allowClear: false,
+      style: { width: "100%" },
+      format: "YYYY-MM-DD HH:mm:ss",
+      placeholder: "开题时间",
+    },
+  },
+  {
+    label: "截止时间",
+    name: "proposal_finish_time",
+    component: "input",
+    props: {
+      disabled: true,
+      placeholder: "截止时间",
+    },
+  },
+  {
+    label: "项目周期",
+    name: "proposal_cycle",
+    component: "input",
+    rules: cycleChange("项目周期"),
+    props: {
+      disabled: true,
+      addonAfter: "天",
+      placeholder: "项目周期",
+    },
+  },
+  {
+    label: "任务单类型",
+    name: "task_type",
+    component: "select",
+    props: {
+      disabled: true,
+      showSearch: true,
+      placeholder: "任务单类型",
     },
   },
   {
@@ -3094,81 +3782,70 @@ export const terminateOutsourceProposalData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      placeholder: "请选择任务单级别",
+      placeholder: "任务单级别",
     },
   },
   {
-    label: " 技术支持",
-    name: "support_man",
-    component: "input",
+    label: "技术支持",
+    name: "support_man_id",
+    component: "userAllListByDeptNo",
+    valuePropName: "value",
     rules: [
       {
-        required: true,
-        message: "请输入技术支持",
+        required: false,
+        message: "请选择技术支持",
       },
     ],
     props: {
       disabled: true,
-      placeholder: "请输入技术支持",
+      deptNos: [5, 8, 10, 21, 22],
+      placeholder: "请选择技术支持",
     },
   },
   {
     label: "开题金额",
     name: "proposal_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "开题金额"),
-      },
-    ],
-    props: getNumberProps("请输入开题金额", false),
+
+    ...getRuleProps({
+      msg: '开题金额',
+      disabled: false,
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
-    isSubmit: true,
-    rules: [
-      {
-        required: true,
-        validator: (rule: any, value: number) =>
-          amountValidator(value, "增值金额"),
-      },
-    ],
-    props: {
+
+    ...getRuleProps({
       min: 0,
-      ...getNumberProps("请输入增值金额", false),
-    },
+      msg: '增值金额',
+      disabled: false,
+    }),
   },
   {
     label: "信用金额 ",
     name: "credit_amount",
     component: "number",
-    props: getNumberProps("请输入信用金额"),
+    props: getNumberProps({ placeholder: "信用金额" }),
   },
   {
     label: "开题总金额",
     name: "total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入开题总金额"),
+    props: getNumberProps({ placeholder: "开题总金额" }),
   },
   {
     label: "实际开题金额",
     name: "actual_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题金额"),
+    props: getNumberProps({ placeholder: "实际开题金额" }),
   },
   {
     label: "实际开题总金额",
     name: "actual_total_proposal_amount",
     component: "number",
-    isSubmit: true,
-    props: getNumberProps("请输入实际开题总金额"),
+    props: getNumberProps({ placeholder: "实际开题总金额" }),
   },
   {
     label: "入库单号",
@@ -3176,112 +3853,113 @@ export const terminateOutsourceProposalData: ObjType[] = [
     component: "input",
     props: {
       disabled: true,
-      placeholder: "请输入入库单号",
+      placeholder: "入库单号",
     },
   },
   {
     label: "开题备注",
     name: "remark",
     component: "textarea",
-    span: 23,
+    span: 24,
     props: {
       disabled: true,
-      placeholder: "请输入开题备注",
+      placeholder: "开题备注",
     },
   },
 ];
 
 export const getProposalData = ({
-  type,
-  proposal_type,
+  webOperateType,
+  proposalType,
   isRedo,
+  outsourceType,
   analyzeTodoType,
-  isOrderOutsource,
+  isOutsource,
 }: ObjType) => {
-  if (type === "projectProposal") {
+  if (!webOperateType && webOperateType !== 0 || !proposalType) return [];
+  if (webOperateType === 0) {
     // 项目开题
-    const dataMap: ObjType = {
-      1: highThroughputData,
+    const obj: ObjType = {
+      1: proteinMetabolismData,
+      6: proteinMetabolismData,
       2: highThroughputData,
       5: highThroughputData,
-      6: highThroughputData,
       4: onlyAnalyzeData,
-      7: onlyChargedData,
+      7: onlyChargedData
     };
-    return dataMap[proposal_type] || [];
-  } else if (type === "proposalAgency") {
+    return obj[proposalType] || [];
+  } else if (webOperateType === 1) {
+    // 开题待办
     if (isRedo) {
-      // 开题待办-重结算
-      if (proposal_type === 7) {
-        return resettlementData;
-      }
-      // 开题待办-高通量、蛋白代谢、基因工程
-      return proposalAgencyHighThroughputData;
+      const obj: ObjType = {
+        1: proposalAgencyProteinMetabolismData,
+        6: proposalAgencyProteinMetabolismData,
+        2: proposalAgencyHighThroughputData,
+        7: onlyChargedData,
+      };
+      return obj[proposalType] || [];
     } else {
-      const dataMap: ObjType = {
-        1: highThroughputData,
+      const obj: ObjType = {
+        1: proteinMetabolismData,
+        6: proteinMetabolismData,
         2: highThroughputData,
         5: highThroughputData,
-        6: highThroughputData,
         4: onlyAnalyzeData,
+        7: onlyChargedData
       };
-      return dataMap[proposal_type] || [];
+      return obj[proposalType] || [];
     }
-  } else if (type === "outsourceProjectProposal") {
-    return outsourceProjectProposalData;
-  } else if (type === "outsourceDataReturn" || type === "outsourceDataReview") {
-    return outsourceDataReturn;
-  } else if (type === "analyzeTodoList") {
-    if (analyzeTodoType === 1) {
-      const dataMap: ObjType = {
-        1: analysisCopyhighThroughputData,
-        2: analysisCopyhighThroughputData,
-        5: analysisCopyhighThroughputData,
-        6: analysisCopyhighThroughputData,
+  } else if (webOperateType === 2) {
+    // 委外项目开题、委外数据返回、委外数据审核
+    return outsourceType === 1 ? outsourceProjectProposalData : outsourceDataReturn;
+  } else if (webOperateType === 3) {
+    // 分析待办
+    if (analyzeTodoType === 2) {
+      const obj: ObjType = {
+        2: analysisCopyHighThroughputData,
+        5: analysisCopyHighThroughputData,
+        1: analysisCopyProteinMetabolismData,
+        6: analysisCopyProteinMetabolismData,
         4: analysisCopyOnlyAnalyzeData,
       };
-      return dataMap[proposal_type] || [];
-    } else if (analyzeTodoType === 2) {
+      return obj[proposalType] || [];
+    } else if (analyzeTodoType === 3) {
       return anlysisOutsourceProposalData;
     } else {
-      const dataMap: ObjType = {
-        1: analysisSelfhighThroughputData,
-        2: analysisSelfhighThroughputData,
-        5: analysisSelfhighThroughputData,
-        6: analysisSelfhighThroughputData,
+      const obj: ObjType = {
+        1: analysisSelfProteinMetabolismData,
+        6: analysisSelfProteinMetabolismData,
+        2: analysisSelfHghThroughputData,
+        5: analysisSelfHghThroughputData,
         4: analysisSelfOnlyAnalyzeData,
       };
-      return dataMap[proposal_type] || [];
+      return obj[proposalType] || [];
     }
-  } else if (type === "terminateOrderSettle") {
-    if (isOrderOutsource) {
-      return terminateOrderSettleOutsourceData;
-    }
-    return terminateOrderSettleSelfData;
-  } else if (type === "terminateProposalSettle") {
-    const outsourceProposalTypes = [11, 12, 13];
-    if (outsourceProposalTypes.includes(proposal_type)) {
+  } else if (webOperateType === 4) {
+    // 终止订单
+    return isOutsource ? terminateOrderSettleOutsourceData : terminateOrderSettleSelfData
+  } else if (webOperateType === 5) {
+    // 终止开题单
+    if ([11, 12, 13].includes(proposalType)) {
       return terminateOutsourceProposalData;
     } else {
-      const dataMap: ObjType = {
-        1: terminateHighThroughputData,
+      const obj: ObjType = {
+        1: terminateProteinMetabolismData,
+        6: terminateProteinMetabolismData,
         2: terminateHighThroughputData,
         5: terminateHighThroughputData,
-        6: terminateHighThroughputData,
         4: terminateOnlyAnalyzeData,
+        7: terminateOnlyChargedData
       };
-      return dataMap[proposal_type] || [];
+      return obj[proposalType] || [];
     }
   }
   return [];
 };
 
-// 排除自动赋值字段
-export const excludeProposalFields = ["proposal_time", "task_cycle"];
-
 // 获取重生产类型
-export const getReProductType = (proposal_type: number) => {
-  if (proposal_type === 2) {
+export const getReProductType = (proposalType: number) => {
+  if (proposalType === 2) {
     return [
       {
         label: "重提重测",
@@ -3300,7 +3978,7 @@ export const getReProductType = (proposal_type: number) => {
         value: 4,
       },
     ];
-  } else if (proposal_type === 1) {
+  } else if (proposalType === 1) {
     return [
       {
         label: "重质谱上机搜库",
@@ -3342,4 +4020,20 @@ export const getReProductType = (proposal_type: number) => {
       value: 9,
     },
   ];
+};
+
+// 任务单内类型
+export const getTaskType = ({ webOperateType, proposalType, analyzeTodoType, isOutsource }: ObjType) => {
+  const outsourceProposalTypes = [11, 12, 13];
+  if (
+    webOperateType === 0 ||
+    webOperateType === 1 ||
+    (webOperateType === 3 && analyzeTodoType !== 3) ||
+    (webOperateType === 4 && !isOutsource) ||
+    (webOperateType === 5 && !outsourceProposalTypes.includes(proposalType))
+  ) {
+    return 'proposal_task_type';
+  } else {
+    return 'proposal_outsource_task_type'
+  }
 };

@@ -6,7 +6,7 @@ import AnalysisProject from '../analysisProject';
 import GroupTablePath from '../groupTablePath';
 import { numRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
-import { getExtraDisabled } from './../data';
+import { getExtraDisabled } from '../data
 import { groupData, cloudData, getAnalysisData, getGroupCloudFile, getOutsourceAllocationPath } from './data';
 
 const outsourceProposalTypes = [11, 12, 13];

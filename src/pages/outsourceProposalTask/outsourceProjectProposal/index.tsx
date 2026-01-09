@@ -120,7 +120,7 @@ const Index = () => {
                         e.preventDefault();
                         setOutsourceProjectProposal({
                             disabled: true,
-                            proposalId: ids[i],
+                            proposal_id: ids[i],
                         });
                         addTabKeys('outsourceProjectProposalDetail');
                     }}

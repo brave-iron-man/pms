@@ -4,7 +4,7 @@ import { Drawer, BaseButton } from '@/uiComponents';
 import Editor from '@/components/editor';
 import MultiEmailInput from '@/components/multiEmailInput';
 import FilesLocalUpload from '@/components/filesLocalUpload';
-import SubmitModal from './../submitModal';
+import SubmitModal from '../submitModal';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 
@@ -18,6 +18,7 @@ interface Props {
     list?: () => void;
 }
 const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发送', okText = '提交并发送' }: Props) => {
+    const detailKey = tabsStore.activeKey;
     const { removeTabKeys } = tabsStore;
     const [form] = Form.useForm();
     const [proposalData, setProposalData] = useState<ObjType>({});
@@ -47,20 +48,21 @@ const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发�
 
     // 获取邮件模版列表
     const listmodel = async () => {
-        const platform = 'PMS运营委外开题单';
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
             page_size: 10000,
-            platform,
         });
         if (status.value === 200) {
             const arr: ObjType[] = [];
+            const str = 'PMS运营委外开题单';
             data.result.forEach((item: ObjType) => {
-                arr.push({
-                    label: item.model_name.substr(platform.length + 1),
-                    value: item.id,
-                });
-                setEmailList(arr);
+                if (item.model_name.includes(str)) {
+                    arr.push({
+                        label: item.platform.substr(str.length),
+                        value: item.id,
+                    });
+                    setEmailList(arr);
+                }
             });
         } else {
             message.error(msg);
@@ -153,7 +155,7 @@ const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发�
             headers: { 'Content-Type': 'multipart/form-data' },
         });
         if (status.value === 200) {
-            removeTabKeys('outsourceProjectProposalDetail');
+            removeTabKeys(detailKey);
             list?.();
             setIsSubmit(false);
         } else {

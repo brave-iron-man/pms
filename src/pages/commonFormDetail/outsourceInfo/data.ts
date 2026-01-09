@@ -14,7 +14,6 @@ export const outsourceProjectProposal = [
         label: '委外金额',
         name: 'outsource_amount',
         type: 'number',
-        isSubmit: true,
         rules: [
             {
                 required: true,
@@ -32,7 +31,6 @@ export const outsourceProjectProposal = [
         label: '委外合同号',
         name: 'outsource_contract_code',
         type: 'input',
-        isSubmit: true,
         props: {
             placeholder: '请输入委外合同号'
         }
@@ -43,7 +41,7 @@ export const outsourceProjectProposal = [
         type: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外单位'
+            placeholder: '委外单位'
         }
     },
     {
@@ -52,17 +50,17 @@ export const outsourceProjectProposal = [
         type: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外联系人'
+            placeholder: '委外联系人'
         }
     },
     {
         label: '委外地址',
         name: 'outsource_address',
         type: 'input',
-        span: 23,
+        span: 24,
         props: {
             disabled: true,
-            placeholder: '请输入委外地址'
+            placeholder: '委外地址'
         }
     },
 ];
@@ -84,7 +82,7 @@ export const outsourceDataReturn = [
             step: 0.01,
             disabled: true,
             style: { width: '100%' },
-            placeholder: '请输入委外金额'
+            placeholder: '委外金额'
         }
     },
     {
@@ -93,7 +91,7 @@ export const outsourceDataReturn = [
         type: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外合同号'
+            placeholder: '委外合同号'
         }
     },
     {
@@ -102,7 +100,7 @@ export const outsourceDataReturn = [
         type: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外单位'
+            placeholder: '委外单位'
         }
     },
     {
@@ -111,34 +109,34 @@ export const outsourceDataReturn = [
         type: 'input',
         props: {
             disabled: true,
-            placeholder: '请输入委外联系人'
+            placeholder: '委外联系人'
         }
     },
     {
         label: '委外地址',
         name: 'outsource_address',
         type: 'input',
-        span: 23,
+        span: 24,
         props: {
             disabled: true,
-            placeholder: '请输入委外地址'
+            placeholder: '委外地址'
         }
     },
 ];
 
 
 
-export const getOutsourceData = (type: string) => {
-    if (type === 'outsourceProjectProposal') {
-        return outsourceProjectProposal
-    } else if (type === 'outsourceDataReturn') {
-        return outsourceDataReturn
-    } else if (type === 'analyzeTodoList') {
-        return outsourceDataReturn
-    } else if (type === 'terminateOrderSettle') {
-        return outsourceProjectProposal;
-    } else if (type === 'terminateProposalSettle') {
-        return outsourceDataReturn;
+export const getOutsourceData = ({ webOperateType, proposalType, outsourceType, analyzeTodoType, isOutsource }: ObjType) => {
+    if (!webOperateType && webOperateType !== 0) return [];
+    if (webOperateType === 2) {
+        return outsourceType === 1 ? outsourceProjectProposal : outsourceType === 2 ? outsourceDataReturn : [];
+    } else if (webOperateType === 3) {
+        return analyzeTodoType === 3 ? outsourceProjectProposal : [];
+    } else if (webOperateType === 4) {
+        return isOutsource ? outsourceProjectProposal : [];
+    } else if (webOperateType === 5) {
+        const proposalTypes = [11, 12, 13];
+        return proposalTypes.includes(proposalType) ? outsourceDataReturn : [];
     }
     return [];
 };

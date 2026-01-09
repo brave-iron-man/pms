@@ -10,8 +10,8 @@ import SubmitModal from '../submitModal';
 import { getOutsourceData } from '../outsourceInfo/data';
 import { getProposalData } from '../proposalInfo/data';
 import { getAnalysisData } from '../analysisInfo/data';
-import { getValidatorFields, ValidatorFieldTooltips } from './../sampleList/data';
-import { getEmailButton, submitTypeMap } from './../data';
+import { getValidatorFields, ValidatorFieldTooltips } from '../sampleList/data
+import { getEmailButton, submitTypeMap } from '../data
 
 interface Props {
     id: string;

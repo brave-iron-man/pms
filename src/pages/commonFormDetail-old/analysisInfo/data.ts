@@ -570,7 +570,7 @@ export const analysisTodoData: ObjType[] = [
         label: '产品线',
         name: 'productline_name',
         component: 'input',
-        isSbumit: true,
+        isSubumit: true,
         props: {
             placeholder: '请输入产品线'
         },

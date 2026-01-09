@@ -8,7 +8,10 @@ interface SettlementManageProps {
     storageCodes?: string[];
     project_code?: string;
     disabled?: boolean;
-    proposalId?: string;
+    isRedo?: boolean;
+    proposal_id?: string;
+    isOutsource?: boolean;
+    proposal_type?: number;
     web_operate_type?: number;
     list?: () => void;
 }
@@ -33,17 +36,22 @@ class SettlementManage {
         ordertaskIds: [],
         storageCodes: [],
         project_code: '',
-        proposalId: '',
+        proposal_id: '',
     };
 
     terminateProposalSettle: SettlementManageProps = {
         disabled: false,
-        proposalId: '',
+        proposal_id: '',
     };
 
     settlementTodo: SettlementTodoProps = {
         ids: [],
         disabled: false,
+    };
+
+    settlementTodoProposal: SettlementManageProps = {
+        disabled: true,
+        proposal_id: '',
     };
 
     settlementChangeApply: SettlementChangeApplyProps = {
@@ -57,6 +65,11 @@ class SettlementManage {
         change_type: 0,
     };
 
+    settlementOrderSummary: SettlementManageProps = {
+        disabled: true,
+        proposal_id: '',
+    };
+
 
     constructor() {
         makeAutoObservable(this);
@@ -68,6 +81,8 @@ class SettlementManage {
                 "settlementTodo",
                 "settlementChangeApply",
                 "settlementChangeReview",
+                "settlementTodoProposal",
+                "settlementOrderSummary",
             ],
             storage: window.sessionStorage,
             stringify: true,
@@ -84,12 +99,21 @@ class SettlementManage {
     setSettlementTodo = (data: SettlementTodoProps) => {
         this.settlementTodo = data;
     };
+
+    setSettlementTodoProposal = (data: SettlementManageProps) => {
+        this.settlementTodoProposal = data;
+    };
+
     setSettlementChangeApply = (data: SettlementChangeApplyProps) => {
         this.settlementChangeApply = data;
     };
 
     setSettlementChangeReview = (data: SettlementChangeApplyProps) => {
         this.settlementChangeReview = data;
+    };
+
+    setSettlementOrderSummary = (data: SettlementManageProps) => {
+        this.settlementOrderSummary = data;
     };
 
 }

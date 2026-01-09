@@ -199,6 +199,7 @@ export const apiMap: ApisMap = {
   disMixProposalSample: "/pms/proposal/disMixDetail", // 开题管理-拆样
   getProposalEmailInfo: "/pms/proposal/getProposalEmailInfo", // 开题管理-获取开题单邮件信息
   sendProposal: "/pms/proposal/sendProposal", // 开题管理-发送开题单
+  batchUpdateDetail: "/pms/proposal/batchUpdateDetail", // 开题单详情-批量修改
   // 分析待办
   getAnalysisList: "/pms/analysis/getAnalysisList", // 分析待办（待处理）自产
   exportAnalysisList: "/pms/analysis/excelAnalysisList", // 导出分析列表
