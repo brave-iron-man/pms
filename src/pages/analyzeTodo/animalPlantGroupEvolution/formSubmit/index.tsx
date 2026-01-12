@@ -101,7 +101,9 @@ const Index: React.FC<IProps> = (props) => {
             >
               <Select
                 placeholder="请选择"
-                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                disabled={
+                  groupTableDetail?.animalPlantGroupEvolution?.tab === 2
+                }
                 options={options}
               />
             </Form.Item>
@@ -127,7 +129,9 @@ const Index: React.FC<IProps> = (props) => {
             >
               <Select
                 placeholder="请选择"
-                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                disabled={
+                  groupTableDetail?.animalPlantGroupEvolution?.tab === 2
+                }
                 options={options}
                 onChange={(value) => setIsOtherData(value === 1)}
               />
@@ -154,7 +158,9 @@ const Index: React.FC<IProps> = (props) => {
               rules={[{ required: true, message: "请输入物种中文名" }]}
             >
               <Input
-                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                disabled={
+                  groupTableDetail?.animalPlantGroupEvolution?.tab === 2
+                }
                 placeholder="请输入物种中文名"
               />
             </Form.Item>
@@ -167,11 +173,13 @@ const Index: React.FC<IProps> = (props) => {
             <Form.Item
               label="物种拉丁名"
               name="spec_ld"
-              rules={[{ required: true, message: "请输入物种中文名" }]}
+              rules={[{ required: true, message: "请输入物种拉丁名" }]}
             >
               <Input
-                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
-                placeholder="请输入物种中文名"
+                disabled={
+                  groupTableDetail?.animalPlantGroupEvolution?.tab === 2
+                }
+                placeholder="请输入物种拉丁名"
               />
             </Form.Item>
           </Col>
@@ -182,7 +190,9 @@ const Index: React.FC<IProps> = (props) => {
               name="is_para"
             >
               <Radio.Group
-                disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                disabled={
+                  groupTableDetail?.animalPlantGroupEvolution?.tab === 2
+                }
                 options={options}
               />
             </Form.Item>
@@ -194,7 +204,9 @@ const Index: React.FC<IProps> = (props) => {
                 name="para_link"
               >
                 <Input
-                  disabled={groupTableDetail?.animalPlantGroupEvolution?.tab === 2}
+                  disabled={
+                    groupTableDetail?.animalPlantGroupEvolution?.tab === 2
+                  }
                   placeholder="链接：有参转录组，必填，请在参考基因组列表中选择，有则写编号，无则写自己确认好的链接"
                 />
               </Form.Item>

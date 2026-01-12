@@ -13,9 +13,9 @@ const Index: React.FC<PropsType> = (props) => {
   const [form] = Form.useForm();
 
   const openModal = () => {
-    // if (ids.length === 0) {
-    //   message.warning("请至少选择一条数据");
-    // }
+    if (ids.length === 0) {
+      message.warning("请至少选择一条数据");
+    }
     if (ids.length > 1) {
       message.warning("只能对单条数据进行操作,请重新选择！");
     }
