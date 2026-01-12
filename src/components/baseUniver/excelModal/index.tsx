@@ -63,6 +63,7 @@ const Index = ({
 }: Props) => {
     const [open, setOpen] = useState<boolean>(false);
     const univerRef = useRef<any>();
+    const idRef = useRef(Math.random());
 
     useEffect(() => {
         if (!open || univerRef.current) return;
@@ -78,7 +79,7 @@ const Index = ({
             },
             presets: [
                 UniverSheetsCorePreset({
-                    container: 'univer-excel',
+                    container: `univer-excel${idRef.current}`,
                     // header: false,
                     // toolbar: false,
                     // contextMenu: false,
@@ -363,7 +364,7 @@ const Index = ({
                         重置表格
                     </BaseButton>
                 </div>
-                <div id="univer-excel" style={{ height: 600 }}></div>
+                <div id={`univer-excel${idRef.current}`} style={{ height: 600 }}></div>
             </BaseModal>
         </Fragment>
     );
