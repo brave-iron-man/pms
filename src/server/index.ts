@@ -51,6 +51,7 @@ class Client {
         }
       },
       (err: AxiosError) => {
+        message.error(err.message);
         return Promise.reject(this.wrapError(err));
       }
     );
@@ -69,6 +70,7 @@ class Client {
         return Promise.resolve(response.data);
       },
       (err: AxiosError) => {
+        message.error(err.message);
         return Promise.reject(this.wrapError(err));
       }
     );
