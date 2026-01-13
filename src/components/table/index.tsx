@@ -229,8 +229,8 @@ const Index: React.FC<BaseTableProps> = (props) => {
       const obj: ObjType = {};
       const { tableName, ...rest } = item.props || {};
       if (!item.render) {
-        obj.render = (text: string) => (
-          <Popover content={text}>
+        obj.render = (data: string | ObjType) => (
+          <Popover content={typeof data === "string" ? data : data?.label}>
             <div
               style={{
                 width: item.width,
@@ -238,7 +238,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
                 textOverflow: "ellipsis",
               }}
             >
-              {text}
+              {typeof data === "string" ? data : data?.label}
             </div>
           </Popover>
         );

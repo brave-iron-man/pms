@@ -167,6 +167,27 @@ export const columns = (tab: string) => {
       width: 190,
     },
     {
+      title: "是否寄送",
+      dataIndex: "is_send",
+      props: {
+        tableName: "l_outorder",
+        checkboxOptions: [
+          {
+            label: "是",
+            value: 1,
+          },
+          {
+            label: "否",
+            value: -1,
+          },
+        ],
+      },
+      width: 120,
+      render: (num: number) => {
+        return num === 1 ? "是" : "否";
+      },
+    },
+    {
       title: "寄送日期",
       dataIndex: "out_send_time",
       props: {
@@ -231,10 +252,24 @@ export const columns = (tab: string) => {
     },
   ];
 
+  const deleteColumn = [
+    ...reviewedColumn.slice(0, 8),
+    {
+      title: "删除原因",
+      dataIndex: "operate_remark",
+      width: 150,
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+    },
+    ...reviewedColumn.slice(8),
+  ];
+
   const COLUMN_MAP: ObjType = {
     "1": waitReviewColumn,
     "2": reviewedColumn,
-    "3": waitReviewColumn,
+    "3": deleteColumn,
   };
 
   return COLUMN_MAP[tab] || COLUMN_MAP[1];
