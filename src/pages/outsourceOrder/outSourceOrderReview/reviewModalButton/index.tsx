@@ -108,6 +108,7 @@ const Index: React.FC<PropsType> = (props) => {
         titleIcon={"icon-c_zengzhishenhe"}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
+        afterClose={() => form.resetFields()}
       >
         <Form
           form={form}

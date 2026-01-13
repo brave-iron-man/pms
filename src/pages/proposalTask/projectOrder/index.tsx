@@ -31,7 +31,6 @@ const Index = () => {
         is_null: -1,
         is_precision: 1,
       },
-      update_time: { order_type: "DESC" },
     },
   });
 

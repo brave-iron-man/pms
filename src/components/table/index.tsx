@@ -1,4 +1,4 @@
-import { Table, TableProps, Tooltip, Modal, Checkbox } from "antd";
+import { Table, TableProps, Tooltip, Modal, Checkbox, Popover } from "antd";
 import React, { useState, useEffect, useCallback } from "react";
 import FilterTitle from "./filterTitle";
 import { BaseIcon } from "@/uiComponents";
@@ -115,12 +115,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
         }
       }
 
-      // requestParams[currentData.tableName] = {
-      // ...requestParams[currentData.tableName],
-      // [currentData.fieldName]: params[currentData.tableName][currentData.fieldName],
-      // };
       setTagsDataSource([...tagsDataSource]);
-      // setTagsDataSource( [...tagsDataSource, currentData]);
       setRequestParams({ ...newRequestParams });
       setPagesObj?.({ page: 1, size: 100 }); // 搜索时要还原页码
     },
@@ -233,16 +228,27 @@ const Index: React.FC<BaseTableProps> = (props) => {
       // 内容过长时显示省略号并有提示框
       const obj: ObjType = {};
       const { tableName, ...rest } = item.props || {};
-      if (item.ellipsis && !item.render) {
-        obj.render = (text: string) =>
-          text && <Tooltip title={text}>{text}</Tooltip>;
+      if (!item.render) {
+        obj.render = (text: string) => (
+          <Popover content={text}>
+            <div
+              style={{
+                width: item.width,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
       }
       if (!Object.keys(rest).length)
         return {
           ...item,
           ...obj,
           align: item?.align || "center",
-          sorter: item.sorter || !!Object.keys(rest).length, // || !!item.props,
+          sorter: item.sorter || !!Object.keys(rest).length,
         };
 
       return {

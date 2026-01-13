@@ -95,7 +95,7 @@ export const highThroughputColumns: ObjType[] = [
     },
   },
   {
-    title: " 测序策略",
+    title: "测序策略",
     dataIndex: "seq_type",
     width: 150,
     props: {
