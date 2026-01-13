@@ -1,4 +1,10 @@
-import React, { Fragment, useCallback, useEffect, useState } from "react";
+import React, {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import { Popover } from "antd";
 import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
@@ -39,12 +45,25 @@ const Index = () => {
     },
   });
 
+  const requestData = useMemo(() => {
+    const values = JSON.parse(JSON.stringify(requestParams));
+    if (values?.m_productline?.productline_name) {
+      values.m_productline["name_cn"] = values.m_productline.productline_name;
+      delete values.m_productline.productline_name;
+    }
+    if (values?.m_product?.product_name) {
+      values.m_product["name_cn"] = values.m_product.product_name;
+      delete values.m_product.product_name;
+    }
+    return values;
+  }, [requestParams]);
+
   const getProjectList = useCallback(async () => {
     try {
       const res = await request.post(apiMap.proposalPage, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params: requestData,
       });
       const { status, data } = res;
       if (status.value === 200) {

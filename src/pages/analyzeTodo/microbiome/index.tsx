@@ -22,7 +22,8 @@ const Index = () => {
 
   const submitForm = async (callBack?: () => Promise<void>) => {
     try {
-      const { order_code, contract_code, product, lib_type, ...values } = await form.validateFields();
+      const { order_code, contract_code, product, lib_type, ...values } =
+        await form.validateFields();
 
       // 预处理样本数据：只遍历一次sampleList数组，同时构建两个所需的数组
       const groupSample: ObjType[] = [];
@@ -46,6 +47,8 @@ const Index = () => {
       const { data } = await request.post(apiMap.groupMangeSave, {
         l_grouporder: {
           id: groupTableDetail?.microbiome?.id,
+          type: groupTableDetail?.microbiome?.type,
+          status: groupTableDetail?.microbiome?.tab,
           account: values.account || "",
           cloud_system: values.cloud_system || "",
           contract_code: values.contract_code,
@@ -273,4 +276,3 @@ const Index = () => {
 };
 
 export default Index;
-
