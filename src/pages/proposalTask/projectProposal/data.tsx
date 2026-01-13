@@ -23,7 +23,7 @@ export const columns = (tab: string): any => {
     {
       title: "合同名称",
       dataIndex: "name_cn",
-      width: 450,
+      width: 150,
       props: {
         tableName: "m_contract",
         singleSearch: true,
@@ -485,7 +485,27 @@ export const columns = (tab: string): any => {
   ];
 
   const stopColumn = [
-    ...waitProposalColumn.slice(0, 9),
+    ...waitProposalColumn.slice(0, 2),
+    {
+      title: "终止原因",
+      dataIndex: "stop_codes",
+      props: {
+        tableName: "o_ordertask",
+        singleSearch: true,
+      },
+      width: 140,
+    },
+    ...waitProposalColumn.slice(2, 3),
+    {
+      title: "终止环节",
+      dataIndex: "stop_time",
+      props: {
+        tableName: "o_ordertask",
+        showTime: true,
+      },
+      width: 120,
+    },
+    ...waitProposalColumn.slice(3, 9),
     {
       title: "终止样本数量",
       dataIndex: "proposal_finish_num",
