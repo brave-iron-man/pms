@@ -13,11 +13,9 @@ const Index: React.FC<PropsType> = (props) => {
   const [form] = Form.useForm();
 
   const openModal = () => {
-    if (ids.length === 0) {
-      message.warning("请至少选择一条数据");
-    }
-    if (ids.length > 1) {
-      message.warning("只能对单条数据进行操作,请重新选择！");
+    if (ids.length < 1) {
+      message.warning("请选择数据进行操作！");
+      return;
     }
     setOpen(true);
   };
@@ -27,7 +25,7 @@ const Index: React.FC<PropsType> = (props) => {
       const values = await form.validateFields();
       const { status, data } = await request.post(apiMap.outSourceOrderReview);
       if (status.value === 200) {
-        message.success("审核成功");
+        message.success("转自产成功");
         setOpen(false);
       }
       console.log(data);
@@ -35,12 +33,6 @@ const Index: React.FC<PropsType> = (props) => {
       console.log(err);
     }
   };
-
-  useEffect(() => {
-    if (open) {
-      form.setFieldsValue({});
-    }
-  }, [open]);
 
   return (
     <>
@@ -59,6 +51,7 @@ const Index: React.FC<PropsType> = (props) => {
         titleIcon={"icon-b_self_produced"}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
+        afterClose={() => form.resetFields()}
       >
         <Form
           form={form}
@@ -71,7 +64,6 @@ const Index: React.FC<PropsType> = (props) => {
                 label="实验平台"
               >
                 <Select
-                  placeholder="请选择委外单位"
                   options={[
                     { label: "基因工程", value: "1" },
                     { label: "蛋白代谢", value: "2" },
