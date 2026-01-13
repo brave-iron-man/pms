@@ -1,4 +1,3 @@
-import { tabsStore, writeOffManageStore } from "@/stores";
 import { Popover } from "antd";
 export const columns = (tab: string) => {
   const waitReviewColumn = [

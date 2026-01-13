@@ -36,12 +36,6 @@ const Index: React.FC<PropsType> = (props) => {
     }
   };
 
-  useEffect(() => {
-    if (open) {
-      form.setFieldsValue({});
-    }
-  }, [open]);
-
   return (
     <>
       <BaseButton
@@ -59,6 +53,7 @@ const Index: React.FC<PropsType> = (props) => {
         titleIcon={"icon-b_self_produced"}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
+        afterClose={() => form.resetFields()}
       >
         <Form
           form={form}
@@ -71,7 +66,6 @@ const Index: React.FC<PropsType> = (props) => {
                 label="实验平台"
               >
                 <Select
-                  placeholder="请选择委外单位"
                   options={[
                     { label: "基因工程", value: "1" },
                     { label: "蛋白代谢", value: "2" },

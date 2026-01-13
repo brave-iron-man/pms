@@ -8,6 +8,7 @@ import ReviewModalButton from "./reviewModalButton";
 import SelfProductModalButton from "./selfProductModalButton";
 import { columns } from "./data";
 import { getPermission } from "@/utils/tools";
+import DeleteModalButton from "./deleteModalButton";
 
 const Index = () => {
   const [activeKey, setActiveKey] = useState<string>("1");
@@ -44,22 +45,23 @@ const Index = () => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.o_ordertask.id,
-            storage_code: item.o_ordertask.storage_code,
-            contract_code: item.o_ordertask.contract_code,
-            project_code: item.o_ordertask.project_code,
-            customer_name: item.l_sampleorder.customer_name,
-            sale_name: item.l_sampleorder.sale_name,
-            total_num: item.l_sampleorder.total_num,
-            name_cn: item.m_product.name_cn,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_remark: item.pl_operaterecord.operate_remark,
-            operate_time: item.pl_operaterecord.operate_time,
+            id: item.o_ordertask?.id,
+            storage_code: item.o_ordertask?.storage_code,
+            contract_code: item.o_ordertask?.contract_code,
+            project_code: item.o_ordertask?.project_code,
+            customer_name: item.l_sampleorder?.customer_name,
+            sale_name: item.l_sampleorder?.sale_name,
+            total_num: item.l_sampleorder?.total_num,
+            name_cn: item.m_product?.name_cn,
+            operate_user_name: item.pl_operaterecord?.operate_user_name,
+            operate_remark: item.pl_operaterecord?.operate_remark,
+            operate_time: item.pl_operaterecord?.operate_time,
             sale_dept: item.sale_dept,
-            out_send_time: item.l_outorder.out_send_time,
-            outsource_name: item.m_outsource.name_cn,
-            contact_name: item.m_outsource.contact_name,
-            out_express_code: item.l_outorder.out_express_code,
+            is_send: item.l_outorder?.is_send,
+            out_send_time: item.l_outorder?.out_send_time,
+            outsource_name: item.m_outsource?.name_cn,
+            contact_name: item.m_outsource?.contact_name,
+            out_express_code: item.l_outorder?.out_express_code,
           };
         });
         setDataSource(dataArr);
@@ -139,19 +141,9 @@ const Index = () => {
           )}
 
           {getPermission("pms_operation_outsourcing_order_audit_delete") && (
-            <BaseModalButton
-              buttonType={"danger"}
-              buttonName={"删除"}
-              buttonIcon={"icon-del2"}
-              modalTitleIcon={"icon-c_del"}
-              modalTitle={"删除操作"}
-              modalText={"确定要删除此单据吗？"}
-              requestUrl={apiMap.deleteOutsourceOrder}
-              is_remark={true}
-              inputField={"remark"}
+            <DeleteModalButton
               refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"删除"}
+              ids={selectedRowKeys}
               resetKeys={() => setSelectedRowKeys([])}
             />
           )}
@@ -193,7 +185,7 @@ const Index = () => {
       children: (
         <Table
           style={{ marginTop: "20px" }}
-          columns={columns("2")}
+          columns={columns("3")}
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
