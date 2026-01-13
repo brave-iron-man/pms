@@ -81,6 +81,7 @@ const Index = ({ page }: Props) => {
                             style={taskCodeStyle}
                             onClick={() => {
                                 pageMap[page].setData({
+                                    list: contractReturnList,
                                     contract_code: item.m_contract.contract_code,
                                 });
                                 addTabKeys(pageMap[page].detail);
