@@ -184,7 +184,7 @@ const Index = () => {
           contract_code: data.l_sampleorder[0]?.contract_code || "",
           project_type: data.l_sampleorder[0]?.project_type || "",
           name_cn: data.l_sampleorder[0]?.name_cn || "",
-          sample_bath: data.l_sampleorder[0].sample_bath,
+          sample_bath: data.l_sampleorder[0]?.sample_bath || "",
         });
         setCompareGroupData(groupexp_json?.compareList || []);
         setVennData(groupexp_json?.vennList || []);

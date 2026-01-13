@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Input, message, Table, Button, Space } from "antd";
+import { Input, message, Table, Button, Space, Popover } from "antd";
 import { BaseModal } from "@/uiComponents";
 import { PlusOutlined, SearchOutlined } from "@ant-design/icons";
 import request, { apiMap } from "@/server";
@@ -156,37 +156,119 @@ const Index: React.FC<IProps> = (props) => {
       key: "storage_code",
       width: 120,
       ...getColumnSearchProps("storage_code"),
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div style={{ width: 120, overflow: "hidden" }}>{text}</div>
+          </Popover>
+        );
+      },
     },
     {
       title: "合同编号",
       dataIndex: "contract_code",
       key: "contract_code",
-      width: 150,
+      width: 120,
       ...getColumnSearchProps("contract_code"),
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <span
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </span>
+          </Popover>
+        );
+      },
     },
     {
       title: "客户单位",
       dataIndex: "company_name",
       key: "company_name",
-      width: 160,
+      width: 150,
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 150,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "客户姓名",
       dataIndex: "customer_name",
       key: "customer_name",
       width: 120,
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "销售姓名",
       dataIndex: "sale_name",
       key: "sale_name",
       width: 120,
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "备注",
       dataIndex: "remark",
       key: "remark",
       width: 120,
+      render: (text: string) => {
+        return (
+          <Popover content={text}>
+            <div
+              style={{
+                width: 120,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {text}
+            </div>
+          </Popover>
+        );
+      },
     },
   ];
 

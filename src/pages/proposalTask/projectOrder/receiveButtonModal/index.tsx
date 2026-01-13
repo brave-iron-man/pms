@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Form, message } from "antd";
-import UserAllListByUserDept from "@/components/userAllListByUserDept";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import request, { apiMap } from "@/server";
+import UserAllListByDeptNo from "@/components/userAllListByDeptNo";
 
 interface IProps {
   ids: string[];
@@ -64,7 +64,7 @@ const Index: React.FC<IProps> = (props) => {
             name="id"
             rules={[{ required: true, message: "请选择接收人" }]}
           >
-            <UserAllListByUserDept setUserInfo={userChange} />
+            <UserAllListByDeptNo setUserInfo={userChange} />
           </Form.Item>
         </Form>
       </BaseModal>

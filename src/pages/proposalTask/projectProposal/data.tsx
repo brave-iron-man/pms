@@ -134,7 +134,7 @@ export const columns = (tab: string): any => {
         tableName: "m_product",
         singleSearch: true,
       },
-      width: 120,
+      width: 140,
     },
     {
       title: "产品线",
@@ -143,7 +143,7 @@ export const columns = (tab: string): any => {
         tableName: "m_productline",
         singleSearch: true,
       },
-      width: 120,
+      width: 140,
     },
     {
       title: "订单类型",

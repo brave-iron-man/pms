@@ -48,13 +48,13 @@ export const columns = (tab: string, refreshList?: () => void): any => {
       },
     },
     {
-      title: "重开类型",
-      dataIndex: "dept_name",
+      title: "异常类型",
+      dataIndex: "exception_type",
       width: 120,
-      // props: {
-      //   tableName: "p_cancelverification",
-      //   singleSearch: true,
-      // },
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
     },
     {
       title: "合同编号",

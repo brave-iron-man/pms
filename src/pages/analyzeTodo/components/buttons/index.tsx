@@ -24,7 +24,7 @@ const Index: React.FC<IProps> = (props) => {
         3: "反审核",
       };
       const { remark } = await remarkForm.validateFields();
-      const { status } = await request.post(apiMap.groupOrderCheck, {
+      const { status, msg } = await request.post(apiMap.groupOrderCheck, {
         ids: [groupTableDetail[name].id],
         type: type, // 1:审核通过 2:退回 3:反审核
         remark: remark || "",
@@ -32,9 +32,11 @@ const Index: React.FC<IProps> = (props) => {
       if (status.value === 200) {
         message.success(MSG_MAP[type] + "成功");
         removeTabKeys(name);
+      } else {
+        message.error(msg);
       }
     } catch (error: any) {
-      message.error(error.message);
+      error.message && message.error(error.message);
     }
   };
 

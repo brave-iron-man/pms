@@ -321,7 +321,7 @@ const Index: React.FC<IProps> = (props) => {
             <Form.Item
               label="物种拉丁名"
               name="spec_ld"
-              rules={[{ required: true, message: "请输入物种中文名" }]}
+              rules={[{ required: true, message: "请输入物种拉丁名" }]}
             >
               <Input
                 disabled={groupTableDetail?.transcriptome?.tab === 2}

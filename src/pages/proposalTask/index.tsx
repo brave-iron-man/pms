@@ -23,7 +23,7 @@ const TAB_DATAMAP: ObjType = {
   proposalAgency: {
     code: "pms_operation_proposal_task_todo",
     icon: "icon-project_backlog",
-    label: "开题代办",
+    label: "开题待办",
     color: "#FFAA0B",
     task_name: "proposalAgency",
   },

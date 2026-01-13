@@ -230,7 +230,7 @@ const Index = () => {
         <div>
           <Buttons
             saveMethod={submitForm}
-            name={GroupTableType.macroVirus}
+            name={GroupTableType.metabolism}
             remarkForm={remarkForm}
           />
         </div>
