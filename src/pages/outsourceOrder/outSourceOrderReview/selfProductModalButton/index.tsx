@@ -13,11 +13,9 @@ const Index: React.FC<PropsType> = (props) => {
   const [form] = Form.useForm();
 
   const openModal = () => {
-    if (ids.length === 0) {
-      message.warning("请至少选择一条数据");
-    }
-    if (ids.length > 1) {
-      message.warning("只能对单条数据进行操作,请重新选择！");
+    if (ids.length < 1) {
+      message.warning("请选择数据进行操作！");
+      return;
     }
     setOpen(true);
   };
@@ -27,7 +25,7 @@ const Index: React.FC<PropsType> = (props) => {
       const values = await form.validateFields();
       const { status, data } = await request.post(apiMap.outSourceOrderReview);
       if (status.value === 200) {
-        message.success("审核成功");
+        message.success("转自产成功");
         setOpen(false);
       }
       console.log(data);
