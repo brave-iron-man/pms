@@ -98,7 +98,7 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
                                   contract_code: item?.p_creditcontract?.contract_code || '',
                                   part_a_company: item?.p_creditcontract?.part_a_company || '',
                                   group_name: item?.p_creditcontract?.group_name || '',
-                                  contact_name: item?.p_creditcontract?.name_cn || '',
+                                  //   contact_name: item?.p_creditcontract?.name_cn || '',
                                   apply_credit_amount: item?.p_credittask?.apply_credit_amount || 0,
                                   storage_code: item?.p_creditcontract?.storage_code || '',
                                   task_code: item?.p_creditcontract?.task_code || '',
@@ -106,7 +106,8 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
                                   operate_user_name: item?.pl_operaterecord?.operate_user_name || '',
                                   operate_remark: item?.pl_operaterecord?.operate_remark || '',
                                   operate_time: item?.pl_operaterecord?.operate_time || '',
-                                  name_cn: item?.m_contract?.name_cn || '',
+                                  //   name_cn: item?.m_contract?.name_cn || '',
+                                  name_cn: item?.m_contact?.name_cn || '',
                               };
                           })
                         : [];

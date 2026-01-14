@@ -31,17 +31,18 @@ interface Props {
     removeChange?: () => void;
 }
 
-const Index = ({
-    page,
-    ids = [],
-    title = '合同详情',
-    contract_code,
-    isShowButton,
-    code,
-    workflow_node,
-    list,
-    removeChange,
-}: Props) => {
+const Index = (props: Props) => {
+    const {
+        page,
+        ids = [],
+        title = '合同详情',
+        contract_code,
+        isShowButton,
+        code,
+        workflow_node,
+        list,
+        removeChange,
+    } = props;
     const [resultList, setResultList] = useState<ListDataType>({
         projects: [],
         invoices: [],
@@ -63,7 +64,7 @@ const Index = ({
 
     useEffect(() => {
         getContractDetail();
-    }, [list]);
+    }, [props]);
 
     return (
         <div className="detail-container">
