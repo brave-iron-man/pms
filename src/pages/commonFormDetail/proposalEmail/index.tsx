@@ -107,9 +107,9 @@ const Index = ({
     );
     if (status.value === 200) {
       const { send_to, send_cc, email_subject, content, ...rest } = data;
-      let customer_name = proposalData.orderList[0].customer_name;
-      let customer_emails = proposalData.orderList[0].customer_email;
-      let sale_emails = proposalData.orderList[0].sale_email;
+      let customer_name = proposalData.orderList[0]?.customer_name;
+      let customer_emails = proposalData.orderList[0]?.customer_email;
+      let sale_emails = proposalData.orderList[0]?.sale_email;
       if (proposalData.orderList.length > 1) {
         if (
           proposalData.orderList
@@ -176,7 +176,7 @@ const Index = ({
 
   // 发送邮件接口
   const sendProposal = async () => {
-    const { fileInfo, ...rest } = await form.validateFields();
+    const { fileInfo, email_value, ...rest } = await form.validateFields();
     const formData: ObjType = new FormData();
     formData.append("id", id);
     formData.append(
