@@ -217,20 +217,25 @@ const Index: React.FC<BaseTableProps> = (props) => {
             // 内容过长时显示省略号并有提示框
             const obj: ObjType = {};
             const { tableName, ...rest } = item.props || {};
-            if (!item.render) {
-                obj.render = (text: string) => (
-                    <Popover content={text}>
-                        <div
-                            style={{
-                                width: item.width,
-                                overflow: 'hidden',
-                                textOverflow: 'ellipsis',
-                            }}
-                        >
-                            {text}
-                        </div>
-                    </Popover>
-                );
+            if (!item.render && item.dataIndex) {
+                obj.render = (data: any) => {
+                    if (React.isValidElement(data)) {
+                        return data;
+                    }
+                    return (
+                        <Popover content={data?.label ?? (data === 0 ? data.toString() : data)}>
+                            <div
+                                style={{
+                                    width: item.width,
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                }}
+                            >
+                                {data?.label ?? data}
+                            </div>
+                        </Popover>
+                    );
+                };
             }
             if (!Object.keys(rest).length)
                 return {
