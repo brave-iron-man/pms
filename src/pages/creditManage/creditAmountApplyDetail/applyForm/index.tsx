@@ -43,6 +43,7 @@ const Index: React.FC<IProps> = (props) => {
       setSelectedSale(info);
       if (info) {
         form.setFieldValue("depart", info.dept_name);
+        form.setFieldValue("storage_code", "");
       }
     } catch (error) {
       console.log(error);
@@ -54,14 +55,6 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   const saveForm = async () => {
-    // if (module === 'sale') {
-    //     // 销售多个部门时阻断
-    //     const { deptList = [] } = getItem('userStore');
-    //     if (deptList.length > 1) {
-    //         message.warning('申请人存在多个部门！');
-    //         return;
-    //     }
-    // }
     try {
       const formValues = form.getFieldsValue();
       if (formValues) {
@@ -72,7 +65,6 @@ const Index: React.FC<IProps> = (props) => {
               ...formValues,
               id: targetId,
               depart_id: selectedSale.dept_id,
-              // apply_user_id: selectedSale.id,
               detail_id: "",
               sampleorder_id: "",
               proposaltask_id: "",
