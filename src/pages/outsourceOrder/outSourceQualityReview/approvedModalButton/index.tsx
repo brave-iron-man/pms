@@ -17,9 +17,11 @@ const Index: React.FC<PropsType> = (props) => {
   const openModal = () => {
     if (ids.length === 0) {
       message.warning("请至少选择一条数据");
+      return;
     }
     if (ids.length > 1) {
       message.warning("只能对单条数据进行操作,请重新选择！");
+      return;
     }
     setOpen(true);
   };
@@ -43,12 +45,6 @@ const Index: React.FC<PropsType> = (props) => {
     }
   };
 
-  useEffect(() => {
-    if (open) {
-      form.setFieldsValue({});
-    }
-  }, [open]);
-
   return (
     <>
       <BaseButton
@@ -66,6 +62,7 @@ const Index: React.FC<PropsType> = (props) => {
         titleIcon={"icon-c_zengzhishenhe"}
         onCancel={() => setOpen(false)}
         onOk={handleOk}
+        afterClose={() => form.resetFields()}
       >
         <Form
           form={form}
@@ -78,7 +75,6 @@ const Index: React.FC<PropsType> = (props) => {
                 label="质检结果"
               >
                 <Select
-                  placeholder="请选择委外单位"
                   options={[
                     { label: "合格", value: "合格" },
                     { label: "部分合格", value: "部分合格" },

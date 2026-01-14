@@ -26,10 +26,6 @@ const Index: React.FC<PropsType> = (props) => {
       message.warning("请至少选择一条数据");
       return;
     }
-    if (ids.length > 1) {
-      message.warning("只能对单条数据进行操作,请重新选择！");
-      return;
-    }
     setOpen(true);
   };
 
