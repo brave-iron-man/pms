@@ -67,24 +67,14 @@ export const columns = (tab: string) => {
         tableName: "m_product",
         singleSearch: true,
       },
-      width: 200,
-      render: (text: string) => {
-        return (
-          <Popover
-            content={text}
-            trigger="hover"
-          >
-            {text}
-          </Popover>
-        );
-      },
+      width: 150,
     },
     {
       title: "寄送日期",
       dataIndex: "out_send_time",
       props: {
         tableName: "l_outorder",
-        singleSearch: true,
+        showTime: true,
       },
       width: 170,
     },
@@ -104,17 +94,7 @@ export const columns = (tab: string) => {
         tableName: "m_outsource",
         singleSearch: true,
       },
-      width: 200,
-      render: (text: string) => {
-        return (
-          <Popover
-            content={text}
-            trigger="hover"
-          >
-            {text}
-          </Popover>
-        );
-      },
+      width: 150,
     },
     {
       title: "委外联系人",
@@ -153,7 +133,16 @@ export const columns = (tab: string) => {
       width: 150,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true,
+        checkboxOptions: [
+          {
+            value: "1",
+            label: "是",
+          },
+          {
+            value: "-1",
+            label: "否",
+          },
+        ],
       },
       render: (num: string) => {
         const NUM_MAP: ObjType = {
@@ -163,12 +152,37 @@ export const columns = (tab: string) => {
         return NUM_MAP[num];
       },
     },
-    ...waitReviewColumn.slice(1),
+    ...waitReviewColumn.slice(1, 8),
+    {
+      title: "质检结果",
+      dataIndex: "result",
+      props: {
+        tableName: "o_ordertask",
+        singleSearch: true,
+      },
+      width: 170,
+    },
+    ...waitReviewColumn.slice(8),
+  ];
+
+  const stopColumn = [
+    ...waitReviewColumn.slice(0, 5),
+    {
+      title: "终止原因",
+      dataIndex: "operate_remark",
+      width: 150,
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+    },
+    ...waitReviewColumn.slice(5),
   ];
 
   const COLUMN_MAP: ObjType = {
     "1": waitReviewColumn,
     "2": reviewedColumn,
+    "3": stopColumn,
   };
 
   return COLUMN_MAP[tab] || waitReviewColumn;

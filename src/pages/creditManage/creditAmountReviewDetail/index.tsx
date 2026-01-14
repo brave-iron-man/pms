@@ -55,7 +55,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
     const [selectedOrder, setSelectedOrder] = useState<ObjType>({
         id: '',
         code: '',
-        field: credit_type === 1 ? 'proposaltask_id' : 'sampleorder_id',
+        field: credit_type === 0 ? 'sampleorder_id' : 'proposaltask_id',
     });
     const [contractId, setContractId] = useState<string>('');
     const [detailValues, setDetailValues] = useState<ObjType>({
@@ -181,7 +181,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         setSelectedOrder({
             id: '',
             code: '',
-            field: credit_type === 1 ? 'proposaltask_id' : 'sampleorder_id',
+            field: credit_type === 0 ? 'sampleorder_id' : 'proposaltask_id',
         });
 
         setContractId('');
@@ -210,32 +210,10 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
             <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
                 {getPermission('pms_business_credit_audit_approve') && subNode !== 'processed' && (
-                    //   type !== "view" && (
-                    <SubmitButtonModal
-                        type={'approved'}
-                        form={form}
-                        node={'approval'}
-                        selectedOrder={selectedOrder}
-                        selectedSale={selectedSale}
-                        baseInfo={detailValues.baseInfo}
-                        credit_type={credit_type}
-                        contractId={contractId}
-                        id={ids[0]}
-                    />
+                    <SubmitButtonModal type={'approved'} id={ids[0]} />
                 )}
                 {getPermission('pms_business_credit_audit_reject') && subNode !== 'processed' && (
-                    //   type !== "view" && (
-                    <SubmitButtonModal
-                        type={'back'}
-                        form={form}
-                        node={'approval'}
-                        selectedOrder={selectedOrder}
-                        selectedSale={selectedSale}
-                        baseInfo={detailValues.baseInfo}
-                        credit_type={credit_type}
-                        contractId={contractId}
-                        id={ids[0]}
-                    />
+                    <SubmitButtonModal type={'back'} id={ids[0]} />
                 )}
             </DetailHeader>
             <SubTitle title={'申请内容'} />

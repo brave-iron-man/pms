@@ -191,9 +191,6 @@ export const columns = (tab: string): any => {
         tableName: "l_sampleorder",
         multiSearch: true,
       },
-      render: (text: string, record: ObjType) => {
-        return <a>{text}</a>;
-      },
     },
     {
       title: "开题单号",
@@ -204,6 +201,7 @@ export const columns = (tab: string): any => {
         tableName: "o_ordertask",
         singleSearch: true,
       },
+      render: (text: string) => text,
     },
     {
       title: "合同编号",

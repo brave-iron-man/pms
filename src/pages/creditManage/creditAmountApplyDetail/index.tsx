@@ -38,7 +38,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
     const [selectedOrder, setSelectedOrder] = useState<ObjType>({
         id: '',
         code: '',
-        field: credit_type === 1 ? 'proposaltask_id' : 'sampleorder_id',
+        field: credit_type === 0 ? 'sampleorder_id' : 'proposaltask_id',
     });
     const [contractId, setContractId] = useState<string>('');
     const [targetId, setTargetId] = useState<string>(ids[0] || '');
@@ -104,7 +104,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
         setSelectedOrder({
             id: '',
             code: '',
-            field: credit_type === 1 ? 'proposaltask_id' : 'sampleorder_id',
+            field: credit_type === 0 ? 'sampleorder_id' : 'proposaltask_id',
         });
 
         setContractId('');
@@ -126,7 +126,6 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
             resetAllData();
         }
     }, [type]);
-    console.log(selectedSale);
 
     return (
         <div className="detail-container">

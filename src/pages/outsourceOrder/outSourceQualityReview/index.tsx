@@ -212,7 +212,7 @@ const Index = () => {
         children: (
           <Table
             style={{ marginTop: "20px" }}
-            columns={columns("1")}
+            columns={columns("3")}
             loading={loading}
             listData={listData}
             pageSize={pagesObj}
