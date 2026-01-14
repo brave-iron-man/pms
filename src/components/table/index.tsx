@@ -219,14 +219,17 @@ const Index: React.FC<BaseTableProps> = (props) => {
             const { tableName, ...rest } = item.props || {};
             if (!item.render && item.dataIndex) {
                 obj.render = (data: any) => {
-                    if (React.isValidElement(data)) {
+                    const type: ObjType = data?.type;
+                    if (React.isValidElement(data) && ['Popover', 'Tooltip'].includes(type?.displayName)) {
                         return data;
                     }
                     return (
                         <Popover content={data?.label ?? (data === 0 ? data.toString() : data)}>
                             <div
                                 style={{
-                                    width: item.width,
+                                    // td单元格内边距距离
+                                    // 当item.width不存在时scroll属性x一定要给足够的值否则会被遮挡
+                                    width: item.width ? item.width - 10 : 'auto',
                                     overflow: 'hidden',
                                     textOverflow: 'ellipsis',
                                 }}

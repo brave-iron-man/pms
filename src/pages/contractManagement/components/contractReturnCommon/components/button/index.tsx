@@ -46,7 +46,7 @@ const ReturnButton = ({ selectedRowKeys, selectedRows, list }: ReturnProps) => {
         }
         const tabData = getItem('tabStore');
         setContractReturn({
-            contract_code: selectedRows[0].contract_code,
+            contract_code: selectedRows[0].contractCode,
             isInitial: !tabData?.tabKeys?.includes('reminderRecordList'),
         });
         addTabKeys('reminderRecordList');
