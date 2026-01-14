@@ -13,11 +13,12 @@ const Index: React.FC<PropsType> = (props) => {
   const [form] = Form.useForm();
 
   const openModal = () => {
-    if (ids.length < 1) {
-      message.warning("请选择数据进行操作！");
-      return;
-    }
-    setOpen(true);
+    // if (ids.length < 1) {
+    //   message.warning("请选择数据进行操作！");
+    //   return;
+    // }
+    // setOpen(true);
+    message.warning("功能暂未开放！");
   };
 
   const handleOk = async () => {

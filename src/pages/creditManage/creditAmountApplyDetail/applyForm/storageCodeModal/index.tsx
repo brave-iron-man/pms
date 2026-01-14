@@ -337,7 +337,7 @@ const Index: React.FC<IProps> = (props) => {
       <Input
         value={value}
         placeholder={"请选择入库单号"}
-        disabled={disabled}
+        disabled={true}
         addonAfter={
           <PlusOutlined
             onClick={openModal}

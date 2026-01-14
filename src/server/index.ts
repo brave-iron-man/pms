@@ -70,7 +70,7 @@ class Client {
         return Promise.resolve(response.data);
       },
       (err: AxiosError) => {
-        err.status && message.error(err.message);
+        err.code !== "ERR_CANCELED" && message.error(err.message);
         return Promise.reject(this.wrapError(err));
       }
     );
