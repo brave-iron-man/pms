@@ -65,7 +65,7 @@ const Index = ({
     return (
         <Select
             showSearch
-            value={value}
+            value={options?.length ? value : undefined}
             {...(mode ? { mode } : {})}
             disabled={disabled}
             optionFilterProp="user_name"
