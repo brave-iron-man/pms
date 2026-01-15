@@ -224,7 +224,7 @@ export const highThroughputData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -422,7 +422,7 @@ export const proteinMetabolismData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -1431,7 +1431,7 @@ export const outsourceDataReturn: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -1591,7 +1591,7 @@ export const analysisSelfHghThroughputData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -1793,7 +1793,7 @@ export const analysisSelfProteinMetabolismData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -1940,7 +1940,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -2628,7 +2628,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -3098,7 +3098,7 @@ export const terminateHighThroughputData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -3306,7 +3306,7 @@ export const terminateProteinMetabolismData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -3459,7 +3459,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
@@ -3792,7 +3792,7 @@ export const terminateOutsourceProposalData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
