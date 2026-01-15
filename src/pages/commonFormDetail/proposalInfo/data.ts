@@ -229,7 +229,7 @@ export const highThroughputData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -427,7 +427,7 @@ export const proteinMetabolismData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -578,7 +578,7 @@ export const onlyAnalyzeData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: '请选择技术支持',
     },
   },
@@ -899,7 +899,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: '请选择技术支持',
     },
   },
@@ -1096,7 +1096,7 @@ export const proposalAgencyProteinMetabolismData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: '请选择技术支持',
     },
   },
@@ -1272,7 +1272,7 @@ export const outsourceProjectProposalData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: '请选择技术支持',
     },
   },
@@ -1437,7 +1437,7 @@ export const outsourceDataReturn: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -1597,7 +1597,7 @@ export const analysisSelfHghThroughputData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -1799,7 +1799,7 @@ export const analysisSelfProteinMetabolismData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -1946,7 +1946,7 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -2119,7 +2119,7 @@ export const analysisCopyHighThroughputData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: '请选择技术支持',
     },
   },
@@ -2314,7 +2314,7 @@ export const analysisCopyProteinMetabolismData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: '请选择技术支持',
     },
   },
@@ -2456,7 +2456,7 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
       },
     ],
     props: {
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: '请选择技术支持',
     },
   },
@@ -2634,7 +2634,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -3104,7 +3104,7 @@ export const terminateHighThroughputData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -3312,7 +3312,7 @@ export const terminateProteinMetabolismData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -3465,7 +3465,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
@@ -3798,7 +3798,7 @@ export const terminateOutsourceProposalData: ObjType[] = [
     ],
     props: {
       disabled: true,
-      deptNos: [5, 8, 10, 21, 22],
+      deptNos: [5, 8, 10, 21, 22, 23],
       placeholder: "请选择技术支持",
     },
   },
