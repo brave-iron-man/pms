@@ -201,7 +201,7 @@ export const highThroughputData: ObjType[] = [
     valuePropName: "value",
     rules: [
       {
-        required: false,
+        required: true,
         message: "请选择技术支持",
       },
     ],
