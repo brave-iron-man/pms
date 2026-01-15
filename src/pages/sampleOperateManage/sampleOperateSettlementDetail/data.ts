@@ -253,7 +253,7 @@ export const proposalData: ObjType[] = [
             }
         ],
         props: {
-            deptNos: [5, 8, 10, 21, 22],
+            deptNos: [5, 8, 10, 21, 22, 23],
             placeholder: '请选择技术支持',
         }
     },
