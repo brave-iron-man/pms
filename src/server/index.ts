@@ -70,7 +70,13 @@ class Client {
         return Promise.resolve(response.data);
       },
       (err: AxiosError) => {
-        err.code !== "ERR_CANCELED" && message.error(err.message);
+        const { code, response = {} }: ObjType = err;
+        if (code !== "ERR_CANCELED") {
+          message.error(err.message);
+        }
+        if (response.data?.status?.value === 300 && import.meta.env.MODE !== "development") {
+          location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL}/centre/login`;
+        }
         return Promise.reject(this.wrapError(err));
       }
     );
