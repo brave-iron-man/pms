@@ -88,11 +88,11 @@ export const columns: any = (
       ...getColumnSearchProps("storage_code", "入库单号", setParams),
     },
     {
-      title: "开题单号",
+      title: "合同编号",
       sorter: true,
       dataIndex: "contract_code",
       width: 140,
-      ...getColumnSearchProps("contract_code", "开题单号", setParams),
+      ...getColumnSearchProps("contract_code", "合同编号", setParams),
     },
     {
       title: "子项目编号",

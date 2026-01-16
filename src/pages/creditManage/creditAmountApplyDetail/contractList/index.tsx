@@ -146,6 +146,7 @@ const Index: React.FC<IProps> = (props) => {
             increment_amount: item.m_contract.increment_amount,
             incremented_amount: item.m_contract.incremented_amount,
             make_advances_amount: item.m_contract.make_advances_amount,
+            proposal_credit_amount: item.m_contract.proposal_credit_amount,
             part_a_company: item.m_customer.name_cn,
           };
         });
