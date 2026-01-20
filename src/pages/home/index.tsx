@@ -11,26 +11,26 @@ type TargetKey = React.MouseEvent | React.KeyboardEvent | string;
 
 const tabStyle: React.CSSProperties = {
   height: "calc(100vh - 60px)",
-  backgroundColor: "#f0f2f5",
+  backgroundColor: "#f0f2f5"
 };
 
 const items: MenuProps["items"] = [
   {
     key: "1",
-    label: "总览",
+    label: "总览"
   },
   {
     key: "2",
-    label: "主控制台",
+    label: "主控制台"
   },
   {
     key: "3",
-    label: "关闭其他标签",
+    label: "关闭其他标签"
   },
   {
     key: "4",
-    label: "关闭所有标签",
-  },
+    label: "关闭所有标签"
+  }
 ];
 
 const Home = () => {
@@ -66,7 +66,7 @@ const Home = () => {
         lastIndex = i - 1;
       }
     });
-    const newPanes = tabs.filter((item) => item.key !== targetKey);
+    const newPanes = tabs.filter(item => item.key !== targetKey);
     if (newPanes.length && newActiveKey === targetKey) {
       if (lastIndex >= 0) {
         newActiveKey = newPanes[lastIndex].key;
@@ -75,7 +75,7 @@ const Home = () => {
       }
     }
     setTabs(newPanes);
-    setTabKeys(newPanes.map((item) => item.key));
+    setTabKeys(newPanes.map(item => item.key));
     setActiveKey(newActiveKey);
   };
 
@@ -86,7 +86,7 @@ const Home = () => {
   };
 
   useEffect(() => {
-    const newTabsValue = tabsValue.filter((item) => tabKeys.includes(item.key));
+    const newTabsValue = tabsValue.filter(item => tabKeys.includes(item.key));
     setTabs(newTabsValue);
   }, [tabKeys]);
 
@@ -98,13 +98,13 @@ const Home = () => {
           style={tabStyle}
           type={"editable-card"}
           activeKey={activeKey}
-          items={tabs.map((tab) => ({
+          items={tabs.map(tab => ({
             ...tab,
             children: (
               <Observer>
                 {() => <div key={tab.key}>{tab.children}</div>}
               </Observer>
-            ),
+            )
           }))}
           onEdit={onEdit}
           tabBarExtraContent={{
@@ -112,7 +112,7 @@ const Home = () => {
               <span style={{ padding: "8px 16px", cursor: "pointer" }}>
                 总览
               </span>
-            ),
+            )
           }}
           onChange={onChange}
         />
