@@ -69,7 +69,7 @@ export const workflowChange = ({
                     : 'pms_business_contract_data_open_audit',
             removeChange: () => {
                 removeTabKeys('contractDetail');
-                navigate('/pms/todoHandled');
+                navigate('/pms/todoHandle');
             },
         });
         addTabKeys('contractDetail');
@@ -87,7 +87,7 @@ export const workflowChange = ({
                     : 'pms_business_contract_return_returnback_audit',
             removeChange: () => {
                 removeTabKeys('contractReturnDetail');
-                navigate('/pms/todoHandled');
+                navigate('/pms/todoHandle');
             },
         });
         addTabKeys('contractReturnDetail');
@@ -112,8 +112,8 @@ export const workflowChange = ({
                     ? setAddValueChangeReview
                     : setSaleAddValueChangeReview
                 : department === '商务部'
-                ? setAddValueReview
-                : setSaleAddValueReview;
+                    ? setAddValueReview
+                    : setSaleAddValueReview;
         setState({
             list,
             workflow_node,
@@ -128,8 +128,8 @@ export const workflowChange = ({
                     ? 'addValueChangeReviewDetail'
                     : 'saleAddValueChangeReviewDetail'
                 : department === '商务部'
-                ? 'addValueReviewDetail'
-                : 'saleAddValueReviewDetail'
+                    ? 'addValueReviewDetail'
+                    : 'saleAddValueReviewDetail'
         );
     } else if (workflow_node === 1400) {
         // 信用
@@ -144,7 +144,7 @@ export const workflowChange = ({
             credit_type: businsess_json.credit_type,
             removeChange: () => {
                 removeTabKeys(department === '商务部' ? 'creditAmountReviewDetail' : 'saleCreditAmountReviewDetail');
-                navigate('/pms/todoHandled');
+                navigate('/pms/todoHandle');
             },
         });
         addTabKeys(department === '商务部' ? 'creditAmountReviewDetail' : 'saleCreditAmountReviewDetail');
@@ -159,7 +159,7 @@ export const workflowChange = ({
                 removeTabKeys(
                     department === '商务部' ? 'reverseWriteOffReviewDetail' : 'saleReverseWriteOffReviewDetail'
                 );
-                navigate('/pms/todoHandled');
+                navigate('/pms/todoHandle');
             },
         });
         addTabKeys(department === '商务部' ? 'reverseWriteOffReviewDetail' : 'saleReverseWriteOffReviewDetail');
