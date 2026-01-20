@@ -200,6 +200,9 @@ export const apiMap: ApisMap = {
   getProposalEmailInfo: "/pms/proposal/getProposalEmailInfo", // 开题管理-获取开题单邮件信息
   sendProposal: "/pms/proposal/sendProposal", // 开题管理-发送开题单
   batchUpdateDetail: "/pms/proposal/batchUpdateDetail", // 开题单详情-批量修改
+  getLibIndexDetail: "/pms/proposal/getLibIndexDetail", // 开题单详情-获取子文库信息
+  libIndexDetailExport: "/pms/proposal/libIndexDetailExport", // 子文库：开题单子文库下载
+  updateLibIndexDetail: "/pms/proposal/updateLibIndexDetail", // 子文库：开题单子文库信息更新
   // 分析待办
   getAnalysisList: "/pms/analysis/getAnalysisList", // 分析待办（待处理）自产
   exportAnalysisList: "/pms/analysis/excelAnalysisList", // 导出分析列表
@@ -319,5 +322,5 @@ export const apiMap: ApisMap = {
   exceptionAnalysisExport: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
   exceptionAnalysisAudit: "/pms/exception/analysis/audit", // 审核-分析异常
   exceptionAnalysisComplete: "/pms/exception/analysis/complete", // 终止并结算-分析异常
-  exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
+  exceptionAnalysisBack: "/pms/exception/analysis/back" // 退回-分析异常
 };
