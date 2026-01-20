@@ -41,7 +41,7 @@ export const columns = [
   },
   {
     title: "参考增值金额",
-    dataIndex: "increment_amount",
+    dataIndex: "refer_inc_amt",
     width: 200,
     props: {
       tableName: "m_contract",
