@@ -37,77 +37,6 @@ const getNumberProps = (placeholder: string, disabled = true) => {
   };
 };
 
-const nodeFlow = [
-  {
-    label: "靶向",
-    value: 1,
-  },
-  {
-    label: "非靶向",
-    value: 2,
-  },
-  {
-    label: "蛋白",
-    value: 3,
-  },
-  {
-    label: "仅上机",
-    value: 4,
-  },
-  {
-    label: "仅收费",
-    value: 5,
-  },
-  {
-    label: "委外",
-    value: 7,
-  },
-  {
-    label: "基因组建库",
-    value: 8,
-  },
-  {
-    label: "基因组分析",
-    value: 9,
-  },
-  {
-    label: "基因工程实验室",
-    value: 10,
-  },
-  {
-    label: "基因工程分析",
-    value: 11,
-  },
-  {
-    label: "转录组建库",
-    value: 12,
-  },
-  {
-    label: "转录组分析",
-    value: 13,
-  },
-  {
-    label: "三代建库",
-    value: 14,
-  },
-  {
-    label: "微生物建库",
-    value: 16,
-  },
-  {
-    label: "微生物分析",
-    value: 18,
-  },
-  {
-    label: "微生物组分析",
-    value: 19,
-  },
-  {
-    label: "单细胞分析",
-    value: 20,
-  },
-];
-
 // 项目开题-高通量
 export const highThroughputData: ObjType[] = [
   {
@@ -223,7 +152,6 @@ export const highThroughputData: ObjType[] = [
     props: {
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -395,7 +323,6 @@ export const onlyAnalyzeData: ObjType[] = [
     props: {
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -933,7 +860,6 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
       disabled: true,
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -1503,7 +1429,6 @@ export const analysisSelfhighThroughputData: ObjType[] = [
       disabled: true,
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -1666,7 +1591,6 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
       disabled: true,
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -1858,7 +1782,6 @@ export const analysisCopyhighThroughputData: ObjType[] = [
     props: {
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -2020,7 +1943,6 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     props: {
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -2754,7 +2676,6 @@ export const terminateHighThroughputData: ObjType[] = [
       disabled: true,
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
@@ -2922,7 +2843,6 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
       disabled: true,
       showSearch: true,
       placeholder: "请选择节点流向",
-      options: nodeFlow,
     },
   },
   {
