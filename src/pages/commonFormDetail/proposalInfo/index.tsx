@@ -52,6 +52,7 @@ const Index = ({
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
     const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
     const [chargeType, setChargeType] = useState<SelectProps['options']>([]);
+    const [nodeFlow, setNodeFlow] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
         if (
@@ -79,6 +80,7 @@ const Index = ({
             getDictList('proposal_outsource_task_type', setTaskType);
         }
         getDictList('proposal_task_level', setTaskLevel);
+        nodeFlowList();
     }, [type, analyzeTodoType, isOrderOutsource, proposal_type]);
 
     // 基础数据
@@ -100,6 +102,23 @@ const Index = ({
         } else {
             message.error(msg);
         }
+    };
+
+    // 节点流向
+    const nodeFlowList = async () => {
+        const { data, status, msg } = await request.post(apiMap.nodeFlowList);
+        const arr: ObjType[] = [];
+        if (status.value === 200) {
+            for (let k in data) {
+                arr.push({
+                    label: data[k],
+                    value: Number(k),
+                });
+            }
+        } else {
+            message.error(msg);
+        }
+        setNodeFlow(arr);
     };
 
     // 项目开题-开题单号
@@ -341,6 +360,9 @@ const Index = ({
                             obj.onBlur = incrementAmountChange;
                         } else if (rest.name === 'support_man_id') {
                             obj.setUserName = setSupportManLabel;
+                        } else if (rest.name === 'node_flow') {
+                            obj.options = nodeFlow;
+                            obj.optionFilterProp = 'label';
                         }
 
                         if (type === 'projectProposal' || type === 'proposalAgency') {

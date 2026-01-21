@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Table, message, Tooltip, Tag } from 'antd';
 import { SyncOutlined } from '@ant-design/icons';
 import { BaseButton } from '@/uiComponents';
@@ -18,6 +19,7 @@ interface Props {
 }
 
 const Index = ({ page }: Props) => {
+    const navigate = useNavigate();
     const [spin, setSpin] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
     const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -52,6 +54,7 @@ const Index = ({ page }: Props) => {
                             onClick={() =>
                                 workflowChange({
                                     page,
+                                    navigate,
                                     department: item.department,
                                     workflow_node: item.workflow_id,
                                     business_id: item.business_id,
