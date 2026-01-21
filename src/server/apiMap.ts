@@ -144,6 +144,7 @@ export const apiMap: ApisMap = {
   delOrderTask: "/pms/proposal/delOrderTask", // 项目订单-删除开题任务
   acceptOrderTask: "/pms/proposal/acceptOrderTask", // 项目订单-接收开题任务
   excelOrderList: "/pms/proposal/excelOrderList", // 项目订单-导出
+  nodeFlowList: "/pms/maindata/node/flow/list", // 节点流向
   // 开题任务-开题代办
   getProposalList: "/pms/proposal/getProposalList", // 开题代办-获取列表
   excelProposalList: "/pms/proposal/excelProposalList", // 开题代办
