@@ -131,7 +131,7 @@ const Index = () => {
                         e.preventDefault();
                         setProjectProposal({
                             disabled: true,
-                            proposalId: ids[i],
+                            proposal_id: ids[i],
                         });
                         addTabKeys('projectProposalDetail');
                     }}

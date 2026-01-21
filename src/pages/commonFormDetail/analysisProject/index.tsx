@@ -6,7 +6,7 @@ import styles from './index.module.scss';
 import { message } from 'antd';
 
 interface Props {
-    type: string;
+    webOperateType: number;
     disabled: boolean;
     analyzeTodoType?: number;
     pooled_analysis_codes?: string;
@@ -15,7 +15,7 @@ interface Props {
     onChange?: (value: string) => void;
 }
 const Index = ({
-    type,
+    webOperateType,
     disabled,
     analyzeTodoType,
     pooled_analysis_codes,
@@ -78,7 +78,7 @@ const Index = ({
                 ))}
             </div>
             <ProposalModal
-                type={type}
+                webOperateType={webOperateType}
                 open={open}
                 setOpen={setOpen}
                 isMergeAnalysis={true}

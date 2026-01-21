@@ -1,4 +1,7 @@
 import { Popover } from 'antd';
+import { proposalManageStore, tabsStore } from '@/stores';
+const { setProposalSummary } = proposalManageStore;
+const { addTabKeys } = tabsStore;
 
 export const columns: ObjType[] = [
     {
@@ -14,6 +17,12 @@ export const columns: ObjType[] = [
                 <a
                     onClick={(e) => {
                         e.preventDefault();
+                        setProposalSummary({
+                            disabled: true,
+                            proposal_id: record.id,
+                            // isRedo: ['重生产', '重结算'].includes(record.exception_type),
+                        });
+                        addTabKeys('proposalSummaryDetail');
                     }}
                 >
                     {text}
