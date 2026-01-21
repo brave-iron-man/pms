@@ -118,6 +118,7 @@ const Index = ({
         } else {
             message.error(msg);
         }
+        console.log(arr);
         setNodeFlow(arr);
     };
 
@@ -360,10 +361,11 @@ const Index = ({
                             obj.onBlur = incrementAmountChange;
                         } else if (rest.name === 'support_man_id') {
                             obj.setUserName = setSupportManLabel;
-                        } else if (rest.name === 'node_flow') {
-                            obj.options = nodeFlow;
-                            obj.optionFilterProp = 'label';
                         }
+                        // else if (rest.name === 'node_flow') {
+                        //     obj.options = nodeFlow;
+                        //     obj.optionFilterProp = 'label';
+                        // }
 
                         if (type === 'projectProposal' || type === 'proposalAgency') {
                             // 项目开题和开题待办
