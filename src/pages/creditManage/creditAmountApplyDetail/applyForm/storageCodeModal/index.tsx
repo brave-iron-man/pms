@@ -14,7 +14,7 @@ interface IProps {
   employee_id: string;
 }
 
-const Index: React.FC<IProps> = (props) => {
+const Index: React.FC<IProps> = props => {
   const { value, onChange, employee_id, disabled } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -36,7 +36,7 @@ const Index: React.FC<IProps> = (props) => {
 
     let highlightedText = text;
     // 对每个搜索词进行高亮处理
-    searchWords.forEach((word) => {
+    searchWords.forEach(word => {
       if (word) {
         const regex = new RegExp(`(${word})`, "gi");
         highlightedText = highlightedText.replace(
@@ -54,19 +54,16 @@ const Index: React.FC<IProps> = (props) => {
       setSelectedKeys,
       selectedKeys,
       confirm,
-      clearFilters,
+      clearFilters
     }: FilterDropdownProps) => (
-      <div
-        style={{ padding: 8 }}
-        onKeyDown={(e) => e.stopPropagation()}
-      >
+      <div style={{ padding: 8 }} onKeyDown={e => e.stopPropagation()}>
         <Input
           ref={searchInput}
           placeholder={`搜索${
             dataIndex === "storage_code" ? "入库单号" : "合同编号"
           }`}
           value={selectedKeys[0]}
-          onChange={(e) =>
+          onChange={e =>
             setSelectedKeys(e.target.value ? [e.target.value] : [])
           }
           onPressEnter={() => {
@@ -146,7 +143,7 @@ const Index: React.FC<IProps> = (props) => {
       return searchedColumn === dataIndex
         ? highlightText(displayText.toString(), [searchText])
         : displayText;
-    },
+    }
   });
 
   const column: any = [
@@ -162,7 +159,7 @@ const Index: React.FC<IProps> = (props) => {
             <div style={{ width: 120, overflow: "hidden" }}>{text}</div>
           </Popover>
         );
-      },
+      }
     },
     {
       title: "合同编号",
@@ -177,14 +174,14 @@ const Index: React.FC<IProps> = (props) => {
               style={{
                 width: 120,
                 overflow: "hidden",
-                textOverflow: "ellipsis",
+                textOverflow: "ellipsis"
               }}
             >
               {text}
             </span>
           </Popover>
         );
-      },
+      }
     },
     {
       title: "客户单位",
@@ -198,14 +195,14 @@ const Index: React.FC<IProps> = (props) => {
               style={{
                 width: 150,
                 overflow: "hidden",
-                textOverflow: "ellipsis",
+                textOverflow: "ellipsis"
               }}
             >
               {text}
             </div>
           </Popover>
         );
-      },
+      }
     },
     {
       title: "客户姓名",
@@ -219,14 +216,14 @@ const Index: React.FC<IProps> = (props) => {
               style={{
                 width: 120,
                 overflow: "hidden",
-                textOverflow: "ellipsis",
+                textOverflow: "ellipsis"
               }}
             >
               {text}
             </div>
           </Popover>
         );
-      },
+      }
     },
     {
       title: "销售姓名",
@@ -240,14 +237,14 @@ const Index: React.FC<IProps> = (props) => {
               style={{
                 width: 120,
                 overflow: "hidden",
-                textOverflow: "ellipsis",
+                textOverflow: "ellipsis"
               }}
             >
               {text}
             </div>
           </Popover>
         );
-      },
+      }
     },
     {
       title: "备注",
@@ -261,15 +258,15 @@ const Index: React.FC<IProps> = (props) => {
               style={{
                 width: 120,
                 overflow: "hidden",
-                textOverflow: "ellipsis",
+                textOverflow: "ellipsis"
               }}
             >
               {text}
             </div>
           </Popover>
         );
-      },
-    },
+      }
+    }
   ];
 
   const onSelectChange = useCallback(
@@ -296,7 +293,7 @@ const Index: React.FC<IProps> = (props) => {
       const { status, data } = await request.get(apiMap.getStorageCodeInfo, {
         employee_id: employee_id,
         storage_code: storage_code || "",
-        contract_number: contract_number || "",
+        contract_number: contract_number || ""
       });
       if (status.value === 200) {
         setDataSource(data.sampleOrderList);
@@ -337,7 +334,7 @@ const Index: React.FC<IProps> = (props) => {
       <Input
         value={value}
         placeholder={"请选择入库单号"}
-        disabled={true}
+        disabled={disabled}
         addonAfter={
           <PlusOutlined
             onClick={openModal}
@@ -362,7 +359,7 @@ const Index: React.FC<IProps> = (props) => {
           rowSelection={{
             type: "radio",
             selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
+            onChange: onSelectChange
           }}
         />
       </BaseModal>
