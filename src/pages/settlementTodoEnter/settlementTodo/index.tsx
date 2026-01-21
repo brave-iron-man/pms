@@ -93,10 +93,24 @@ const Index = () => {
     // 待结算列表
     const getWaitSettleList = useCallback(async () => {
         try {
+            const data_params = JSON.parse(JSON.stringify(requestParams));
+            if (data_params?.m_product?.product_name) {
+                data_params.m_product.name_cn = {
+                    ...data_params.m_product.product_name,
+                };
+                delete data_params.m_product.product_name;
+            }
+            if (data_params?.m_productline?.productline_name) {
+                data_params.m_productline.name_cn = {
+                    ...data_params.m_productline.productline_name,
+                };
+                delete data_params.m_productline.productline_name;
+            }
+
             const res = await request.post(apiMap.waitSettleList, {
                 page: pagesObj.page,
                 page_size: pagesObj.size,
-                data_params: requestParams,
+                data_params,
             });
             const { status, data } = res;
             if (status.value === 200) {
@@ -132,10 +146,23 @@ const Index = () => {
     // 预结算列表
     const getPreSettleList = useCallback(async () => {
         try {
+            const data_params = JSON.parse(JSON.stringify(requestParams));
+            if (data_params?.m_product?.product_name) {
+                data_params.m_product.name_cn = {
+                    ...data_params.m_product.product_name,
+                };
+                delete data_params.m_product.product_name;
+            }
+            if (data_params?.m_productline?.productline_name) {
+                data_params.m_productline.name_cn = {
+                    ...data_params.m_productline.productline_name,
+                };
+                delete data_params.m_productline.productline_name;
+            }
             const res = await request.post(apiMap.getSettlementList, {
                 page: pagesObj.page,
                 page_size: pagesObj.size,
-                data_params: requestParams,
+                data_params,
             });
             const { status, data } = res;
             if (status.value === 200) {
@@ -173,6 +200,20 @@ const Index = () => {
 
     const downloadList = async () => {
         try {
+            const data_params = JSON.parse(JSON.stringify(requestParams));
+            if (data_params?.m_product?.product_name) {
+                data_params.m_product.name_cn = {
+                    ...data_params.m_product.product_name,
+                };
+                delete data_params.m_product.product_name;
+            }
+            if (data_params?.m_productline?.productline_name) {
+                data_params.m_productline.name_cn = {
+                    ...data_params.m_productline.productline_name,
+                };
+                delete data_params.m_productline.productline_name;
+            }
+
             const URL_MAP: ObjType = {
                 '1': apiMap.exportWaitSettleList,
                 '2': apiMap.excelSettlementList,
@@ -181,7 +222,7 @@ const Index = () => {
             const { status, data } = await request.post(URL_MAP[activeKey], {
                 page: pagesObj.page,
                 page_size: pagesObj.size,
-                data_params: requestParams,
+                data_params,
             });
             if (status.value === 200) {
                 window.open(data.url, '_self');

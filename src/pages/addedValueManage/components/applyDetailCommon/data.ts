@@ -1,12 +1,19 @@
 const projectStatus: Record<string, string> = {
-  "-1": "待处理",
-  0: "已开题",
-  1: "建库中",
-  2: "建库完成",
-  3: "分析派单",
-  4: "分析中",
-  5: "分析完成",
-  6: "已结题",
+  0: "入库中",
+  1: "预实验中",
+  2: "待启动",
+  3: "建库中",
+  4: "上机中",
+  5: "实验数据质控中",
+  6: "待提交分组表",
+  7: "分析中",
+  8: "分析审核中",
+  9: "已结题",
+  10: "待结算",
+  11: "待交付",
+  12: "待交付原始数据",
+  13: "已交付",
+  14: "已归档",
 };
 export const marginBottom = { marginBottom: 24 };
 export const contractColumns: ObjType[] = [
@@ -350,7 +357,6 @@ export const proposalColumns: ObjType[] = [
   {
     title: "项目状态",
     dataIndex: "project_status",
-    // dataIndex: "project_status",
     width: 150,
     align: "center",
     render: (text: number) => projectStatus[text]!,
