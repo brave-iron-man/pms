@@ -62,13 +62,17 @@ const Index = ({
         ) {
             getDictList('proposal_charge_type', setChargeType);
         }
+
+        // 节点流向
+        if (![7, 8, 11, 12, 13].includes(proposalType)) {
+            nodeFlowList();
+        }
+
         // 任务单类型
         const taskTypeValue = getTaskType({ webOperateType, proposalType, analyzeTodoType, isOutsource });
         getDictList(taskTypeValue, setTaskType);
         // 任务单级别
         getDictList('proposal_task_level', setTaskLevel);
-        // 节点流向
-        nodeFlowList();
     }, [webOperateType, analyzeTodoType, isOutsource, proposalType]);
 
     // 基础数据
