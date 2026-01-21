@@ -52,6 +52,7 @@ const Index = ({
     const [taskType, setTaskType] = useState<SelectProps['options']>([]);
     const [taskLevel, setTaskLevel] = useState<SelectProps['options']>([]);
     const [chargeType, setChargeType] = useState<SelectProps['options']>([]);
+    const [nodeFlow, setNodeFlow] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
         // 仅收费类型
@@ -66,6 +67,8 @@ const Index = ({
         getDictList(taskTypeValue, setTaskType);
         // 任务单级别
         getDictList('proposal_task_level', setTaskLevel);
+        // 节点流向
+        nodeFlowList();
     }, [webOperateType, analyzeTodoType, isOutsource, proposalType]);
 
     // 基础数据
@@ -87,6 +90,23 @@ const Index = ({
         } else {
             message.error(msg);
         }
+    };
+
+    // 节点流向
+    const nodeFlowList = async () => {
+        const { data, status, msg } = await request.post(apiMap.nodeFlowList);
+        const arr: ObjType[] = [];
+        if (status.value === 200) {
+            for (let k in data) {
+                arr.push({
+                    label: data[k],
+                    value: Number(k),
+                });
+            }
+        } else {
+            message.error(msg);
+        }
+        setNodeFlow(arr);
     };
 
     // 项目开题-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
@@ -327,6 +347,9 @@ const Index = ({
                         obj.onBlur = incrementAmountChange;
                     } else if (rest.name === 'support_man_id') {
                         obj.setUserName = setSupportManLabel;
+                    } else if (rest.name === 'node_flow') {
+                        obj.options = nodeFlow;
+                        obj.optionFilterProp = 'label';
                     }
 
                     if (webOperateType === 0 || webOperateType === 1) {
