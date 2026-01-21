@@ -10,8 +10,6 @@ import { message } from "antd";
 import { getPermission } from "@/utils/tools";
 
 const Index = () => {
-  const { setBillApplicationDetail } = contractManageStore;
-  const { addTabKeys } = tabsStore;
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);

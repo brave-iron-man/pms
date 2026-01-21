@@ -2,7 +2,7 @@ import React from "react";
 import { Form, Input, Row, Col, DatePicker, FormInstance, message } from "antd";
 import StorageCodeModal from "./storageCodeModal";
 import ProposalTaskCodeModal from "./proposaltaskCodeModal";
-import FilesLocalUpload from "@/components/filesLocalUpload";
+import FilesUpload from "@/components/filesUpload";
 import request, { apiMap } from "@/server";
 import dayjs from "dayjs";
 import UserAllListByDeptNo from "@/components/userAllListByDeptNo";
@@ -55,49 +55,41 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   const saveForm = async () => {
-    // if (module === 'sale') {
-    //     // 销售多个部门时阻断
-    //     const { deptList = [] } = getItem('userStore');
-    //     if (deptList.length > 1) {
-    //         message.warning('申请人存在多个部门！');
-    //         return;
-    //     }
-    // }
     try {
-      const formValues = form.getFieldsValue();
-      if (formValues) {
-        const res = await request.post(apiMap.saveCreditTask, {
-          datas: {
-            creditTask: {
-              ...baseInfo,
-              ...formValues,
-              id: targetId,
-              depart_id: selectedSale.dept_id,
-              // apply_user_id: selectedSale.id,
-              detail_id: "",
-              sampleorder_id: "",
-              proposaltask_id: "",
-              [selectedOrder.field]: selectedOrder.id,
-              contract_id: contractId,
-              credit_type: credit_type,
-              apply_user: selectedSale.user_name,
-              apply_credit_amount: +formValues.apply_credit_amount,
-              proposal_amount: +formValues.proposal_amount,
-              verif_date: transTime(formValues.verif_date),
-            },
-            node: "apply",
-            remark: "",
-            flag: false,
-          },
-        });
-        const { status, msg } = res;
-        if (status.value === 200) {
-          getDetailData([msg]);
-          message.success("保存成功");
-        } else {
-          message.error(msg);
-        }
-      }
+      // const formValues = form.getFieldsValue();
+      // if (formValues) {
+      //   const res = await request.post(apiMap.saveCreditTask, {
+      //     datas: {
+      //       creditTask: {
+      //         ...baseInfo,
+      //         ...formValues,
+      //         id: targetId,
+      //         depart_id: selectedSale.dept_id,
+      //         // apply_user_id: selectedSale.id,
+      //         detail_id: "",
+      //         sampleorder_id: "",
+      //         proposaltask_id: "",
+      //         [selectedOrder.field]: selectedOrder.id,
+      //         contract_id: contractId,
+      //         credit_type: credit_type,
+      //         apply_user: selectedSale.user_name,
+      //         apply_credit_amount: +formValues.apply_credit_amount,
+      //         proposal_amount: +formValues.proposal_amount,
+      //         verif_date: transTime(formValues.verif_date),
+      //       },
+      //       node: "apply",
+      //       remark: "",
+      //       flag: false,
+      //     },
+      //   });
+      //   const { status, msg } = res;
+      //   if (status.value === 200) {
+      //     getDetailData([msg]);
+      //     message.success("保存成功");
+      //   } else {
+      //     message.error(msg);
+      //   }
+      // }
     } catch (error) {
       console.log(error);
     }
@@ -306,7 +298,7 @@ const Index: React.FC<IProps> = (props) => {
             label="附件"
             rules={[{ required: true, message: "请上传附件!" }]}
           >
-            <FilesLocalUpload
+            <FilesUpload
               id={flowNo}
               path={"pms.credit.apply"}
               onChange={saveForm}
