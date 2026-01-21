@@ -33,9 +33,14 @@ const Index = () => {
         let data_params = JSON.parse(JSON.stringify(requestParams));
         if (data_params?.m_group?.group_name) {
             data_params.m_group.name_cn = {
-                ...data_params?.m_group?.group_name,
+                ...data_params.m_group.group_name,
             };
             delete data_params.m_group.group_name;
+        } else if (data_params?.m_customer?.customer_name) {
+            data_params.m_customer.name_cn = {
+                ...data_params.m_customer.customer_name,
+            };
+            delete data_params.m_customer.customer_name;
         }
 
         try {
