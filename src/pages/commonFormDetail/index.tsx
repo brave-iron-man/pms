@@ -8,6 +8,7 @@ import SubprojectTable from './subprojectTable';
 import ProposalInfo from './proposalInfo';
 import AnalysisInfo from './analysisInfo';
 import SampleList from './sampleList';
+import LibIndexList from './libIndexList';
 import OutsourceInfo from './outsourceInfo';
 import request, { apiMap } from '@/server';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
@@ -447,6 +448,18 @@ const Index = ({
                                               setMixInfo={setMixInfo}
                                               setSampleData={setSampleData}
                                           />
+                                      ),
+                                  },
+                              ]
+                            : []),
+                        ...(proposal_type === 5
+                            ? [
+                                  {
+                                      key: '7',
+                                      label: '子文库Index信息',
+                                      style: collapseStyle,
+                                      children: (
+                                          <LibIndexList id={id} disabled={disabled} ordertaskIds={ordertaskIds} />
                                       ),
                                   },
                               ]
