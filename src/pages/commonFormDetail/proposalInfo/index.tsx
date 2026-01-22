@@ -79,8 +79,11 @@ const Index = ({
         ) {
             getDictList('proposal_outsource_task_type', setTaskType);
         }
+        // 节点流向
+        if (![7, 8, 11, 12, 13].includes(proposal_type)) {
+            nodeFlowList();
+        }
         getDictList('proposal_task_level', setTaskLevel);
-        // nodeFlowList();
     }, [type, analyzeTodoType, isOrderOutsource, proposal_type]);
 
     // 基础数据
@@ -361,11 +364,10 @@ const Index = ({
                             obj.onBlur = incrementAmountChange;
                         } else if (rest.name === 'support_man_id') {
                             obj.setUserName = setSupportManLabel;
+                        } else if (rest.name === 'node_flow') {
+                            obj.options = nodeFlow;
+                            obj.optionFilterProp = 'label';
                         }
-                        // else if (rest.name === 'node_flow') {
-                        //     obj.options = nodeFlow;
-                        //     obj.optionFilterProp = 'label';
-                        // }
 
                         if (type === 'projectProposal' || type === 'proposalAgency') {
                             // 项目开题和开题待办
