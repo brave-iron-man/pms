@@ -6,6 +6,7 @@ export const columns = (tab: string): any => {
             title: '入库单号',
             dataIndex: 'storage_code',
             width: 140,
+            fixed: 'left',
             props: {
                 tableName: 'o_ordertask',
                 multiSearch: true,
@@ -225,6 +226,7 @@ export const columns = (tab: string): any => {
             title: '入库单号',
             dataIndex: 'storage_code',
             width: 120,
+            fixed: 'left',
             props: {
                 tableName: 'o_ordertask',
                 multiSearch: true,
@@ -457,6 +459,7 @@ export const columns = (tab: string): any => {
             title: '入库单号',
             dataIndex: 'storage_code',
             width: 120,
+            fixed: 'left',
             props: {
                 tableName: 'o_ordertask',
                 multiSearch: true,

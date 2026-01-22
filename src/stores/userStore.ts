@@ -20,7 +20,16 @@ class UserStore {
       properties: ["permissions", "deptList", "postList", "roleList", "userInfo", "token", "isAdmin"],
       storage: window.sessionStorage,
       stringify: true,
-    });
+    })
+      .then(res => {
+        if (!Object.keys(this.userInfo).length) {
+          if (import.meta.env.MODE === "development") {
+            location.href = 'http://localhost:3000/centre/login';
+          } else {
+            location.href = `${location.origin}/centre/login`;
+          }
+        }
+      });
   }
 }
 
