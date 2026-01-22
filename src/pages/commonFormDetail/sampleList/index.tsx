@@ -583,7 +583,7 @@ const Index = ({
         setListData(data);
         setSampleData({
             data: data?.result || [],
-            total: data?.total || 0,
+            total: data?.total_size || 0,
         });
     };
 

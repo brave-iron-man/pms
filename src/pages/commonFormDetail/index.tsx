@@ -8,6 +8,7 @@ import SubprojectTable from './subprojectTable';
 import ProposalInfo from './proposalInfo';
 import AnalysisInfo from './analysisInfo';
 import SampleList from './sampleList';
+import LibIndexList from './libIndexList';
 import OutsourceInfo from './outsourceInfo';
 import request, { apiMap } from '@/server';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
@@ -279,9 +280,9 @@ const Index = ({
                 analysis_remark: data.proposalAnalysis?.remark,
                 outsource_amount: getAmountThousandth({ value: data.proposalTask?.outsource_amount }),
                 outsource_contract_code: data.proposalTask?.outsource_contract_code,
-                outsource_unit: data.outsourceInfo?.outsource_unit,
-                outsource_contact: data.outsourceInfo?.outsource_contact,
-                outsource_address: data.outsourceInfo?.outsource_address,
+                name_cn: data.outsourceInfo?.name_cn,
+                contact_name: data.outsourceInfo?.contact_name,
+                address: data.outsourceInfo?.address,
             });
         } else {
             message.error(msg);
@@ -312,7 +313,7 @@ const Index = ({
             </HeaderDetail>
             <Form form={form} layout="vertical" wrapperCol={{ span: 24 }}>
                 <Collapse
-                    defaultActiveKey={['1', '2', '3', '4', '5', '6']}
+                    defaultActiveKey={['1', '2', '3', '4', '5', '6', '7']}
                     items={[
                         {
                             key: '1',
@@ -469,6 +470,18 @@ const Index = ({
                                               setMixInfo={setMixInfo}
                                               setSampleData={setSampleData}
                                           />
+                                      ),
+                                  },
+                              ]
+                            : []),
+                        ...(proposalType === 5
+                            ? [
+                                  {
+                                      key: '7',
+                                      label: '子文库Index信息',
+                                      style: collapseStyle,
+                                      children: (
+                                          <LibIndexList id={id} disabled={disabled} ordertaskIds={ordertaskIds} />
                                       ),
                                   },
                               ]
