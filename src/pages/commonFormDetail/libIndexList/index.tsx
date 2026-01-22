@@ -25,7 +25,7 @@ const Index = ({ id, disabled, ordertaskIds }: Props) => {
 
   useEffect(() => {
     getLibIndexDetail();
-  }, [ordertaskIds, requestParams]);
+  }, [ordertaskIds, requestParams, pagesObj]);
 
   // 开题单-子文库index信息列表
   const getLibIndexDetail = async () => {
