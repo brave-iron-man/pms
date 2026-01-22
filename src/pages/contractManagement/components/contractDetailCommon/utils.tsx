@@ -44,7 +44,11 @@ export const getColumnSearchProps = (
         </Button>
         <Button
           onClick={() => {
-            setSelectedKeys([]);
+            if (clearFilters) {
+              clearFilters();
+            } else {
+              setSelectedKeys([]);
+            }
             searchData[dataIndex] = "";
             setSearchData({ ...searchData });
           }}
