@@ -8,6 +8,7 @@ import SubprojectTable from "./subprojectTable";
 import ProposalInfo from "./proposalInfo";
 import AnalysisInfo from "./analysisInfo";
 import SampleList from "./sampleList";
+import LibIndexList from "./libIndexList";
 import OutsourceInfo from "./outsourceInfo";
 import request, { apiMap } from "@/server";
 import { getNumThousandth, getAmountThousandth } from "@/utils/tools";
@@ -20,7 +21,7 @@ import {
   getOutsourceInfo,
   getAnalysisInfo,
   getSampleList,
-  outsourceTypeMap,
+  outsourceTypeMap
 } from "./data";
 import { getProposalData, excludeProposalFields } from "./proposalInfo/data";
 import { getAnalysisData, excludeAnalysisFields } from "./analysisInfo/data";
@@ -70,7 +71,7 @@ const Index = ({
   proposalId,
   proposalType,
   web_operate_type,
-  list,
+  list
 }: Props) => {
   const [form] = Form.useForm();
   const [id, setId] = useState<string>(""); // 开题单id
@@ -108,7 +109,7 @@ const Index = ({
   const genProposalInfo = async () => {
     const { data, status, msg } = await request.post(apiMap.genProposalInfo, {
       ids: ordertaskIds,
-      project_code,
+      project_code
     });
     if (status.value === 200) {
       setId(data.id);
@@ -121,7 +122,7 @@ const Index = ({
   // 获取开题单详情
   const getProposalInfo = async (value: string) => {
     const { data, status, msg } = await request.post(apiMap.getProposalInfo, {
-      id: value,
+      id: value
     });
     if (status.value === 200) {
       const {
@@ -213,12 +214,12 @@ const Index = ({
       const propsData = getProposalData({
         type,
         proposal_type: data.proposalTask.proposal_type,
-        isRedo,
+        isRedo
       });
       const analysisData = getAnalysisData({
         type,
         proposal_type: data.proposalTask.proposal_type,
-        isRedo,
+        isRedo
       });
       propsData.forEach((item: ObjType) => {
         if (!excludeProposalFields.includes(item.name)) {
@@ -251,14 +252,14 @@ const Index = ({
         ...rest,
         total_amount: getAmountThousandth({ value: total_amount }),
         total_collected_amount: getAmountThousandth({
-          value: total_collected_amount,
+          value: total_collected_amount
         }),
         sample_num: getNumThousandth({ value: sample_num }),
         price: getNumThousandth({ value: price }),
         project_price: getAmountThousandth({ value: project_price }),
         proposed_amount: getAmountThousandth({ value: proposed_amount }),
         open_proposal_amount: getAmountThousandth({
-          value: open_proposal_amount,
+          value: open_proposal_amount
         }),
         open_proposal_amt: getAmountThousandth({ value: open_proposal_amt }),
         fileInfo: data.fileInfo,
@@ -275,12 +276,12 @@ const Index = ({
           data.proposalAnalysis?.outsource_allocation_path,
         analysis_remark: data.proposalAnalysis?.remark,
         outsource_amount: getAmountThousandth({
-          value: data.proposalTask?.outsource_amount,
+          value: data.proposalTask?.outsource_amount
         }),
         outsource_contract_code: data.proposalTask?.outsource_contract_code,
         outsource_unit: data.outsourceInfo?.outsource_unit,
         outsource_contact: data.outsourceInfo?.outsource_contact,
-        outsource_address: data.outsourceInfo?.outsource_address,
+        outsource_address: data.outsourceInfo?.outsource_address
       });
     } else {
       message.error(msg);
@@ -289,10 +290,7 @@ const Index = ({
 
   return (
     <div className="detail-container">
-      <HeaderDetail
-        title="开题单详情"
-        containerStyle={headerStyle}
-      >
+      <HeaderDetail title="开题单详情" containerStyle={headerStyle}>
         <Button
           id={id}
           type={type}
@@ -310,13 +308,9 @@ const Index = ({
           list={list}
         />
       </HeaderDetail>
-      <Form
-        form={form}
-        layout="vertical"
-        wrapperCol={{ span: 23 }}
-      >
+      <Form form={form} layout="vertical" wrapperCol={{ span: 23 }}>
         <Collapse
-          defaultActiveKey={["1", "2", "3", "4", "5", "6"]}
+          defaultActiveKey={["1", "2", "3", "4", "5", "6", "7"]}
           items={[
             {
               key: "1",
@@ -324,24 +318,18 @@ const Index = ({
               style: collapseStyle,
               children: (
                 <Row>
-                  {contractData.map((item) => {
+                  {contractData.map(item => {
                     const { props, ...rest } = item;
                     return (
-                      <Col
-                        span={6}
-                        key={item.name}
-                      >
+                      <Col span={6} key={item.name}>
                         <Form.Item {...rest}>
-                          <Input
-                            {...props}
-                            disabled={true}
-                          />
+                          <Input {...props} disabled={true} />
                         </Form.Item>
                       </Col>
                     );
                   })}
                 </Row>
-              ),
+              )
             },
             {
               key: "2",
@@ -350,18 +338,12 @@ const Index = ({
               children: (
                 <Fragment>
                   <Row>
-                    {subProjectData.map((item) => {
+                    {subProjectData.map(item => {
                       const { props, ...rest } = item;
                       return (
-                        <Col
-                          span={6}
-                          key={item.name}
-                        >
+                        <Col span={6} key={item.name}>
                           <Form.Item {...rest}>
-                            <Input
-                              {...props}
-                              disabled={true}
-                            />
+                            <Input {...props} disabled={true} />
                           </Form.Item>
                         </Col>
                       );
@@ -371,7 +353,7 @@ const Index = ({
                     type,
                     proposal_type,
                     isRedo,
-                    analyzeTodoType,
+                    analyzeTodoType
                   }) && (
                     <SubprojectTable
                       form={form}
@@ -384,26 +366,21 @@ const Index = ({
                     />
                   )}
                 </Fragment>
-              ),
+              )
             },
             ...(getOutsourceInfo({
               type,
               proposal_type,
               analyzeTodoType,
-              isOrderOutsource,
+              isOrderOutsource
             })
               ? [
                   {
                     key: "3",
                     label: "委外信息",
                     style: collapseStyle,
-                    children: (
-                      <OutsourceInfo
-                        type={type}
-                        disabled={disabled}
-                      />
-                    ),
-                  },
+                    children: <OutsourceInfo type={type} disabled={disabled} />
+                  }
                 ]
               : []),
             {
@@ -423,7 +400,7 @@ const Index = ({
                   setSupportManLabel={setSupportManLabel}
                   openProposalCreditAmt={openProposalCreditAmt}
                 />
-              ),
+              )
             },
             ...(getAnalysisInfo({ type, proposal_type })
               ? [
@@ -448,8 +425,8 @@ const Index = ({
                         pooled_analysis_ids={pooled_analysis_ids}
                         setPooledAnalysisIds={setPooledAnalysisIds}
                       />
-                    ),
-                  },
+                    )
+                  }
                 ]
               : []),
             ...(getSampleList({ type, proposal_type, isRedo })
@@ -469,10 +446,26 @@ const Index = ({
                         setMixInfo={setMixInfo}
                         setSampleData={setSampleData}
                       />
-                    ),
-                  },
+                    )
+                  }
                 ]
               : []),
+            ...(proposal_type === 2
+              ? [
+                  {
+                    key: "7",
+                    label: "子文库Index信息",
+                    style: collapseStyle,
+                    children: (
+                      <LibIndexList
+                        id={id}
+                        disabled={disabled}
+                        ordertaskIds={ordertaskIds}
+                      />
+                    )
+                  }
+                ]
+              : [])
           ]}
         />
       </Form>
