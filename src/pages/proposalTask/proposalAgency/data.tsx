@@ -9,6 +9,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
             title: '开题单号',
             dataIndex: 'task_code',
             width: 120,
+            fixed: 'left',
             props: {
                 tableName: 'o_proposaltask',
                 singleSearch: true,
