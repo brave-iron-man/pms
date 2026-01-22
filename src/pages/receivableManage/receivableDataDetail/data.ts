@@ -384,37 +384,65 @@ export const projectColumns = [
     props: {
       tableName: "o_proposaltask",
       checkboxOptions: [
-        // {
-        //     label: '待处理',
-        //     value: -1
-        // },
         {
-          label: "已开题",
+          label: "入库中",
           value: 0,
         },
         {
-          label: "建库中",
+          label: "预实验中",
           value: 1,
         },
         {
-          label: "建库完成",
+          label: "待启动",
           value: 2,
         },
         {
-          label: "分析派单",
+          label: "建库中",
           value: 3,
         },
         {
-          label: "分析中",
+          label: "上机中",
           value: 4,
         },
         {
-          label: "已结题",
+          label: "实验数据质控中",
           value: 5,
         },
         {
-          label: "分析中",
+          label: "待提交分组表",
           value: 6,
+        },
+        {
+          label: "分析中",
+          value: 7,
+        },
+        {
+          label: "分析审核中",
+          value: 8,
+        },
+        {
+          label: "已结题",
+          value: 9,
+        },
+        {
+          label: "待结算",
+          value: 10,
+        },
+        {
+          label: "待交付",
+          value: 11,
+        },
+        {
+          label: "待交付原始数据",
+          value: 12,
+        },
+        {
+          label: "已交付",
+          value: 13,
+        },
+        {
+          label: "已归档",
+          value: 14,
         },
       ],
     },

@@ -37,7 +37,7 @@ const Index = ({ tableType }: Props) => {
 
     useEffect(() => {
         detailList();
-    }, [receivableData]);
+    }, [receivableData, pagesObj, requestParams]);
     // 合同列表
     const detailList = async () => {
         const { data, status, msg } = await request.post(apis[tableType], {
