@@ -259,9 +259,9 @@ const Index = ({
                     value: data.proposalTask?.outsource_amount,
                 }),
                 outsource_contract_code: data.proposalTask?.outsource_contract_code,
-                outsource_unit: data.outsourceInfo?.outsource_unit,
-                outsource_contact: data.outsourceInfo?.outsource_contact,
-                outsource_address: data.outsourceInfo?.outsource_address,
+                name_cn: data.outsourceInfo?.name_cn,
+                contact_name: data.outsourceInfo?.contact_name,
+                address: data.outsourceInfo?.address,
             });
         } else {
             message.error(msg);

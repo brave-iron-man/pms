@@ -79,8 +79,11 @@ const Index = ({
         ) {
             getDictList('proposal_outsource_task_type', setTaskType);
         }
+        // 节点流向
+        if (![7, 8, 11, 12, 13].includes(proposal_type)) {
+            nodeFlowList();
+        }
         getDictList('proposal_task_level', setTaskLevel);
-        // nodeFlowList();
     }, [type, analyzeTodoType, isOrderOutsource, proposal_type]);
 
     // 基础数据

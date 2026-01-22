@@ -5,6 +5,7 @@ export const columns: ObjType[] = [
         title: '开题单号',
         dataIndex: 'task_code',
         width: 120,
+        fixed: 'left',
         props: {
             tableName: 'o_proposaltask',
             singleSearch: true,
