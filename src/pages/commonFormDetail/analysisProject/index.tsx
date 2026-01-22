@@ -27,12 +27,8 @@ const Index = ({
     const [dataSource, setDataSource] = useState<string[]>([]);
 
     useEffect(() => {
-        if (pooled_analysis_codes) {
-            const arr = pooled_analysis_codes.split(';');
-            setDataSource(arr);
-        } else {
-            setDataSource([]);
-        }
+        const arr = pooled_analysis_codes?.split(';') || [];
+        setDataSource(arr);
     }, [pooled_analysis_codes]);
 
     const addProposalChange = (value: string, task_id: string = '') => {
