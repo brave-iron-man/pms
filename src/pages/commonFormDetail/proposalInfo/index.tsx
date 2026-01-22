@@ -80,7 +80,7 @@ const Index = ({
             getDictList('proposal_outsource_task_type', setTaskType);
         }
         getDictList('proposal_task_level', setTaskLevel);
-        nodeFlowList();
+        // nodeFlowList();
     }, [type, analyzeTodoType, isOrderOutsource, proposal_type]);
 
     // 基础数据
