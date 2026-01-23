@@ -122,6 +122,10 @@ const Index = ({
 
   // 图片上传前
   const beforeUpload = (file: RcFile, FileList: RcFile[]) => {
+    if (!id) {
+      message.warning("请保存申请单，生成id后再上传附件！");
+      return false;
+    }
     const arr = file.name.split(".");
     if (list.length + FileList.length > 50) {
       message.error("最多只能上传50张图片！");

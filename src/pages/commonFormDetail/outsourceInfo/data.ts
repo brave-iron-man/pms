@@ -39,7 +39,7 @@ export const outsourceProjectProposal = [
     },
     {
         label: '委外单位',
-        name: 'outsource_unit',
+        name: 'name_cn',
         type: 'input',
         props: {
             disabled: true,
@@ -48,7 +48,7 @@ export const outsourceProjectProposal = [
     },
     {
         label: '委外联系人',
-        name: 'outsource_contact',
+        name: 'contact_name',
         type: 'input',
         props: {
             disabled: true,
@@ -57,7 +57,7 @@ export const outsourceProjectProposal = [
     },
     {
         label: '委外地址',
-        name: 'outsource_address',
+        name: 'address',
         type: 'input',
         span: 23,
         props: {
@@ -98,7 +98,7 @@ export const outsourceDataReturn = [
     },
     {
         label: '委外单位',
-        name: 'outsource_unit',
+        name: 'name_cn',
         type: 'input',
         props: {
             disabled: true,
@@ -107,7 +107,7 @@ export const outsourceDataReturn = [
     },
     {
         label: '委外联系人',
-        name: 'outsource_contact',
+        name: 'contact_name',
         type: 'input',
         props: {
             disabled: true,
@@ -116,7 +116,7 @@ export const outsourceDataReturn = [
     },
     {
         label: '委外地址',
-        name: 'outsource_address',
+        name: 'address',
         type: 'input',
         span: 23,
         props: {

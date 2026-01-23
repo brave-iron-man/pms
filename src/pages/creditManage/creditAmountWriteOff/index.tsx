@@ -3,10 +3,8 @@ import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
-import { contractManageStore, tabsStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
-import { message } from "antd";
 import { getPermission } from "@/utils/tools";
 
 const Index = () => {
