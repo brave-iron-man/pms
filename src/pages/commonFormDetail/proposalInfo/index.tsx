@@ -393,7 +393,7 @@ const Index = ({
                                 </Form.Item>
                             </Col>
                         );
-                    }
+                    },
                 )}
             </Row>
             <ProposalModal
