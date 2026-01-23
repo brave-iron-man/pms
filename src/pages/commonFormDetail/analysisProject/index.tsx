@@ -6,7 +6,7 @@ import styles from './index.module.scss';
 import { message } from 'antd';
 
 interface Props {
-    type: string;
+    webOperateType: number;
     disabled: boolean;
     analyzeTodoType?: number;
     pooled_analysis_codes?: string;
@@ -15,7 +15,7 @@ interface Props {
     onChange?: (value: string) => void;
 }
 const Index = ({
-    type,
+    webOperateType,
     disabled,
     analyzeTodoType,
     pooled_analysis_codes,
@@ -27,12 +27,8 @@ const Index = ({
     const [dataSource, setDataSource] = useState<string[]>([]);
 
     useEffect(() => {
-        if (pooled_analysis_codes) {
-            const arr = pooled_analysis_codes.split(';');
-            setDataSource(arr);
-        } else {
-            setDataSource([]);
-        }
+        const arr = pooled_analysis_codes?.split(';') || [];
+        setDataSource(arr);
     }, [pooled_analysis_codes]);
 
     const addProposalChange = (value: string, task_id: string = '') => {
@@ -78,7 +74,7 @@ const Index = ({
                 ))}
             </div>
             <ProposalModal
-                type={type}
+                webOperateType={webOperateType}
                 open={open}
                 setOpen={setOpen}
                 isMergeAnalysis={true}

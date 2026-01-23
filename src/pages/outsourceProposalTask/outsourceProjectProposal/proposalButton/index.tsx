@@ -16,7 +16,7 @@ const Index: React.FC<IProps> = (props) => {
     const { addTabKeys } = tabsStore;
     const { setOutsourceProjectProposal } = outsourceManageStore;
 
-    const handleClick = (proposalType: number) => {
+    const handleClick = (proposal_type: number) => {
         if (selectedRows.length < 1) {
             message.warning(`请至少选择一条数据！`);
             return;
@@ -33,11 +33,10 @@ const Index: React.FC<IProps> = (props) => {
             }
         }
         setOutsourceProjectProposal({
-            proposalType,
+            proposal_type,
             list: refreshList,
             web_operate_type: 2,
             ordertaskIds: selectedRows.map((item) => item.id),
-            // project_code: selectedRows[0].project_code,
         });
         addTabKeys('outsourceProjectProposalDetail');
     };

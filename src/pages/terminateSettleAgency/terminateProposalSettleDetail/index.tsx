@@ -5,6 +5,6 @@ import { settlementManageStore } from '@/stores';
 
 const Index = () => {
     const { terminateProposalSettle } = settlementManageStore;
-    return <CommonFormDetail type="terminateProposalSettle" {...terminateProposalSettle} />;
+    return <CommonFormDetail {...terminateProposalSettle} />;
 };
 export default observer(Index);

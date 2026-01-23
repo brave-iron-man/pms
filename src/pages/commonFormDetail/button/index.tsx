@@ -10,113 +10,157 @@ import SubmitModal from '../submitModal';
 import { getOutsourceData } from '../outsourceInfo/data';
 import { getProposalData } from '../proposalInfo/data';
 import { getAnalysisData } from '../analysisInfo/data';
-import { getValidatorFields, ValidatorFieldTooltips } from './../sampleList/data';
-import { getEmailButton, submitTypeMap } from './../data';
+import { getValidatorFields, validatorFieldTooltips } from '../sampleList/data';
 
+const submitTypeMap: Record<string, number> = {
+    0: 0,
+    1: 0,
+    2: 1,
+    3: 4,
+    4: 2,
+    5: 3,
+};
+
+const getAmount = (value: string | number | undefined | null) => {
+    return typeof value === 'string' && value ? Number(value.replace(/,/g, '')) : value;
+};
+
+const getEmailButton = ({ webOperateType, proposalType, isRedo, outsourceType }: ObjType) => {
+    if (webOperateType === 0) {
+        return proposalType !== 7;
+    } else if (webOperateType === 1 && !isRedo) {
+        return proposalType !== 7;
+    } else if (webOperateType === 2 && outsourceType === 1) {
+        return true;
+    }
+};
 interface Props {
     id: string;
-    type: string;
     form: FormInstance;
     disabled: boolean;
     isRedo: boolean;
+    outsourceType?: number;
+    analyzeTodoType?: number;
+    isOutsource?: boolean;
     sampleData: ObjType;
     storageCodes: string[];
     proposalProjectInfo: ObjType[];
-    proposal_type: number;
-    web_operate_type?: number;
+    proposalType: number;
+    webOperateType: number;
     proposalAnalysisId: string;
     pooled_analysis_ids: string;
     supportManLabel?: string;
     list?: () => void;
 }
 
-const amounts = ['total_proposal_amount', 'actual_proposal_amount', 'actual_total_proposal_amount'];
-
 const Index = ({
     form,
     id,
-    type,
     disabled,
     isRedo,
+    outsourceType,
+    analyzeTodoType,
+    isOutsource,
     sampleData,
     storageCodes,
-    proposal_type,
-    web_operate_type,
+    proposalType,
+    webOperateType,
     proposalProjectInfo,
     pooled_analysis_ids,
     proposalAnalysisId,
     supportManLabel,
     list,
 }: Props) => {
+    const detailKey = tabsStore.activeKey;
     const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState(false);
     const [emailOpen, setEmailOpen] = useState(false);
 
     const getSubmitData = () => {
-        const proposalTask: ObjType = { id, proposal_type, web_operate_type };
+        const proposalTask: ObjType = { id, proposal_type: proposalType, web_operate_type: webOperateType };
         const proposalAnalysis: ObjType = { id: proposalAnalysisId };
-        const value = form.getFieldsValue();
-        const keys = Object.keys(value);
-        const outsourceData = getOutsourceData(type);
-        const proposalData = getProposalData({ type, proposal_type, isRedo });
-        const analysisData = getAnalysisData({ type, proposal_type, isRedo });
+        const { project_cycle, project_finish_time, productline_name, approval_cycle, ...rest } = form.getFieldsValue();
+        const keys = Object.keys(rest);
+        const outsourceData = getOutsourceData({
+            webOperateType,
+            proposalType,
+            outsourceType,
+            analyzeTodoType,
+            isOutsource,
+        });
+        const proposalData = getProposalData({
+            webOperateType,
+            proposalType,
+            isRedo,
+            outsourceType,
+            analyzeTodoType,
+            isOutsource,
+        });
+        const analysisData = getAnalysisData({ webOperateType, proposalType, isRedo, outsourceType });
         outsourceData.forEach((item: ObjType) => {
-            if (item.isSubmit) {
-                proposalTask[item.name] = value[item.name];
+            if (item.name.endsWith('amount')) {
+                proposalTask[item.name] = getAmount(rest[item.name]);
+            } else {
+                proposalTask[item.name] = rest[item.name];
             }
         });
         proposalData.forEach((item: ObjType) => {
-            if (item.isSubmit) {
-                proposalTask[item.name] = value[item.name];
-                if (item.name === 'support_man_id') {
-                    proposalTask.support_man = supportManLabel;
-                }
-                if (amounts.includes(item.name) && typeof value[item.name] === 'string') {
-                    proposalTask[item.name] = Number(value[item.name].replaceAll(',', ''));
-                }
+            if (item.name === 'support_man_id') {
+                proposalTask.support_man = supportManLabel;
+            }
+            if (item.name.endsWith('cycle') && rest[item.name]) {
+                proposalTask[item.name] = Number(rest[item.name]);
+            } else if (item.name.endsWith('amount')) {
+                proposalTask[item.name] = getAmount(rest[item.name]);
+            } else {
+                proposalTask[item.name] = rest[item.name];
             }
         });
         analysisData.forEach((item: ObjType) => {
-            if (item.isSubmit) {
-                proposalAnalysis[item.name] = value[item.name];
+            if (item.name.endsWith('cycle') && rest[item.name]) {
+                proposalAnalysis[item.name] = Number(rest[item.name]);
+            } else if (item.name.endsWith('amount')) {
+                proposalAnalysis[item.name] = getAmount(rest[item.name]);
+            } else {
+                proposalAnalysis[item.name] = rest[item.name];
             }
         });
 
         if (analysisData.length) {
-            proposalAnalysis.remark = value.analysis_remark;
+            proposalAnalysis.remark = rest.analysis_remark;
             delete proposalAnalysis.analysis_remark;
         }
-        if (value.proposal_time) {
-            proposalTask.proposal_time = dayjs(value.proposal_time).format('YYYY-MM-DD HH:mm:ss');
+        if (rest.proposal_time) {
+            proposalTask.proposal_time = dayjs(rest.proposal_time).format('YYYY-MM-DD HH:mm:ss');
         }
-        if (value.analysis_start_time) {
-            proposalAnalysis.analysis_start_time = dayjs(value.analysis_start_time).format('YYYY-MM-DD HH:mm:ss');
+        if (rest.analysis_start_time) {
+            proposalAnalysis.analysis_start_time = dayjs(rest.analysis_start_time).format('YYYY-MM-DD HH:mm:ss');
         }
         if (keys.includes('re_product_type')) {
-            proposalTask.re_product_type = value.re_product_type;
+            proposalTask.re_product_type = rest.re_product_type;
         }
         if (keys.includes('need_group')) {
-            proposalAnalysis.need_group = value.need_group;
+            proposalAnalysis.need_group = rest.need_group;
         }
         if (keys.includes('is_cloud')) {
-            proposalAnalysis.is_cloud = value.is_cloud;
-            if (value.is_cloud === 1) {
-                proposalAnalysis.cloud_auth = value.cloud_auth;
-                proposalAnalysis.cloud_system = value.cloud_system;
+            proposalAnalysis.is_cloud = rest.is_cloud;
+            if (rest.is_cloud === 1) {
+                proposalAnalysis.cloud_auth = rest.cloud_auth;
+                proposalAnalysis.cloud_system = rest.cloud_system;
             }
         }
         if (keys.includes('pooled_analysis_codes')) {
             proposalAnalysis.pooled_analysis_ids = pooled_analysis_ids;
-            proposalAnalysis.pooled_analysis_codes = value.pooled_analysis_codes;
+            proposalAnalysis.pooled_analysis_codes = rest.pooled_analysis_codes;
         }
         if (keys.includes('outsource_path')) {
-            proposalAnalysis.outsource_path = value.outsource_path;
+            proposalAnalysis.outsource_path = rest.outsource_path;
         }
         if (keys.includes('outsource_auth')) {
-            proposalAnalysis.outsource_auth = value.outsource_auth;
+            proposalAnalysis.outsource_auth = rest.outsource_auth;
         }
         if (keys.includes('outsource_allocation_path')) {
-            proposalAnalysis.outsource_allocation_path = value.outsource_allocation_path;
+            proposalAnalysis.outsource_allocation_path = rest.outsource_allocation_path;
         }
 
         const projectList: ObjType[] = [];
@@ -132,20 +176,15 @@ const Index = ({
                 projectList.push({
                     contract_code,
                     project_code,
-                    proposal_amount,
-                    increment_amount,
-                    actual_proposal_amount,
-                    credit_amount,
+                    proposal_amount: getAmount(proposal_amount),
+                    increment_amount: getAmount(increment_amount),
+                    actual_proposal_amount: getAmount(actual_proposal_amount),
+                    credit_amount: getAmount(credit_amount),
                 });
-            }
+            },
         );
 
-        return {
-            type: submitTypeMap[type],
-            proposalTask,
-            proposalAnalysis,
-            projectList,
-        };
+        return { type: submitTypeMap[webOperateType], proposalTask, proposalAnalysis, projectList };
     };
     // 提交
     const submitProposal = async (remark: string) => {
@@ -154,8 +193,7 @@ const Index = ({
             remark,
         });
         if (status.value === 200) {
-            message.success('提交成功！');
-            removeTabKeys(type + 'Detail');
+            removeTabKeys(detailKey);
             list?.();
         } else {
             message.error(msg);
@@ -167,7 +205,7 @@ const Index = ({
         if (storageCodes.length > 1) {
             Modal.info({
                 title: '开题操作',
-                content: `即将对 [${storageCodes.join('][')}] 共 ${sampleData.total_size} 个样本开题，请确认!`,
+                content: `即将对 [${storageCodes.join('][')}] 共 ${sampleData.total} 个样本开题，请确认!`,
                 onOk() {
                     setState(true);
                 },
@@ -181,7 +219,7 @@ const Index = ({
     const submitChange = (setState: (value: boolean) => void) => {
         return () => {
             form.validateFields().then(() => {
-                const data = getValidatorFields({ type, proposal_type, isRedo });
+                const data = getValidatorFields({ webOperateType, proposalType, isRedo, outsourceType });
                 if (!data.length || !sampleData.data.length) {
                     multipleProposalConfirm(setState);
                 } else {
@@ -190,7 +228,7 @@ const Index = ({
                     for (let i = 0; i < arr.length; i++) {
                         for (let j = 0; j < data.length; j++) {
                             if (first[data[j]] !== arr[i][data[j]]) {
-                                message.warning(ValidatorFieldTooltips[data[j]]);
+                                message.warning(validatorFieldTooltips[data[j]]);
                                 return;
                             }
                         }
@@ -212,12 +250,12 @@ const Index = ({
             >
                 提交
             </BaseButton>
-            {getEmailButton({ type, proposal_type, isRedo }) && (
+            {getEmailButton({ webOperateType, proposalType, isRedo, outsourceType }) && (
                 <BaseButton type="cancel" icon="icon-mailing" disabled={disabled} onClick={submitChange(setEmailOpen)}>
                     提交并发送
                 </BaseButton>
             )}
-            {type === 'outsourceProjectProposal' ? (
+            {webOperateType === 2 && outsourceType === 1 ? (
                 <OutsourceProposalEmail
                     id={id}
                     list={list}
@@ -226,14 +264,13 @@ const Index = ({
                     getSubmitData={getSubmitData}
                 />
             ) : (
-                (type === 'projectProposal' || type === 'proposalAgency') && (
+                (webOperateType === 0 || webOperateType === 1) && (
                     <ProposalEmail
                         id={id}
-                        type={type}
-                        getSubmitData={getSubmitData}
-                        list={list}
                         open={emailOpen}
                         setOpen={setEmailOpen}
+                        getSubmitData={getSubmitData}
+                        list={list}
                     />
                 )
             )}

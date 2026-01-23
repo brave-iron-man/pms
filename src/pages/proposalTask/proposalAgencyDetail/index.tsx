@@ -5,6 +5,6 @@ import { proposalManageStore } from '@/stores';
 
 const Index = () => {
     const { proposalAgency } = proposalManageStore;
-    return <CommonFormDetail type="proposalAgency" {...proposalAgency} />;
+    return <CommonFormDetail {...proposalAgency} />;
 };
 export default observer(Index);

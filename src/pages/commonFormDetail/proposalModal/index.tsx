@@ -7,14 +7,15 @@ const getTitle = (isMergeAnalysis?: boolean) => {
     return isMergeAnalysis ? '请选择开题单号' : '请选择历史已删除开题单号';
 };
 interface Props {
-    type: string;
+    webOperateType: number;
     open: boolean;
+    isOutsource?: boolean;
     isMergeAnalysis?: boolean;
     analyzeTodoType?: number;
     setOpen: (open: boolean) => void;
     onChange: (code: string, id?: string) => void;
 }
-const Index = ({ analyzeTodoType, type, open, setOpen, isMergeAnalysis, onChange }: Props) => {
+const Index = ({ webOperateType, analyzeTodoType, isOutsource, open, setOpen, isMergeAnalysis, onChange }: Props) => {
     const [list, setList] = useState<ObjType[]>([]);
     const [value, setValue] = useState<string>('');
 
@@ -41,9 +42,12 @@ const Index = ({ analyzeTodoType, type, open, setOpen, isMergeAnalysis, onChange
     };
 
     const getUrl = () => {
-        // 默认是项目开题和开题待办
         let value =
-            type === 'outsourceProjectProposal' || (type === 'analyzeTodoList' && analyzeTodoType === 2) ? 2 : 1;
+            webOperateType === 2 ||
+            (webOperateType === 3 && analyzeTodoType === 3) ||
+            (webOperateType === 4 && isOutsource)
+                ? 2
+                : 1;
         let api = isMergeAnalysis ? apiMap.getAllTaskCodeList : apiMap.getDelTaskCodeList;
         return api + value;
     };

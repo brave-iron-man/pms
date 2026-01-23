@@ -5,6 +5,6 @@ import { analyzeManageStore } from '@/stores';
 
 const Index = () => {
     const { analyzeTodoList } = analyzeManageStore;
-    return <CommonFormDetail type="analyzeTodoList" {...analyzeTodoList} />;
+    return <CommonFormDetail {...analyzeTodoList} />;
 };
 export default observer(Index);

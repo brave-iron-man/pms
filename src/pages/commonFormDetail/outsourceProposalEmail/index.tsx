@@ -4,7 +4,7 @@ import { Drawer, BaseButton } from '@/uiComponents';
 import Editor from '@/components/editor';
 import MultiEmailInput from '@/components/multiEmailInput';
 import FilesLocalUpload from '@/components/filesLocalUpload';
-import SubmitModal from './../submitModal';
+import SubmitModal from '../submitModal';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
 
@@ -18,6 +18,7 @@ interface Props {
     list?: () => void;
 }
 const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发送', okText = '提交并发送' }: Props) => {
+    const detailKey = tabsStore.activeKey;
     const { removeTabKeys } = tabsStore;
     const [form] = Form.useForm();
     const [proposalData, setProposalData] = useState<ObjType>({});
@@ -141,7 +142,7 @@ const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发�
             JSON.stringify({
                 ...rest,
                 ...emailRestValue,
-            })
+            }),
         );
         if (fileInfo?.length) {
             fileInfo.forEach((file: any) => {
@@ -153,7 +154,7 @@ const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发�
             headers: { 'Content-Type': 'multipart/form-data' },
         });
         if (status.value === 200) {
-            removeTabKeys('outsourceProjectProposalDetail');
+            removeTabKeys(detailKey);
             list?.();
             setIsSubmit(false);
         } else {
