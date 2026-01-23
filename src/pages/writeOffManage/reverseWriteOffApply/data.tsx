@@ -164,7 +164,7 @@ export const columns = (tab: string, page: string, pageMap: ObjType): any => {
             width: 170,
         },
         {
-            title: '再核销客题组',
+            title: '再核销课题组',
             dataIndex: 'redo_customer_group', // name_cn
             props: {
                 tableName: 'm_group2',
@@ -398,7 +398,7 @@ export const columns = (tab: string, page: string, pageMap: ObjType): any => {
             width: 170,
         },
         {
-            title: '再核销客题组',
+            title: '再核销课题组',
             dataIndex: 'redo_group_name',
             props: {
                 tableName: 'p_cancelverification',
