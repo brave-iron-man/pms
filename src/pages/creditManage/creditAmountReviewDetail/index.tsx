@@ -43,7 +43,7 @@ interface Props {
 }
 const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
     const [form] = Form.useForm();
-    const { type, credit_type, ids, node, subNode, workflow_node } =
+    const { type, credit_type, ids, node, subNode, workflow_node, list } =
         page === 'creditAmountReviewDetail'
             ? creditManageStore.creditAmountReviewDetail
             : saleCreditManageStore.saleCreditAmountReviewDetail;
@@ -163,7 +163,7 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                     label: value.rest_amount,
                     name: `rest_amount_${i}`,
                     initialValue: item.rest_amount,
-                }
+                },
             );
         });
         return arr;
@@ -210,10 +210,10 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
             <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
                 {getPermission('pms_business_credit_audit_approve') && subNode !== 'processed' && (
-                    <SubmitButtonModal type={'approved'} id={ids[0]} />
+                    <SubmitButtonModal type={'approved'} id={ids[0]} list={list} />
                 )}
                 {getPermission('pms_business_credit_audit_reject') && subNode !== 'processed' && (
-                    <SubmitButtonModal type={'back'} id={ids[0]} />
+                    <SubmitButtonModal type={'back'} id={ids[0]} list={list} />
                 )}
             </DetailHeader>
             <SubTitle title={'申请内容'} />

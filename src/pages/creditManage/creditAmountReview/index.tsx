@@ -172,7 +172,7 @@ const Index = ({ page = 'creditAmountReview' }: Props) => {
                 children: (
                     <Table
                         style={{ marginTop: '20px' }}
-                        columns={columns('1', page)}
+                        columns={columns('1', page, getWaitReviewList)}
                         loading={loading}
                         listData={listData}
                         pageSize={pagesObj}
