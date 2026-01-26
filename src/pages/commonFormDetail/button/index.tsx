@@ -137,7 +137,7 @@ const Index = ({
                     actual_proposal_amount,
                     credit_amount,
                 });
-            }
+            },
         );
 
         return {
@@ -167,7 +167,7 @@ const Index = ({
         if (storageCodes.length > 1) {
             Modal.info({
                 title: '开题操作',
-                content: `即将对 [${storageCodes.join('][')}] 共 ${sampleData.total_size} 个样本开题，请确认!`,
+                content: `即将对 [${storageCodes.join('][')}] 共 ${sampleData.total} 个样本开题，请确认!`,
                 onOk() {
                     setState(true);
                 },
