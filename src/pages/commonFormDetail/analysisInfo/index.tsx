@@ -166,7 +166,6 @@ const Index = ({
         const now = dayjs(value);
         const daysLater = now.format('YYYY-MM-DD HH:mm:ss');
         const analysisCycle = form.getFieldValue('analysis_cycle');
-
         if (numRe.test(analysisCycle)) {
             const daysLater2 = now.add(Number(analysisCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
             obj = {

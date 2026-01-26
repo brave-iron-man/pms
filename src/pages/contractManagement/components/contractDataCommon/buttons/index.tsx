@@ -57,6 +57,8 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
     };
 
     const customValidator = () => {
+        setCustomMsg('');
+        setNodeState(undefined);
         if (!selectedRowKeys.length) {
             message.warning('请选择操作内容！');
             return true;
@@ -165,7 +167,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
                 label: <span onClick={() => contractDown('pdf')}>下载 PDF</span>,
             },
         ],
-        [selectedRowKeys]
+        [selectedRowKeys],
     );
 
     return (
