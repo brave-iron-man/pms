@@ -217,7 +217,7 @@ const Index = ({
             analysisData.forEach((item: ObjType) => {
                 if (!excludeAnalysisFields.includes(item.name)) {
                     let value = data.proposalAnalysis[item.name];
-                    obj[item.name] = item.name.includes('amount') ? value ?? 0 : value;
+                    obj[item.name] = item.name.includes('amount') ? (value ?? 0) : value;
                 }
             });
             setMixInfo(data.mixInfo);

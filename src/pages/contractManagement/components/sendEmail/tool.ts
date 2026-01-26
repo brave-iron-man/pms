@@ -38,6 +38,9 @@ export const payMethod = (
     return '';
 };
 
+const getResetTdStyle = () => {
+    return "width: auto; text-align: center; border: 1px solid #000;"
+};
 // 甲乙方信息
 export const getPartyInfo = (data: Record<string, any> = {}) => {
     // part_b_company-后端单词写错因涉及的范围比较多放弃更改
@@ -47,31 +50,31 @@ export const getPartyInfo = (data: Record<string, any> = {}) => {
         '上海桑尼生物科技有限公司': '上海市青浦区沪青平公路3938弄163、165、166、167号三层',
     };
 
-    return `<table style="width: auto;">
+    return `<table style="width: auto; border-collapse: collapse; font-size: 12px; font-family: 微软雅黑; border: 1px solid #000;">
         <tbody>
             <tr>
-               <td colSpan="1" rowSpan="1" width="auto">签约信息</td>
-               <td colSpan="1" rowSpan="1" width="auto">单位名称</td>
-               <td colSpan="1" rowSpan="1" width="auto">课题组联系人</td>
-               <td colSpan="1" rowSpan="1" width="auto">项目联系人</td>
-               <td colSpan="1" rowSpan="1" width="auto">电话</td>
-               <td colSpan="1" rowSpan="1" width="auto">电子邮箱</td>
+               <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">签约信息</td>
+               <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">单位名称</td>
+               <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">课题组联系人</td>
+               <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">项目联系人</td>
+               <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">电话</td>
+               <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">电子邮箱</td>
             </tr>
              <tr>
-                <td colSpan="1" rowSpan="1" width="auto">甲方信息</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.party_a_company}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.group_director}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.contact}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.mobile}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.email}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">甲方信息</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.party_a_company}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.group_director}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.contact}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.mobile}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.email}</td>
              </tr>
              <tr>
-                <td colSpan="1" rowSpan="1" width="auto">乙方信息</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.part_b_company}</td>
-                <td colSpan="1" rowSpan="1" width="auto"></td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.sale_man}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.sale_mobile}</td>
-                <td colSpan="1" rowSpan="1" width="auto">${data.sale_email}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">乙方信息</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.part_b_company}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}"></td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.sale_man}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.sale_mobile}</td>
+                <td colSpan="1" rowSpan="1" style="${getResetTdStyle()}">${data.sale_email}</td>
              </tr>
         </tbody>
     </table>`;
@@ -132,7 +135,7 @@ export const getServiceContent = (data: Record<string, any> = {}) => {
 
     // 表格头
     columns.forEach((item: any) => {
-        header += `<td colSpan="1" rowSpan="1" width="auto">${item.title}</td>`;
+        header += `<td style="${getResetTdStyle()}" colSpan="1" rowSpan="1">${item.title}</td>`;
     });
 
     // 表格内容
@@ -141,19 +144,19 @@ export const getServiceContent = (data: Record<string, any> = {}) => {
         columns.forEach((col: any) => {
             // 千位分隔符处理
             const value = col.thousandsDelimiter ? item[col.dataIndex].toLocaleString() : item[col.dataIndex];
-            body += `<td colSpan="1" rowSpan="1" width="auto">${value}</td>`;
+            body += `<td style="${getResetTdStyle()}" colSpan="1" rowSpan="1">${value}</td>`;
         });
         body += '</tr>';
     });
 
-    return `<table style="width: auto;">
+    return `<table style="width: auto; border-collapse: collapse; font-size: 12px; font-family: 微软雅黑; border: 1px solid #000;" >
         <tbody>
             <tr>
               ${header}
             </tr>
              ${body}
              <tr>
-                <td colSpan="8" rowSpan="1" width="auto" style="text-align: center;">
+                <td colSpan="8" rowSpan="1" style="${getResetTdStyle()}">
                     合计： ${data.total_amount_upper}（¥${data.total_amount.toLocaleString()}）
                 </td>
              </tr>
