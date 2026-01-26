@@ -61,6 +61,7 @@ const Index = ({ page = 'creditAmountApplyDetail' }: Props) => {
                 setDetailValues(data);
                 form.setFieldsValue({
                     ...data.baseInfo,
+                    fileInfo: data.fileInfo,
                     apply_user_id: data.baseInfo.apply_user_id,
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });

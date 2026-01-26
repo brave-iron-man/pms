@@ -75,9 +75,11 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                 },
             });
             if (status.value === 200) {
+                console.log(data);
                 setDetailValues(data);
                 form.setFieldsValue({
                     ...data.baseInfo,
+                    fileInfo: data.fileInfo || [],
                     verif_date: dayjs(data.baseInfo.verif_date),
                 });
                 setSelectedSale({

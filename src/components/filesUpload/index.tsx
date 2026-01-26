@@ -27,6 +27,7 @@ const Index = ({
   const counter = useRef(0); // 因请求做了防抖，当多文件上传时会被取消，所以加一个计数器在请求连接后面
   const [list, setList] = useState<any>(fileInfo);
 
+<<<<<<< HEAD
   useEffect(() => {
     // 避免上传完图片后出现抖动
     const isExist = fileInfo.every((m) =>
@@ -37,6 +38,71 @@ const Index = ({
       getFiles({ onChange, list: fileInfo, isForm, fileType });
     }
   }, [JSON.stringify(fileInfo)]);
+=======
+    useEffect(() => {
+        // 避免上传完图片后出现抖动
+        const isExist = fileInfo.every((m) => list.some((n: Record<string, any>) => m.id === n.id));
+        if (!isExist) {
+            setList(fileInfo);
+            getFiles({ onChange, list: fileInfo, isForm, fileType });
+        }
+    }, [JSON.stringify(fileInfo)]);
+
+    // 上传文件
+    const uplaodFile = (file: RcFile, unique: string) => {
+        list.push({
+            id: unique,
+            isNew: true,
+            percent: 0,
+            file_name: file.name,
+            status: 'active',
+            cancel: null,
+        });
+        setList([...list]);
+        getFiles({ onChange, list, isForm, fileType });
+        const formData: Record<string, any> = new FormData();
+        formData.append('id', id);
+        formData.append('file', file);
+        request
+            .post(apiMap.uploadFile + path + `?random=${++counter.current}`, formData, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+                cancelToken: new CancelToken(function executor(c) {
+                    list.at(-1).cancel = c;
+                }),
+                onUploadProgress: (e: AxiosProgressEvent) => {
+                    // 因局部作用域问题导致删除正在上传的文件时此作用域的list不会被删除，所以需要再次筛选
+                    const arr = list.filter((item: any) => item.cancel);
+                    const index = arr.findIndex((item: any) => item.id === unique);
+                    if (e.progress !== 1) {
+                        arr[index].percent = (e.progress || 0) * 100;
+                        setList([...arr]);
+                    }
+                },
+            })
+            .then(({ msg, status, data }: any) => {
+                const index = list.findIndex((item: any) => item.id === unique);
+                if (status.value === 200) {
+                    list.splice(index, 1, { isNew: true, ...data });
+                } else {
+                    message.error(msg);
+                    list[index].percent = 100;
+                    list[index].status = 'exception';
+                }
+                setList([...list]);
+                getFiles({ onChange, list, isForm, fileType });
+            })
+            .catch((err) => {
+                // 排除手动取消请求
+                if (!err.message.includes('canceled')) {
+                    const index = list.findIndex((item: any) => item.id === unique);
+                    list[index].percent = 100;
+                    list[index].status = 'exception';
+                    setList([...list]);
+                    getFiles({ onChange, list, isForm, fileType });
+                }
+            });
+    };
+>>>>>>> 7e1bf7b (fix: pms运营-开题任务-开题汇总)
 
   // 上传文件
   const uplaodFile = (file: RcFile, unique: string) => {
@@ -83,6 +149,7 @@ const Index = ({
           list[index].status = "exception";
         }
         setList([...list]);
+<<<<<<< HEAD
         getFiles({ onChange, list, isForm });
       })
       .catch((err) => {
@@ -93,6 +160,27 @@ const Index = ({
           list[index].status = "exception";
           setList([...list]);
           getFiles({ onChange, list, isForm, fileType });
+=======
+        getFiles({ onChange, list, isForm, fileType });
+    };
+
+    // 图片上传前
+    const beforeUpload = (file: RcFile, FileList: RcFile[]) => {
+        // if (!id) {
+        //     message.warning('此单id不存在，请先保存后再上传');
+        //     return false;
+        // }
+        const arr = file.name.split('.');
+        if (list.length + FileList.length > 50) {
+            message.error('最多只能上传50张图片！');
+            return false;
+        } else if (!(arr.length === 2 && acceptSuffix.some((item) => file.name.endsWith(item)))) {
+            message.warning(file.name + '文件格式不正确！');
+            return false;
+        } else if (file.size > 1024 * 1024 * 100) {
+            message.warning(file.name + '大小超过100MB！');
+            return false;
+>>>>>>> 7e1bf7b (fix: pms运营-开题任务-开题汇总)
         }
       });
   };
