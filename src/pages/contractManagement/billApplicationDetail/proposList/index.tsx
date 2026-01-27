@@ -43,6 +43,13 @@ const Index: React.FC<IProps> = (props) => {
         // 执行删除逻辑
         const newData = dataSource.filter((item) => !selectedRowKeys.includes(item.id));
         const restData = dataSource.filter((item) => selectedRowKeys.includes(item.id));
+        const lastPage = Math.ceil(dataSource.length / pagesObj.size!);
+        if ((pagesObj.page! - 1) * pagesObj.size! <= newData.length && lastPage === pagesObj.page) {
+            setPagesObj({
+                size: pagesObj.size,
+                page: pagesObj.page! - 1,
+            });
+        }
         setDataSource(newData);
         setRestRows(restData);
         setResultList({
@@ -225,7 +232,7 @@ const Index: React.FC<IProps> = (props) => {
             render: (_: number, record: any, index: number) => pagesObj?.size! * (pagesObj?.page! - 1) + index + 1,
         });
         return columnData;
-    }, [pagesObj, defaultColumns]);
+    }, [pagesObj, defaultColumns, dataSource]);
 
     const tableSelect: TableRowSelection<ObjType>['onChange'] = (newSelectedRowKeys) => {
         setSelectedRowKeys(newSelectedRowKeys);
@@ -247,10 +254,11 @@ const Index: React.FC<IProps> = (props) => {
                 disabled={billApplicationDetail.type === 'view'}
                 setVaule={(newDataSource: ObjType[]) => {
                     // 同时更新dataSource和resultList
-                    setDataSource(newDataSource);
+                    const arr = [...dataSource, ...newDataSource];
+                    setDataSource(arr);
                     setResultList({
                         ...resultList,
-                        proposalTaskInfo: newDataSource,
+                        proposalTaskInfo: arr,
                     });
                 }}
             />

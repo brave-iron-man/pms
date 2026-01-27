@@ -124,7 +124,7 @@ const Index = () => {
                     onChange: onSelectChange,
                 }}
                 onDownload={downloadChange({
-                    api: apiMap.contractReturnListExport,
+                    api: apiMap.contractRecordPageExport,
                     databaseTable: 'm_contract',
                     ids: selectedRowKeys,
                     pagination: pagesObj,
