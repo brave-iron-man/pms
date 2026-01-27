@@ -131,6 +131,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
+        width: 150,
         render: (text: string) => {
             return (
                 <Popover content={text}>
@@ -367,6 +368,7 @@ export const columns: ObjType[] = [
             tableName: 'm_project',
             singleSearch: true,
         },
+        width: 180,
         render: (text: string) => {
             return (
                 <Popover content={text || ''}>
