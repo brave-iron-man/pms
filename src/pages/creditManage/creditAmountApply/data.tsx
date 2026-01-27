@@ -32,6 +32,7 @@ export const columns = (tab: string, page: string): any => {
                             type: 'edit',
                             subNode: 'pending',
                             node: 'apply',
+                            workflow_node: 1400,
                             credit_type: record.credit_type?.value || 0,
                             tab: 1,
                         });
@@ -209,6 +210,7 @@ export const columns = (tab: string, page: string): any => {
                             type: 'view',
                             subNode: 'processed',
                             node: 'apply',
+                            workflow_node: 1400,
                             credit_type: record.credit_type?.value || 0,
                             tab: 2,
                         });

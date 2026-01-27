@@ -4,6 +4,7 @@ import { BaseModal, BaseButton } from '@/uiComponents';
 import { FormInstance } from 'antd/lib';
 import request, { apiMap } from '@/server';
 import dayjs from 'dayjs';
+import { decimalNumRe, negativeDecimalNumRe } from '@/utils/regular';
 
 interface IProps {
     form: FormInstance;
@@ -45,6 +46,32 @@ const Index: React.FC<IProps> = (props) => {
             // 当type为submit时进行表单校验，为save时直接获取表单值
             const formValues = type === 'submit' ? await form.validateFields() : form.getFieldsValue();
             if (formValues) {
+                if (type === 'save') {
+                    if (typeof formValues.apply_credit_amount === 'string' && formValues.apply_credit_amount) {
+                        if (!negativeDecimalNumRe.test(formValues.apply_credit_amount.replace(/,/g, ''))) {
+                            message.warning('请输入正确的申请信用金额！');
+                            return;
+                        }
+                    }
+                    if (typeof formValues.proposal_amount === 'string' && formValues.proposal_amount) {
+                        if (!negativeDecimalNumRe.test(formValues.proposal_amount.replace(/,/g, ''))) {
+                            message.warning('请输入正确的开题金额！');
+                            return;
+                        }
+                    }
+                    if (credit_type === 0) {
+                        if (!formValues.storage_code) {
+                            message.warning('入库单号不能为空！');
+                            return;
+                        }
+                    } else {
+                        if (!formValues.task_code) {
+                            message.warning('开题单号不能为空！');
+                            return;
+                        }
+                    }
+                }
+
                 const { status, msg } = await request.post(apiMap.saveCreditTask, {
                     datas: {
                         creditTask: {
@@ -104,7 +131,7 @@ const Index: React.FC<IProps> = (props) => {
                 onCancel={() => setOpen(false)}
             >
                 <span>{type === 'submit' ? '确定要把单据提交到下一个页面吗？' : '确定保存吗？'}</span>
-                <Input
+                <Input.TextArea
                     value={inputValue}
                     placeholder={'请输入备注信息'}
                     onChange={(e) => setInputValue(e.target.value)}

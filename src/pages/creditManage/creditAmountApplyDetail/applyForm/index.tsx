@@ -6,6 +6,7 @@ import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
 import dayjs from 'dayjs';
 import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
+import { decimalNumRe, negativeDecimalNumRe } from '@/utils/regular';
 
 interface IProps {
     form: FormInstance;
@@ -168,7 +169,24 @@ const Index: React.FC<IProps> = (props) => {
                         rules={[
                             {
                                 required: true,
-                                message: credit_type === 0 ? '请输入开题金额' : '开题金额不能为空',
+                                validator: (rule, value) => {
+                                    if (credit_type === 0) {
+                                        const v =
+                                            typeof value === 'undefined' ? '' : value.toString().replace(/,/g, '');
+                                        if (!v) {
+                                            return Promise.reject('请输入开题金额！');
+                                        } else if (!negativeDecimalNumRe.test(v)) {
+                                            return Promise.reject('请输入正确的开题金额！');
+                                        }
+                                        return Promise.resolve();
+                                    } else {
+                                        if (!value && value !== 0) {
+                                            return Promise.reject('开题金额不能为空');
+                                        }
+                                        return Promise.resolve();
+                                    }
+                                },
+                                // message: credit_type === 0 ? '请输入开题金额' : '开题金额不能为空',
                             },
                         ]}
                     >
@@ -183,7 +201,21 @@ const Index: React.FC<IProps> = (props) => {
                     <Form.Item
                         label="申请信用金额"
                         name="apply_credit_amount"
-                        rules={[{ required: true, message: '请输入申请信用金额' }]}
+                        rules={[
+                            {
+                                required: true,
+                                validator: (rule, value) => {
+                                    const v = typeof value === 'undefined' ? '' : value.toString().replace(/,/g, '');
+                                    if (!v) {
+                                        return Promise.reject('请输入申请信用金额！');
+                                    } else if (!negativeDecimalNumRe.test(v)) {
+                                        return Promise.reject('请输入正确的申请信用金额！');
+                                    }
+                                    return Promise.resolve();
+                                },
+                                // message: '请输入申请信用金额'
+                            },
+                        ]}
                     >
                         <Input placeholder="请输入申请信用金额" disabled={type === 'view'} />
                     </Form.Item>

@@ -11,7 +11,19 @@ const Index = ({ business_id, workflow_id }: Props) => {
     const [open, setOpen] = useState(true);
     const [dataSource, setDataSource] = useState<ObjType[][]>([]);
 
+    // useEffect(() => {
+    //     if (!open || !business_id || !workflow_id) return;
+    //     workflowNodePreview();
+    // }, [open, business_id, workflow_id]);
+
     useEffect(() => {
+        // 关闭审批流预览后值有变化时请求接口
+        if (open || !business_id || !workflow_id) return;
+        workflowNodePreview();
+    }, [business_id, workflow_id]);
+
+    useEffect(() => {
+        // 每次打开审批流预览是请求接口
         if (!open || !business_id || !workflow_id) return;
         workflowNodePreview();
     }, [open, business_id, workflow_id]);
