@@ -6,11 +6,11 @@ import { makePersistable } from "mobx-persist-store";
 interface ProjectProposal {
     disabled?: boolean
     isRedo?: boolean;
-    project_code?: string;
     ordertaskIds?: string[]
     storageCodes?: string[]
-    proposalId?: string;
-    proposalType?: number;
+    proposal_id?: string;
+    project_code?: string;
+    proposal_type?: number;
     web_operate_type?: number;
     list?: () => void;
 }
@@ -26,6 +26,9 @@ class ProposalManage {
         disabled: false,
         web_operate_type: 1
     };
+    proposalSummary: ProjectProposal = {
+        disabled: true,
+    };
 
 
     constructor() {
@@ -35,6 +38,7 @@ class ProposalManage {
             properties: [
                 "projectProposal",
                 "proposalAgency",
+                "proposalSummary",
             ],
             storage: window.sessionStorage,
             stringify: true,
@@ -46,6 +50,9 @@ class ProposalManage {
     };
     setProposalAgency = (data: ProjectProposal) => {
         this.proposalAgency = data;
+    };
+    setProposalSummary = (data: ProjectProposal) => {
+        this.proposalSummary = data;
     };
 }
 
