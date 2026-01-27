@@ -5,11 +5,12 @@ import { makePersistable } from "mobx-persist-store";
 
 interface OutsourceProjectProposal {
     disabled?: boolean;
-    proposalType?: number;
+    proposal_type?: number;
+    outsourceType?: number;
     web_operate_type?: number;
     ordertaskIds?: string[];
     project_code?: string;
-    proposalId?: string;
+    proposal_id?: string;
     list?: () => void;
 }
 
@@ -24,6 +25,9 @@ class OutsourceManage {
     outsourceDataReview: OutsourceProjectProposal = {
         disabled: false,
     };
+    outsourceProposalSummary: OutsourceProjectProposal = {
+        disabled: true,
+    };
 
 
     constructor() {
@@ -34,6 +38,7 @@ class OutsourceManage {
                 "outsourceProjectProposal",
                 "outsourceDataReturn",
                 "outsourceDataReview",
+                "outsourceProposalSummary",
             ],
             storage: window.sessionStorage,
             stringify: true,
@@ -48,6 +53,9 @@ class OutsourceManage {
     };
     setOutsourceDataReview = (data: OutsourceProjectProposal) => {
         this.outsourceDataReview = data;
+    };
+    setOutsourceProposalSummary = (data: OutsourceProjectProposal) => {
+        this.outsourceProposalSummary = data;
     };
 
 }

@@ -36,9 +36,19 @@ export const columns = (tab: string): any => {
       dataIndex: "is_overdue",
       props: {
         tableName: "p_credittask",
-        singleSearch: true,
+        checkboxOptions: [
+          {
+            label: "是",
+            value: 1,
+          },
+          {
+            label: "否",
+            value: -1,
+          },
+        ],
       },
       width: 120,
+      render: (num: number) => (num === 1 ? "是" : "否"),
     },
     {
       title: "已逾期/天",

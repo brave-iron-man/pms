@@ -3,7 +3,8 @@ import { makePersistable } from "mobx-persist-store";
 
 interface AnalyzeManageProps {
   disabled?: boolean;
-  proposalId?: string;
+  proposal_id?: string;
+  analyzeTodoType?: number;
   web_operate_type?: number;
   list?: () => void;
 }
