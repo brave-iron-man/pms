@@ -105,7 +105,8 @@ const Index: React.FC<IProps> = (props) => {
         setOpen(false);
         setProjectProposal({
             list: refreshList,
-            proposalType: 7,
+            proposal_type: 7,
+            web_operate_type: 0,
             project_code: selectedRows[0].project_code,
         });
         addTabKeys('projectProposalDetail');

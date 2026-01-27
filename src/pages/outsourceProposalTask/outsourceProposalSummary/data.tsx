@@ -1,6 +1,7 @@
-import { tabsStore, writeOffManageStore } from '@/stores';
+import { tabsStore, outsourceManageStore } from '@/stores';
 
 const { addTabKeys } = tabsStore;
+const { setOutsourceProposalSummary } = outsourceManageStore;
 
 export const columns = [
     {
@@ -12,7 +13,21 @@ export const columns = [
             singleSearch: true,
         },
         render: (text: string, record: ObjType) => {
-            return <a>{text}</a>;
+            return (
+                <a
+                    onClick={(e) => {
+                        e.preventDefault();
+                        setOutsourceProposalSummary({
+                            disabled: true,
+                            proposal_id: record.id,
+                            outsourceType: 3,
+                        });
+                        addTabKeys('outsourceProposalSummaryDetail');
+                    }}
+                >
+                    {text}
+                </a>
+            );
         },
     },
     {

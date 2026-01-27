@@ -17,3 +17,4 @@ export { default as saleCreditManageStore } from "./saleCreditManageStore";
 export { default as saleWriteOffManageStore } from "./saleWriteOffManageStore";
 export { default as saleAdvanceManageStore } from "./saleAdvanceManageStore";
 export { default as saleReceivableManageStore } from "./saleReceivableManageStore";
+export { default as exceptHandingStore } from "./exceptHandingStore";

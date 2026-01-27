@@ -6,19 +6,18 @@ import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import BaseModalButton from '@/components/baseModalButton';
 import { columns } from './data';
-import { tabsStore, settlementManageStore, proposalManageStore } from '@/stores';
+import { tabsStore, settlementManageStore } from '@/stores';
 import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
-    const { setSettlementTodo, setSettlementChangeApply } = settlementManageStore;
+    const { setSettlementTodo, setSettlementChangeApply, setSettlementTodoProposal } = settlementManageStore;
     const [activeKey, setActiveKey] = useState<string>('1');
     const [loading, withLoading] = useLoading();
     const [dataSource, setDataSource] = useState<ObjType[]>([]);
     const [listData, setListData] = useState<TableListType>();
     const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
     const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
-    const { setProjectProposal } = proposalManageStore;
     const [pagesObj, setPagesObj] = useState<PageSizeType>({
         page: 1,
         size: 100,
@@ -56,17 +55,18 @@ const Index = () => {
     const getProposalCodes = (proposalCodes: string, proposalIds: string) => {
         const codes = proposalCodes?.split(';') || [];
         const ids = proposalIds?.split(';') || [];
+
         const arr = codes.map((item, i) => (
             <div style={{ color: '#1677ff' }}>
                 <a
                     key={item}
                     onClick={(e) => {
                         e.preventDefault();
-                        setProjectProposal({
+                        setSettlementTodoProposal({
                             disabled: true,
-                            proposalId: ids[i],
+                            proposal_id: ids[i],
                         });
-                        addTabKeys('projectProposalDetail');
+                        addTabKeys('settlementTodoProposalDetail');
                     }}
                 >
                     {item}
@@ -80,6 +80,7 @@ const Index = () => {
                     style={{
                         display: 'inline-block',
                         width: '100%',
+                        lineHeight: 1,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -171,7 +172,7 @@ const Index = () => {
                         id: item.p_settlement.id,
                         settlement_code: addHighlightEntrance(item),
                         status: item.p_settlement.status,
-                        task_code: item.o_proposaltask.task_code,
+                        task_code: getProposalCodes(item.o_proposaltask.task_code, item.o_proposaltask.id),
                         settle_num: item.p_settlement.settle_num,
                         settle_amount: item.p_settlement.settle_amount,
                         storage_codes: item.o_proposaltask.storage_codes,

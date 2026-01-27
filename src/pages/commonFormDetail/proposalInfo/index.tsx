@@ -5,11 +5,11 @@ import Big from 'big.js';
 import { BaseIcon } from '@/uiComponents';
 import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
 import ProposalModal from '../proposalModal';
-import { numRe, negativeDecimalNumRe } from '@/utils/regular';
-import { getExtraDisabled } from './../data';
-import { getProposalData, getReProductType } from './data';
+import { numRe, negativeDecimalNumRe, decimalNumRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
+import { getReProductType, getTaskType } from './data';
+import { getProposalData } from './data';
 
 const typeMap: Record<string, React.FC> = {
     input: Input,
@@ -21,29 +21,29 @@ const typeMap: Record<string, React.FC> = {
     userAllListByDeptNo: UserAllListByDeptNo,
 };
 
-const outsourceProposalTypes = [11, 12, 13];
-
 interface Props {
-    type: string;
     form: FormInstance;
-    proposal_type: number;
+    webOperateType: number;
+    proposalType: number;
+    outsourceType: number;
     disabled: boolean;
     isRedo: boolean;
     analyzeTodoType: number;
     openProposalCreditAmt: number;
-    isOrderOutsource: boolean;
+    isOutsource: boolean;
     proposalProjectInfo: ObjType[];
     setSupportManLabel: (value: string) => void;
 }
 
 const Index = ({
-    type,
-    proposal_type,
+    form,
+    webOperateType,
+    proposalType,
+    outsourceType,
     disabled,
     isRedo,
-    form,
     analyzeTodoType,
-    isOrderOutsource,
+    isOutsource,
     proposalProjectInfo,
     openProposalCreditAmt,
     setSupportManLabel,
@@ -55,36 +55,25 @@ const Index = ({
     const [nodeFlow, setNodeFlow] = useState<SelectProps['options']>([]);
 
     useEffect(() => {
+        // 仅收费类型
         if (
-            ((type === 'projectProposal' || type === 'proposalAgency') && proposal_type === 7) ||
-            type === 'terminateOrderSettle'
+            webOperateType === 4 ||
+            ((webOperateType === 0 || webOperateType === 1 || webOperateType === 5) && proposalType === 7)
         ) {
             getDictList('proposal_charge_type', setChargeType);
         }
-        if (
-            type === 'projectProposal' ||
-            type === 'proposalAgency' ||
-            (type === 'analyzeTodoList' && analyzeTodoType !== 2) ||
-            (type === 'terminateOrderSettle' && !isOrderOutsource) ||
-            (type === 'terminateProposalSettle' && !outsourceProposalTypes.includes(proposal_type))
-        ) {
-            getDictList('proposal_task_type', setTaskType);
-        } else if (
-            type === 'outsourceProjectProposal' ||
-            type === 'outsourceDataReturn' ||
-            type === 'outsourceDataReview' ||
-            (type === 'analyzeTodoList' && analyzeTodoType === 2) ||
-            (type === 'terminateOrderSettle' && isOrderOutsource) ||
-            (type === 'terminateProposalSettle' && outsourceProposalTypes.includes(proposal_type))
-        ) {
-            getDictList('proposal_outsource_task_type', setTaskType);
-        }
+
         // 节点流向
-        if (![7, 8, 11, 12, 13].includes(proposal_type)) {
+        if (![7, 8, 11, 12, 13].includes(proposalType)) {
             nodeFlowList();
         }
+
+        // 任务单类型
+        const taskTypeValue = getTaskType({ webOperateType, proposalType, analyzeTodoType, isOutsource });
+        getDictList(taskTypeValue, setTaskType);
+        // 任务单级别
         getDictList('proposal_task_level', setTaskLevel);
-    }, [type, analyzeTodoType, isOrderOutsource, proposal_type]);
+    }, [webOperateType, analyzeTodoType, isOutsource, proposalType]);
 
     // 基础数据
     const getDictList = async (value: string, setData: (value: SelectProps['options']) => void) => {
@@ -124,92 +113,34 @@ const Index = ({
         setNodeFlow(arr);
     };
 
-    // 项目开题-开题单号
-    // 委外项目开题-开题单号
-    // 分析待办-自产复制-开题单号
-    const addProposalChange = (value: string, setState?: (value: boolean) => void) => {
-        if (setState) {
-            setState(true);
-        } else {
-            form.setFieldValue('task_code', value);
-        }
-    };
-
-    // 项目开题：高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
-    // 开题待办-重生产-高通量、蛋白代谢、基因工程-开题时间事件；
-    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
-    // 分析待办-自产复制-高通量、蛋白代谢、基因工程、仅测序-开题时间事件；
-    // 委外项目开题-开题时间事件；
-    const taskTimeChange = (value: Dayjs) => {
-        const obj: ObjType = {};
-        const now = dayjs(value);
-        const taskCycle = form.getFieldValue('task_cycle');
-        const analysisCycle = form.getFieldValue('analysis_cycle');
-        const proposalTime = form.getFieldValue('proposal_time');
-        const isTaskCycle = numRe.test(taskCycle);
-        const isAnalysisCycle = numRe.test(analysisCycle);
-
-        // 测序截止时间
-        if (isTaskCycle && proposalTime) {
-            const daysLater = now.add(Number(taskCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
-            obj.proposal_finish_time = daysLater;
-        }
-
-        // 分析截止时间和审核截止时间
-        if (isTaskCycle && isAnalysisCycle) {
-            const daysLater = now.add(Number(taskCycle) + Number(analysisCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
-            obj.analysis_deadline = daysLater;
-            obj.audit_deadline = daysLater;
-        }
-        form.setFieldsValue({
-            ...form.getFieldsValue(),
-            ...obj,
-            proposal_time: value,
-        });
-    };
-
     // 项目开题-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
     // 开题待办-重生产-高通量、蛋白代谢、基因工程-测序周期事件
-    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
-    // 分析待办-自产复制-高通量、蛋白代谢、基因工程、仅测序-测序周期事件；
+    // 开题待办-重开题-高通量、蛋白代谢、基因工程、仅测序-测序周期事件
     // 委外项目开题-测序周期事件
-    const taskCycleChange = (value: string) => {
-        if (numRe.test(value)) {
-            const taskTime = form.getFieldValue('proposal_time');
-            const now = dayjs(taskTime);
-            const daysLater = now.add(Number(value), 'day').format('YYYY-MM-DD HH:mm:ss');
-            if (taskTime) {
-                form.setFieldsValue({
-                    ...form.getFieldsValue(),
-                    proposal_finish_time: daysLater,
-                });
-            }
-            cycleChange(value);
-        } else {
-            form.setFieldsValue({
-                ...form.getFieldsValue(),
-                proposal_finish_time: '',
-            });
-            cycleChange('');
-        }
+    const proposalCycleChange = (value: string) => {
+        const proposalCycle = numRe.test(value) ? value : '';
+        const proposalTime = form.getFieldValue('proposal_time');
+        const now = dayjs(proposalTime);
+        const daysLater =
+            proposalCycle && proposalTime ? now.add(Number(value), 'day').format('YYYY-MM-DD HH:mm:ss') : '';
+        cycleChange(proposalCycle, daysLater);
     };
 
-    // 项目开题-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
+    // 项目开题-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期
     // 开题待办-重生产-高通量、蛋白代谢、基因工程-分析周期、审核周期和项目整体周期
-    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
-    // 分析待办-自产复制-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期；
+    // 开题待办-重开题-高通量、蛋白代谢、基因工程、仅测序-分析周期、审核周期和项目整体周期
     // 委外项目开题-分析周期、审核周期和项目整体周期
-    const cycleChange = (value: string) => {
+    const cycleChange = (value: string, proposal_finish_time: string = '') => {
         let obj = {
             project_cycle: '',
             analysis_finish_time: '',
             analysis_check_finish_time: '',
         };
+        const proposalTime = form.getFieldValue('proposal_time');
         const analysisSycle = form.getFieldValue('analysis_cycle');
-        if (value && numRe.test(analysisSycle)) {
+        if (value && proposalTime && numRe.test(analysisSycle)) {
+            const now = dayjs(proposalTime);
             const projectCycle = Number(value) + Number(analysisSycle);
-            const taskTime = form.getFieldValue('proposal_time');
-            const now = dayjs(taskTime);
             const daysLater = now.add(projectCycle, 'day').format('YYYY-MM-DD HH:mm:ss');
             obj = {
                 project_cycle: projectCycle.toString(),
@@ -220,11 +151,71 @@ const Index = ({
         form.setFieldsValue({
             ...form.getFieldsValue(),
             ...obj,
+            proposal_finish_time,
         });
     };
 
-    // 项目开题-仅收费、开题待办重结算-开题时间
-    const onlyChargedChange = (value: Dayjs) => {
+    // 项目开题、开题待办、委外项目开题-开题时间和测序周期
+    const proposalTimeTaskProposalCycle = (name: string, obj: ObjType) => {
+        if (name === 'proposal_time') {
+            obj.onChange = proposalTimeChange;
+        } else if (name === 'proposal_cycle') {
+            obj.onChange = (e: ObjType) => proposalCycleChange(e.target.value);
+        }
+    };
+
+    // 分析待办-自产复制（高通量、蛋白代谢、基因工程、仅测序、仅分析）-测序周期
+    const analyzeTodoProposalCycleChange = (e: ObjType) => {
+        const obj: ObjType = { proposal_finish_time: '' };
+        const value = numRe.test(e.target.value) ? e.target.value : '';
+        const proposalTime = form.getFieldValue('proposal_time');
+        if (proposalTime && value) {
+            obj.proposal_finish_time = dayjs(proposalTime).add(Number(value), 'day').format('YYYY-MM-DD HH:mm:ss');
+        }
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            ...obj,
+            proposal_cycle: value,
+        });
+    };
+
+    // 项目开题：高通量、蛋白代谢、基因工程、仅测序-开题时间事件
+    // 开题待办-重生产-高通量、蛋白代谢、基因工程-开题时间事件
+    // 开题待办-新建-高通量、蛋白代谢、基因工程、仅测序-开题时间事件
+    // 委外项目开题-开题时间事件
+    const proposalTimeChange = (value: Dayjs) => {
+        const obj: ObjType = {};
+        const now = dayjs(value);
+        const proposalCycle = form.getFieldValue('proposal_cycle');
+        const analysisCycle = form.getFieldValue('analysis_cycle');
+        const isProposalCycle = numRe.test(proposalCycle);
+        const isAnalysisCycle = numRe.test(analysisCycle);
+
+        // 测序截止时间
+        if (isProposalCycle) {
+            const daysLater = now.add(Number(proposalCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
+            obj.proposal_finish_time = daysLater;
+        }
+
+        // 分析截止时间和审核截止时间
+        if (isProposalCycle && isAnalysisCycle) {
+            const daysLater = now
+                .add(Number(proposalCycle) + Number(analysisCycle), 'day')
+                .format('YYYY-MM-DD HH:mm:ss');
+            obj.analysis_finish_time = daysLater;
+            obj.analysis_check_finish_time = daysLater;
+        }
+        form.setFieldsValue({
+            ...form.getFieldsValue(),
+            ...obj,
+            proposal_time: value,
+        });
+    };
+
+    // 项目开题-仅收费
+    // 开题待办重结算-开题时间
+    // 终止订单结算-开题时间
+    const onlyChargedProposalTimeChange = (value: Dayjs) => {
         const now = dayjs(value);
         form.setFieldsValue({
             ...form.getFieldsValue(),
@@ -233,33 +224,24 @@ const Index = ({
         });
     };
 
-    // 项目开题、开题待办-仅收费、重结算-开题时间
-    const onlyChargeTaskTime = (name: string, obj: ObjType) => {
-        if (name === 'proposal_time') {
-            obj.onChange = onlyChargedChange;
+    // 分析待办-自产复制（高通量、蛋白代谢、基因工程、仅测序、仅分析）-开题时间
+    const analyzeTodoProposalTimeChange = (value: Dayjs) => {
+        const obj: ObjType = {
+            proposal_finish_time: '',
+        };
+        const proposalCycle = form.getFieldValue('proposal_cycle');
+        if (numRe.test(proposalCycle)) {
+            obj.proposal_finish_time = dayjs(value).add(Number(proposalCycle), 'day').format('YYYY-MM-DD HH:mm:ss');
         }
-    };
-
-    // 项目开题、开题待办、委外数据返回、分析待办-自产复制-开题时间和测序周期
-    const taskTimeTaskCycle = (name: string, obj: ObjType) => {
-        if (name === 'proposal_time') {
-            obj.onChange = taskTimeChange;
-        } else if (name === 'task_cycle') {
-            obj.onChange = (e: any) => taskCycleChange(e.target.value);
-        }
-    };
-
-    // 终止订单结算-开题时间
-    const terminateOrderProposalTimeChange = (value: Dayjs) => {
         form.setFieldsValue({
             ...form.getFieldsValue(),
+            ...obj,
             proposal_time: value,
-            proposal_finish_time: dayjs(value).format('YYYY-MM-DD HH:mm:ss'),
         });
     };
 
     // 开题金额
-    const proposalAmountChange = (e: any) => {
+    const proposalAmountChange = (e: ObjType) => {
         const value = e.target.value.replaceAll(',', '');
         const proposalAmount: number[] = [];
         const incrementAmount: number[] = [];
@@ -296,10 +278,10 @@ const Index = ({
     };
 
     // 增值金额
-    const incrementAmountChange = (e: any) => {
+    const incrementAmountChange = (e: ObjType) => {
         const amountArr = [];
         const value = e.target.value.replaceAll(',', '');
-        const increment_amount = negativeDecimalNumRe.test(value) ? 0 : value;
+        const increment_amount = decimalNumRe.test(value) ? value : 0;
         const proposal_amount = form.getFieldValue('proposal_amount') || 0;
         proposalProjectInfo.forEach((item) => {
             amountArr.push(item.proposal_amount || 0, item.increment_amount || 0);
@@ -316,8 +298,8 @@ const Index = ({
 
     return (
         <Fragment>
-            {type === 'proposalAgency' && proposal_type !== 7 && isRedo && (
-                <Row>
+            {(webOperateType === 1 || webOperateType === 5) && proposalType !== 7 && isRedo && (
+                <Row gutter={16}>
                     <Col span={6}>
                         <Form.Item
                             label="重生产类型"
@@ -326,82 +308,94 @@ const Index = ({
                         >
                             <Select
                                 placeholder="请输入任务名称"
-                                disabled={disabled}
-                                options={getReProductType(proposal_type)}
+                                disabled={disabled || webOperateType === 5}
+                                options={getReProductType(proposalType)}
                             />
                         </Form.Item>
                     </Col>
                 </Row>
             )}
-            <Row>
-                {getProposalData({ type, proposal_type, isRedo, analyzeTodoType, isOrderOutsource }).map(
-                    (item: ObjType) => {
-                        const { component, props, span, isSubmit, ...rest } = item;
-                        const { enterButton } = props;
-                        const Com = typeMap[component];
-                        const obj: ObjType = {};
-                        const customDisabled = getExtraDisabled(type) || disabled || props.disabled;
-                        if (rest.name === 'task_code') {
-                            if (enterButton) {
-                                obj.enterButton = (
-                                    <Fragment>
-                                        <BaseIcon icon="icon-replace" type="font" />
-                                        {enterButton}
-                                    </Fragment>
-                                );
-                                obj.onSearch = (value: string) => addProposalChange(value, setOpen);
-                            }
-                        } else if (rest.name === 'task_type') {
-                            obj.options = taskType;
-                        } else if (rest.name === 'task_level') {
-                            obj.options = taskLevel;
-                        } else if (rest.name === 'charge_type') {
-                            obj.options = chargeType;
-                        } else if (rest.name === 'proposal_amount') {
-                            obj.onBlur = proposalAmountChange;
-                        } else if (rest.name === 'increment_amount') {
-                            obj.onBlur = incrementAmountChange;
-                        } else if (rest.name === 'support_man_id') {
-                            obj.setUserName = setSupportManLabel;
-                        } else if (rest.name === 'node_flow') {
-                            obj.options = nodeFlow;
-                            obj.optionFilterProp = 'label';
+            <Row gutter={16}>
+                {getProposalData({
+                    webOperateType,
+                    proposalType,
+                    isRedo,
+                    outsourceType,
+                    analyzeTodoType,
+                    isOutsource,
+                }).map((item: ObjType) => {
+                    const obj: ObjType = {};
+                    const { component, props, span, ...rest } = item;
+                    const { enterButton } = props;
+                    const Com = typeMap[component];
+                    const customDisabled = disabled || props.disabled;
+                    if (rest.name === 'task_code') {
+                        if (enterButton) {
+                            obj.enterButton = (
+                                <Fragment>
+                                    <BaseIcon icon="icon-replace" type="font" />
+                                    {enterButton}
+                                </Fragment>
+                            );
+                            obj.onSearch = () => setOpen(true);
                         }
-
-                        if (type === 'projectProposal' || type === 'proposalAgency') {
-                            // 项目开题和开题待办
-                            if (proposal_type === 7) {
-                                onlyChargeTaskTime(rest.name, obj);
-                            } else {
-                                taskTimeTaskCycle(rest.name, obj);
-                            }
-                        } else if (type === 'outsourceProjectProposal') {
-                            // 委外项目开题
-                            taskTimeTaskCycle(rest.name, obj);
-                        } else if (type === 'analyzeTodoList') {
-                            taskTimeTaskCycle(rest.name, obj);
-                        } else if (type === 'terminateOrderSettle') {
-                            if (rest.name === 'proposal_time') {
-                                obj.onChange = terminateOrderProposalTimeChange;
-                            }
-                        }
-
-                        return (
-                            <Col span={span || 6} key={item.name}>
-                                <Form.Item label={item.label} {...rest}>
-                                    <Com {...props} {...obj} disabled={customDisabled} />
-                                </Form.Item>
-                            </Col>
-                        );
+                    } else if (rest.name === 'task_type') {
+                        obj.options = taskType;
+                    } else if (rest.name === 'task_level') {
+                        obj.options = taskLevel;
+                    } else if (rest.name === 'charge_type') {
+                        obj.options = chargeType;
+                    } else if (rest.name === 'proposal_amount') {
+                        obj.onBlur = proposalAmountChange;
+                    } else if (rest.name === 'increment_amount') {
+                        obj.onBlur = incrementAmountChange;
+                    } else if (rest.name === 'support_man_id') {
+                        obj.setUserName = setSupportManLabel;
+                    } else if (rest.name === 'node_flow') {
+                        obj.options = nodeFlow;
+                        obj.optionFilterProp = 'label';
                     }
-                )}
+
+                    if (webOperateType === 0 || webOperateType === 1) {
+                        // 项目开题和开题待办-仅收费、重结算
+                        if (proposalType === 7) {
+                            if (rest.name === 'proposal_time') {
+                                obj.onChange = onlyChargedProposalTimeChange;
+                            }
+                        } else {
+                            proposalTimeTaskProposalCycle(rest.name, obj);
+                        }
+                    } else if (webOperateType === 2) {
+                        // 委外项目开题
+                        proposalTimeTaskProposalCycle(rest.name, obj);
+                    } else if (webOperateType === 3 && analyzeTodoType === 2) {
+                        if (rest.name === 'proposal_time') {
+                            obj.onChange = analyzeTodoProposalTimeChange;
+                        } else if (rest.name === 'proposal_cycle') {
+                            obj.onChange = analyzeTodoProposalCycleChange;
+                        }
+                    } else if (webOperateType === 4) {
+                        if (rest.name === 'proposal_time') {
+                            obj.onChange = onlyChargedProposalTimeChange;
+                        }
+                    }
+
+                    return (
+                        <Col span={span || 6} key={item.name}>
+                            <Form.Item label={item.label} {...rest}>
+                                <Com {...props} {...obj} disabled={customDisabled} />
+                            </Form.Item>
+                        </Col>
+                    );
+                })}
             </Row>
             <ProposalModal
-                type={type}
                 open={open}
                 setOpen={setOpen}
+                isOutsource={isOutsource}
+                webOperateType={webOperateType}
                 analyzeTodoType={analyzeTodoType}
-                onChange={(value) => addProposalChange(value)}
+                onChange={(value) => form.setFieldValue('task_code', value)}
             />
         </Fragment>
     );

@@ -23,9 +23,10 @@ export const columns = (tab: string, refreshList?: () => void): any => {
                                 setProposalAgency({
                                     list: refreshList,
                                     web_operate_type: 1,
-                                    proposalId: record.id,
+                                    proposal_id: record.id,
                                     disabled: tab !== '1',
-                                    isRedo: record.task_code.includes('-'),
+                                    // 重生产、重结算（重开题是正常的单子）
+                                    // isRedo: record.exception_type === '重生产' || record.exception_type === '重结算',
                                 });
                                 setTimeout(() => addTabKeys('proposalAgencyDetail'));
                             }}
