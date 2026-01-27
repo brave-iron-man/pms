@@ -206,7 +206,7 @@ const Index = () => {
   return (
     <div className={"global-container"}>
       <div className={style.header}>
-        <div>动植物基因组扩增子分组表提交</div>
+        <div>动植物基因组扩增子分组表</div>
         <div>
           <Buttons
             saveMethod={submitForm}

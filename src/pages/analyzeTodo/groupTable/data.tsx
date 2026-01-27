@@ -64,6 +64,7 @@ export const columns: any = (
       dataIndex: "check_status",
       width: 150,
       sorter: true,
+      ...getColumnSearchProps("check_status", "分组表状态", setParams),
       render: (data: ObjType) => data?.label,
     },
     {
@@ -71,6 +72,68 @@ export const columns: any = (
       dataIndex: "type",
       width: 150,
       sorter: true,
+      filters: [
+        {
+          text: "转录组",
+          value: 0,
+        },
+        {
+          text: "微生物多样性",
+          value: 1,
+        },
+        {
+          text: "宏基因组/宏转录组表",
+          value: 2,
+        },
+        {
+          text: "宏病毒组",
+          value: 3,
+        },
+        {
+          text: "单细胞",
+          value: 4,
+        },
+        {
+          text: "表观",
+          value: 5,
+        },
+        {
+          text: "单细胞",
+          value: 6,
+        },
+        {
+          text: "GWAS",
+          value: 7,
+        },
+        {
+          text: "动植物基因组群体进化样品分组表",
+          value: 8,
+        },
+        {
+          text: "动植物基因组扩增子分组表",
+          value: 9,
+        },
+        {
+          text: "动植物基因组图谱分组表",
+          value: 10,
+        },
+        {
+          text: "代谢分组表",
+          value: 11,
+        },
+        {
+          text: "蛋白分组表",
+          value: 12,
+        },
+      ],
+      // onFilter: (value: number, record: ObjType) => {
+      //   console.log(value);
+      //   // setParams((pre: any) => {
+      //   //   return {
+      //   //     type: value,
+      //   //   };
+      //   // });
+      // },
       render: (data: ObjType) => data?.label,
     },
     {

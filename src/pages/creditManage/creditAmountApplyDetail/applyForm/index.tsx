@@ -191,19 +191,21 @@ const Index: React.FC<IProps> = (props) => {
           offset={1}
         >
           <Form.Item
-            label="开题金额"
+            label="结题单总金额"
             name="proposal_amount"
             rules={[
               {
                 required: true,
                 message:
-                  credit_type === 0 ? "请输入开题金额" : "开题金额不能为空",
+                  credit_type === 0
+                    ? "请输入结题单总金额"
+                    : "结题单总金额不能为空",
               },
             ]}
           >
             <Input
               placeholder={
-                credit_type === 0 ? "请输入开题金额" : "系统自动带出"
+                credit_type === 0 ? "请输入结题单总金额" : "系统自动带出"
               }
               disabled={type === "view" || credit_type !== 0}
             />

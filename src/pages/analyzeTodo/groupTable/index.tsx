@@ -44,6 +44,7 @@ const Index: React.FC = () => {
         ],
       });
     }
+    console.log(filters);
   };
 
   const getTableList = async (params: ObjType) => {
