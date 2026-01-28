@@ -167,9 +167,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "测序策略",
-      dataIndex: "seq_name",
+      dataIndex: "seq_type",
       props: {
-        tableName: "o_ordertask",
+        tableName: "m_product",
         singleSearch: true,
       },
       width: 120,
