@@ -2,17 +2,16 @@ import React from "react";
 import { Form, Input, Row, Col, DatePicker, FormInstance, message } from "antd";
 import StorageCodeModal from "./storageCodeModal";
 import ProposalTaskCodeModal from "./proposaltaskCodeModal";
-import FilesLocalUpload from "@/components/filesLocalUpload";
-import request, { apiMap } from "@/server";
-import dayjs from "dayjs";
+import FilesUpload from "@/components/filesUpload";
 import UserAllListByDeptNo from "@/components/userAllListByDeptNo";
+import { decimalNumRe, negativeDecimalNumRe } from "@/utils/regular";
 
 interface IProps {
   form: FormInstance;
   type: string;
   page: string;
   credit_type?: number;
-  baseInfo: ObjType;
+  fileInfo: ObjType[];
   selectedSale: ObjType;
   selectedOrder: ObjType;
   contractId: string;
@@ -28,16 +27,11 @@ const Index: React.FC<IProps> = (props) => {
     type,
     credit_type,
     targetId,
-    baseInfo,
-    contractId,
+    fileInfo,
     setSelectedOrder,
     selectedSale,
     setSelectedSale,
-    selectedOrder,
   } = props;
-
-  const flowNo = Form.useWatch("flow_no", form);
-
   const saleChange = async (info: ObjType) => {
     try {
       setSelectedSale(info);
@@ -47,91 +41,6 @@ const Index: React.FC<IProps> = (props) => {
       }
     } catch (error) {
       console.log(error);
-    }
-  };
-
-  const transTime = (val: Date) => {
-    return dayjs(val).format("YYYY-MM-DD");
-  };
-
-  const saveForm = async () => {
-    // if (module === 'sale') {
-    //     // 销售多个部门时阻断
-    //     const { deptList = [] } = getItem('userStore');
-    //     if (deptList.length > 1) {
-    //         message.warning('申请人存在多个部门！');
-    //         return;
-    //     }
-    // }
-    try {
-      const formValues = form.getFieldsValue();
-      if (formValues) {
-        const res = await request.post(apiMap.saveCreditTask, {
-          datas: {
-            creditTask: {
-              ...baseInfo,
-              ...formValues,
-              id: targetId,
-              depart_id: selectedSale.dept_id,
-              // apply_user_id: selectedSale.id,
-              detail_id: "",
-              sampleorder_id: "",
-              proposaltask_id: "",
-              [selectedOrder.field]: selectedOrder.id,
-              contract_id: contractId,
-              credit_type: credit_type,
-              apply_user: selectedSale.user_name,
-              apply_credit_amount: +formValues.apply_credit_amount,
-              proposal_amount: +formValues.proposal_amount,
-              verif_date: transTime(formValues.verif_date),
-            },
-            node: "apply",
-            remark: "",
-            flag: false,
-          },
-        });
-        const { status, msg } = res;
-        if (status.value === 200) {
-          getDetailData([msg]);
-          message.success("保存成功");
-        } else {
-          message.error(msg);
-        }
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
-
-  const getDetailData = async (ids: string[]) => {
-    try {
-      const { data, msg, status } = await request.post(
-        apiMap.getTaskDetailInfo,
-        {
-          ids: ids,
-          datas: {
-            node: "apply",
-            subNode: "pending",
-          },
-        }
-      );
-      if (status.value === 200) {
-        form.setFieldsValue({
-          ...data.baseInfo,
-          apply_user_id: data.baseInfo.apply_user_id,
-          verif_date: dayjs(data.baseInfo.verif_date),
-        });
-        setSelectedSale({
-          // ...selectedSale,
-          dept_id: data.baseInfo.depart_id,
-          id: data.baseInfo.apply_user_id,
-          user_name: data.baseInfo.apply_user,
-        });
-      } else {
-        message.error(msg);
-      }
-    } catch (err) {
-      console.log(err);
     }
   };
 
@@ -196,10 +105,26 @@ const Index: React.FC<IProps> = (props) => {
             rules={[
               {
                 required: true,
-                message:
-                  credit_type === 0
-                    ? "请输入结题单总金额"
-                    : "结题单总金额不能为空",
+                validator: (rule, value) => {
+                  if (credit_type === 0) {
+                    const v =
+                      typeof value === "undefined"
+                        ? ""
+                        : value.toString().replace(/,/g, "");
+                    if (!v) {
+                      return Promise.reject("请输入结题单总金额！");
+                    } else if (!negativeDecimalNumRe.test(v)) {
+                      return Promise.reject("请输入正确的结题单总金额！");
+                    }
+                    return Promise.resolve();
+                  } else {
+                    if (!value && value !== 0) {
+                      return Promise.reject("结题单总金额不能为空");
+                    }
+                    return Promise.resolve();
+                  }
+                },
+                // message: credit_type === 0 ? '请输入开题金额' : '开题金额不能为空',
               },
             ]}
           >
@@ -216,7 +141,24 @@ const Index: React.FC<IProps> = (props) => {
           <Form.Item
             label="申请信用金额"
             name="apply_credit_amount"
-            rules={[{ required: true, message: "请输入申请信用金额" }]}
+            rules={[
+              {
+                required: true,
+                validator: (rule, value) => {
+                  const v =
+                    typeof value === "undefined"
+                      ? ""
+                      : value.toString().replace(/,/g, "");
+                  if (!v) {
+                    return Promise.reject("请输入申请信用金额！");
+                  } else if (!negativeDecimalNumRe.test(v)) {
+                    return Promise.reject("请输入正确的申请信用金额！");
+                  }
+                  return Promise.resolve();
+                },
+                // message: '请输入申请信用金额'
+              },
+            ]}
           >
             <Input
               placeholder="请输入申请信用金额"
@@ -308,10 +250,10 @@ const Index: React.FC<IProps> = (props) => {
             label="附件"
             rules={[{ required: true, message: "请上传附件!" }]}
           >
-            <FilesLocalUpload
-              id={flowNo}
-              path={"pms.credit.apply"}
-              onChange={saveForm}
+            <FilesUpload
+              id={targetId}
+              fileInfo={fileInfo}
+              path={"pms.credit.credits"}
             />
           </Form.Item>
         </Col>

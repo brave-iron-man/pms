@@ -12,25 +12,31 @@ const typeMap: Record<string, React.FC> = {
 };
 
 interface Props {
-    type: string;
+    webOperateType: number;
+    outsourceType: number;
+    proposalType: number;
+    analyzeTodoType: number;
+    isOutsource: boolean;
     disabled: boolean;
 }
 
-const Index = ({ type, disabled }: Props) => {
+const Index = ({ webOperateType, proposalType, analyzeTodoType, isOutsource, outsourceType, disabled }: Props) => {
     return (
-        <Row>
-            {getOutsourceData(type)?.map((item: ObjType) => {
-                const { type, props, span, isSubmit, ...rest } = item;
-                const Com = typeMap[type];
-                const customDisabled = disabled || props.disabled;
-                return (
-                    <Col span={span || 6} key={item.name}>
-                        <Form.Item label={item.label} {...rest}>
-                            <Com {...props} disabled={customDisabled} />
-                        </Form.Item>
-                    </Col>
-                );
-            })}
+        <Row gutter={16}>
+            {getOutsourceData({ webOperateType, proposalType, analyzeTodoType, isOutsource, outsourceType }).map(
+                (item: ObjType) => {
+                    const { type, props, span, isSubmit, ...rest } = item;
+                    const Com = typeMap[type];
+                    const customDisabled = disabled || props.disabled;
+                    return (
+                        <Col span={span || 6} key={item.name}>
+                            <Form.Item label={item.label} {...rest}>
+                                <Com {...props} disabled={customDisabled} />
+                            </Form.Item>
+                        </Col>
+                    );
+                }
+            )}
         </Row>
     );
 };

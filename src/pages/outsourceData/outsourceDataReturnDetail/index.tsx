@@ -5,6 +5,6 @@ import { outsourceManageStore } from '@/stores';
 
 const Index = () => {
     const { outsourceDataReturn } = outsourceManageStore;
-    return <CommonFormDetail type="outsourceDataReturn" {...outsourceDataReturn} />;
+    return <CommonFormDetail {...outsourceDataReturn} />;
 };
 export default observer(Index);

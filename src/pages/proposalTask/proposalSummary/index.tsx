@@ -6,6 +6,7 @@ import BaseModalButton from "@/components/baseModalButton";
 import { useLoading } from "@/hooks";
 import { columns } from "./data";
 import { getPermission } from "@/utils/tools";
+import { nanoid } from "nanoid";
 
 const Index = () => {
   const [activeKey, setActiveKey] = useState<string>("1");
@@ -13,6 +14,7 @@ const Index = () => {
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 100,
@@ -34,16 +36,30 @@ const Index = () => {
 
   const getSummaryList = useCallback(async () => {
     try {
+      const data_params = JSON.parse(JSON.stringify(requestParams));
+      if (data_params?.m_project?.product_name) {
+        data_params.m_project.name_cn = {
+          ...data_params.m_project.product_name,
+        };
+        delete data_params.m_project.product_name;
+      }
+      if (data_params?.m_productline?.productline_name) {
+        data_params.m_productline.name_cn = {
+          ...data_params.m_productline.productline_name,
+        };
+        delete data_params.m_productline.productline_name;
+      }
       const res = await request.post(apiMap.getProposalList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params,
       });
       const { status, data } = res;
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
             ...item.o_proposaltask,
+            key: nanoid(),
             name_cn: item.m_contract.name_cn,
             product_name: item.m_project.name_cn,
             pms_proj_type: item.m_project.pms_proj_type,
@@ -87,9 +103,10 @@ const Index = () => {
     });
   }, []);
 
-  const onSelectChange = useCallback((selectedRowKeys: any) => {
+  const onSelectChange = (selectedRowKeys: any, rows: ObjType[]) => {
     setSelectedRowKeys(selectedRowKeys);
-  }, []);
+    setSelectedRows(rows);
+  };
 
   const tabItems = [
     {
@@ -109,6 +126,7 @@ const Index = () => {
           paginationPosition={"bottom"}
           dataSource={dataSource}
           scroll={{ x: true, y: "calc(100vh - 340px)" }}
+          rowKey={"key"}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
             onChange: onSelectChange,
@@ -127,9 +145,12 @@ const Index = () => {
               is_remark={true}
               inputField={"remark"}
               refreshList={getSummaryList}
-              selectedKeys={selectedRowKeys}
+              selectedKeys={selectedRows.map((item) => item.id)}
               operateText={"复制"}
-              resetKeys={() => setSelectedRowKeys([])}
+              resetKeys={() => {
+                setSelectedRowKeys([]);
+                setSelectedRows([]);
+              }}
             />
           )}
         </Table>

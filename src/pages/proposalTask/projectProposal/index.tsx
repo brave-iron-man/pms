@@ -93,7 +93,7 @@ const Index = () => {
                         operate_time: item.pl_operaterecord.operate_time,
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,
-                            item.o_ordertask.proposal_ids
+                            item.o_ordertask.proposal_ids,
                         ),
                     };
                 });
@@ -110,7 +110,7 @@ const Index = () => {
             const { status, data } = await request.post(apiMap.proposalPageExport, {
                 page: pagesObj.page,
                 page_size: pagesObj.size,
-                data_params: requestParams,
+                data_params: requestData,
             });
             if (status.value === 200) {
                 window.open(data.url, '_self');
@@ -131,7 +131,7 @@ const Index = () => {
                         e.preventDefault();
                         setProjectProposal({
                             disabled: true,
-                            proposalId: ids[i],
+                            proposal_id: ids[i],
                         });
                         addTabKeys('projectProposalDetail');
                     }}
@@ -230,7 +230,7 @@ const Index = () => {
                             modalText={'确定对单据进行终止并结算吗？'}
                             requestUrl={apiMap.finishOrderTask}
                             is_remark={true}
-                            inputField={'project_code'}
+                            inputField={'remark'}
                             refreshList={getProjectList}
                             selectedKeys={selectedRows.map((item) => item.task_id)}
                             operateText={'终止并结算'}

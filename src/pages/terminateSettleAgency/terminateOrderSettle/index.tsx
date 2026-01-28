@@ -73,7 +73,8 @@ const Index = () => {
                         task_id: item.o_ordertask.id,
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,
-                            item.o_ordertask.proposal_ids
+                            item.o_ordertask.proposal_ids,
+                            item.o_ordertask.is_outsource === 1
                         ),
                     };
                 });
@@ -100,7 +101,7 @@ const Index = () => {
         }
     };
 
-    const getProposalCodes = (proposalCodes: string, proposalIds: string) => {
+    const getProposalCodes = (proposalCodes: string, proposalIds: string, isOutsource: boolean) => {
         const codes = proposalCodes?.split(';') || [];
         const ids = proposalIds?.split(';') || [];
         const arr = codes.map((item, i) => (
@@ -109,8 +110,10 @@ const Index = () => {
                     key={item}
                     onClick={(e) => {
                         setTerminateOrderSettle({
+                            // isOutsource,
                             disabled: true,
-                            proposalId: ids[i],
+                            proposal_type: 8,
+                            proposal_id: ids[i],
                         });
                         addTabKeys('terminateOrderSettleDetail');
                     }}
@@ -210,8 +213,9 @@ const Index = () => {
         setTerminateOrderSettle({
             storageCodes,
             ordertaskIds,
+            proposal_type: 8,
             web_operate_type: 4,
-            // project_code: selectedRows[0].project_code,
+            // isOutsource: selectedRows[0].is_outsource === 1,
             list: getSummaryList,
         });
         addTabKeys('terminateOrderSettleDetail');

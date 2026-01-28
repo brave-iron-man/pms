@@ -72,7 +72,8 @@ const Index = () => {
                                     setTerminateProposalSettle({
                                         web_operate_type: 5,
                                         disabled: activeKey === '2',
-                                        proposalId: item.o_proposaltask.id,
+                                        proposal_id: item.o_proposaltask.id,
+                                        isRedo: ['重生产', '重结算'].includes(item.o_proposaltask.exception_type),
                                     });
                                     addTabKeys('terminateProposalSettleDetail');
                                 }}

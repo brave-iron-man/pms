@@ -43,12 +43,25 @@ const Index = () => {
     },
   });
 
+  const requestData = useMemo(() => {
+    const values = JSON.parse(JSON.stringify(requestParams));
+    if (values?.m_productline?.productline_name) {
+      values.m_productline["name_cn"] = values.m_productline.productline_name;
+      delete values.m_productline.productline_name;
+    }
+    if (values?.m_project?.product_name) {
+      values.m_project["name_cn"] = values.m_project.product_name;
+      delete values.m_project.product_name;
+    }
+    return values;
+  }, [requestParams]);
+
   const getSubmitList = useCallback(async () => {
     try {
       const res = await request.post(apiMap.getProposalList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params: requestData,
       });
       const { status, data } = res;
       console.log(data);
@@ -78,7 +91,7 @@ const Index = () => {
       const { status, data } = await request.post(apiMap.excelProposalList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params: requestData,
       });
       if (status.value === 200) {
         window.open(data.url, "_self");

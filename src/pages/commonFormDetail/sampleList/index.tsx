@@ -5,6 +5,7 @@ import BaseTable from '@/components/table';
 import { BaseTabs, BaseModal, BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import ExcelModal from '@/components/baseUniver/excelModal';
+import UpdateListButton from './updateListButton';
 import { sampleNameRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
@@ -14,22 +15,21 @@ import {
     mixedColumns,
     marginStyle,
     fieldsMap,
-    getExportButton,
+    getImportButton,
     getAddDeleteButton,
     getMixedDisassemblyButton,
     getMixedTable,
 } from './data';
-import UpdateListButton from './updateListButton';
 
 interface MixedSampleTableProps {
     id: string;
-    type: string;
-    proposal_type: number;
+    webOperateType: number;
+    proposalType: number;
+    outsourceType: number;
     disabled: boolean;
     isRedo?: boolean;
     selectedRowKeys?: React.Key[];
     selectedRows?: ObjType[];
-    dataSource?: ObjType[];
     requestParams?: ObjType;
     setMixInfo?: (value: ObjType[]) => void;
     list: () => void;
@@ -37,9 +37,10 @@ interface MixedSampleTableProps {
 // 混样
 const MixedSampleTable = ({
     id,
-    type,
     isRedo,
-    proposal_type,
+    webOperateType,
+    proposalType,
+    outsourceType,
     selectedRows = [],
     disabled,
     setMixInfo,
@@ -62,7 +63,7 @@ const MixedSampleTable = ({
     // 混样
     const mixProposalSample = async (value: ObjType) => {
         const detail: ObjType = { task_id: id };
-        const data = getColumns({ type, proposal_type });
+        const data = getColumns({ webOperateType, proposalType });
         data.forEach((item: ObjType) => {
             detail[item.dataIndex] = value[item.dataIndex];
         });
@@ -90,7 +91,7 @@ const MixedSampleTable = ({
         } else {
             const obj = selectedRows[0];
             const arr = selectedRows.slice(1);
-            const data = getMixedVerificate({ type, proposal_type, isRedo });
+            const data = getMixedVerificate({ webOperateType, proposalType, isRedo });
             for (let i = 0; i < arr.length; i++) {
                 for (let j = 0; j < data.fields.length; j++) {
                     if (obj[data.fields[j]] !== arr[i][data.fields[j]]) {
@@ -110,23 +111,31 @@ const MixedSampleTable = ({
                 if (obj.storage_code !== item.storage_code) {
                     obj.storage_code = '';
                 }
-                if (type === 'projectProposal' || (type === 'proposalAgency' && !isRedo)) {
+                if (isRedo) {
+                    if (obj.sample_source !== item.sample_source) {
+                        obj.sample_source = '';
+                    }
+
+                    if (item.detection_level === '不合格' || obj.detection_level === '不合格') {
+                        obj.detection_level = '不合格';
+                    }
+                } else {
                     // 项目开题-高通量
-                    if (proposal_type === 2) {
+                    if (proposalType === 2) {
                         if (obj.sample_source !== item.sample_source) {
                             obj.sample_source = '';
                         }
                     }
 
                     // 项目开题-蛋白代谢、基因工程
-                    if (proposal_type === 1 || proposal_type === 6) {
+                    if (proposalType === 1 || proposalType === 6) {
                         if (obj.sample_type !== item.sample_type) {
                             obj.sample_type = '';
                         }
                     }
 
                     // 项目开题-高通量、蛋白代谢、基因工程、仅测序
-                    if (proposal_type !== 4) {
+                    if (proposalType !== 4) {
                         if (
                             obj.is_risk === -1 ||
                             obj.detection_level === '不合格' ||
@@ -141,22 +150,14 @@ const MixedSampleTable = ({
                             obj.detection_level = '不合格';
                         }
                     }
-                } else if (type === 'proposalAgency') {
-                    if (obj.sample_source !== item.sample_source) {
-                        obj.sample_source = '';
-                    }
-
-                    if (item.detection_level === '不合格' || obj.detection_level === '不合格') {
-                        obj.detection_level = '不合格';
-                    }
                 }
             });
 
-            const isProposalAgency = isRedo || type === 'proposalAgency';
-            const projectProposal2 = type === 'projectProposal' && proposal_type === 2;
-            const proposalAgencyNew2 = !isRedo && type === 'proposalAgency' && proposal_type === 2;
-            const projectProposalNot4 = type === 'projectProposal' && proposal_type !== 4;
-            const proposalAgencyNewNot4 = !isRedo && type === 'proposalAgency' && proposal_type !== 4;
+            const isProposalAgency = webOperateType === 1;
+            const projectProposal2 = webOperateType === 0 && proposalType === 2;
+            const proposalAgencyNew2 = webOperateType === 1 && !isRedo && proposalType === 2;
+            const projectProposalNot4 = webOperateType === 0 && proposalType !== 4;
+            const proposalAgencyNewNot4 = webOperateType === 1 && !isRedo && proposalType !== 4;
 
             // 项目开题-高通量
             // 开题待办-重生产-高通量、蛋白代谢、基因工程
@@ -224,7 +225,7 @@ const MixedSampleTable = ({
 };
 
 // 添加样本
-const AddSampleTable = ({ id, type, proposal_type, disabled, list }: MixedSampleTableProps) => {
+const AddSampleTable = ({ id, webOperateType, proposalType, outsourceType, disabled, list }: MixedSampleTableProps) => {
     const [open, setOpen] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -325,7 +326,7 @@ const AddSampleTable = ({ id, type, proposal_type, disabled, list }: MixedSample
             </BaseButton>
             <BaseModal width={1200} title="添加样本操作" open={open} onCancel={handleCancel} onOk={addProposalSample}>
                 <BaseTable
-                    columns={getColumns({ type, proposal_type })}
+                    columns={getColumns({ webOperateType, proposalType })}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -347,9 +348,10 @@ const AddSampleTable = ({ id, type, proposal_type, disabled, list }: MixedSample
 
 const SampleButton = ({
     id,
-    type,
+    webOperateType,
+    proposalType,
+    outsourceType,
     isRedo,
-    proposal_type,
     disabled,
     selectedRows = [],
     selectedRowKeys,
@@ -369,7 +371,6 @@ const SampleButton = ({
             message.error(msg);
         }
     };
-
     // 删除
     const deleteProposalSample = async () => {
         const { status, msg } = await request.post(apiMap.deleteProposalSample, {
@@ -383,7 +384,6 @@ const SampleButton = ({
             message.error(msg);
         }
     };
-
     const getProposalInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.getProposalInfo, {
             id,
@@ -417,12 +417,11 @@ const SampleButton = ({
             return true;
         }
     };
-
     return (
         <Fragment>
-            {getExportButton(type) && (
+            {getImportButton({ webOperateType, outsourceType }) && (
                 <ExcelModal
-                    columns={getColumns({ type, proposal_type })}
+                    columns={getColumns({ webOperateType, proposalType })}
                     disabled={disabled}
                     fieldsMap={fieldsMap}
                     requestParams={{ data_params: requestParams }}
@@ -430,9 +429,16 @@ const SampleButton = ({
                     list={importProposalSample}
                 />
             )}
-            {getAddDeleteButton(type) && (
+            {getAddDeleteButton({ webOperateType, outsourceType }) && (
                 <Fragment>
-                    <AddSampleTable id={id} type={type} proposal_type={proposal_type} disabled={disabled} list={list} />
+                    <AddSampleTable
+                        id={id}
+                        webOperateType={webOperateType}
+                        proposalType={proposalType}
+                        outsourceType={outsourceType}
+                        disabled={disabled}
+                        list={list}
+                    />
                     <ButtonRemarkModal
                         text="删除样本"
                         type="danger"
@@ -444,13 +450,14 @@ const SampleButton = ({
                     />
                 </Fragment>
             )}
-            {getMixedDisassemblyButton(type) && (
+            {getMixedDisassemblyButton({ webOperateType }) && (
                 <Fragment>
                     <MixedSampleTable
                         id={id}
-                        type={type}
+                        webOperateType={webOperateType}
+                        proposalType={proposalType}
+                        outsourceType={outsourceType}
                         isRedo={isRedo}
-                        proposal_type={proposal_type}
                         disabled={disabled}
                         selectedRows={selectedRows}
                         setMixInfo={setMixInfo}
@@ -467,14 +474,15 @@ const SampleButton = ({
                         list={disMixProposalSample}
                         customValidator={disassemblyChange}
                     />
-                    <UpdateListButton
-                        disabled={disabled}
-                        type={proposal_type}
-                        selectedKeys={selectedRowKeys}
-                        refreshList={list}
-                    />
                 </Fragment>
             )}
+            <UpdateListButton
+                webOperateType={webOperateType}
+                disabled={disabled}
+                proposalType={proposalType}
+                selectedKeys={selectedRowKeys}
+                refreshList={list}
+            />
         </Fragment>
     );
 };
@@ -500,15 +508,26 @@ const MixedSampleRelationTable = ({ mixInfo }: ObjType) => {
 
 interface Props {
     id: string;
-    type: string;
+    webOperateType: number;
+    proposalType: number;
+    outsourceType: number;
     disabled: boolean;
     isRedo: boolean;
     mixInfo: ObjType[];
-    proposal_type: number;
     setMixInfo: (value: ObjType[]) => void;
     setSampleData: (value: ObjType) => void;
 }
-const Index = ({ id, type, disabled, isRedo, mixInfo, proposal_type, setMixInfo, setSampleData }: Props) => {
+const Index = ({
+    id,
+    disabled,
+    isRedo,
+    mixInfo,
+    outsourceType,
+    proposalType,
+    webOperateType,
+    setMixInfo,
+    setSampleData,
+}: Props) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
@@ -536,7 +555,7 @@ const Index = ({ id, type, disabled, isRedo, mixInfo, proposal_type, setMixInfo,
     }, [id]);
 
     useEffect(() => {
-        if (id && id === requestParams.o_proposaldetail.task_id.value) {
+        if (id && id === requestParams.o_proposaldetail?.task_id?.value) {
             getProposalSampleList();
         }
     }, [pagesObj, requestParams]);
@@ -585,10 +604,10 @@ const Index = ({ id, type, disabled, isRedo, mixInfo, proposal_type, setMixInfo,
                         <Fragment>
                             <BaseTable
                                 style={{ marginTop: '20px' }}
+                                columns={getColumns({ webOperateType, proposalType })}
                                 loading={loading}
                                 listData={listData}
                                 pageSize={pagesObj}
-                                columns={getColumns({ type, proposal_type, isRedo })}
                                 dataSource={dataSource}
                                 requestParams={requestParams}
                                 setRequestParams={setRequestParams}
@@ -600,7 +619,7 @@ const Index = ({ id, type, disabled, isRedo, mixInfo, proposal_type, setMixInfo,
                                 }}
                                 onRefresh={getProposalSampleList}
                                 onDownload={downloadChange({
-                                    api: apiMap.getProposalSampleListExport + proposal_type,
+                                    api: apiMap.getProposalSampleListExport + proposalType,
                                     databaseTable: 'o_proposaldetail',
                                     ids: selectedRowKeys,
                                     pagination: pagesObj,
@@ -609,19 +628,19 @@ const Index = ({ id, type, disabled, isRedo, mixInfo, proposal_type, setMixInfo,
                             >
                                 <SampleButton
                                     id={id}
-                                    type={type}
+                                    webOperateType={webOperateType}
+                                    proposalType={proposalType}
+                                    outsourceType={outsourceType}
                                     isRedo={isRedo}
                                     setMixInfo={setMixInfo}
                                     requestParams={requestParams}
                                     disabled={disabled}
-                                    proposal_type={proposal_type}
                                     selectedRowKeys={selectedRowKeys}
                                     selectedRows={selectedRows}
                                     list={getProposalSampleList}
-                                    dataSource={dataSource}
                                 />
                             </BaseTable>
-                            {getMixedTable({ type, proposal_type, isRedo }) && (
+                            {getMixedTable({ webOperateType, proposalType }) && (
                                 <MixedSampleRelationTable mixInfo={mixInfo} />
                             )}
                         </Fragment>
