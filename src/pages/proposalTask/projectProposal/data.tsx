@@ -217,7 +217,7 @@ export const columns = (tab: string): any => {
         tableName: "pl_operaterecord",
         showTime: true,
       },
-      width: 120,
+      width: 160,
     },
   ];
 
@@ -450,7 +450,7 @@ export const columns = (tab: string): any => {
         tableName: "pl_operaterecord",
         showTime: true,
       },
-      width: 120,
+      width: 160,
     },
   ];
 
