@@ -2,7 +2,7 @@ import { tabsStore, contractManageStore } from '@/stores';
 const { addTabKeys } = tabsStore;
 const { setBillApplicationDetail } = contractManageStore;
 
-export const columns = (tab: string): any => {
+export const columns = (tab: string, list?: () => void): any => {
     const waitApplyColumn = [
         {
             title: '合同编号',
@@ -260,6 +260,7 @@ export const columns = (tab: string): any => {
                                 ids: [record.id],
                                 type: 'edit',
                                 workflow_node: 500,
+                                list,
                             });
                             setTimeout(() => {
                                 addTabKeys('billApplicationDetail');
@@ -473,6 +474,7 @@ export const columns = (tab: string): any => {
                                 ids: [record.id],
                                 type: 'view',
                                 workflow_node: 500,
+                                list,
                             });
                             setTimeout(() => {
                                 addTabKeys('billApplicationDetail');
