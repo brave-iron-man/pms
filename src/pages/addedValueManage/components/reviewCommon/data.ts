@@ -101,6 +101,10 @@ export const reviewColumns = [
           label: "禁用",
           value: 1,
         },
+        {
+          label: "预增值",
+          value: 2,
+        },
       ],
     },
     render: (data: ObjType) => data?.label,
@@ -313,6 +317,10 @@ export const changeReviewColumns = [
         {
           label: "禁用",
           value: 1,
+        },
+        {
+          label: "预增值",
+          value: 2,
         },
       ],
     },
@@ -548,6 +556,10 @@ export const disabledReviewColumns = [
         {
           label: "禁用",
           value: 1,
+        },
+        {
+          label: "预增值",
+          value: 2,
         },
       ],
     },

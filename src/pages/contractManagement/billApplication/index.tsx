@@ -198,6 +198,7 @@ const Index = () => {
             ids: selectedRowKeys,
             type: 'create',
             listData: selectedRows,
+            list: getWaitApplyList,
         });
         setTimeout(() => {
             addTabKeys('billApplicationDetail');
@@ -281,7 +282,7 @@ const Index = () => {
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns('2')}
+                    columns={columns('2', getWaitSubmitList)}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -340,7 +341,7 @@ const Index = () => {
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns('3')}
+                    columns={columns('3', getWaitSubmitList)}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}

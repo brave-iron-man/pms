@@ -101,6 +101,10 @@ export const applyColumns = [
           label: "禁用",
           value: 1,
         },
+        {
+          label: "预增值",
+          value: 2,
+        },
       ],
     },
     render: (data: ObjType) => data?.label,
@@ -314,6 +318,10 @@ export const applyColumnsed = [
           label: "禁用",
           value: 1,
         },
+        {
+          label: "预增值",
+          value: 2,
+        },
       ],
     },
     render: (data: ObjType) => data?.label,
@@ -526,6 +534,10 @@ export const changeApplyColumns = [
         {
           label: "禁用",
           value: 1,
+        },
+        {
+          label: "预增值",
+          value: 2,
         },
       ],
     },
@@ -759,6 +771,10 @@ export const changeApplyColumnsed = [
         {
           label: "禁用",
           value: 1,
+        },
+        {
+          label: "预增值",
+          value: 2,
         },
       ],
     },
@@ -995,6 +1011,10 @@ export const disabledApplyColumns = [
           label: "禁用",
           value: 1,
         },
+        {
+          label: "预增值",
+          value: 2,
+        },
       ],
     },
     render: (data: ObjType) => data?.label,
@@ -1189,6 +1209,10 @@ export const disabledApplyColumnsed = [
         {
           label: "禁用",
           value: 1,
+        },
+        {
+          label: "预增值",
+          value: 2,
         },
       ],
     },

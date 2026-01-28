@@ -80,7 +80,7 @@ const Index = ({ selectedRowKeys, selectedRows, list }: IProps) => {
             proposal_rec_amount, // 开题应收金额
             completed_rec_amount, // 结题应收金额
         } = selectedRows[0];
-        // 冻结条件: 已结题金额> 0且<合同金额，目开票、开题、结题应收金额均为 0
+        // 冻结条件: 已结题金额> 0且<合同金额，且开票、开题、结题应收金额均为0
         if (
             !(
                 completed_amount > 0 &&
