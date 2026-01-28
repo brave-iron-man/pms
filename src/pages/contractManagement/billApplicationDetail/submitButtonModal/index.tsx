@@ -58,6 +58,7 @@ const Index: React.FC<IProps> = (props) => {
                     if (type === 'save') {
                         setId(data.id);
                     } else {
+                        billApplicationDetail?.list?.();
                         removeTabKeys('billApplicationDetail');
                     }
                 } else {
