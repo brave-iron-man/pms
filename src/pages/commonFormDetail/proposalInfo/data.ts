@@ -19,9 +19,10 @@ export const cycleChange = (title: string) => {
 
 // 金额校验
 export const amountValidator = (value: number, msg: string) => {
-  if (!value && value !== 0) {
+  const v = typeof value === 'undefined' ? '' : value.toString().replace(/,/g, '');
+  if (!v) {
     return Promise.reject(`请输入${msg}`);
-  } else if (!negativeDecimalNumRe.test(value.toString())) {
+  } else if (!negativeDecimalNumRe.test(v)) {
     return Promise.reject(`请输入正确的${msg}`);
   }
   return Promise.resolve();
