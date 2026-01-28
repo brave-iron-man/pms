@@ -503,13 +503,13 @@ export const columns: ObjType[] = [
       tableName: "pl_operaterecord",
       showTime: true,
     },
-    width: 160,
+    width: 140,
     render: (text: string) => {
       return (
         <Popover content={text}>
           <div
             style={{
-              width: 120,
+              width: 140,
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
