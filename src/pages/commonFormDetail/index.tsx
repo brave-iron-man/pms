@@ -148,13 +148,15 @@ const Index = ({
                 ? dayjs(data.proposalAnalysis.analysis_start_time)
                 : now;
 
+            data.proposalTask.task_level = data.proposalTask.task_level ?? '无';
+
             if (data.proposalTask.proposal_type === 7) {
                 // 项目开题-仅收费
                 // 开题待办-重结算
                 // 终止开题单-重结算
                 data.proposalTask.proposal_cycle = 0;
                 data.proposalTask.credit_amount = 0;
-                data.proposalTask.task_level = '无';
+                // data.proposalTask.task_level = '无';
                 data.proposalTask.task_type = '仅收费';
                 data.proposalTask.proposal_finish_time = dayjs(data.proposalTask.proposal_time).format(
                     'YYYY-MM-DD HH:mm:ss',
@@ -208,7 +210,7 @@ const Index = ({
             if (data.proposalTask.web_operate_type === 4) {
                 data.proposalTask.proposal_cycle = 0;
                 data.proposalTask.credit_amount = 0;
-                data.proposalTask.task_level = '无';
+                // data.proposalTask.task_level = '无';
                 data.proposalTask.task_type = '终止结算';
                 data.proposalTask.proposal_finish_time =
                     data.proposalTask.proposal_finish_time ||
@@ -474,18 +476,18 @@ const Index = ({
                                   },
                               ]
                             : []),
-                        ...(proposalType === 5
-                            ? [
-                                  {
-                                      key: '7',
-                                      label: '子文库Index信息',
-                                      style: collapseStyle,
-                                      children: (
-                                          <LibIndexList id={id} disabled={disabled} ordertaskIds={ordertaskIds} />
-                                      ),
-                                  },
-                              ]
-                            : []),
+                        // ...(proposalType === 5
+                        //     ? [
+                        //           {
+                        //               key: '7',
+                        //               label: '子文库Index信息',
+                        //               style: collapseStyle,
+                        //               children: (
+                        //                   <LibIndexList id={id} disabled={disabled} ordertaskIds={ordertaskIds} />
+                        //               ),
+                        //           },
+                        //       ]
+                        //     : []),
                     ]}
                 />
             </Form>
