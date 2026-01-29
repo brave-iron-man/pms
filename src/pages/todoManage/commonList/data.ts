@@ -189,90 +189,179 @@ export const workflowChange = ({
 };
 
 export const tagColorMap: Record<string, string> = {
-    0: 'processing',
-    1: 'default',
     2: 'success',
     3: 'error',
+    4: 'default',
 };
 
 export const nodeState: Record<string, string> = {
-    1: '未处理',
     2: '通过',
     3: '驳回',
+    4: '已跳过',
 };
-const columnsHandle: ObjType[] = [
+
+const workflowName: ObjType[] = [
     {
-        title: '序号',
-        dataIndex: 'sort_num',
-        align: 'center',
-        width: 80,
+        label: '合同管理-启动按钮',
+        value: '400'
     },
+    {
+        label: '合同管理-关闭按钮',
+        value: '200'
+    },
+    {
+        label: '合同返还（无需返还按钮)',
+        value: '100'
+    },
+    {
+        label: '合同返还（退回按钮）',
+        value: '300'
+    },
+    {
+        label: '对账单提交',
+        value: '500'
+    },
+    {
+        label: '增值启用',
+        value: '700'
+    },
+    {
+        label: '增值禁用',
+        value: '800'
+    },
+    {
+        label: '增值重新启用',
+        value: '900'
+    },
+    {
+        label: '增值提前启用',
+        value: '1000'
+    },
+    {
+        label: '增值变更',
+        value: '1100'
+    },
+    {
+        label: '信用额申请',
+        value: '1400'
+    },
+    {
+        label: '反核销申请',
+        value: '1700'
+    },
+    {
+        label: '垫款管理申请',
+        value: '1800'
+    },
+    {
+        label: '坏账管理',
+        value: '2100'
+    },
+];
+
+// worflow_node-这个表名是前端自定义的，为了适配表格组件
+const columnsHandle: ObjType[] = [
     {
         title: '单据编码',
         dataIndex: 'business_no',
-        align: 'center',
+        fixed: 'left',
+        props: {
+            tableName: 'worflow_node',
+            singleSearch: true,
+            isNull: false,
+            isPrecision: false,
+        }
     },
     {
         title: '流程名称',
         dataIndex: 'workflow_name',
-        align: 'center',
+        props: {
+            tableName: 'worflow_node',
+            checkboxOptions: workflowName,
+        }
     },
     {
         title: '主题',
         dataIndex: 'subject',
-        align: 'center',
         ellipsis: true,
     },
     {
         title: '接收时间',
         dataIndex: 'create_order_time',
-        align: 'center',
+        // 接口暂不支持范围搜索
     },
 ];
 
 const columnsHandled: ObjType[] = [
     {
-        title: '序号',
-        dataIndex: 'sort_num',
-        align: 'center',
-        width: 80,
-    },
-    {
         title: '单据编码',
         dataIndex: 'business_no',
-        align: 'center',
+        fixed: 'left',
+        props: {
+            tableName: 'worflow_node',
+            singleSearch: true,
+            isNull: false,
+            isPrecision: false,
+        }
     },
     {
         title: '流程名称',
         dataIndex: 'workflow_name',
-        align: 'center',
+        props: {
+            tableName: 'worflow_node',
+            checkboxOptions: workflowName,
+            isNull: false,
+            isPrecision: false,
+        }
     },
     {
         title: '主题',
         dataIndex: 'subject',
-        align: 'center',
         ellipsis: true,
     },
     {
         title: '处理结果',
         dataIndex: 'node_state',
-        align: 'center',
         // render: (text: number) => nodeState[text],
+        props: {
+            tableName: 'worflow_node',
+            checkboxOptions: [
+                {
+                    label: '通过',
+                    value: '2'
+                },
+                {
+                    label: '驳回',
+                    value: '3'
+                },
+                {
+                    label: '已跳过',
+                    value: '4'
+                },
+            ],
+        }
     },
     {
         title: '处理意见',
         dataIndex: 'suggestion_feedback',
-        align: 'center',
+        props: {
+            tableName: 'worflow_node',
+            singleSearch: true,
+            isNull: false,
+            isPrecision: false,
+        }
     },
     {
         title: '接收时间',
-        dataIndex: 'create_order_time',
-        align: 'center',
+        dataIndex: 'create_time',
+        // 后端说是一样的
+        // dataIndex: 'create_order_time',
+        // 接口暂不支持范围搜索
     },
     {
         title: '完成时间',
         dataIndex: 'deal_time',
-        align: 'center',
+        // 接口暂不支持范围搜索
     },
 ];
 

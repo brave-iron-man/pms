@@ -18,8 +18,9 @@ const pageMap: ObjType = {
 
 interface Props {
     page: string;
+    list: () => void;
 }
-const Index: React.FC<Props> = ({ page }) => {
+const Index: React.FC<Props> = ({ page, list }) => {
     const { addTabKeys } = tabsStore;
 
     const handleClick = useCallback((type: 0 | 1 | 2) => {
@@ -30,6 +31,7 @@ const Index: React.FC<Props> = ({ page }) => {
             node: 'apply',
             credit_type: type,
             tab: 1,
+            list,
         });
         setTimeout(() => addTabKeys(pageMap[page].detail));
     }, []);

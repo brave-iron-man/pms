@@ -174,7 +174,7 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
             label: '待提交',
             children: (
                 <Table
-                    columns={columns('1', page)}
+                    columns={columns('1', page, getWaitSubmitList)}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -190,7 +190,9 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
                     }}
                     setPagesObj={setPagesObj}
                 >
-                    {getPermission('pms_business_credit_apply_create') && <CreateApplyButton page={page} />}
+                    {getPermission('pms_business_credit_apply_create') && (
+                        <CreateApplyButton page={page} list={getWaitSubmitList} />
+                    )}
                     {getPermission('pms_business_credit_apply_submit') && (
                         <BaseModalButton
                             buttonType={'cancel'}
@@ -233,7 +235,7 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
             label: '已提交',
             children: (
                 <Table
-                    columns={columns('2', page)}
+                    columns={columns('2', page, getSubmitedList)}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
