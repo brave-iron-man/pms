@@ -213,8 +213,23 @@ const Index: React.FC = () => {
             columns={columns(2, listData, setParams)}
             dataSource={listData.records}
             onChange={onChange}
-            pagination={false}
             rowKey={"key"}
+            pagination={{
+              pageSize: listData.size,
+              total: listData.total,
+              current: listData.current,
+              showSizeChanger: true,
+              showQuickJumper: true,
+              pageSizeOptions: ["100", "200", "300", "500"],
+              showTotal: (total) => `共 ${total} 条数据`,
+              onChange: (page, pageSize) => {
+                setListData({
+                  ...listData,
+                  current: page,
+                  size: pageSize,
+                });
+              },
+            }}
             scroll={{ x: 1000, y: window.innerHeight - 350 }}
           />
         </div>
