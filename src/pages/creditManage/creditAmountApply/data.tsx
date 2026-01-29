@@ -12,7 +12,7 @@ const pageMap: ObjType = {
         setData: saleCreditManageStore.setSaleCreditAmountApplyDetail,
     },
 };
-export const columns = (tab: string, page: string): any => {
+export const columns = (tab: string, page: string, list: () => void): any => {
     const waitApplyColumn = [
         {
             title: '申请单号',
@@ -35,6 +35,7 @@ export const columns = (tab: string, page: string): any => {
                             workflow_node: 1400,
                             credit_type: record.credit_type?.value || 0,
                             tab: 1,
+                            list,
                         });
                         setTimeout(() => addTabKeys(pageMap[page].detail));
                     }}
@@ -213,6 +214,7 @@ export const columns = (tab: string, page: string): any => {
                             workflow_node: 1400,
                             credit_type: record.credit_type?.value || 0,
                             tab: 2,
+                            list,
                         });
                         setTimeout(() => addTabKeys(pageMap[page].detail));
                     }}

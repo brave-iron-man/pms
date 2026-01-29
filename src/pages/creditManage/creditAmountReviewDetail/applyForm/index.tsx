@@ -112,7 +112,7 @@ const Index: React.FC<IProps> = (props) => {
                     </Form.Item>
                 </Col>
 
-                {credit_type !== 1 && (
+                {credit_type === 0 && (
                     <Col span={6}>
                         <Form.Item
                             label="入库单号"
@@ -132,7 +132,7 @@ const Index: React.FC<IProps> = (props) => {
                         </Form.Item>
                     </Col>
                 )}
-                {credit_type === 1 && (
+                {credit_type !== 0 && (
                     <Col span={6}>
                         <Form.Item
                             label="开题单号"
