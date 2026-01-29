@@ -41,7 +41,7 @@ const Index: React.FC<IProps> = (props) => {
             const searchValue = searchData[key];
             if (searchValue && searchValue.trim() !== '') {
                 filteredInvoices = filteredInvoices.filter((item) =>
-                    String(item[key]).toLowerCase().includes(String(searchValue).toLowerCase())
+                    String(item[key]).toLowerCase().includes(String(searchValue).toLowerCase()),
                 );
             }
         });
