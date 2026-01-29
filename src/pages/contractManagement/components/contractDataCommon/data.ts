@@ -203,7 +203,7 @@ export const columns = [
     dataIndex: "address",
     width: 300,
     props: {
-      tableName: "m_contact",
+      tableName: "m_customer",
       singleSearch: true
     }
   },

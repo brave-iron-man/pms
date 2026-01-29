@@ -72,7 +72,7 @@ class Client {
       (err: AxiosError) => {
         const { code, response = {} }: ObjType = err;
         if (code !== "ERR_CANCELED") {
-          message.error(err.message);
+          message.error(response?.data ? response.data.msg : err.message);
         }
         if (response.data?.status?.value === 300 && import.meta.env.MODE !== "development") {
           location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL}/centre/login`;
