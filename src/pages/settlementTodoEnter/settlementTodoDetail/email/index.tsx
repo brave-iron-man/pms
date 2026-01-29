@@ -165,7 +165,7 @@ const Index = ({
                     : '${url}';
                 const refuse = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; margin-right: 30px; color: #555; border: 1px solid #555; border-radius: 4px;`;
                 const ok = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; color: #fff; border-radius: 4px; background: #4099ff;`;
-                const button = `<a href="${url}/-1" style="${refuse}">拒绝</a>    <a href="${url}/1" style="${ok}">确认结算</a>`;
+                const button = `<a href="${url}/-1" style="${refuse}">退回</a>    <a href="${url}/1" style="${ok}">确认结算</a>`;
 
                 obj = {
                     // send_to: send_to.replace('${customer_emails}', 'fuyy@personalbio.cn'),
@@ -226,7 +226,7 @@ const Index = ({
                         .replace('${customer_name}', settlementData.customer_name)
                         .replace(
                             '${project_info}',
-                            `<table border="1" cellspacing="0" cellpadding="0">${header}${body}</table>`
+                            `<table border="1" cellspacing="0" cellpadding="0">${header}${body}</table>`,
                         )
                         .replace('${tos}', settlementData.TOSUrl)
                         .replace('${technical_public_mail}', settlementData.publicEmail.join(';')),
@@ -252,7 +252,7 @@ const Index = ({
             JSON.stringify({
                 ...other,
                 ...rest,
-            })
+            }),
         );
         if (fileInfo?.length) {
             fileInfo.forEach((file: any) => {
