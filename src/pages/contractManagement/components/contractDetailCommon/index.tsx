@@ -89,7 +89,7 @@ const Index = (props: Props) => {
             <SubTitle title={'合同开题列表'} />
             <ContractList resultList={resultList} setResultList={setResultList} />
 
-            <SubTitle title={'发票核销列表'} />
+            <SubTitle title={'核销列表'} />
             <InvoiceVerification resultList={resultList} setResultList={setResultList} />
 
             <SubTitle title={'转款列表'} />

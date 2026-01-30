@@ -189,7 +189,7 @@ export const columns = (tab: string, page: string, list: () => void): any => {
                 tableName: 'pl_operaterecord',
                 showTime: true,
             },
-            width: 150,
+            width: 180,
         },
     ];
 
@@ -362,10 +362,10 @@ export const columns = (tab: string, page: string, list: () => void): any => {
         {
             title: '操作时间',
             dataIndex: 'operate_time',
-            width: 150,
+            width: 180,
             props: {
                 tableName: 'pl_operaterecord',
-                singleSearch: true,
+                showTime: true,
             },
         },
     ];
