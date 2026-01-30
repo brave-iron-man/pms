@@ -12,6 +12,7 @@ interface BaseTableProps<T = any> extends TableProps<T> {
     listData?: TableListType;
     children?: React.ReactNode;
     showSetColumn?: boolean;
+    mouseEnterDelay?: number;
     onDownload?: () => void;
     onRefresh?: () => void;
     requestParams: ObjType;
@@ -37,6 +38,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
         setRequestParams,
         paginationPosition = 'default',
         showSetColumn = true,
+        mouseEnterDelay = 1,
         setPagesObj,
         ...rest
     } = props;
@@ -226,12 +228,16 @@ const Index: React.FC<BaseTableProps> = (props) => {
                         return data;
                     }
                     return (
-                        <Popover content={data?.label ?? (data === 0 ? data.toString() : data)}>
+                        <Popover
+                            content={data?.label ?? (data === 0 ? data.toString() : data)}
+                            mouseEnterDelay={mouseEnterDelay}
+                        >
                             <div
                                 style={{
                                     // td单元格内边距距离
                                     // 当item.width不存在时scroll属性x一定要给足够的值否则会被遮挡
-                                    width: item.width ? item.width - 10 : 'auto',
+                                    // width: item.width ? item.width - 10 : 'auto',
+                                    width: '100%',
                                     overflow: 'hidden',
                                     textOverflow: 'ellipsis',
                                     margin: '0 auto',
