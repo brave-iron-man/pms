@@ -60,7 +60,7 @@ export const columns: ObjType[] = [
         width: 150,
         props: {
             tableName: 'pl_operaterecordextend',
-            singleSearch: true,
+            showTime: true,
         },
     },
     {
@@ -77,7 +77,7 @@ export const columns: ObjType[] = [
         dataIndex: 'analysis_finish_time',
         props: {
             tableName: 'o_proposalanalysis',
-            singleSearch: true,
+            showTime: true,
         },
         width: 160,
     },
@@ -169,6 +169,6 @@ export const columns: ObjType[] = [
             tableName: 'pl_operaterecord',
             showTime: true,
         },
-        width: 120,
+        width: 180,
     },
 ];

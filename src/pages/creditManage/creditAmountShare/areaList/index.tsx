@@ -89,10 +89,10 @@ const Index = () => {
         {
             title: '操作时间',
             dataIndex: 'update_time',
-            width: 120,
+            width: 180,
             props: {
                 tableName: 'p_creditpool',
-                singleSearch: true,
+                showTime: true,
             },
         },
     ];
