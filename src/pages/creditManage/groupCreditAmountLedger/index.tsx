@@ -137,10 +137,10 @@ const Index = () => {
                 onRefresh={getPrimerList}
                 requestParams={requestParams}
                 setRequestParams={setRequestParams}
-                paginationPosition={'default'}
+                paginationPosition={'bottom'}
                 dataSource={dataSource}
                 setPagesObj={setPagesObj}
-                scroll={{ x: 2000 }}
+                scroll={{ x: 2000, y: 'calc(100vh - 340px)' }}
             />
         </Container>
     );
