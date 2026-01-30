@@ -74,7 +74,7 @@ const Index = () => {
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,
                             item.o_ordertask.proposal_ids,
-                            item.o_ordertask.is_outsource === 1
+                            item.o_ordertask.is_outsource === 1,
                         ),
                     };
                 });
@@ -237,7 +237,7 @@ const Index = () => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 2500, y: 'calc(100vh - 340px)' }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
@@ -268,7 +268,7 @@ const Index = () => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 2500, y: 'calc(100vh - 340px)' }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
