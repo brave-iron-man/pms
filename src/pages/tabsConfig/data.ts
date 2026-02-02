@@ -85,7 +85,7 @@ export const componentTabs: ObjType = {
   macroVirus: "分析管理-宏病毒分组表详情",
   epigenetic: "分析管理-表观分组表详情",
   BSA: "分析管理-BSA分组表详情",
-  protein: "分析管理-蛋白质分组表详情",
+  protein: "分析管理-蛋白分组表详情",
   associationAnalysis: "分析管理-动植物基因组全基因组关联分析(GWAS)表型信息表",
   animalPlantGroupEvolution: "分析管理-动植物基因组群体进化样品分组表",
   animalPlantGeneMap: "分析管理-动植物基因组图谱分组表",

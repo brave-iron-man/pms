@@ -35,6 +35,8 @@ interface FilterTitleProps {
     tableName: string;
     allowEmpty?: [boolean, boolean];
     checkboxOptions?: CheckboxOptionsType[];
+    isNull?: boolean; // 为了适配审批那块不支持空值
+    isPrecision?: boolean; // 为了适配审批那块不支持精确
     onFilter?: (params: any, tagData: TagItem) => void;
     onCancle?: () => void;
 }
@@ -59,6 +61,8 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
         rangeSearch = false,
         multiSearch = false,
         allowEmpty = [true, true],
+        isNull = true,
+        isPrecision = true,
         onCancle,
         onFilter,
     } = props;
@@ -70,7 +74,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
     const [disabled, setDisabled] = useState<boolean>(false);
     const [searchDisabled, setSearchDisabled] = useState<boolean>(false);
     const [timeDisabled, setTimeDisabled] = useState<boolean>(false);
-    const [isPrecision, setIsPrecision] = useState<number>(-1);
+    const [precision, setPrecision] = useState<number>(-1);
     const [rangeStart, setRangeStart] = useState<number | null>(null);
     const [rangeEnd, setRangeEnd] = useState<number | null>(null);
     const [multiSearchValue, setMultiSearchValue] = useState<string>('');
@@ -85,7 +89,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
             setTime([null, null]);
             setSearchDisabled(false);
             setTimeDisabled(false);
-            setIsPrecision(-1);
+            setPrecision(-1);
             setRangeStart(null);
             setRangeEnd(null);
         }
@@ -114,7 +118,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
         setEmpty(e.target.checked);
         setSearchDisabled(e.target.checked);
         setTimeDisabled(e.target.checked);
-        setIsPrecision(e.target.checked ? 1 : -1);
+        setPrecision(e.target.checked ? 1 : -1);
     };
 
     const onConfirm = (e: any) => {
@@ -174,7 +178,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                         value: empty ? undefined : timeValue[0],
                         value_end: empty ? undefined : timeValue[1],
                         is_null: empty ? 1 : -1,
-                        is_precision: isPrecision,
+                        is_precision: precision,
                     },
                 };
                 params[tableName] = data;
@@ -191,7 +195,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                     [filterKey]: {
                         value: empty ? undefined : searchValueType === 'number' ? +searchValue : searchValue,
                         is_null: empty ? 1 : -1,
-                        is_precision: searchValueType === 'number' ? 1 : isPrecision,
+                        is_precision: searchValueType === 'number' ? 1 : precision,
                     },
                 };
                 params[tableName] = data;
@@ -209,7 +213,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                     [filterKey]: {
                         [valueKey]: empty ? undefined : multiArr.length === 1 ? multiArr[0] : multiArr,
                         is_null: empty ? 1 : -1,
-                        is_precision: isPrecision,
+                        is_precision: precision,
                     },
                 };
                 params[tableName] = data;
@@ -237,7 +241,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                         value: empty ? undefined : rangeStart,
                         value_end: empty ? undefined : rangeEnd,
                         is_null: empty ? 1 : -1,
-                        is_precision: isPrecision,
+                        is_precision: precision,
                     },
                 };
                 params[tableName] = data;
@@ -326,7 +330,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                             onChange={(value) => {
                                                 setRangeStart(value);
                                                 setDisabled(
-                                                    value || value === 0 || rangeEnd || rangeEnd === 0 ? true : false
+                                                    value || value === 0 || rangeEnd || rangeEnd === 0 ? true : false,
                                                 );
                                             }}
                                         />
@@ -346,7 +350,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                                 setDisabled(
                                                     value || value === 0 || rangeStart || rangeStart === 0
                                                         ? true
-                                                        : false
+                                                        : false,
                                                 );
                                             }}
                                         />
@@ -354,16 +358,16 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                 </Row>
                             </Form>
                         )}
-                        {(showTime || singleSearch || rangeSearch || multiSearch) && (
+                        {isNull && (showTime || singleSearch || rangeSearch || multiSearch) && (
                             <Checkbox disabled={disabled} checked={empty} onChange={emptyChange}>
                                 内容为空
                             </Checkbox>
                         )}
-                        {((singleSearch && searchValueType !== 'number') || multiSearch) && (
+                        {isPrecision && ((singleSearch && searchValueType !== 'number') || multiSearch) && (
                             <Checkbox
                                 disabled={empty}
-                                checked={isPrecision === 1}
-                                onChange={(e: any) => setIsPrecision(e.target.checked ? 1 : -1)}
+                                checked={precision === 1}
+                                onChange={(e: any) => setPrecision(e.target.checked ? 1 : -1)}
                             >
                                 精确
                             </Checkbox>

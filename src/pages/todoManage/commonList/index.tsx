@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Table, message, Tooltip, Tag } from 'antd';
-import { SyncOutlined } from '@ant-design/icons';
-import { BaseButton } from '@/uiComponents';
+import { message, Tooltip, Tag } from 'antd';
+import Table from '@/components/table';
 import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
 import { columnsMap, tagColorMap, nodeState, workflowChange } from './data';
@@ -12,32 +11,52 @@ const listApiMap: Record<string, string> = {
     todoHandled: apiMap.fetchCompletedTasks,
 };
 
-let timer: number;
-
 interface Props {
     page: string;
 }
 
 const Index = ({ page }: Props) => {
     const navigate = useNavigate();
-    const [spin, setSpin] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
-    const [dataSource, setDataSource] = useState<ObjType[]>([]);
-    const [total, setTotal] = useState<number>(0);
-    const [pagination, setPagination] = useState<Record<string, number>>({
-        current: 1,
+    const [dataSource, setDataSource] = useState<any>([]);
+    const [listData, setListData] = useState<TableListType>();
+    const [pagesObj, setPagesObj] = useState<any>({
+        page: 1,
         size: 100,
     });
+    const [requestParams, setRequestParams] = useState<ObjType>({});
 
     useEffect(() => {
         workflowList();
-    }, [pagination.size, pagination.current]);
+    }, [pagesObj, requestParams]);
 
     // 待办列表
     const workflowList = async () => {
         setLoading(true);
+        const params: ObjType = {};
+        for (let k in requestParams.worflow_node) {
+            const obj = requestParams.worflow_node[k];
+            if (obj.order_type) {
+                params.sort_param = [
+                    {
+                        column: k,
+                        asc: obj.order_type === 'ASC',
+                    },
+                ];
+            }
+            if (k === 'workflow_name') {
+                params.workflow_id = obj.values;
+            } else {
+                params[k] = obj.value ?? obj.values;
+            }
+        }
+
         const { data, code, msg } = await request.post(listApiMap[page], {
-            page_param: pagination,
+            ...params,
+            page_param: {
+                current: pagesObj.page,
+                size: pagesObj.size,
+            },
             deal_user_id: getItem('userStore')?.userInfo?.id,
         });
         if (code === 200) {
@@ -74,62 +93,35 @@ const Index = ({ page }: Props) => {
                     ),
                 });
             });
+            setLoading(false);
             setDataSource(arr);
-            setTotal(data.total);
+            setListData({
+                count: 0,
+                result: data,
+                total_size: data?.total || 0,
+            });
         } else {
             message.error(msg);
         }
         setLoading(false);
     };
 
-    // 刷新
-    const iconRefresh = () => {
-        setSpin(true);
-        clearTimeout(timer);
-        workflowList();
-        timer = window.setTimeout(() => {
-            setSpin(false);
-            clearTimeout(timer);
-        }, 500);
-    };
-
     return (
-        <div className="global-container">
-            <BaseButton
-                type="cancel"
-                iconType="antd"
-                style={{ marginTop: 20, marginBottom: 20 }}
-                icon={<SyncOutlined spin={spin} />}
-                onClick={iconRefresh}
-            >
-                刷新
-            </BaseButton>
+        <div className="global-container" style={{ paddingTop: 20 }}>
             <Table
-                rowKey="id"
-                virtual={true}
+                style={{ marginTop: 20 }}
                 loading={loading}
+                showSetColumn={false}
+                listData={listData}
+                pageSize={pagesObj}
                 columns={columnsMap[page]}
                 dataSource={dataSource}
-                scroll={{ y: window.innerHeight - 340 }}
-                pagination={{
-                    current: pagination.current,
-                    pageSize: pagination.size,
-                    showSizeChanger: true,
-                    showQuickJumper: true,
-                    showTotal: () => `共 ${total} 条`,
-                    pageSizeOptions: [100, 200, 500, 1000],
-                    onChange: (current, size) => {
-                        setPagination({
-                            current,
-                            size,
-                        });
-                    },
-                    style: {
-                        position: 'fixed',
-                        right: '50px',
-                        bottom: '0',
-                    },
-                }}
+                requestParams={requestParams}
+                setRequestParams={setRequestParams}
+                setPagesObj={setPagesObj}
+                paginationPosition={'bottom'}
+                scroll={{ y: 'calc(100vh - 340px)' }}
+                onRefresh={workflowList}
             />
         </div>
     );
