@@ -37,17 +37,17 @@ const Index = () => {
   const getSummaryList = useCallback(async () => {
     try {
       const data_params = JSON.parse(JSON.stringify(requestParams));
+
       if (data_params?.m_project?.product_name) {
-        data_params.m_project.name_cn = {
-          ...data_params.m_project.product_name,
-        };
+        data_params.m_project.name_cn = data_params.m_project.product_name;
         delete data_params.m_project.product_name;
+        delete data_params.m_productline.m_productline;
       }
       if (data_params?.m_productline?.productline_name) {
-        data_params.m_productline.name_cn = {
-          ...data_params.m_productline.productline_name,
-        };
+        data_params.m_productline.name_cn =
+          data_params.m_productline.productline_name;
         delete data_params.m_productline.productline_name;
+        delete data_params.m_productline.m_productline;
       }
       const res = await request.post(apiMap.getProposalList, {
         page: pagesObj.page,
@@ -80,10 +80,22 @@ const Index = () => {
 
   const downloadList = async () => {
     try {
+      const data_params = JSON.parse(JSON.stringify(requestParams));
+      if (data_params?.m_project?.product_name) {
+        data_params.m_project.name_cn = data_params.m_project.product_name;
+        delete data_params.m_project.product_name;
+        delete data_params.m_productline.m_productline;
+      }
+      if (data_params?.m_productline?.productline_name) {
+        data_params.m_productline.name_cn =
+          data_params.m_productline.productline_name;
+        delete data_params.m_productline.productline_name;
+        delete data_params.m_productline.m_productline;
+      }
       const { status, data } = await request.post(apiMap.excelProposalList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params,
       });
       if (status.value === 200) {
         window.open(data.url, "_self");
