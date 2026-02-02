@@ -4,7 +4,7 @@ import dayjs from 'dayjs';
 import BaseTable from '@/components/table';
 import { BaseTabs, BaseModal, BaseButton } from '@/uiComponents';
 import ButtonRemarkModal from '@/components/buttonRemarkModal';
-import ExcelModal from '@/components/baseUniver/excelModal';
+import ExcelModal from './excelModal';
 import UpdateListButton from './updateListButton';
 import { sampleNameRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
@@ -359,6 +359,7 @@ const SampleButton = ({
     setMixInfo,
     list,
 }: MixedSampleTableProps) => {
+    const [open, setOpen] = useState<boolean>(false);
     // 批量导入
     const importProposalSample = async (detailList: ObjType[]) => {
         const { status, msg } = await request.post(apiMap.importProposalSample, {
@@ -420,14 +421,30 @@ const SampleButton = ({
     return (
         <Fragment>
             {getImportButton({ webOperateType, outsourceType }) && (
-                <ExcelModal
-                    columns={getColumns({ webOperateType, proposalType })}
-                    disabled={disabled}
-                    fieldsMap={fieldsMap}
-                    requestParams={{ data_params: requestParams }}
-                    url={apiMap.getProposalSampleList}
-                    list={importProposalSample}
-                />
+                <Fragment>
+                    <BaseButton
+                        type="cancel"
+                        icon="icon-bulk_import"
+                        iconType="symbol"
+                        disabled={disabled}
+                        style={{ marginRight: 16 }}
+                        onClick={() => setOpen(true)}
+                    >
+                        批量导入
+                    </BaseButton>
+                    {open && (
+                        <ExcelModal
+                            open={open}
+                            setOpen={setOpen}
+                            columns={getColumns({ webOperateType, proposalType })}
+                            disabled={disabled}
+                            fieldsMap={fieldsMap}
+                            requestParams={{ data_params: requestParams }}
+                            url={apiMap.getProposalSampleList}
+                            list={importProposalSample}
+                        />
+                    )}
+                </Fragment>
             )}
             {getAddDeleteButton({ webOperateType, outsourceType }) && (
                 <Fragment>
