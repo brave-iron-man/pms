@@ -151,15 +151,15 @@ export const columns = (tab: string, refreshList?: () => void): any => {
       },
       width: 150,
     },
-    {
-      title: "是否VIP客户",
-      // dataIndex: "is_topspeed",
-      // props: {
-      //   tableName: "o_proposaltask",
-      //   singleSearch: true,
-      // },
-      width: 170,
-    },
+    // {
+    //   title: "是否VIP客户",
+    //   dataIndex: "is_topspeed",
+    //   props: {
+    //     tableName: "o_proposaltask",
+    //     singleSearch: true,
+    //   },
+    //   width: 170,
+    // },
     {
       title: "是否极速项目",
       dataIndex: "is_topspeed",
