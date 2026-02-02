@@ -383,10 +383,10 @@ export const columns = (tab: string): any => {
         {
             title: '操作时间',
             dataIndex: 'insert_time',
-            width: 120,
+            width: 180,
             props: {
                 tableName: 'p_statereportrecord',
-                singleSearch: true,
+                showTime: true,
             },
         },
     ];
