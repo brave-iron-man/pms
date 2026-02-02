@@ -9,7 +9,7 @@ const TAB_DATAMAP: ObjType = {
     terminateOrderSettle: {
         code: 'pms_operation_settlement_terminate_todo_order',
         icon: 'icon-terminate_order-copy',
-        label: '终止订单结算',
+        label: '质检终止结算订单',
         color: '#FB8235',
         task_name: 'terminateOrderSettle',
     },
