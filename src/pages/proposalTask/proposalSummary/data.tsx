@@ -166,6 +166,22 @@ export const columns: ObjType[] = [
       singleSearch: true,
     },
     width: 150,
+    render: (text: string) => {
+      return (
+        <Popover content={text}>
+          <div
+            style={{
+              width: 150,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
+      );
+    },
   },
   {
     title: "项目状态",
