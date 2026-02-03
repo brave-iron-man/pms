@@ -86,7 +86,7 @@ const Index = () => {
                         textOverflow: 'ellipsis',
                     }}
                 >
-                    {proposalCodes}
+                    {proposalCodes?.replace(/;/g, '; ')}
                 </a>
             </Popover>
         );
