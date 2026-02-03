@@ -95,22 +95,22 @@ export const columns = [
     },
     {
         title: '收款单位',
+        dataIndex: 'part_b_company',
+        width: 200,
+        ecllipsis: true,
+        props: {
+            tableName: 'm_receipt',
+            singleSearch: true,
+        },
+    },
+    {
+        title: '付款单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
         width: 200,
         ecllipsis: true,
         props: {
             tableName: 'm_customer',
-            singleSearch: true,
-        },
-    },
-    {
-        title: '付款单位',
-        dataIndex: 'part_b_company',
-        width: 200,
-        ecllipsis: true,
-        props: {
-            tableName: 'm_receipt',
             singleSearch: true,
         },
     },
