@@ -208,6 +208,7 @@ export const columns: any = (
       sorter: true,
       dataIndex: "update_time",
       width: 160,
+      ...getColumnSearchProps("update_time", "操作时间", setParams, "date"),
     },
   ];
 };
