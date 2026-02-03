@@ -32,6 +32,17 @@ const Index: React.FC<IProps> = (props) => {
       if (status.value === 200) {
         message.success(MSG_MAP[type] + "成功");
         removeTabKeys(name);
+        if (groupTableDetail[name]?.refreshList) {
+          groupTableDetail[name].refreshList({
+            filterParams: { storage_code: "", proposal_code: "" },
+            sortParams: [
+              {
+                column: "update_time",
+                asc: false,
+              },
+            ],
+          });
+        }
       } else {
         message.error(msg);
       }
