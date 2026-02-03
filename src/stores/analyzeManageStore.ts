@@ -29,6 +29,7 @@ interface GroupTableData {
   id: string;
   tab: 1 | 2;
   type: number;
+  refreshList?: (params: ObjType) => void;
 }
 
 type AnalyzeManageStore = {

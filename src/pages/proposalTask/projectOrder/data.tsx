@@ -134,7 +134,7 @@ export const columns = [
     dataIndex: "sale_area",
     props: {
       tableName: "l_sampleorder",
-      showTime: true,
+      singleSearch: true,
     },
     width: 160,
   },

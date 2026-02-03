@@ -159,18 +159,16 @@ export const columns: ObjType[] = [
     },
   },
   {
-    title: "是否极速项目",
-    dataIndex: "is_topspeed",
+    title: "任务单级别",
+    dataIndex: "task_level",
     props: {
       tableName: "o_proposaltask",
-      checkboxOptions: [
-        { value: "1", label: "是" },
-        { value: "-1", label: "否" },
-      ],
+      singleSearch: true,
     },
+    width: 150,
     render: (text: string) => {
       return (
-        <Popover content={text === "1" ? "是" : "否"}>
+        <Popover content={text}>
           <div
             style={{
               width: 150,
@@ -179,12 +177,11 @@ export const columns: ObjType[] = [
               whiteSpace: "nowrap",
             }}
           >
-            {text === "1" ? "是" : "否"}
+            {text}
           </div>
         </Popover>
       );
     },
-    width: 150,
   },
   {
     title: "项目状态",
@@ -503,13 +500,13 @@ export const columns: ObjType[] = [
       tableName: "pl_operaterecord",
       showTime: true,
     },
-    width: 160,
+    width: 140,
     render: (text: string) => {
       return (
         <Popover content={text}>
           <div
             style={{
-              width: 120,
+              width: 140,
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",

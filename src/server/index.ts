@@ -60,7 +60,10 @@ class Client {
     this.instance.interceptors.response.use(
       (response: AxiosResponse) => {
         // 目前后端有两套架构
-        if (response?.data?.status?.value === 300 || response?.data?.code === 300) {
+        if (
+          response?.data?.status?.value === 300 ||
+          response?.data?.code === 300
+        ) {
           window.sessionStorage.removeItem("userStore");
           if (import.meta.env.MODE !== "development") {
             location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL
@@ -71,11 +74,15 @@ class Client {
       },
       (err: AxiosError) => {
         const { code, response = {} }: ObjType = err;
-        if (code !== "ERR_CANCELED") {
+        if (code !== "ERR_CANCELED" && err.status !== 404) {
           message.error(response?.data ? response.data.msg : err.message);
         }
-        if (response.data?.status?.value === 300 && import.meta.env.MODE !== "development") {
-          location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL}/centre/login`;
+        if (
+          response.data?.status?.value === 300 &&
+          import.meta.env.MODE !== "development"
+        ) {
+          location.href = `${import.meta.env.VITE_WEBSITE_BASE_URL
+            }/centre/login`;
         }
         return Promise.reject(this.wrapError(err));
       }
