@@ -156,7 +156,7 @@ const Index: React.FC = () => {
           </div>
 
           <Table
-            columns={columns(1, listData, setParams)}
+            columns={columns(1, listData, setParams, getTableList)}
             dataSource={listData.records}
             onChange={onChange}
             scroll={{ x: 1000, y: window.innerHeight - 350 }}

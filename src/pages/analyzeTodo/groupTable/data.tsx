@@ -20,7 +20,8 @@ const PAGE_MAP: ObjType = {
 export const columns: any = (
   tab: 1 | 2,
   listData: ObjType,
-  setParams: (params: ObjType) => void
+  setParams: (params: ObjType) => void,
+  refreshList: (params: ObjType) => void
 ) => {
   const { addTabKeys } = tabsStore;
   const { setGroupTableDetail } = analyzeManageStore;
@@ -49,6 +50,7 @@ export const columns: any = (
               id: record.id,
               tab: tab,
               type: record.type.value,
+              refreshList,
             });
             setTimeout(() => {
               addTabKeys(PAGE_MAP[record.type.value]);
@@ -126,14 +128,6 @@ export const columns: any = (
           value: 12,
         },
       ],
-      // onFilter: (value: number, record: ObjType) => {
-      //   console.log(value);
-      //   // setParams((pre: any) => {
-      //   //   return {
-      //   //     type: value,
-      //   //   };
-      //   // });
-      // },
       render: (data: ObjType) => data?.label,
     },
     {
