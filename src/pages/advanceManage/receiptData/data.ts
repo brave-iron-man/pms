@@ -25,19 +25,19 @@ export const columns = [
     },
     {
         title: '收款单位',
-        dataIndex: 'name_cn',
+        dataIndex: 'part_b_company',
         width: 300,
         props: {
-            tableName: 'm_customer',
+            tableName: 'm_receipt',
             singleSearch: true,
         },
     },
     {
         title: '付款单位',
-        dataIndex: 'part_b_company',
+        dataIndex: 'name_cn',
         width: 300,
         props: {
-            tableName: 'm_receipt',
+            tableName: 'm_customer',
             singleSearch: true,
         },
     },

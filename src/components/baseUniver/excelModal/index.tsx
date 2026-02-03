@@ -92,6 +92,7 @@ const Index = ({
         });
         univerAPI.createWorkbook({});
         univerRef.current = univerAPI;
+
         // 粘贴前事件
         univerAPI.addEvent(univerAPI.Event.BeforeClipboardPaste, (params: ObjType) => {
             let { text, html } = params;
