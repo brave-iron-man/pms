@@ -39,7 +39,10 @@ const Index: React.FC<IProps> = (props) => {
     };
 
     const disabledDate: RangePickerProps['disabledDate'] = (current) => {
-        return current && current < dayjs().endOf('day');
+        // 获取今天的日期
+        const today = dayjs();
+        // 禁用今天之前的所有日期
+        return dayjs(current).isBefore(today, 'day');
     };
 
     return (

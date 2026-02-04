@@ -173,6 +173,7 @@ const Index: React.FC<IProps> = (props) => {
                 <Col span={24}>
                     <Form.Item
                         label="附件"
+                        name="fileInfo"
                         valuePropName="fileInfo"
                         rules={[{ required: true, message: '请上传附件!' }]}
                     >
