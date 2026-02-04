@@ -72,7 +72,7 @@ const Index = () => {
                         operate_time: item.pl_operaterecord.operate_time,
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,
-                            item.o_ordertask.proposal_ids
+                            item.o_ordertask.proposal_ids,
                         ),
                     };
                 });
@@ -141,7 +141,7 @@ const Index = () => {
                         textOverflow: 'ellipsis',
                     }}
                 >
-                    {proposalCodes}
+                    {proposalCodes?.replace(/;/g, '; ')}
                 </a>
             </Popover>
         );

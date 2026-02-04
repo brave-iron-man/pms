@@ -80,8 +80,8 @@ const Index = ({
           list={onChange("check")}
           code={
             module === "sale"
-              ? getPermission(saleCodesMap[page].submit)
-              : getPermission(codesMap[page].submit)
+              ? saleCodesMap[page].submit
+              : codesMap[page].submit
           }
         />
         <ButtonRemarkModal
@@ -93,9 +93,7 @@ const Index = ({
           selectedRowKeys={selectedRowKeys}
           list={onChange("back")}
           code={
-            module === "sale"
-              ? getPermission(saleCodesMap[page].back)
-              : getPermission(codesMap[page].back)
+            module === "sale" ? saleCodesMap[page].back : codesMap[page].back
           }
         />
       </Fragment>

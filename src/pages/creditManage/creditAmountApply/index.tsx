@@ -11,6 +11,22 @@ import { getPermission } from "@/utils/tools";
 interface Props {
   page?: string;
 }
+
+const codeMap: ObjType = {
+  creditAmountApply: {
+    apply: "pms_business_credit_apply_create",
+    submit: "pms_business_credit_apply_submit",
+    delete: "pms_business_credit_apply_delete",
+    withdraw: "pms_business_credit_apply_withdraw",
+  },
+  saleCreditAmountApply: {
+    apply: "pms_sale_credit_apply_apply",
+    submit: "pms_sale_credit_apply_submit",
+    delete: "pms_sale_credit_apply_delete",
+    withdraw: "pms_sale_credit_apply_withdraw",
+  },
+};
+
 const Index = ({ page = "creditAmountApply" }: Props) => {
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();

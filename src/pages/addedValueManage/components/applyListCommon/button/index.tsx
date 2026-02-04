@@ -75,9 +75,7 @@ const Index = ({ page, activeKey, selectedRowKeys, list, module }: Props) => {
         selectedRowKeys={selectedRowKeys}
         list={onChange("submit")}
         code={
-          module === "sale"
-            ? getPermission(saleCodesMap[page].submit)
-            : getPermission(codesMap[page].submit)
+          module === "sale" ? saleCodesMap[page].submit : codesMap[page].submit
         }
       />
       {getPermission(codesMap[page].delete) && (
@@ -91,8 +89,8 @@ const Index = ({ page, activeKey, selectedRowKeys, list, module }: Props) => {
           list={onChange("delete")}
           code={
             module === "sale"
-              ? getPermission(saleCodesMap[page].delete)
-              : getPermission(codesMap[page].delete)
+              ? saleCodesMap[page].delete
+              : codesMap[page].delete
           }
         />
       )}
@@ -108,8 +106,8 @@ const Index = ({ page, activeKey, selectedRowKeys, list, module }: Props) => {
       list={onChange("retract")}
       code={
         module === "sale"
-          ? getPermission(saleCodesMap[page].withdraw)
-          : getPermission(codesMap[page].withdraw)
+          ? saleCodesMap[page].withdraw
+          : codesMap[page].withdraw
       }
     />
   );
