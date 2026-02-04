@@ -9,19 +9,20 @@ import { ButtonType } from '@/uiComponents/button';
 import request, { apiMap } from '@/server';
 import { negativeDecimalNumRe } from '@/utils/regular';
 
-import { createUniver, LocaleType, mergeLocales } from '@univerjs/presets';
-import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core';
-import UniverPresetSheetsCoreZhCN from '@univerjs/preset-sheets-core/locales/zh-CN';
-import { UniverSheetsFilterPreset } from '@univerjs/preset-sheets-filter';
-import UniverPresetSheetsFilterZhCN from '@univerjs/preset-sheets-filter/locales/zh-CN';
-import { UniverSheetsSortPreset } from '@univerjs/preset-sheets-sort';
-import UniverPresetSheetsSortZhCN from '@univerjs/preset-sheets-sort/locales/zh-CN';
-import { UniverSheetsFindReplacePreset } from '@univerjs/preset-sheets-find-replace';
-import UniverPresetSheetsFindReplaceZhCN from '@univerjs/preset-sheets-find-replace/locales/zh-CN';
-import '@univerjs/preset-sheets-core/lib/index.css';
-import '@univerjs/preset-sheets-filter/lib/index.css';
-import '@univerjs/preset-sheets-sort/lib/index.css';
-import '@univerjs/preset-sheets-find-replace/lib/index.css';
+import { createUniver, defaultTheme, LocaleType, mergeLocales } from '@univerjs/presets';
+import { UniverSheetsCorePreset } from '@univerjs/presets/preset-sheets-core';
+import UniverPresetSheetsCoreZhCN from '@univerjs/presets/preset-sheets-core/locales/zh-CN';
+import { UniverSheetsSortPreset } from '@univerjs/presets/preset-sheets-sort';
+import UniverPresetSheetsSortZhCN from '@univerjs/presets/preset-sheets-sort/locales/zh-CN';
+import { UniverSheetsFilterPreset } from '@univerjs/presets/preset-sheets-filter';
+import UniverPresetSheetsFilterZhCN from '@univerjs/presets/preset-sheets-filter/locales/zh-CN';
+import { UniverSheetsFindReplacePreset } from '@univerjs/presets/preset-sheets-find-replace';
+import UniverPresetSheetsFindReplaceZhCN from '@univerjs/presets/preset-sheets-find-replace/locales/zh-CN';
+
+import '@univerjs/presets/lib/styles/preset-sheets-core.css';
+import '@univerjs/presets/lib/styles/preset-sheets-sort.css';
+import '@univerjs/presets/lib/styles/preset-sheets-filter.css';
+import '@univerjs/presets/lib/styles/preset-sheets-find-replace.css';
 
 const filesType = ['xls', 'xlsx'];
 const stringToNumber = (value: string) => {
