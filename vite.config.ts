@@ -24,7 +24,7 @@ export default defineConfig(({ mode, command }) => {
     },
     build: {
       outDir: "build",
-      sourcemap: "inline",
+      // sourcemap: "inline",
       rollupOptions: {
         output: {
           entryFileNames: "js/pms/[name].js",
@@ -37,8 +37,12 @@ export default defineConfig(({ mode, command }) => {
       minify: "terser",
       terserOptions: {
         compress: {
+          passes: 3,
           drop_console: mode !== "development",
           drop_debugger: mode !== "development",
+        },
+        format: {
+          comments: false,
         },
       },
     },
