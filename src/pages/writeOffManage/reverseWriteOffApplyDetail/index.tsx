@@ -271,6 +271,7 @@ const Index: React.FC<Props> = ({ page = "reverseWriteOffApplyDetail" }) => {
               rules={[{ required: true, message: "请选择所属销售" }]}
             >
               <UserAllListByDeptNo
+                deptNos={[3]}
                 callback={saleChange}
                 disabled={page === "saleReverseWriteOffApplyDetail"}
               />

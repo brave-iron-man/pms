@@ -149,24 +149,25 @@ const Index: React.FC<IProps> = (props) => {
                 validateTrigger="onBlur"
                 rules={[
                   { required: true, message: "请输入云平台账号" },
+                  { min: 6, message: "云平台账号长度不能小于6位" },
                   {
                     async validator(_: any, value: string) {
                       // 如果值为空，不进行验证
                       if (!value) {
                         return Promise.resolve();
                       }
-
-                      try {
-                        // 使用统一请求封装，HttpClient内部已经处理了请求取消
-                        const data = await request.get(
-                          `https://www.genescloud.cn/api/v1/user/userunique/${value}`
-                        );
-                        if (data?.code === 2000) {
-                          return Promise.resolve();
+                      if (value.length >= 6) {
+                        try {
+                          const data = await request.get(
+                            `https://www.genescloud.cn/api/v1/user/userunique/${value}`
+                          );
+                          if (data?.code === 2000 && data?.user_count === 1) {
+                            return Promise.resolve();
+                          }
+                          return Promise.reject(new Error("云平台账号不存在"));
+                        } catch (err: any) {
+                          return Promise.reject(new Error("云平台账号不存在"));
                         }
-                        return Promise.reject(new Error("云平台账号不存在"));
-                      } catch (err: any) {
-                        return Promise.reject(new Error("云平台账号不存在"));
                       }
                     },
                   },

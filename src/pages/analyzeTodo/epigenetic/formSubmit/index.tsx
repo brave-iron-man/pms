@@ -128,7 +128,7 @@ const Index: React.FC<IProps> = (props) => {
               <Select
                 placeholder="请选择"
                 options={options}
-                disabled={location.state.tab === 2}
+                disabled={location.state?.tab === 2}
               />
             </Form.Item>
           </Col>
@@ -136,7 +136,7 @@ const Index: React.FC<IProps> = (props) => {
           {init_historyData === 1 && (
             <AddHistoryButton
               sample_bath={sample_bath}
-              disabled={location.state.tab === 2}
+              disabled={location.state?.tab === 2}
               onChange={(data) =>
                 setHistoryProjectData(((preData: any) => [
                   ...data,
@@ -154,7 +154,7 @@ const Index: React.FC<IProps> = (props) => {
               <Select
                 placeholder="请选择"
                 options={options}
-                disabled={location.state.tab === 2}
+                disabled={location.state?.tab === 2}
                 onChange={(value) => setIsOtherData(value === 1)}
               />
             </Form.Item>
@@ -180,7 +180,7 @@ const Index: React.FC<IProps> = (props) => {
               rules={[{ required: true, message: "请输入物种中文名" }]}
             >
               <Input
-                disabled={location.state.tab === 2}
+                disabled={location.state?.tab === 2}
                 placeholder="请输入物种中文名"
               />
             </Form.Item>
@@ -196,7 +196,7 @@ const Index: React.FC<IProps> = (props) => {
               rules={[{ required: true, message: "请输入物种拉丁名" }]}
             >
               <Input
-                disabled={location.state.tab === 2}
+                disabled={location.state?.tab === 2}
                 placeholder="请输入物种拉丁名"
               />
             </Form.Item>
@@ -213,7 +213,7 @@ const Index: React.FC<IProps> = (props) => {
             >
               <Select
                 options={speciesOptions}
-                disabled={location.state.tab === 2}
+                disabled={location.state?.tab === 2}
                 placeholder="请选择物种大类"
               />
             </Form.Item>
@@ -226,7 +226,7 @@ const Index: React.FC<IProps> = (props) => {
             >
               <Radio.Group
                 options={options}
-                disabled={location.state.tab === 2}
+                disabled={location.state?.tab === 2}
               />
             </Form.Item>
           </Col>
@@ -238,7 +238,7 @@ const Index: React.FC<IProps> = (props) => {
                 name="para_link"
               >
                 <Input
-                  disabled={location.state.tab === 2}
+                  disabled={location.state?.tab === 2}
                   placeholder="链接：有参转录组，必填，请在参考基因组列表中选择，有则写编号，无则写自己确认好的链接"
                 />
               </Form.Item>

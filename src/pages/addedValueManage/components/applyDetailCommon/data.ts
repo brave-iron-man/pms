@@ -252,7 +252,7 @@ export const writeOffColumns: ObjType[] = [
     width: 150,
     align: "center",
     props: {
-      singleSearch: true,
+      showTime: true,
     },
   },
   {

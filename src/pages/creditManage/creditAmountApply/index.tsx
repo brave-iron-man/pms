@@ -11,22 +11,6 @@ import { getPermission } from "@/utils/tools";
 interface Props {
   page?: string;
 }
-
-const codeMap: ObjType = {
-  creditAmountApply: {
-    apply: "pms_business_credit_apply_create",
-    submit: "pms_business_credit_apply_submit",
-    delete: "pms_business_credit_apply_delete",
-    withdraw: "pms_business_credit_apply_withdraw"
-  },
-  saleCreditAmountApply: {
-    apply: "pms_sale_credit_apply_apply",
-    submit: "pms_sale_credit_apply_submit",
-    delete: "pms_sale_credit_apply_delete",
-    withdraw: "pms_sale_credit_apply_withdraw"
-  }
-};
-
 const Index = ({ page = "creditAmountApply" }: Props) => {
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
@@ -35,7 +19,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
-    size: 100
+    size: 100,
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
     // p_credittask: {
@@ -53,7 +37,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
       const res = await request.post(apiMap.getApplyCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams
+        data_params: requestParams,
       });
       const { status, data } = res;
       if (status.value === 200) {
@@ -80,7 +64,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
                   operate_user_name:
                     item?.pl_operaterecord?.operate_user_name || "",
                   operate_remark: item?.pl_operaterecord?.operate_remark || "",
-                  operate_time: item?.pl_operaterecord?.operate_time || ""
+                  operate_time: item?.pl_operaterecord?.operate_time || "",
                 };
               })
             : [];
@@ -98,7 +82,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
       const res = await request.post(apiMap.getCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams
+        data_params: requestParams,
       });
       const { status, data } = res;
       if (status.value === 200) {
@@ -127,7 +111,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
                   operate_remark: item?.pl_operaterecord?.operate_remark || "",
                   operate_time: item?.pl_operaterecord?.operate_time || "",
                   //   name_cn: item?.m_contract?.name_cn || '',
-                  name_cn: item?.m_contact?.name_cn || ""
+                  name_cn: item?.m_contact?.name_cn || "",
                 };
               })
             : [];
@@ -144,7 +128,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
-      size: 100
+      size: 100,
     });
 
     const PARAM_MAP: Record<string, ObjType> = {
@@ -170,15 +154,15 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
           tab_status: {
             value: 0,
             is_null: -1,
-            is_precision: 1
+            is_precision: 1,
           },
           operate_type: {
             value: 1031,
             is_null: -1,
-            is_precision: 1
-          }
-        }
-      }
+            is_precision: 1,
+          },
+        },
+      },
     };
 
     if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
@@ -194,7 +178,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
       label: "待提交",
       children: (
         <Table
-          columns={columns("1", page)}
+          columns={columns("1", page, getWaitSubmitList)}
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
@@ -206,14 +190,17 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
           scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange
+            onChange: onSelectChange,
           }}
           setPagesObj={setPagesObj}
         >
-          {getPermission(codeMap[page].apply) && (
-            <CreateApplyButton page={page} />
+          {getPermission("pms_business_credit_apply_create") && (
+            <CreateApplyButton
+              page={page}
+              list={getWaitSubmitList}
+            />
           )}
-          {getPermission(codeMap[page].submit) && (
+          {getPermission("pms_business_credit_apply_submit") && (
             <BaseModalButton
               buttonType={"cancel"}
               buttonName={"提交"}
@@ -230,7 +217,7 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
               resetKeys={() => setSelectedRowKeys([])}
             />
           )}
-          {getPermission(codeMap[page].delete) && (
+          {getPermission("pms_business_credit_apply_delete") && (
             <BaseModalButton
               buttonType={"danger"}
               buttonName={"删除"}
@@ -248,14 +235,14 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
             />
           )}
         </Table>
-      )
+      ),
     },
     {
       key: "2",
       label: "已提交",
       children: (
         <Table
-          columns={columns("2", page)}
+          columns={columns("2", page, getSubmitedList)}
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
@@ -267,12 +254,12 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
           rowSelection={{
             type: "radio",
             selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange
+            onChange: onSelectChange,
           }}
           setPagesObj={setPagesObj}
           scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
         >
-          {getPermission(codeMap[page].withdraw) && (
+          {getPermission("pms_business_credit_apply_withdraw") && (
             <BaseModalButton
               buttonType={"cancel"}
               buttonName={"撤回"}
@@ -291,14 +278,14 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
             />
           )}
         </Table>
-      )
-    }
+      ),
+    },
   ];
 
   const getTableList = () => {
     const DATA_MAP: Record<string, () => Promise<void>> = {
       "1": getWaitSubmitList,
-      "2": getSubmitedList
+      "2": getSubmitedList,
     };
     if (DATA_MAP[activeKey]) {
       withLoading(DATA_MAP[activeKey]());
@@ -311,7 +298,11 @@ const Index = ({ page = "creditAmountApply" }: Props) => {
 
   return (
     <div className="global-container">
-      <BaseTabs activeKey={activeKey} onChange={tabChange} items={tabItems} />
+      <BaseTabs
+        activeKey={activeKey}
+        onChange={tabChange}
+        items={tabItems}
+      />
     </div>
   );
 };

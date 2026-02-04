@@ -5,6 +5,7 @@ import { FormInstance } from 'antd/lib';
 import request, { apiMap } from '@/server';
 import dayjs from 'dayjs';
 import { decimalNumRe, negativeDecimalNumRe } from '@/utils/regular';
+import { tabsStore } from '@/stores';
 
 interface IProps {
     form: FormInstance;
@@ -18,6 +19,7 @@ interface IProps {
     setTargetId: (id: string) => void;
     contractId?: string;
     getDetailData?: (ids: string[]) => void;
+    list?: () => void;
 }
 
 const Index: React.FC<IProps> = (props) => {
@@ -33,7 +35,10 @@ const Index: React.FC<IProps> = (props) => {
         getDetailData,
         targetId,
         setTargetId,
+        list,
     } = props;
+    const detailKey = tabsStore.activeKey;
+    const { removeTabKeys } = tabsStore;
     const [open, setOpen] = useState<boolean>(false);
     const [inputValue, setInputValue] = useState<string>('');
 
@@ -101,11 +106,15 @@ const Index: React.FC<IProps> = (props) => {
                     if (type === 'save') {
                         setTargetId(msg);
                         getDetailData?.([msg]);
+                    } else {
+                        removeTabKeys(detailKey);
                     }
+                    list?.();
                     setOpen(false);
                 } else {
                     message.error(msg);
                 }
+                setInputValue('');
             }
         } catch (error) {
             console.log(error);
