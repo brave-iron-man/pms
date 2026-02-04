@@ -43,6 +43,7 @@ const Index: React.FC<IProps> = (props) => {
             dataIndex: 'verification_no',
             key: 'verification_no',
             width: 160,
+            fixed: 'left',
             props: {
                 tableName: 'm_verification',
                 singleSearch: true,
@@ -151,8 +152,9 @@ const Index: React.FC<IProps> = (props) => {
                 data_params: requestData,
             });
             if (status.value === 200) {
-                const dataArr = data.result.map((item: ObjType) => {
+                const dataArr = data.result.map((item: ObjType, index: number) => {
                     return {
+                        index: index.toString(),
                         id: item.m_verification.id,
                         verification_no: item.m_verification.verification_no,
                         verification_amount: item.m_verification.verification_amount,
@@ -180,6 +182,20 @@ const Index: React.FC<IProps> = (props) => {
     const handleClose = () => {
         setSelectedRowKeys([]);
         setSelectedRows([]);
+        setPagesObj({
+            page: 1,
+            size: 100,
+        });
+        setRequestParams({
+            m_verification: {
+                own_userid: {
+                    value: sales,
+                    is_null: -1,
+                    is_precision: -1,
+                    order_type: 'DESC',
+                },
+            },
+        });
     };
 
     useEffect(() => {
@@ -220,6 +236,7 @@ const Index: React.FC<IProps> = (props) => {
                 afterClose={handleClose}
             >
                 <Table
+                    rowKey={'index'}
                     columns={column}
                     loading={loading}
                     listData={listData}
@@ -229,13 +246,14 @@ const Index: React.FC<IProps> = (props) => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'default'}
                     dataSource={dataSource}
-                    scroll={{ x: 1400, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 1400, y: 500 }}
                     rowSelection={{
                         type: 'radio',
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
                     }}
                     setPagesObj={setPagesObj}
+                    onRefresh={getInvoiceList}
                 />
             </BaseModal>
         </>

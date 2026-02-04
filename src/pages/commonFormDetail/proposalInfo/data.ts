@@ -6,7 +6,8 @@ export const cycleChange = (title: string) => {
     {
       required: true,
       validator: (rule: any, value: string) => {
-        if (!value) {
+        const v = typeof value === 'undefined' ? '' : value.toString();
+        if (!v) {
           return Promise.reject(`请输入${title}`);
         } else if (!numRe.test(value)) {
           return Promise.reject(`${title}只能输入整数，请重新输入`);
