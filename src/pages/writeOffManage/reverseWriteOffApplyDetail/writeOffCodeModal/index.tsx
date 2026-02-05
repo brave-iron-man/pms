@@ -50,6 +50,16 @@ const Index: React.FC<IProps> = (props) => {
             },
         },
         {
+            title: '所有人',
+            dataIndex: 'own_username',
+            key: 'own_username',
+            width: 150,
+            props: {
+                tableName: 'm_verification',
+                singleSearch: true,
+            },
+        },
+        {
             title: '核销金额',
             dataIndex: 'verification_amount',
             key: 'verification_amount',
