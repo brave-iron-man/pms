@@ -1,13 +1,15 @@
 import React, { Component } from 'react';
 import { Input, Form } from 'antd';
 import { BaseModal } from '@/uiComponents';
+import { marginBottom } from '@/pages/addedValueManage/components/applyDetailCommon/data';
 
 interface Props {
+    content?: string;
     open: boolean;
     setOpen: (value: boolean) => void;
     list: (value: string) => void;
 }
-const Index = ({ open, setOpen, list }: Props) => {
+const Index = ({ content, open, setOpen, list }: Props) => {
     const [form] = Form.useForm();
     return (
         <BaseModal
@@ -19,6 +21,7 @@ const Index = ({ open, setOpen, list }: Props) => {
                 setOpen(false);
             }}
         >
+            {content && <div style={{ marginBottom: 14 }}>{content}</div>}
             <Form form={form} clearOnDestroy={true}>
                 <Form.Item label="请输入内容" name="remark">
                     <Input.TextArea placeholder="请输入内容" />

@@ -504,7 +504,7 @@ export const columns = (tab: string): any => {
             dataIndex: 'stop_time',
             props: {
                 tableName: 'o_ordertask',
-                showTime: true,
+                singleSearch: true,
             },
             width: 120,
         },
