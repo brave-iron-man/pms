@@ -3,7 +3,7 @@ import { tabsStore, contractManageStore } from '@/stores';
 const { addTabKeys } = tabsStore;
 const { setBillReviewDetail } = contractManageStore;
 
-export const columns = (tab: string): any => {
+export const columns = (tab: string, list?: () => void): any => {
     const reviewedColumn = [
         {
             title: '对账单编号',
@@ -22,6 +22,7 @@ export const columns = (tab: string): any => {
                                 ids: [record.id],
                                 type: tab === '1' ? 'edit' : 'view',
                                 workflow_node: 500,
+                                list,
                             });
                             setTimeout(() => {
                                 addTabKeys('billReviewDetail');
