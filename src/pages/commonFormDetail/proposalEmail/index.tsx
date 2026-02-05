@@ -10,6 +10,7 @@ import { tabsStore } from '@/stores';
 
 interface Props {
     id: string;
+    content?: string;
     open: boolean;
     title?: string;
     okText?: string;
@@ -20,6 +21,7 @@ interface Props {
 }
 const Index = ({
     id,
+    content,
     open,
     setOpen,
     getSubmitData,
@@ -155,7 +157,7 @@ const Index = ({
             JSON.stringify({
                 ...rest,
                 ...emailRestValue,
-            })
+            }),
         );
         if (fileInfo?.length) {
             fileInfo.forEach((file: any) => {
@@ -300,7 +302,7 @@ const Index = ({
                     </Form.Item>
                 </Form>
             </Drawer>
-            <SubmitModal open={submitOpen} setOpen={setSubmitOpen} list={submitProposal} />
+            <SubmitModal content={content} open={submitOpen} setOpen={setSubmitOpen} list={submitProposal} />
         </Fragment>
     );
 };
