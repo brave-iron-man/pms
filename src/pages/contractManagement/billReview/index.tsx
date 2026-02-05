@@ -178,7 +178,7 @@ const Index = () => {
                 children: (
                     <Table
                         style={{ marginTop: '20px' }}
-                        columns={columns('1')}
+                        columns={columns('1', getWaitReviewList)}
                         loading={loading}
                         listData={listData}
                         pageSize={pagesObj}
@@ -231,7 +231,7 @@ const Index = () => {
                 children: (
                     <Table
                         style={{ marginTop: '20px' }}
-                        columns={columns('2')}
+                        columns={columns('2', getWaitReviewList)}
                         loading={loading}
                         listData={listData}
                         pageSize={pagesObj}
