@@ -240,7 +240,7 @@ export const columns = (tab: string) => {
             dataIndex: 'sub_project_code',
             props: {
                 tableName: 'p_settlement',
-                showTime: true,
+                singleSearch: true,
             },
             width: 150,
         },
@@ -249,7 +249,7 @@ export const columns = (tab: string) => {
             dataIndex: 'name_cn', // name_cn
             props: {
                 tableName: 'm_outsource',
-                showTime: true,
+                singleSearch: true,
             },
             width: 170,
         },
@@ -258,7 +258,7 @@ export const columns = (tab: string) => {
             dataIndex: 'sale_man',
             props: {
                 tableName: 'm_contract',
-                showTime: true,
+                singleSearch: true,
             },
             width: 120,
         },

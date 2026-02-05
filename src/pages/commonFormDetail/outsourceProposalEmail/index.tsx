@@ -10,6 +10,7 @@ import { tabsStore } from '@/stores';
 
 interface Props {
     id: string;
+    content?: string;
     open: boolean;
     title?: string;
     okText?: string;
@@ -17,7 +18,16 @@ interface Props {
     getSubmitData?: () => ObjType;
     list?: () => void;
 }
-const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发送', okText = '提交并发送' }: Props) => {
+const Index = ({
+    id,
+    content,
+    open,
+    setOpen,
+    getSubmitData,
+    list,
+    title = '提交并发送',
+    okText = '提交并发送',
+}: Props) => {
     const detailKey = tabsStore.activeKey;
     const { removeTabKeys } = tabsStore;
     const [form] = Form.useForm();
@@ -279,7 +289,7 @@ const Index = ({ id, open, setOpen, getSubmitData, list, title = '提交并发�
                     </Form.Item>
                 </Form>
             </Drawer>
-            <SubmitModal open={submitOpen} setOpen={setSubmitOpen} list={submitProposal} />
+            <SubmitModal content={content} open={submitOpen} setOpen={setSubmitOpen} list={submitProposal} />
         </Fragment>
     );
 };
