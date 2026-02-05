@@ -161,9 +161,9 @@ const Index: React.FC<IProps> = (props) => {
                     return Promise.reject("请输入申请信用金额！");
                   } else if (!negativeDecimalNumRe.test(v)) {
                     return Promise.reject("请输入正确的申请信用金额！");
-                  } else if (value < proposalAmount) {
+                  } else if (value > proposalAmount) {
                     return Promise.reject(
-                      `申请信用金额要大于${
+                      `申请信用金额大于${
                         credit_type === 0 ? "预计开题金额" : "结题单总金额"
                       }!`
                     );
