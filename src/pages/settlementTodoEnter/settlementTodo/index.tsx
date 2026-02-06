@@ -176,10 +176,11 @@ const Index = () => {
                         settle_num: item.p_settlement.settle_num,
                         settle_amount: item.p_settlement.settle_amount,
                         storage_codes: item.o_proposaltask.storage_codes,
+                        sub_project_code: item.o_proposaltask.sub_project_code,
+                        change_type: item.o_proposaltask.change_type?.value,
                         contract_code: item.m_contract.contract_code,
                         total_collected_amount: item.m_contract.total_collected_amount,
                         invoiced_amount: item.m_contract.invoiced_amount,
-                        sub_project_code: item.p_settlement.sub_project_code,
                         name_cn: item.m_contact.name_cn,
                         sale_man: item.m_contract.sale_man,
                         product_name: item.m_product.name_cn,
@@ -187,7 +188,6 @@ const Index = () => {
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         operate_remark: item.pl_operaterecord.operate_remark,
                         operate_time: item.pl_operaterecord.operate_time,
-                        change_type: item.o_proposaltask.change_type?.value,
                         sale_dept: item.sale_dept,
                     };
                 });

@@ -16,7 +16,28 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'p_settlement',
-            singleSearch: true,
+            checkboxOptions: [
+                {
+                    label: '已删除',
+                    value: -1,
+                },
+                {
+                    label: '待确认',
+                    value: 0,
+                },
+                {
+                    label: '变更中',
+                    value: 1,
+                },
+                {
+                    label: '已退回',
+                    value: 2,
+                },
+                {
+                    label: '已确认',
+                    value: 3,
+                },
+            ],
         },
     },
     {
@@ -86,7 +107,7 @@ export const columns = [
         title: '子项目编号',
         dataIndex: 'sub_project_code',
         props: {
-            tableName: 'p_settlement',
+            tableName: 'o_proposaltask',
             singleSearch: true,
         },
         width: 150,
@@ -102,7 +123,7 @@ export const columns = [
     },
     {
         title: '销售姓名',
-        dataIndex: 'part_b_contact',
+        dataIndex: 'sale_man',
         props: {
             tableName: 'm_contract',
             singleSearch: true,

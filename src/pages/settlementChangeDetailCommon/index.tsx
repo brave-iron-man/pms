@@ -111,6 +111,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
 
     // 编辑后保存事件
     const handleSave = (row: ObjType) => {
+        console.log(row);
         const keys = Object.keys(row);
         dataSource.forEach((item: ObjType, index: number) => {
             editFields.forEach((k) => {

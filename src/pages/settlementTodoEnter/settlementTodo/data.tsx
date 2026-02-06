@@ -239,7 +239,7 @@ export const columns = (tab: string) => {
             title: '子项目编号',
             dataIndex: 'sub_project_code',
             props: {
-                tableName: 'p_settlement',
+                tableName: 'o_proposaltask',
                 singleSearch: true,
             },
             width: 150,
@@ -248,7 +248,7 @@ export const columns = (tab: string) => {
             title: '客户姓名',
             dataIndex: 'name_cn', // name_cn
             props: {
-                tableName: 'm_outsource',
+                tableName: 'm_contact',
                 singleSearch: true,
             },
             width: 170,
@@ -391,7 +391,7 @@ export const columns = (tab: string) => {
             title: '子项目编号',
             dataIndex: 'sub_project_code',
             props: {
-                tableName: 'p_settlement',
+                tableName: 'o_proposaltask',
                 singleSearch: true,
             },
             width: 150,
