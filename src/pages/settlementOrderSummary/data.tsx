@@ -133,6 +133,7 @@ export const columns = [
     {
         title: '销售区域',
         width: 150,
+        dataIndex: 'sale_dept',
     },
     {
         title: '产品名称',
