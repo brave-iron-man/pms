@@ -30,7 +30,7 @@ const Index: React.FC<IProps> = (props) => {
             own_userid: {
                 value: sales,
                 is_null: -1,
-                is_precision: -1,
+                is_precision: 1,
                 order_type: 'DESC',
             },
         },
@@ -174,6 +174,7 @@ const Index: React.FC<IProps> = (props) => {
                         name_cn: item.m_contact.name_cn,
                         invoice_no: item.m_verification.invoice_no,
                         receipt_no: item.m_verification.receipt_no,
+                        own_username: item.m_verification.own_username,
                     };
                 });
                 setDataSource(dataArr);
@@ -201,7 +202,7 @@ const Index: React.FC<IProps> = (props) => {
                 own_userid: {
                     value: sales,
                     is_null: -1,
-                    is_precision: -1,
+                    is_precision: 1,
                     order_type: 'DESC',
                 },
             },
@@ -220,7 +221,7 @@ const Index: React.FC<IProps> = (props) => {
                 own_userid: {
                     value: sales,
                     is_null: -1,
-                    is_precision: -1,
+                    is_precision: 1,
                     order_type: 'DESC',
                 },
             },
