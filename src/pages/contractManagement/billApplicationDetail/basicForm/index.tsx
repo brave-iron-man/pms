@@ -26,7 +26,7 @@ interface IProps {
 const dimOptions = [
   { value: 0, label: "开题日期" },
   { value: 1, label: "结题日期" },
-  { value: 2, label: "送样日期" },
+  { value: 2, label: "收样日期" },
   { value: 3, label: "合同生效日期" },
 ];
 
