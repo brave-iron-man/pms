@@ -143,7 +143,7 @@ const Index = (props: IProps) => {
                     setIsEdit(
                         (data[0][2].state === 2 || data[0][2].state === 4) &&
                             data[0][3].state === 0 &&
-                            userInfo.name_cn === data[0][3].deal_user_name
+                            userInfo.name_cn === data[0][3].deal_user_name,
                     );
                 } else {
                     message.error(msg);
@@ -151,11 +151,15 @@ const Index = (props: IProps) => {
             })
             .catch(() => {});
     };
+
     return (
         <Spin spinning={spinning}>
             <div className="detail-container">
                 <WorkflowPreview business_id={props.id!} workflow_id={props.workflow_node!} />
-                <HeaderDetail title="坏账审核详情" containerStyle={headerStyle}>
+                <HeaderDetail
+                    title={`坏账${props.type === 'review' ? '审核' : '申请'}详情`}
+                    containerStyle={headerStyle}
+                >
                     <Button
                         {...props}
                         form={form}
