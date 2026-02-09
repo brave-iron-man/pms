@@ -74,7 +74,7 @@ const MyEditor = ({
     const onChange = (editor: IDomEditor) => {
         const value = editor.isEmpty() ? '' : editor.getHtml();
         setHtml(value);
-        form?.setFieldValue({
+        form?.setFieldsValue({
             ...form.getFieldsValue(),
             [formKey]: value,
         });

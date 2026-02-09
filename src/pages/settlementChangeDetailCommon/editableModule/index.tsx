@@ -150,7 +150,13 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                 {componentType === 'input' ? (
                     <Input placeholder={`请输入${title}`} onPressEnter={save} onBlur={save} />
                 ) : componentType === 'select' ? (
-                    <Select options={productList} placeholder={`请选择${title}`} onChange={save} onBlur={save} />
+                    <Select
+                        showSearch
+                        options={productList}
+                        placeholder={`请选择${title}`}
+                        onChange={save}
+                        onBlur={save}
+                    />
                 ) : componentType === 'number' ? (
                     <InputNumber
                         formatter={(value) => getAmountThousandth({ value })}

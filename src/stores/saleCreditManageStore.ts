@@ -34,7 +34,7 @@ class SaleCreditManageStore {
     makeAutoObservable(this);
     makePersistable(this, {
       name: "saleCreditManageStore",
-      properties: [],
+      properties: ['saleCreditAmountApplyDetail', 'saleCreditAmountReviewDetail'],
       storage: window.sessionStorage,
       stringify: true,
     });

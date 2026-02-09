@@ -4,7 +4,17 @@ import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
 import request, { apiMap } from '@/server';
 import { getItem } from '@/utils/tools';
 import styles from './index.module.scss';
-import { getCreateUser, getTag, getStatus, getSubTitle, getDescription, Props } from './data';
+import {
+    getCreateUser,
+    getTag,
+    getStatus,
+    getSubTitle,
+    getDescription,
+    Props,
+    tagTextMap,
+    stepMap,
+    tagColorMap,
+} from './data';
 
 const Index = ({ business_id, workflow_id }: Props) => {
     const timeRef = useRef<number>(new Date().getTime());
@@ -97,7 +107,41 @@ const Index = ({ business_id, workflow_id }: Props) => {
                                 ),
                                 status: getStatus(item, j),
                                 subTitle: getSubTitle(item, j),
-                                description: getDescription(item, j),
+                                description: subItem?.childNodes?.length ? (
+                                    <Steps
+                                        style={{ paddingLeft: 10, paddingTop: 20 }}
+                                        progressDot
+                                        direction="vertical"
+                                        items={subItem.childNodes.map((grandItem: ObjType, k: number) => ({
+                                            title: (
+                                                <div className={styles.stepTitleBox} key={j}>
+                                                    <div className={styles.stepTitleBlock}>
+                                                        <span className={styles.stepTitleNode}>
+                                                            {grandItem.deal_user_name}
+                                                        </span>
+                                                    </div>
+                                                    <Tag
+                                                        style={{
+                                                            width: 52,
+                                                            textAlign: 'center',
+                                                            marginRight: 0,
+                                                            cursor: 'default',
+                                                        }}
+                                                        bordered={false}
+                                                        color={tagColorMap[grandItem.state]}
+                                                    >
+                                                        {tagTextMap[grandItem.state]}
+                                                    </Tag>
+                                                </div>
+                                            ),
+                                            status: stepMap[grandItem.state],
+                                            subTitle: grandItem.deal_time,
+                                            description: grandItem.state === 0 ? '待审批' : grandItem.suggestion || ' ',
+                                        }))}
+                                    />
+                                ) : (
+                                    getDescription(item, j)
+                                ),
                             }))}
                         />
                     ))}
