@@ -168,7 +168,7 @@ const Index = () => {
               type={"submit"}
             />
           )}
-        {getPermission("pms_business_contract_apply_withdraw") &&
+        {/* {getPermission("pms_business_contract_apply_withdraw") &&
           billApplicationDetail.type === "view" && (
             <BaseModalButton
               buttonType={"danger"}
@@ -188,7 +188,7 @@ const Index = () => {
                 removeTabKeys("billApplicationDetail");
               }}
             />
-          )}
+          )} */}
         {getPermission("pms_business_contract_apply_send") &&
           billApplicationDetail.type === "view" && (
             <SendBill
