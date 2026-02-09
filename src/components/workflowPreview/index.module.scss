@@ -69,4 +69,16 @@
         color: rgba(0, 0, 0, 0.6) !important;
         background: #eee !important;
     }
+
+    .ant-steps-item-process {
+        .ant-steps-icon-dot {
+            background-color: #4099ff !important;
+        }
+    }
+
+    .ant-steps-item-wait {
+        .ant-steps-icon-dot {
+            background-color: rgba(0, 0, 0, 0.06) !important;
+        }
+    }
 }

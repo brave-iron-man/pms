@@ -27,7 +27,7 @@ class WriteOffManageStore {
     makeAutoObservable(this);
     makePersistable(this, {
       name: "writeOffManageStore",
-      properties: [],
+      properties: ['reverseWriteOffApplyDetail', 'reverseWriteOffReviewDetail'],
       storage: window.sessionStorage,
       stringify: true,
     });

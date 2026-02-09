@@ -98,6 +98,8 @@ class AddValueManageStore {
       name: "saleAddValueManageStore",
       properties: [
         "saleAddValueDataActivity",
+        "saleAddValueDataPreviewAdvanceEnable",
+        "saleAddValueDataPreviewEnable",
         "saleAddValueDataInvocation",
         "saleAddValueApply",
         "saleAddValueChangeApply",

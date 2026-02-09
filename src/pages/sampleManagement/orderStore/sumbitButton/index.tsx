@@ -73,6 +73,7 @@ const SubmitButton: React.FC<Props> = props => {
         icon="icon-derate"
         onClick={() => setOpen(!open)}
         style={{ ...style }}
+        code="pms_sale_sample_list_reduce"
       >
         费用减免申请
         {open ? <UpOutlined /> : <DownOutlined />}
