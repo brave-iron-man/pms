@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { EntryTabs } from "@/components/projectEntryTabs";
 import { message, TabsProps, Tabs } from "antd";
-import { BaseTabs } from "@/uiComponents";
-import request, { apiMap } from "@/server";
 import { getPermission } from "@/utils/tools";
 
 const TAB_DATAMAP: ObjType = {

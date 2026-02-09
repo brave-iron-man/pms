@@ -1,7 +1,7 @@
-import React, { Component } from 'react';
-import CreditAmountWriteOff from '@/pages/creditManage/creditAmountWriteOff';
+import React, { Component } from "react";
+import CreditAmountWriteOff from "@/pages/creditManage/creditAmountWriteOff";
 
 const Index = () => {
-    return <CreditAmountWriteOff />;
+  return <CreditAmountWriteOff module="sale" />;
 };
 export default Index;

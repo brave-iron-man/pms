@@ -91,7 +91,7 @@ export const contractColumns = [
     dataIndex: "email",
     width: 150,
     props: {
-      tableName: "m_contract",
+      tableName: "m_contact",
       singleSearch: true,
     },
   },

@@ -7,7 +7,11 @@ import BaseModalButton from "@/components/baseModalButton";
 import { columns } from "./data";
 import { getPermission } from "@/utils/tools";
 
-const Index = () => {
+interface Props {
+  module?: string;
+}
+
+const Index = ({ module = "business" }: Props) => {
   const [activeKey, setActiveKey] = useState<string>("1");
   const [loading, withLoading] = useLoading();
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -15,16 +19,16 @@ const Index = () => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
-    size: 100,
+    size: 100
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
     p_credittask: {
       is_verify: {
         values: [0, 1],
         is_null: -1,
-        is_precision: 1,
-      },
-    },
+        is_precision: 1
+      }
+    }
   });
 
   // 待核销列表
@@ -33,7 +37,7 @@ const Index = () => {
       const res = await request.post(apiMap.getVerifyCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params: requestParams
       });
       const { status, data } = res;
       if (status.value === 200) {
@@ -61,7 +65,7 @@ const Index = () => {
             contract_code: item.p_creditcontract.contract_code,
             part_a_company: item.p_creditcontract.part_a_company,
             group_name: item.p_creditcontract.group_name,
-            contact_name: item.p_creditcontract.contact_name,
+            contact_name: item.p_creditcontract.contact_name
           };
         });
         setDataSource(dataArr);
@@ -77,7 +81,7 @@ const Index = () => {
       const res = await request.post(apiMap.getVerifyCreditTaskList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params: requestParams
       });
       const { status, data } = res;
       if (status.value === 200) {
@@ -101,7 +105,7 @@ const Index = () => {
             contract_code: item.p_creditcontract.contract_code,
             part_a_company: item.p_creditcontract.part_a_company,
             group_name: item.p_creditcontract.group_name,
-            contact_name: item.p_creditcontract.contact_name,
+            contact_name: item.p_creditcontract.contact_name
           };
         });
         setDataSource(dataArr);
@@ -117,7 +121,7 @@ const Index = () => {
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
-      size: 100,
+      size: 100
     });
 
     const PARAM_MAP: Record<string, ObjType> = {
@@ -126,19 +130,19 @@ const Index = () => {
           is_verify: {
             values: [0, 1],
             is_null: -1,
-            is_precision: 1,
-          },
-        },
+            is_precision: 1
+          }
+        }
       },
       "2": {
         p_credittask: {
           is_verify: {
             value: 2,
             is_null: -1,
-            is_precision: 1,
-          },
-        },
-      },
+            is_precision: 1
+          }
+        }
+      }
     };
 
     if (PARAM_MAP[key]) setRequestParams(PARAM_MAP[key]);
@@ -168,11 +172,15 @@ const Index = () => {
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange
             }}
             setPagesObj={setPagesObj}
           >
-            {getPermission("pms_business_credit_verification_remind") && (
+            {getPermission(
+              module === "business"
+                ? "pms_business_credit_verification_remind"
+                : "pms_sale_credit_verification_remind"
+            ) && (
               <BaseModalButton
                 buttonType={"cancel"}
                 buttonName={"催核销"}
@@ -190,7 +198,7 @@ const Index = () => {
               />
             )}
           </Table>
-        ),
+        )
       },
       {
         key: "2",
@@ -209,13 +217,13 @@ const Index = () => {
             dataSource={dataSource}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange
             }}
             setPagesObj={setPagesObj}
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           ></Table>
-        ),
-      },
+        )
+      }
     ];
   }, [
     dataSource,
@@ -225,13 +233,13 @@ const Index = () => {
     getWaitWriteOffList,
     selectedRowKeys,
     pagesObj,
-    listData,
+    listData
   ]);
 
   const getTableList = () => {
     const DATA_MAP: Record<string, () => Promise<void>> = {
       "1": getWaitWriteOffList,
-      "2": getWriteOffList,
+      "2": getWriteOffList
     };
     if (DATA_MAP[activeKey]) {
       withLoading(DATA_MAP[activeKey]());
@@ -244,11 +252,7 @@ const Index = () => {
 
   return (
     <div className="global-container">
-      <BaseTabs
-        activeKey={activeKey}
-        onChange={tabChange}
-        items={tabItems}
-      />
+      <BaseTabs activeKey={activeKey} onChange={tabChange} items={tabItems} />
     </div>
   );
 };
