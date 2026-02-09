@@ -259,7 +259,14 @@ const ReviewButton = ({ module, type, activeKey, id, list, form, setSpinning, co
         let obj: ObjType = {};
         if (formData) {
             obj = {
-                p_baddebt_contract: contractData,
+                p_baddebt_contract: contractData.map(
+                    ({ new_id, index, contract_status, return_status, increment_status, ...rest }) => ({
+                        ...rest,
+                        contract_status: contract_status?.value,
+                        return_status: return_status?.value,
+                        increment_status: increment_status?.value,
+                    }),
+                ),
                 p_baddebt_invoice: invoiceData,
             };
         }
