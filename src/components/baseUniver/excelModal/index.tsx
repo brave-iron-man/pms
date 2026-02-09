@@ -93,6 +93,9 @@ const Index = ({
         });
         univerAPI.createWorkbook({});
         univerRef.current = univerAPI;
+        // console.log(univerRef.current.getActiveWorkbook().getActiveSheet());
+        // const fworkSheet = univerAPI.getActiveWorkbook().getActiveSheet();
+        // fworkSheet.setFrozenColumns(2);
 
         // 粘贴前事件
         univerAPI.addEvent(univerAPI.Event.BeforeClipboardPaste, (params: ObjType) => {

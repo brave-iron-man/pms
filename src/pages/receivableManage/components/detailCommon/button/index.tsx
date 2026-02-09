@@ -114,7 +114,7 @@ const ApplyButton = ({
                         contract_status: contract_status?.value,
                         return_status: return_status?.value,
                         increment_status: increment_status?.value,
-                    })
+                    }),
                 ),
                 p_baddebt_invoice: invoiceData,
             },
