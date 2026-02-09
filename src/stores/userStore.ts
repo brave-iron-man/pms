@@ -22,13 +22,13 @@ class UserStore {
       stringify: true,
     })
       .then(res => {
-        // if (!Object.keys(this.userInfo).length) {
-        //   if (import.meta.env.MODE === "development") {
-        //     location.href = 'http://localhost:3000/centre/login';
-        //   } else {
-        //     location.href = `${location.origin}/centre/login`;
-        //   }
-        // }
+        if (!Object.keys(this.userInfo).length) {
+          if (import.meta.env.MODE === "development") {
+            location.href = 'http://localhost:3000/centre/login';
+          } else {
+            location.href = `${location.origin}/centre/login`;
+          }
+        }
       });
   }
 }
