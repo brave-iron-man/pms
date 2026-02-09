@@ -12,15 +12,6 @@ import { getItem } from '@/utils/tools';
 
 dayjs.locale('zh-cn');
 const App: React.FC = () => {
-    // useEffect(() => {
-    //     const userStore = getItem('userStore');
-    //     if (import.meta.env.MODE === 'development' && !userStore) {
-    //         location.href = 'http://localhost:3000/centre/login';
-    //     } else {
-    //         location.href = `${location.origin}/centre/login`;
-    //     }
-    // }, []);
-
     return (
         <ConfigProvider locale={zhCN} theme={themeColor}>
             <ErrorBoundary>
