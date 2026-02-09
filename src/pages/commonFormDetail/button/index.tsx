@@ -262,6 +262,11 @@ const Index = ({
                     open={emailOpen}
                     setOpen={setEmailOpen}
                     getSubmitData={getSubmitData}
+                    content={
+                        getAmount(form.getFieldValue('proposal_amount')) === 0
+                            ? '此订单0元开题，请确认是否有误'
+                            : undefined
+                    }
                 />
             ) : (
                 (webOperateType === 0 || webOperateType === 1) && (
@@ -271,11 +276,23 @@ const Index = ({
                         setOpen={setEmailOpen}
                         getSubmitData={getSubmitData}
                         list={list}
+                        content={
+                            getAmount(form.getFieldValue('proposal_amount')) === 0
+                                ? '此订单0元开题，请确认是否有误'
+                                : undefined
+                        }
                     />
                 )
             )}
 
-            <SubmitModal open={open} setOpen={setOpen} list={submitProposal} />
+            <SubmitModal
+                open={open}
+                setOpen={setOpen}
+                list={submitProposal}
+                content={
+                    getAmount(form.getFieldValue('proposal_amount')) === 0 ? '此订单0元开题，请确认是否有误' : undefined
+                }
+            />
         </Fragment>
     );
 };
