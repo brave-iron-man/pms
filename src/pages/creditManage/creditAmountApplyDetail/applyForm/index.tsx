@@ -19,6 +19,7 @@ interface IProps {
   selectedOrder: ObjType;
   contractId: string;
   targetId: string;
+  beforeSave: () => Promise<void>;
   setSelectedOrder: (value: ObjType) => void;
   setSelectedSale: (value: ObjType) => void;
 }
@@ -34,6 +35,7 @@ const Index: React.FC<IProps> = (props) => {
     setSelectedOrder,
     selectedSale,
     setSelectedSale,
+    beforeSave,
   } = props;
 
   const proposalAmount = Form.useWatch("proposal_amount", form);
@@ -267,6 +269,7 @@ const Index: React.FC<IProps> = (props) => {
             <FilesUpload
               id={targetId}
               fileInfo={fileInfo}
+              beforeUploadMethod={beforeSave}
               path={"pms.credit.credits"}
             />
           </Form.Item>

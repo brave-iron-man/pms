@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import type { GetRef, InputRef } from "antd";
-import { Form, Input } from "antd";
+import { Form, Input, Select, DatePicker } from "antd";
+import dayjs from "dayjs";
 import "../styles/edittable.scss";
 
 interface EditableCellProps<T extends Record<string, any> = {}> {
@@ -8,6 +9,9 @@ interface EditableCellProps<T extends Record<string, any> = {}> {
   editable: boolean;
   dataIndex: keyof T;
   record: T;
+  type?: "input" | "select" | "date";
+  required?: boolean;
+  options?: ObjType[];
   handleSave: (record: T) => void;
 }
 
@@ -33,6 +37,10 @@ const EditableRow: React.FC<EditableRowProps> = ({ index, ...props }) => {
   );
 };
 
+const transTime = (time: Date) => {
+  return dayjs(time).format("YYYY-MM-DD HH:mm:ss");
+};
+
 const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
   title,
   editable,
@@ -40,6 +48,9 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
   dataIndex,
   record,
   handleSave,
+  type = "input",
+  required = false,
+  options,
   ...restProps
 }) => {
   const [editing, setEditing] = useState(false);
@@ -54,12 +65,21 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
 
   const toggleEdit = () => {
     setEditing(!editing);
-    form.setFieldsValue({ [dataIndex]: record[dataIndex] });
+    if (type === "date" && record[dataIndex]) {
+      form.setFieldsValue({ [dataIndex]: dayjs(record[dataIndex]) });
+    } else {
+      form.setFieldsValue({ [dataIndex]: record[dataIndex] });
+    }
   };
 
   const save = async () => {
     try {
       const values = await form.validateFields();
+      for (const key in values) {
+        if (typeof values[key] === "object") {
+          values[key] = transTime(values[key]);
+        }
+      }
       toggleEdit();
       handleSave({ ...record, ...values });
     } catch (errInfo) {
@@ -74,13 +94,37 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
       <Form.Item
         style={{ margin: 0 }}
         name={dataIndex}
-        rules={[{ required: true, message: `${title} is required.` }]}
+        rules={[{ required: required, message: `${title} is required.` }]}
       >
-        <Input
-          ref={inputRef}
-          onPressEnter={save}
-          onBlur={save}
-        />
+        {type === "input" && (
+          <Input
+            ref={inputRef}
+            onPressEnter={save}
+            onBlur={save}
+          />
+        )}
+        {type === "select" && (
+          <Select
+            options={options}
+            placeholder="请选择"
+            onChange={(value) => {
+              form.setFieldsValue({ [dataIndex]: value });
+              save();
+            }}
+          />
+        )}
+        {type === "date" && (
+          <DatePicker
+            style={{ width: "100%" }}
+            showTime
+            defaultValue={dayjs(record[dataIndex])}
+            format="YYYY-MM-DD HH:mm:ss"
+            onChange={(date, dateString) => {
+              form.setFieldValue(dataIndex, date);
+              save();
+            }}
+          />
+        )}
       </Form.Item>
     ) : (
       <div

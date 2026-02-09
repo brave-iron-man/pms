@@ -1,183 +1,183 @@
-import { tabsStore } from '@/stores';
+import { tabsStore } from "@/stores";
 
 export const columns = [
-    {
-        title: '结算单号',
-        dataIndex: 'settlement_code',
-        width: 120,
-        props: {
-            tableName: 'p_settlement',
-            singleSearch: true,
+  {
+    title: "结算单号",
+    dataIndex: "settlement_code",
+    width: 120,
+    props: {
+      tableName: "p_settlement",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "结算单状态",
+    dataIndex: "status",
+    width: 150,
+    props: {
+      tableName: "p_settlement",
+      checkboxOptions: [
+        {
+          label: "已删除",
+          value: -1,
         },
-    },
-    {
-        title: '结算单状态',
-        dataIndex: 'status',
-        width: 150,
-        props: {
-            tableName: 'p_settlement',
-            checkboxOptions: [
-                {
-                    label: '已删除',
-                    value: -1,
-                },
-                {
-                    label: '待确认',
-                    value: 0,
-                },
-                {
-                    label: '变更中',
-                    value: 1,
-                },
-                {
-                    label: '已退回',
-                    value: 2,
-                },
-                {
-                    label: '已确认',
-                    value: 3,
-                },
-            ],
+        {
+          label: "待确认",
+          value: 0,
         },
-    },
-    {
-        title: '开题单号',
-        dataIndex: 'task_code',
-        props: {
-            tableName: 'o_proposaltask',
-            singleSearch: true,
+        {
+          label: "变更中",
+          value: 1,
         },
-        width: 120,
-    },
-    {
-        title: '结算单样本数量',
-        dataIndex: 'settle_num',
-        props: {
-            tableName: 'p_settlement',
-            singleSearch: true,
+        {
+          label: "已退回",
+          value: 2,
         },
-        width: 170,
-    },
-    {
-        title: '结算金额',
-        dataIndex: 'settle_amount',
-        width: 120,
-        props: {
-            tableName: 'p_settlement',
-            singleSearch: true,
+        {
+          label: "已确认",
+          value: 3,
         },
+      ],
     },
-    {
-        title: '入库单号',
-        dataIndex: 'storage_codes',
-        props: {
-            tableName: 'o_proposaltask',
-            multiSearch: true,
-        },
-        width: 120,
+  },
+  {
+    title: "开题单号",
+    dataIndex: "task_code",
+    props: {
+      tableName: "o_proposaltask",
+      singleSearch: true,
     },
-    {
-        title: '合同编号',
-        dataIndex: 'contract_code',
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 120,
+  },
+  {
+    title: "结算单样本数量",
+    dataIndex: "settle_num",
+    props: {
+      tableName: "p_settlement",
+      singleSearch: true,
     },
-    {
-        title: '总收款金额',
-        dataIndex: 'total_collected_amount',
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 170,
+  },
+  {
+    title: "结算金额",
+    dataIndex: "settle_amount",
+    width: 120,
+    props: {
+      tableName: "p_settlement",
+      singleSearch: true,
     },
-    {
-        title: '已开票金额',
-        dataIndex: 'invoiced_amount',
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-        width: 140,
+  },
+  {
+    title: "入库单号",
+    dataIndex: "storage_codes",
+    props: {
+      tableName: "o_proposaltask",
+      multiSearch: true,
     },
-    {
-        title: '子项目编号',
-        dataIndex: 'sub_project_code',
-        props: {
-            tableName: 'o_proposaltask',
-            singleSearch: true,
-        },
-        width: 150,
+    width: 120,
+  },
+  {
+    title: "合同编号",
+    dataIndex: "contract_code",
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
     },
-    {
-        title: '客户姓名',
-        dataIndex: 'name_cn',
-        props: {
-            tableName: 'm_contact',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 120,
+  },
+  {
+    title: "总收款金额",
+    dataIndex: "total_collected_amount",
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
     },
-    {
-        title: '销售姓名',
-        dataIndex: 'sale_man',
-        props: {
-            tableName: 'm_contract',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 120,
+  },
+  {
+    title: "已开票金额",
+    dataIndex: "invoiced_amount",
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
     },
-    {
-        title: '销售区域',
-        width: 150,
-        dataIndex: 'sale_dept',
+    width: 140,
+  },
+  {
+    title: "子项目编号",
+    dataIndex: "sub_project_code",
+    props: {
+      tableName: "o_proposaltask",
+      singleSearch: true,
     },
-    {
-        title: '产品名称',
-        dataIndex: 'product_name', // name_cn
-        props: {
-            tableName: 'm_product',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 150,
+  },
+  {
+    title: "客户姓名",
+    dataIndex: "name_cn",
+    props: {
+      tableName: "m_contact",
+      singleSearch: true,
     },
-    {
-        title: '产品线',
-        dataIndex: 'productline_name', // name_cn
-        props: {
-            tableName: 'm_productline',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 120,
+  },
+  {
+    title: "销售姓名",
+    dataIndex: "sale_man",
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
     },
-    {
-        title: '操作人员',
-        dataIndex: 'operate_user_name',
-        props: {
-            tableName: 'pl_operaterecord',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 120,
+  },
+  {
+    title: "销售区域",
+    width: 150,
+    dataIndex: "sale_dept",
+  },
+  {
+    title: "产品名称",
+    dataIndex: "product_name", // name_cn
+    props: {
+      tableName: "m_product",
+      singleSearch: true,
     },
-    {
-        title: '备注',
-        dataIndex: 'operate_remark',
-        props: {
-            tableName: 'pl_operaterecord',
-            singleSearch: true,
-        },
-        width: 120,
+    width: 120,
+  },
+  {
+    title: "产品线",
+    dataIndex: "productline_name", // name_cn
+    props: {
+      tableName: "m_productline",
+      singleSearch: true,
     },
-    {
-        title: '操作时间',
-        dataIndex: 'operate_time',
-        props: {
-            tableName: 'pl_operaterecord',
-            showTime: true,
-        },
-        width: 150,
+    width: 120,
+  },
+  {
+    title: "操作人员",
+    dataIndex: "operate_user_name",
+    props: {
+      tableName: "pl_operaterecord",
+      singleSearch: true,
     },
+    width: 120,
+  },
+  {
+    title: "备注",
+    dataIndex: "operate_remark",
+    props: {
+      tableName: "pl_operaterecord",
+      singleSearch: true,
+    },
+    width: 120,
+  },
+  {
+    title: "操作时间",
+    dataIndex: "operate_time",
+    props: {
+      tableName: "pl_operaterecord",
+      showTime: true,
+    },
+    width: 150,
+  },
 ];
