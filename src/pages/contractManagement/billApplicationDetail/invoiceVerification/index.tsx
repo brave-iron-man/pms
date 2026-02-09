@@ -161,7 +161,8 @@ const Index: React.FC<IProps> = (props) => {
         },
         {
             title: '已核销金额',
-            dataIndex: billApplicationDetail.type === 'create' ? 'verification_amount' : 'written_amount',
+            dataIndex: 'verification_amount', // 后端统一要改成统一字段
+            // dataIndex: billApplicationDetail.type === 'create' ? 'verification_amount' : 'written_amount',
             editable: true,
             width: 160,
         },
