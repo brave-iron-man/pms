@@ -212,6 +212,7 @@ export const apiMap: ApisMap = {
   exportGroupOrderList: "/pms/analysis/groupOrderExport", // 分组表-导出分组表列表
   getStorageCodesList: "/pms/analysis/orderList", // 入库单号
   saveGroupOrder: "/pms/analysis/saveGroupOrder", // 分组表-创建分组表
+  removeGroupOrder: "/pms/analysis/removeGroupOrder", // 分组表-删除分组表
   cloudSystemList: "/pms/maindata/dict/list", // 云平台系统列表
   groupManageDetail: "/css/GroupMange/detail/", // {id}分组表查看
   dictList: "/pms/maindata/dict/list", // 字典列表
@@ -323,5 +324,5 @@ export const apiMap: ApisMap = {
   exceptionAnalysisExport: "/pms/exception/analysis/export/", // {tag} 导出分析异常审核列表
   exceptionAnalysisAudit: "/pms/exception/analysis/audit", // 审核-分析异常
   exceptionAnalysisComplete: "/pms/exception/analysis/complete", // 终止并结算-分析异常
-  exceptionAnalysisBack: "/pms/exception/analysis/back" // 退回-分析异常
+  exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
 };
