@@ -10,6 +10,8 @@ import SubmitModal from '../submitModal';
 import { getOutsourceData } from '../outsourceInfo/data';
 import { getProposalData } from '../proposalInfo/data';
 import { getAnalysisData } from '../analysisInfo/data';
+import TagModal from '@/pages/proposalTask/projectProposal/tagModal';
+import CancelTagModal from '@/pages/proposalTask/projectProposal/cancelTagModal';
 import { getValidatorFields, validatorFieldTooltips } from '../sampleList/data';
 
 const submitTypeMap: Record<string, number> = {
@@ -39,6 +41,8 @@ interface Props {
     form: FormInstance;
     disabled: boolean;
     isRedo: boolean;
+    isTag?: boolean;
+    ordertaskIds?: string[];
     outsourceType?: number;
     analyzeTodoType?: number;
     isOutsource?: boolean;
@@ -57,6 +61,8 @@ const Index = ({
     form,
     id,
     disabled,
+    isTag,
+    ordertaskIds,
     isRedo,
     outsourceType,
     analyzeTodoType,
@@ -241,6 +247,20 @@ const Index = ({
 
     return (
         <Fragment>
+            {isTag && (
+                <Fragment>
+                    <TagModal
+                        style={{ marginRight: 16 }}
+                        selectedRows={ordertaskIds!.map((item) => ({ task_id: item }))}
+                        list={list!}
+                    />
+                    <CancelTagModal
+                        style={{ marginRight: 16 }}
+                        selectedRows={ordertaskIds!.map((item) => ({ task_id: item }))}
+                        list={list!}
+                    />
+                </Fragment>
+            )}
             <BaseButton
                 type="cancel"
                 icon="icon-submitc"

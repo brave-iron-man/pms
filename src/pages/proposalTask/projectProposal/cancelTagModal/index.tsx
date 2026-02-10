@@ -6,8 +6,9 @@ import request, { apiMap } from '@/server';
 interface Props {
     list: () => void;
     selectedRows: ObjType[];
+    style?: React.CSSProperties;
 }
-const Index = ({ selectedRows, list }: Props) => {
+const Index = ({ style = { marginLeft: 10 }, selectedRows, list }: Props) => {
     const [open, setOpen] = useState(false);
 
     // 取消标签
@@ -32,13 +33,7 @@ const Index = ({ selectedRows, list }: Props) => {
     };
     return (
         <Fragment>
-            <BaseButton
-                style={{ marginLeft: 10 }}
-                type="cancel"
-                icon="icon-cancel_print"
-                iconType="font"
-                onClick={tagChange}
-            >
+            <BaseButton style={style} type="cancel" icon="icon-cancel_print" iconType="font" onClick={tagChange}>
                 取消标签
             </BaseButton>
             <BaseModal title="取消标签" open={open} onCancel={() => setOpen(false)} onOk={cancelTag}>

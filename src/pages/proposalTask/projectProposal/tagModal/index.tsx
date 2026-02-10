@@ -6,8 +6,9 @@ import request, { apiMap } from '@/server';
 interface Props {
     list: () => void;
     selectedRows: ObjType[];
+    style?: React.CSSProperties;
 }
-const Index = ({ selectedRows, list }: Props) => {
+const Index = ({ style = { marginLeft: 10 }, selectedRows, list }: Props) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState(false);
 
@@ -36,13 +37,7 @@ const Index = ({ selectedRows, list }: Props) => {
     };
     return (
         <Fragment>
-            <BaseButton
-                style={{ marginLeft: 10 }}
-                type="primary"
-                icon="icon-add_print-copy"
-                iconType="font"
-                onClick={tagChange}
-            >
+            <BaseButton style={style} type="primary" icon="icon-add_print-copy" iconType="font" onClick={tagChange}>
                 标记标签
             </BaseButton>
             <BaseModal title="标记标签" open={open} onCancel={() => setOpen(false)} onOk={addTag}>
