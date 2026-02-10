@@ -11,7 +11,7 @@ class UserStore {
   roleList: ObjType[] = urlParams?.roleList || getItem("userStore")?.roleList || [];
   userInfo: ObjType = urlParams?.userInfo || getItem("userStore")?.userInfo || {};
   token: string = urlParams?.token || getItem("userStore")?.token;
-  isAdmin: boolean = JSON.parse(urlParams?.isAdmin || getItem("userStore")?.isAdmin || null);
+  isAdmin: boolean = JSON.parse(urlParams?.isAdmin || getItem("userStore")?.isAdmin || false);
 
   constructor() {
     makeAutoObservable(this);
@@ -31,6 +31,7 @@ class UserStore {
         }
       });
   }
+
 }
 
 const userStore = new UserStore();
