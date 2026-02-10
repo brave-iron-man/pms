@@ -44,15 +44,23 @@ const Index: React.FC<IProps> = (props) => {
     const [inputValue, setInputValue] = useState<string>('');
 
     const getTooltip = () => {
-        if (type === 'submit') {
-            // 申请信用金额
-            const apply_credit_amount = form.getFieldValue('apply_credit_amount')?.toString()?.replace(/,/g, '');
-            // 预计开题金额/结题单总金额
-            const proposal_amount = form.getFieldValue('proposal_amount')?.toString()?.replace(/,/g, '');
-            const isCreditGreaterProposal = apply_credit_amount > proposal_amount;
-            return `${isCreditGreaterProposal ? (credit_type ? '申请信用额大于结题单总金额，' : '申请信用金额大于预计开题金额，') : ''}确定要把单据提交到下一个页面吗？`;
-        }
-        return '确定保存吗？';
+        // 申请信用金额
+        const apply_credit_amount = form.getFieldValue('apply_credit_amount')?.toString()?.replace(/,/g, '') || 0;
+        // 预计开题金额/结题单总金额
+        const proposal_amount = form.getFieldValue('proposal_amount')?.toString()?.replace(/,/g, '') || 0;
+        const isCreditGreaterProposal = apply_credit_amount > proposal_amount;
+        return (
+            <span>
+                <span style={{ color: 'red' }}>
+                    {isCreditGreaterProposal
+                        ? credit_type
+                            ? '申请信用额大于结题单总金额，'
+                            : '申请信用金额大于预计开题金额，'
+                        : ''}
+                </span>
+                {type === 'submit' ? '确定要把单据提交到下一个页面吗？' : '确定保存吗？'}
+            </span>
+        );
     };
     const transTime = (val: Date) => {
         return dayjs(val).format('YYYY-MM-DD');

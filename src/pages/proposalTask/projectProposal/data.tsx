@@ -1,7 +1,23 @@
 import { Popover } from 'antd';
 
+export const tagLevelMap: ObjType = {
+    HIGH: 'red',
+    MEDIUM: 'green',
+    LOW: 'black',
+};
 export const columns = (tab: string): any => {
     const waitProposalColumn = [
+        {
+            title: '标签',
+            dataIndex: 'tag_content',
+            width: 140,
+            fixed: 'left',
+            ellipsis: true,
+            props: {
+                tableName: 'o_ordertask',
+                singleSearch: true,
+            },
+        },
         {
             title: '入库单号',
             dataIndex: 'storage_code',
@@ -222,6 +238,17 @@ export const columns = (tab: string): any => {
     ];
 
     const partProposalColumn = [
+        {
+            title: '标签',
+            dataIndex: 'tag_content',
+            width: 140,
+            fixed: 'left',
+            ellipsis: true,
+            props: {
+                tableName: 'o_ordertask',
+                singleSearch: true,
+            },
+        },
         {
             title: '入库单号',
             dataIndex: 'storage_code',
