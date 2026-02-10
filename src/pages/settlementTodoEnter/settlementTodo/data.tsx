@@ -1,5 +1,4 @@
 import { Popover } from "antd";
-import { render } from "react-dom";
 export const columns = (tab: string) => {
   const waitSettleColumn = [
     {
@@ -260,7 +259,7 @@ export const columns = (tab: string) => {
       title: "子项目编号",
       dataIndex: "sub_project_code",
       props: {
-        tableName: "p_settlement",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 150,
@@ -269,7 +268,7 @@ export const columns = (tab: string) => {
       title: "客户姓名",
       dataIndex: "name_cn", // name_cn
       props: {
-        tableName: "m_outsource",
+        tableName: "m_contact",
         singleSearch: true,
       },
       width: 170,
@@ -409,20 +408,10 @@ export const columns = (tab: string) => {
       width: 150,
     },
     {
-      title: "项目状态",
-      dataIndex: "project_completion_status",
-      props: {
-        tableName: "o_proposaltask",
-        singleSearch: true,
-      },
-      width: 150,
-      render: (data: ObjType) => data?.label,
-    },
-    {
       title: "子项目编号",
       dataIndex: "sub_project_code",
       props: {
-        tableName: "p_settlement",
+        tableName: "o_proposaltask",
         singleSearch: true,
       },
       width: 150,

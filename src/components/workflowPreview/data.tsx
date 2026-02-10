@@ -83,9 +83,11 @@ export const getDescription = (item: ObjType[], j: number) => {
     // 已跳过和正常、结束节点建议点
     return item[j].state === 4
         ? '已跳过'
-        : item[j].state === 0
-        ? '待审批'
-        : item[j].suggestion || (j === item.length - 1 ? undefined : ' ');
+        : item[j].workflow_status === 2
+          ? ''
+          : item[j].state === 0
+            ? '待审批'
+            : item[j].suggestion || (j === item.length - 1 ? undefined : ' ');
 };
 
 export interface Props {

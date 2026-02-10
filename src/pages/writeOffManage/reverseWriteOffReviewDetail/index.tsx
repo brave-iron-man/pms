@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import DetailHeader from '@/components/detailHeader';
 import { BaseButton } from '@/uiComponents';
 import WorkflowPreview from '@/components/workflowPreview';
+import ButtonRemarkModal from '@/components/buttonRemarkModal';
 import { Form, message } from 'antd';
 import DetailForm from './detailForm';
 import SubTitle from '@/components/subTitle';
@@ -55,7 +56,7 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
         }
     };
 
-    const approve = async () => {
+    const approve = async (remark?: string) => {
         try {
             const values = await form.validateFields();
             console.log(values);
@@ -63,7 +64,7 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
                 ids,
                 datas: {
                     tab_status: 0,
-                    remark: '',
+                    remark,
                 },
             });
             if (status.value === 200) {
@@ -78,12 +79,12 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
         }
     };
 
-    const backData = async () => {
+    const backData = async (remark?: string) => {
         try {
             const { status, msg } = await request.post(apiMap.unsubmit, {
                 ids,
                 datas: {
-                    remark: '',
+                    remark,
                 },
             });
             if (status.value === 200) {
@@ -105,16 +106,33 @@ const Index: React.FC<IProps> = ({ page = 'reverseWriteOffReviewDetail' }) => {
     return (
         <div className="detail-container">
             <WorkflowPreview business_id={ids?.[0]} workflow_id={workflow_node!} />
-            <DetailHeader text="对账单审核详情">
+            <DetailHeader text="反核销审核详情">
                 {getPermission('pms_business_verification_reverse_audit_approve') && (
-                    <BaseButton type="primary" icon={'icon-approve'} onClick={approve} style={{ marginRight: '10px' }}>
-                        审核通过
-                    </BaseButton>
+                    <ButtonRemarkModal
+                        text="审核通过"
+                        type="primary"
+                        icon="icon-approve"
+                        titleIcon="icon-approve1"
+                        title="确定要审核通过"
+                        selectedRowKeys={ids}
+                        list={approve}
+                    />
+                    // <BaseButton type="primary" icon={'icon-approve'} onClick={approve} style={{ marginRight: '10px' }}>
+                    //     审核通过
+                    // </BaseButton>
                 )}
                 {getPermission('pms_business_verification_reverse_audit_reject') && (
-                    <BaseButton type="danger" icon={'icon-del1'} onClick={backData}>
-                        退回
-                    </BaseButton>
+                    <ButtonRemarkModal
+                        text="退回"
+                        type="danger"
+                        icon="icon-del1"
+                        title="确定要退回"
+                        selectedRowKeys={ids}
+                        list={backData}
+                    />
+                    // <BaseButton type="danger" icon={'icon-del1'} onClick={backData}>
+                    //     退回
+                    // </BaseButton>
                 )}
             </DetailHeader>
             <SubTitle title={'详情信息'} />

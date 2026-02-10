@@ -32,7 +32,7 @@ const Index: React.FC<IProps> = (props) => {
             title: '项目状态',
             dataIndex: 'project_status',
             width: 140,
-            render: (num: number) => {
+            render: (data: ObjType) => {
                 const NAME_MAP: ObjType = {
                     0: '入库中',
                     1: '预实验中',
@@ -50,7 +50,7 @@ const Index: React.FC<IProps> = (props) => {
                     13: '已交付',
                     14: '已归档',
                 };
-                return NAME_MAP[num] || '';
+                return NAME_MAP[data?.value];
             },
         },
         {

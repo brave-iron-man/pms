@@ -75,7 +75,7 @@ const Index = ({
                     UniverPresetSheetsCoreZhCN,
                     UniverPresetSheetsFilterZhCN,
                     UniverPresetSheetsSortZhCN,
-                    UniverPresetSheetsFindReplaceZhCN
+                    UniverPresetSheetsFindReplaceZhCN,
                 ),
             },
             presets: [
@@ -212,7 +212,7 @@ const Index = ({
                             }
                         } else if (columns[j].isString) {
                             // 要求某列是字符串数字类型（防止粘贴时是数字）
-                            row[i][j] = typeof subItem === 'number' ? '' + subItem : subItem ?? '';
+                            row[i][j] = typeof subItem === 'number' ? '' + subItem : (subItem ?? '');
                         } else {
                             row[i][j] = subItem;
                         }
@@ -321,7 +321,7 @@ const Index = ({
                                     Object.entries(fieldsMap[item.dataIndex]).map(([key, value]) => [
                                         value,
                                         stringToNumber(key),
-                                    ])
+                                    ]),
                                 );
                             }
                             // 如何有换行就会出现第二种
