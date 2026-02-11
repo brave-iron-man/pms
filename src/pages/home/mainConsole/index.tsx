@@ -16,7 +16,8 @@ const siderStyle: React.CSSProperties = {
 
 const menuStyle: React.CSSProperties = {
     width: 200,
-    height: 'calc(100vh - 60px)',
+    paddingBottom: 30,
+    // height: 'calc(100vh - 60px)',
 };
 
 type MenuItem = Required<MenuProps>['items'][number];

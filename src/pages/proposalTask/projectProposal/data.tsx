@@ -501,7 +501,7 @@ export const columns = (tab: string): any => {
                 singleSearch: true,
             },
         },
-        ...waitProposalColumn.slice(1, 9),
+        ...waitProposalColumn.slice(2, 10),
         {
             title: '开题样本数量',
             dataIndex: 'sample_num',
@@ -511,31 +511,40 @@ export const columns = (tab: string): any => {
             },
             width: 150,
         },
-        ...waitProposalColumn.slice(9),
+        ...waitProposalColumn.slice(10),
     ];
 
     const stopColumn = [
-        ...waitProposalColumn.slice(0, 2),
+        ...waitProposalColumn.slice(1, 3),
         {
             title: '终止原因',
-            dataIndex: 'stop_codes',
+            dataIndex: 'operate_remark',
             props: {
-                tableName: 'o_ordertask',
+                tableName: 'pl_operaterecord',
                 singleSearch: true,
             },
             width: 140,
         },
-        ...waitProposalColumn.slice(2, 3),
+        ...waitProposalColumn.slice(3, 4),
         {
             title: '终止环节',
-            dataIndex: 'stop_time',
+            dataIndex: 'source_tab_status',
             props: {
-                tableName: 'o_ordertask',
-                singleSearch: true,
+                tableName: 'pl_operaterecord',
+                checkboxOptions: [
+                    {
+                        label: '待开题',
+                        value: 100,
+                    },
+                    {
+                        label: '部分开题',
+                        value: 101,
+                    },
+                ],
             },
             width: 120,
         },
-        ...waitProposalColumn.slice(3, 9),
+        ...waitProposalColumn.slice(4, 10),
         {
             title: '终止样本数量',
             dataIndex: 'proposal_finish_num',
@@ -545,7 +554,7 @@ export const columns = (tab: string): any => {
             },
             width: 150,
         },
-        ...waitProposalColumn.slice(9),
+        ...waitProposalColumn.slice(10),
     ];
 
     const COLUMN_MAP: Record<string, any> = {
