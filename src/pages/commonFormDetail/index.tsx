@@ -85,6 +85,8 @@ const Index = ({
     const [isRedo, setIsRedo] = useState<boolean>(false); // 开题待办和终止开题单-重结算和重生产
     const [isOutsource, setIsOutsource] = useState<boolean>(false); // 终止订单-是否委外（自产和委外）
     const [analyzeTodoType, setAnalyzeTodoType] = useState<number | undefined>(undefined); // 分析待办：1-自产、2-自产复制、3-委外
+    const [productlineCode, setProductlineCode] = useState<string>(''); // 产品线编号
+    const [projectTypeCount, setProjectTypeCount] = useState<number>(0); // 建库类型数量
 
     useEffect(() => {
         // 获取详情
@@ -243,6 +245,7 @@ const Index = ({
                     : data.proposalAnalysis[item.name];
             });
 
+            setProductlineCode(data.contractInfo?.productline_code);
             setMixInfo(data.mixInfo);
             setSupportManLabel(data.proposalTask.support_man || data.contractInfo?.support_man);
             setProposalProjectInfo(data.proposalProjectInfo);
@@ -310,6 +313,8 @@ const Index = ({
                     proposalProjectInfo={proposalProjectInfo}
                     pooled_analysis_ids={pooledAnalysisIds}
                     supportManLabel={supportManLabel}
+                    productlineCode={productlineCode}
+                    projectTypeCount={projectTypeCount}
                     list={list}
                 />
             </HeaderDetail>
@@ -471,6 +476,7 @@ const Index = ({
                                               mixInfo={mixInfo}
                                               setMixInfo={setMixInfo}
                                               setSampleData={setSampleData}
+                                              setProjectTypeCount={setProjectTypeCount}
                                           />
                                       ),
                                   },
