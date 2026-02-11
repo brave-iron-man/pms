@@ -41,13 +41,12 @@ const Index = ({
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
     const [submitOpen, setSubmitOpen] = useState<boolean>(false);
     const [emailList, setEmailList] = useState<ObjType[]>([]);
-    const [proposalData, setProposalData] = useState<ObjType>({});
+    // const [proposalData, setProposalData] = useState<ObjType>({});
 
     useEffect(() => {
         if (open) {
             setIsSubmit(false);
             getProposalEmailInfo();
-            listmodel();
         }
     }, [open]);
     // 获取开题单邮件信息
@@ -56,14 +55,15 @@ const Index = ({
             id,
         });
         if (status.value === 200) {
-            setProposalData(data);
+            // setProposalData(data);
+            listmodel(data);
         } else {
             message.error(msg);
         }
     };
 
     // 获取邮件模版列表
-    const listmodel = async () => {
+    const listmodel = async (proposalData: ObjType) => {
         const platform = 'PMS运营开题单';
         const { data, status, msg }: any = await request.post(apiMap.listmodel, {
             page: 1,
@@ -81,10 +81,10 @@ const Index = ({
             // });
             if (proposalType === 4) {
                 const obj = data.result.find((item: ObjType) => item.model_name === 'PMS运营开题单-仅分析');
-                getEmailPreview(obj?.id);
+                getEmailPreview(obj?.id, proposalData);
             } else if (productlineCode) {
                 const obj = data.result.find((item: ObjType) => item.product_line_codes?.includes(productlineCode));
-                getEmailPreview(obj?.id);
+                getEmailPreview(obj?.id, proposalData);
             } else {
                 message.warning('缺少产品线或产品线不对！');
             }
@@ -93,14 +93,14 @@ const Index = ({
         }
     };
     // 获取模板数据
-    const getEmailPreview = async (emailId: string) => {
+    const getEmailPreview = async (emailId: string, proposalData: ObjType) => {
         const { data, status, msg }: any = await request.get(apiMap.emailPreview + emailId);
         if (status.value === 200) {
             const { send_to, send_cc, email_subject, content, ...rest } = data;
-            let customer_name = proposalData.orderList[0]?.customer_name;
-            let customer_emails = proposalData.orderList[0]?.customer_email;
-            let sale_emails = proposalData.orderList[0]?.sale_email;
-            if (proposalData.orderList.length > 1) {
+            let customer_name = proposalData.orderList?.[0]?.customer_name;
+            let customer_emails = proposalData.orderList?.[0]?.customer_email;
+            let sale_emails = proposalData.orderList?.[0]?.sale_email;
+            if (proposalData?.orderList?.length > 1) {
                 if (proposalData.orderList.slice(1).some((item: ObjType) => item.customer_name !== customer_name)) {
                     customer_name = '';
                 }
