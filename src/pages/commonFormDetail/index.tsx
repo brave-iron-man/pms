@@ -41,6 +41,7 @@ import { getColumns } from './sampleList/data';
  * 5-终止开题结算
  */
 interface Props {
+    isTag?: boolean; // 只允许在项目开题这块显示
     project_code?: string; // 子项目编号-针对仅收费
     ordertaskIds?: string[]; // 订单任务id（入库单）
     proposal_id?: string; // 开题单id
@@ -56,6 +57,7 @@ interface Props {
 }
 
 const Index = ({
+    isTag,
     // isRedo = false,
     project_code,
     proposal_id,
@@ -297,7 +299,9 @@ const Index = ({
                 <Button
                     id={id}
                     form={form}
+                    isTag={isTag}
                     isRedo={isRedo!}
+                    ordertaskIds={ordertaskIds}
                     disabled={disabled}
                     outsourceType={outsourceType}
                     analyzeTodoType={analyzeTodoType}
