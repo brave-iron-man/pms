@@ -86,6 +86,7 @@ const CreateGroupTableButton: React.FC<IProps> = ({ refreshList, params }) => {
     <>
       <BaseButton
         type="primary"
+        style={{ marginRight: "10px" }}
         onClick={() => {
           setVisible(true);
         }}

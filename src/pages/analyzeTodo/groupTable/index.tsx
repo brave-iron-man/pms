@@ -8,6 +8,7 @@ import { BaseIcon } from "@/uiComponents";
 import CreateGroupTableButton from "./createGroupTableButton";
 import style from "./index.module.scss";
 import { nanoid } from "nanoid";
+import BaseModalButton from "@/components/baseModalButton";
 const Index: React.FC = () => {
   const [activeKey, setActiveKey] = useState<string>("1");
   const [listData, setListData] = useState<ObjType>({
@@ -18,6 +19,8 @@ const Index: React.FC = () => {
     current: 1,
   });
   const [loading, setLoading] = useState<boolean>(true);
+  const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [params, setParams] = useState<ObjType>({
     filterParams: { storage_code: "", proposal_code: "" },
     sortParams: [
@@ -132,6 +135,18 @@ const Index: React.FC = () => {
                 refreshList={getTableList}
                 params={params}
               />
+              <BaseModalButton
+                buttonIcon={"icon-delete"}
+                modalTitle={"删除操作"}
+                modalTitleIcon={"icon-delete"}
+                buttonType={"danger"}
+                buttonName={"删除"}
+                modalText={"确认删除分组表吗？"}
+                requestUrl={apiMap.removeGroupOrder}
+                selectedKeys={selectedRows.map((item) => item.id)}
+                refreshList={() => getTableList(params)}
+                operateText={"删除"}
+              />
             </div>
             <div className={style.iconGroups}>
               <Tooltip title="刷新">
@@ -160,6 +175,13 @@ const Index: React.FC = () => {
             dataSource={listData.records}
             onChange={onChange}
             scroll={{ x: 1000, y: window.innerHeight - 350 }}
+            rowSelection={{
+              selectedRowKeys,
+              onChange: (selectedRowKeys, selectedRows) => {
+                setSelectedRowKeys(selectedRowKeys as string[]);
+                setSelectedRows(selectedRows);
+              },
+            }}
             pagination={{
               pageSize: listData.size,
               total: listData.total,
@@ -188,6 +210,20 @@ const Index: React.FC = () => {
       children: (
         <div className={style.tableWrap}>
           <div className={style.header}>
+            <div className={style.btns}>
+              <BaseModalButton
+                buttonIcon={"icon-delete"}
+                modalTitle={"删除操作"}
+                modalTitleIcon={"icon-delete"}
+                buttonType={"danger"}
+                buttonName={"删除"}
+                modalText={"确认删除分组表吗？"}
+                requestUrl={apiMap.removeGroupOrder}
+                selectedKeys={selectedRows.map((item) => item.id)}
+                refreshList={() => getTableList(params)}
+                operateText={"删除"}
+              />
+            </div>
             <div className={style.iconGroups}>
               <Tooltip title="刷新">
                 <span>
@@ -214,6 +250,13 @@ const Index: React.FC = () => {
             dataSource={listData.records}
             onChange={onChange}
             rowKey={"key"}
+            rowSelection={{
+              selectedRowKeys,
+              onChange: (selectedRowKeys, selectedRows) => {
+                setSelectedRowKeys(selectedRowKeys as string[]);
+                setSelectedRows(selectedRows);
+              },
+            }}
             pagination={{
               pageSize: listData.size,
               total: listData.total,

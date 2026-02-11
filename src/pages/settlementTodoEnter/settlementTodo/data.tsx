@@ -38,6 +38,16 @@ export const columns = (tab: string) => {
       width: 150,
     },
     {
+      title: "项目状态",
+      dataIndex: "project_completion_status",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+      render: (data: ObjType) => data?.label,
+    },
+    {
       title: "已开票金额",
       dataIndex: "invoiced_amount",
       props: {
@@ -225,6 +235,16 @@ export const columns = (tab: string) => {
         singleSearch: true,
       },
       width: 150,
+    },
+    {
+      title: "项目状态",
+      dataIndex: "project_completion_status",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+      render: (data: ObjType) => data?.label,
     },
     {
       title: "已开票金额",

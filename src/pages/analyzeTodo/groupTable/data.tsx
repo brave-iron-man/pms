@@ -1,5 +1,6 @@
 import { getColumnSearchProps } from "@/utils/table";
 import { tabsStore, analyzeManageStore } from "@/stores";
+import { Popover } from "antd";
 
 const PAGE_MAP: ObjType = {
   0: "transcriptome",
@@ -129,6 +130,27 @@ export const columns: any = (
         },
       ],
       render: (data: ObjType) => data?.label,
+    },
+    {
+      title: "产品名称",
+      dataIndex: "product_name_cn",
+      width: 160,
+      sorter: true,
+      render: (data: string) => {
+        return (
+          <Popover content={data}>
+            <div
+              style={{
+                width: "160px",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {data}
+            </div>
+          </Popover>
+        );
+      },
     },
     {
       title: "审核类型",
