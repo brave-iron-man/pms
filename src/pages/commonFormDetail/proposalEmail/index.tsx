@@ -10,10 +10,12 @@ import { tabsStore } from '@/stores';
 
 interface Props {
     id: string;
-    content?: string;
+    content?: string | React.ReactNode;
     open: boolean;
     title?: string;
     okText?: string;
+    proposalType?: number;
+    productlineCode?: string;
     isNeedSubmitButton?: boolean;
     setOpen: (value: boolean) => void;
     getSubmitData?: () => ObjType;
@@ -26,6 +28,8 @@ const Index = ({
     setOpen,
     getSubmitData,
     list,
+    proposalType,
+    productlineCode,
     isNeedSubmitButton = true,
     title = '提交并发送',
     okText = '提交并发送',
@@ -67,14 +71,23 @@ const Index = ({
             platform,
         });
         if (status.value === 200) {
-            const arr: ObjType[] = [];
-            data.result.forEach((item: ObjType) => {
-                arr.push({
-                    label: item.model_name.substr(platform.length + 1),
-                    value: item.id,
-                });
-                setEmailList(arr);
-            });
+            // const arr: ObjType[] = [];
+            // data.result.forEach((item: ObjType) => {
+            //     arr.push({
+            //         label: item.model_name.substr(platform.length + 1),
+            //         value: item.id,
+            //     });
+            //     setEmailList(arr);
+            // });
+            if (proposalType === 4) {
+                const obj = data.result.find((item: ObjType) => item.model_name === 'PMS运营开题单-仅分析');
+                getEmailPreview(obj?.id);
+            } else if (productlineCode) {
+                const obj = data.result.find((item: ObjType) => item.product_line_codes?.includes(productlineCode));
+                getEmailPreview(obj?.id);
+            } else {
+                message.warning('缺少产品线或产品线不对！');
+            }
         } else {
             message.error(msg);
         }
@@ -210,7 +223,7 @@ const Index = ({
                 onOk={validatorChange}
             >
                 <Form form={form} colon={false} clearOnDestroy={true}>
-                    <Form.Item
+                    {/* <Form.Item
                         label="邮件模板"
                         name="email_value"
                         labelAlign="left"
@@ -223,8 +236,8 @@ const Index = ({
                             },
                         ]}
                     >
-                        <Select options={emailList} placeholder="请选择邮件模板" onChange={getEmailPreview} />
-                    </Form.Item>
+                        <Select showSearch  optionFilterProp="label" options={emailList} placeholder="请选择邮件模板" onChange={getEmailPreview} />
+                    </Form.Item> */}
                     <Form.Item
                         label="收件人"
                         name="send_to"

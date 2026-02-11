@@ -10,7 +10,7 @@ import { tabsStore } from '@/stores';
 
 interface Props {
     id: string;
-    content?: string;
+    content?: string | React.ReactNode;
     open: boolean;
     title?: string;
     okText?: string;
@@ -210,7 +210,13 @@ const Index = ({
                             },
                         ]}
                     >
-                        <Select options={emailList} placeholder="请选择邮件模板" onChange={getEmailPreview} />
+                        <Select
+                            showSearch
+                            optionFilterProp="label"
+                            options={emailList}
+                            placeholder="请选择邮件模板"
+                            onChange={getEmailPreview}
+                        />
                     </Form.Item>
                     <Form.Item
                         label="收件人"
