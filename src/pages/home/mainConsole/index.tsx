@@ -16,7 +16,8 @@ const siderStyle: React.CSSProperties = {
 
 const menuStyle: React.CSSProperties = {
     width: 200,
-    height: 'calc(100vh - 60px)',
+    paddingBottom: 30,
+    // height: 'calc(100vh - 60px)',
 };
 
 type MenuItem = Required<MenuProps>['items'][number];
@@ -26,7 +27,7 @@ const getRouteItem = (
     key: React.Key,
     icon?: React.ReactNode,
     children?: MenuItem[],
-    type?: 'group'
+    type?: 'group',
 ): MenuItem => {
     return {
         key,
@@ -46,7 +47,7 @@ const renderItems = (routers: IRouterModule[]): MenuItem[] | undefined => {
             item.label,
             item.key as React.Key,
             item.icon,
-            item.children ? renderItems(item.children) : void 0
+            item.children ? renderItems(item.children) : void 0,
         );
         result.push(menuItem);
     });
@@ -69,7 +70,7 @@ const Index = () => {
 
     useEffect(() => {
         const { isAdmin, permissions = [] } = getItem('userStore');
-        const key = location.pathname.split('/');
+        const keys = location.pathname.split('/');
         if (location.pathname === '/pms') {
             if (isAdmin) {
                 navigate('/pms/contractManagement');
@@ -81,7 +82,7 @@ const Index = () => {
                 navigate('/pms/saleContractManagement');
             }
         }
-        setSelectKeys([key[2]]);
+        setSelectKeys([keys[2]]);
     }, [location]);
 
     return (
