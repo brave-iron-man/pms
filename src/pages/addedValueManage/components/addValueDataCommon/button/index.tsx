@@ -80,7 +80,7 @@ const Index = ({
 }: Props) => {
   const { addTabKeys } = tabsStore;
 
-  // 禁用
+  // 禁用-禁用成功后会先到禁用审核，禁用审核退回才到禁用申请；禁用审核通过后预增值管理和增值活动管理数据才消失
   const addValueApplySave = (type: number) => {
     // 保存接口
     return async (reason?: string) => {

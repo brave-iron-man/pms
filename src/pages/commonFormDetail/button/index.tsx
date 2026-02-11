@@ -36,6 +36,22 @@ const getEmailButton = ({ webOperateType, proposalType, isRedo, outsourceType }:
         return true;
     }
 };
+
+const CustomTooltip = ({ proposal_amount, projectTypeCount }: ObjType) => {
+    return (
+        <Fragment>
+            {proposal_amount === 0 ? (
+                <div style={{ color: 'red' }}>
+                    *此订单<span style={{ fontSize: 20, fontWeight: 'bold' }}>0</span>元开题，请确认是否有误
+                </div>
+            ) : undefined}
+            {projectTypeCount > 1 ? (
+                <div style={{ color: 'red' }}>*样本的建库类型不一致，请确认是否有误</div>
+            ) : undefined}
+        </Fragment>
+    );
+};
+
 interface Props {
     id: string;
     form: FormInstance;
@@ -54,6 +70,8 @@ interface Props {
     proposalAnalysisId: string;
     pooled_analysis_ids: string;
     supportManLabel?: string;
+    productlineCode?: string;
+    projectTypeCount: number;
     list?: () => void;
 }
 
@@ -75,6 +93,8 @@ const Index = ({
     pooled_analysis_ids,
     proposalAnalysisId,
     supportManLabel,
+    productlineCode,
+    projectTypeCount,
     list,
 }: Props) => {
     const detailKey = tabsStore.activeKey;
@@ -283,9 +303,10 @@ const Index = ({
                     setOpen={setEmailOpen}
                     getSubmitData={getSubmitData}
                     content={
-                        getAmount(form.getFieldValue('proposal_amount')) === 0
-                            ? '此订单0元开题，请确认是否有误'
-                            : undefined
+                        <CustomTooltip
+                            proposal_amount={getAmount(form.getFieldValue('proposal_amount'))}
+                            projectTypeCount={projectTypeCount}
+                        />
                     }
                 />
             ) : (
@@ -295,11 +316,14 @@ const Index = ({
                         open={emailOpen}
                         setOpen={setEmailOpen}
                         getSubmitData={getSubmitData}
+                        proposalType={proposalType}
+                        productlineCode={productlineCode}
                         list={list}
                         content={
-                            getAmount(form.getFieldValue('proposal_amount')) === 0
-                                ? '此订单0元开题，请确认是否有误'
-                                : undefined
+                            <CustomTooltip
+                                proposal_amount={getAmount(form.getFieldValue('proposal_amount'))}
+                                projectTypeCount={projectTypeCount}
+                            />
                         }
                     />
                 )
@@ -310,7 +334,10 @@ const Index = ({
                 setOpen={setOpen}
                 list={submitProposal}
                 content={
-                    getAmount(form.getFieldValue('proposal_amount')) === 0 ? '此订单0元开题，请确认是否有误' : undefined
+                    <CustomTooltip
+                        proposal_amount={getAmount(form.getFieldValue('proposal_amount'))}
+                        projectTypeCount={projectTypeCount}
+                    />
                 }
             />
         </Fragment>

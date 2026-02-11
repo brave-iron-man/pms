@@ -4,7 +4,7 @@ import { BaseModal } from '@/uiComponents';
 import { marginBottom } from '@/pages/addedValueManage/components/applyDetailCommon/data';
 
 interface Props {
-    content?: string;
+    content?: string | React.ReactNode;
     open: boolean;
     setOpen: (value: boolean) => void;
     list: (value: string) => void;
