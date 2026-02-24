@@ -43,7 +43,7 @@ const Index: React.FC<IProps> = ({ value, onChange }) => {
       const { status, data } = res;
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
-          return item.l_sampleorder;
+          return { ...item.l_sampleorder, name_cn: item.m_product.name_cn };
         });
         setDataSource(dataArr);
         setListData(data);
