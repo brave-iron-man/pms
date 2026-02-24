@@ -175,6 +175,7 @@ export const apiMap: ApisMap = {
   proposalPage: "/pms/proposal/proposalPage", // 项目开题列表
   proposalPageExport: "/pms/proposal/proposalPageExport", // 项目开题列表--导出
   finishOrderTask: "/pms/proposal/finishOrderTask", // 项目开题-完成任务
+  deleteOrderTask: "/pms/proposal/delPartOrderTask", // 项目开题-部分开题删除
   back2OrderTask: "/pms/proposal/back2OrderTask", // 从项目开题退回到项目订单
   projectPage: "/pms/proposal/projectPage", // 获取所有的子项列表
   changeProject: "/pms/proposal/changeProject", // 更改挂链项目
