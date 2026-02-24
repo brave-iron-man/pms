@@ -44,7 +44,7 @@ export const getColumnSearchProps = (
           />
         ) : (
           <RangePicker
-            format={"YYYY-MM-DD hh:mm:ss"}
+            format={"YYYY-MM-DD HH:mm:ss"}
             showTime
             onChange={(date: any, dateString: any) => {
               console.log(dateString);
