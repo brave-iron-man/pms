@@ -61,7 +61,7 @@ const Index: React.FC<IProps> = (props) => {
   };
 
   return (
-    <div style={{ display: "inline-block", marginRight: "10px" }}>
+    <div style={{ display: "inline-block" }}>
       <BaseButton
         type={buttonType as any}
         icon={buttonIcon}

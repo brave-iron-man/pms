@@ -33,6 +33,7 @@ interface MixedSampleTableProps {
     requestParams?: ObjType;
     setMixInfo?: (value: ObjType[]) => void;
     list: () => void;
+    checkDetailProjectType: () => void;
 }
 // 混样
 const MixedSampleTable = ({
@@ -45,6 +46,7 @@ const MixedSampleTable = ({
     disabled,
     setMixInfo,
     list,
+    checkDetailProjectType,
 }: MixedSampleTableProps) => {
     const [form] = Form.useForm();
     const [open, setOpen] = useState<boolean>(false);
@@ -75,6 +77,7 @@ const MixedSampleTable = ({
         if (status.value === 200) {
             list();
             getProposalInfo();
+            checkDetailProjectType();
             setOpen(false);
         } else {
             message.error(msg);
@@ -225,7 +228,15 @@ const MixedSampleTable = ({
 };
 
 // 添加样本
-const AddSampleTable = ({ id, webOperateType, proposalType, outsourceType, disabled, list }: MixedSampleTableProps) => {
+const AddSampleTable = ({
+    id,
+    webOperateType,
+    proposalType,
+    outsourceType,
+    disabled,
+    list,
+    checkDetailProjectType,
+}: MixedSampleTableProps) => {
     const [open, setOpen] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -289,6 +300,7 @@ const AddSampleTable = ({ id, webOperateType, proposalType, outsourceType, disab
         });
         if (status.value === 200) {
             list();
+            checkDetailProjectType();
             handleCancel();
         } else {
             message.error(msg);
@@ -358,6 +370,7 @@ const SampleButton = ({
     requestParams,
     setMixInfo,
     list,
+    checkDetailProjectType,
 }: MixedSampleTableProps) => {
     // 批量导入
     const importProposalSample = async (detailList: ObjType[]) => {
@@ -367,6 +380,7 @@ const SampleButton = ({
         });
         if (status.value === 200) {
             list();
+            checkDetailProjectType();
         } else {
             message.error(msg);
         }
@@ -380,6 +394,7 @@ const SampleButton = ({
         if (status.value === 200) {
             list();
             getProposalInfo();
+            checkDetailProjectType();
         } else {
             message.error(msg);
         }
@@ -402,6 +417,7 @@ const SampleButton = ({
         });
         if (status.value === 200) {
             list();
+            checkDetailProjectType();
         } else {
             message.error(msg);
         }
@@ -438,6 +454,7 @@ const SampleButton = ({
                         outsourceType={outsourceType}
                         disabled={disabled}
                         list={list}
+                        checkDetailProjectType={checkDetailProjectType}
                     />
                     <ButtonRemarkModal
                         text="删除样本"
@@ -462,6 +479,7 @@ const SampleButton = ({
                         selectedRows={selectedRows}
                         setMixInfo={setMixInfo}
                         list={list}
+                        checkDetailProjectType={checkDetailProjectType}
                     />
                     <ButtonRemarkModal
                         disabled={disabled}
@@ -516,6 +534,7 @@ interface Props {
     mixInfo: ObjType[];
     setMixInfo: (value: ObjType[]) => void;
     setSampleData: (value: ObjType) => void;
+    setProjectTypeCount: (value: number) => void;
 }
 const Index = ({
     id,
@@ -527,6 +546,7 @@ const Index = ({
     webOperateType,
     setMixInfo,
     setSampleData,
+    setProjectTypeCount,
 }: Props) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -560,6 +580,10 @@ const Index = ({
         }
     }, [pagesObj, requestParams]);
 
+    useEffect(() => {
+        id && checkDetailProjectType();
+    }, [id]);
+
     // 开题单样本信息列表
     const getProposalSampleList = async () => {
         setLoading(true);
@@ -585,6 +609,18 @@ const Index = ({
             data: data?.result || [],
             total: data?.total_size || 0,
         });
+    };
+
+    // 查询开题单下样本 建库类型数量
+    const checkDetailProjectType = async () => {
+        const { data, status, msg } = await request.post(apiMap.checkDetailProjectType, {
+            id,
+        });
+        if (status.value === 200) {
+            setProjectTypeCount(data);
+        } else {
+            message.error(msg);
+        }
     };
 
     // 复选框事件
@@ -638,6 +674,7 @@ const Index = ({
                                     selectedRowKeys={selectedRowKeys}
                                     selectedRows={selectedRows}
                                     list={getProposalSampleList}
+                                    checkDetailProjectType={checkDetailProjectType}
                                 />
                             </BaseTable>
                             {getMixedTable({ webOperateType, proposalType }) && (

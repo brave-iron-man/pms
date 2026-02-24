@@ -10,7 +10,7 @@ import { tabsStore } from '@/stores';
 
 interface Props {
     id: string;
-    content?: string;
+    content?: string | React.ReactNode;
     open: boolean;
     title?: string;
     okText?: string;
@@ -82,10 +82,10 @@ const Index = ({
         const { data, status, msg }: any = await request.get(apiMap.emailPreview + emailId);
         if (status.value === 200) {
             const { send_to, send_cc, email_subject, content, ...rest } = data;
-            let customer_name = proposalData.orderList[0].customer_name;
-            let customer_emails = proposalData.orderList[0].customer_email;
-            let sale_emails = proposalData.orderList[0].sale_email;
-            if (proposalData.orderList.length > 1) {
+            let customer_name = proposalData.orderList?.[0].customer_name;
+            let customer_emails = proposalData.orderList?.[0].customer_email;
+            let sale_emails = proposalData.orderList?.[0].sale_email;
+            if (proposalData?.orderList?.length > 1) {
                 if (proposalData.orderList.slice(1).some((item: ObjType) => item.customer_name !== customer_name)) {
                     customer_name = '';
                 }
@@ -210,7 +210,13 @@ const Index = ({
                             },
                         ]}
                     >
-                        <Select options={emailList} placeholder="请选择邮件模板" onChange={getEmailPreview} />
+                        <Select
+                            showSearch
+                            optionFilterProp="label"
+                            options={emailList}
+                            placeholder="请选择邮件模板"
+                            onChange={getEmailPreview}
+                        />
                     </Form.Item>
                     <Form.Item
                         label="收件人"

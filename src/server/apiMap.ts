@@ -179,6 +179,8 @@ export const apiMap: ApisMap = {
   back2OrderTask: "/pms/proposal/back2OrderTask", // 从项目开题退回到项目订单
   projectPage: "/pms/proposal/projectPage", // 获取所有的子项列表
   changeProject: "/pms/proposal/changeProject", // 更改挂链项目
+  addTag: "/pms/proposal/addTag", // 项目开题-添加标签
+  cancelTag: "/pms/proposal/cancelTag", // 项目开题-取消标签
   // 委外开题汇总
   outsourceProposalSumList: "/pms/outsource/proposal/listSum", // 获取委外开题汇总列表
   exportOutsourceProposalSumList: "/pms/outsource/proposal/exportSum", // 委外开题汇总列表--导出
@@ -228,6 +230,7 @@ export const apiMap: ApisMap = {
   getDelTaskCodeList: "/pms/proposal/delTaskCodeList/", // /pms/proposal/delTaskCodeList/{type} // 开题管理和委外项目开题-获取已经删除的开题单号信息
   getAllTaskCodeList: "/pms/proposal/allTaskCodeList/", // /pms/proposal/allTaskCodeList/{type} 项目开题、开题待办、委外项目开题-获取所有的开题单号信息
   checkOrderTask: "/pms/proposal/checkOrderTask", // 开题管理-项目开题-检查订单是否未全部勾选
+  checkDetailProjectType: "/pms/proposal/checkDetailProjectType", // 开题管理-项目开题-查询开题单下样本 建库类型数量
 
   // 交付管理
   deliveryList: "/pms/delivery/list/", // {tag}交付管理-交付列表

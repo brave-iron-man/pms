@@ -16,9 +16,11 @@ import ChaingProjectButton from "./chaingProjectButton";
 import ChargeProposalButton from "./chargeProposalButton";
 import BackOrderButton from "./backOrderButton";
 import ProposalButton from "./proposalButton";
-import DeleteButton from "./deleteButton";
-import { columns } from "./data";
+import TagModal from "./tagModal";
+import CancelTagModal from "./cancelTagModal";
+import { columns, tagLevelMap } from "./data";
 import { getPermission } from "@/utils/tools";
+import DeleteButton from "./deleteButton";
 
 const Index = () => {
   const { addTabKeys } = tabsStore;
@@ -74,6 +76,10 @@ const Index = () => {
             order_id: item.o_ordertask.order_id,
             id: item.pl_operaterecord.id,
             storage_code: item.o_ordertask.storage_code,
+            tag_content: getContent(
+              item.o_ordertask.tag_content,
+              item.o_ordertask?.tag_level?.value
+            ),
             contract_code: item.m_contract.contract_code,
             name_cn: item.m_contract.name_cn,
             project_code: item.l_sampleorder.project_code,
@@ -98,12 +104,15 @@ const Index = () => {
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
+            source_tab_status: item.pl_operaterecord?.source_tab_status?.label,
             proposal_codes: getProposalCodes(
               item.o_ordertask.proposal_codes,
               item.o_ordertask.proposal_ids
             ),
           };
         });
+        setSelectedRowKeys([]);
+        setSelectedRows([]);
         setDataSource(dataArr);
         setListData(data);
       }
@@ -127,6 +136,13 @@ const Index = () => {
     }
   };
 
+  const getContent = (content: string, level: string) => {
+    return (
+      <Popover content={content}>
+        <span style={{ color: tagLevelMap[level] }}>{content}</span>
+      </Popover>
+    );
+  };
   const getProposalCodes = (proposalCodes: string, proposalIds: string) => {
     const codes = proposalCodes?.split(";") || [];
     const ids = proposalIds?.split(";") || [];
@@ -275,6 +291,14 @@ const Index = () => {
               refreshList={getProjectList}
             />
           )}
+          <TagModal
+            selectedRows={selectedRows}
+            list={getProjectList}
+          />
+          <CancelTagModal
+            selectedRows={selectedRows}
+            list={getProjectList}
+          />
         </Table>
       ),
     },
@@ -330,13 +354,21 @@ const Index = () => {
             buttonType={"danger"}
             buttonName={"删除"}
             buttonIcon={"icon-del3"}
-            modalTitleIcon={"icon-r_termination"}
-            modalTitle={"删除操作"}
-            modalText={"确定删除吗？"}
+            modalTitleIcon={"icon-del3"}
+            modalTitle={"删除"}
+            modalText={"确定对单据进行删除吗？"}
             requestUrl={apiMap.deleteOrderTask}
             refreshList={getProjectList}
             selectedKeys={selectedRows.map((item) => item.task_id)}
             resetKeys={() => setSelectedRowKeys([])}
+          />
+          <TagModal
+            selectedRows={selectedRows}
+            list={getProjectList}
+          />
+          <CancelTagModal
+            selectedRows={selectedRows}
+            list={getProjectList}
           />
         </Table>
       ),
