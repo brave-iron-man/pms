@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Form, message, Select } from "antd";
+import { Form, Input, message, Select } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import StorageCodesModal from "./storageCodesModal";
@@ -29,6 +29,7 @@ const CreateGroupTableButton: React.FC<IProps> = ({ refreshList, params }) => {
   const [visible, setVisible] = useState<boolean>(false);
   const [id, setId] = useState<string>();
   const isCloud = Form.useWatch("is_cloud", form);
+  const [count, setCount] = useState<number>(0);
   const [cloudSystemOptions, setCloudSystemOptions] = useState<OptionsType[]>();
 
   const handleOk = async () => {
@@ -52,6 +53,9 @@ const CreateGroupTableButton: React.FC<IProps> = ({ refreshList, params }) => {
 
   const storageChange = (value: string, info?: ObjType) => {
     setId(info?.id);
+    form.setFieldsValue({
+      name_cn: info?.name_cn,
+    });
   };
 
   const getCloudSystemOptions = async () => {
@@ -76,11 +80,28 @@ const CreateGroupTableButton: React.FC<IProps> = ({ refreshList, params }) => {
     }
   };
 
+  const getCreatedNum = async () => {
+    try {
+      const { code, data } = await request.get(apiMap.getGroupOrderNum + id);
+      if (code === 200) {
+        setCount(data.count);
+      }
+    } catch (error) {
+      message.error("获取已创建分组表数量失败");
+    }
+  };
+
   useEffect(() => {
     if (visible) {
       getCloudSystemOptions();
     }
   }, [visible]);
+
+  useEffect(() => {
+    if (id) {
+      getCreatedNum();
+    }
+  }, [id]);
 
   return (
     <>
@@ -111,6 +132,15 @@ const CreateGroupTableButton: React.FC<IProps> = ({ refreshList, params }) => {
             rules={[{ required: true, message: "请选择入库单号" }]}
           >
             <StorageCodesModal onChange={storageChange} />
+          </Form.Item>
+          <Form.Item
+            label={"产品名称"}
+            name={"name_cn"}
+          >
+            <Input
+              placeholder={"自动带出"}
+              disabled
+            />
           </Form.Item>
           <Form.Item
             label={"分组表类型"}
@@ -148,6 +178,8 @@ const CreateGroupTableButton: React.FC<IProps> = ({ refreshList, params }) => {
               />
             </Form.Item>
           )}
+
+          <div>已创建分组表数量：{count}</div>
         </Form>
       </BaseModal>
     </>

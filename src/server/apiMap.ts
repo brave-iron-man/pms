@@ -217,6 +217,7 @@ export const apiMap: ApisMap = {
   saveGroupOrder: "/pms/analysis/saveGroupOrder", // 分组表-创建分组表
   removeGroupOrder: "/pms/analysis/removeGroupOrder", // 分组表-删除分组表
   cloudSystemList: "/pms/maindata/dict/list", // 云平台系统列表
+  getGroupOrderNum: "/pms/analysis/getGroupOrderNum/", // 分组表-获取分组表数量
   groupManageDetail: "/css/GroupMange/detail/", // {id}分组表查看
   dictList: "/pms/maindata/dict/list", // 字典列表
   groupOrderCheck: "/pms/analysis/groupOrderCheck", // 分组表审核列表--审核
