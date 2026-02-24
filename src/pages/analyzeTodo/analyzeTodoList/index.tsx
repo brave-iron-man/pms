@@ -214,7 +214,25 @@ const Index = () => {
             onChange: onSelectChange,
           }}
           setPagesObj={setPagesObj}
-        />
+        >
+          {getPermission("pms_operation_analysis_todo_terminate") && (
+            <BaseModalButton
+              buttonType={"danger"}
+              buttonName={"终止并结算"}
+              buttonIcon={"icon-delete"}
+              modalTitleIcon={"icon-r_termination"}
+              modalTitle={"终止并结算操作"}
+              modalText={"确定要终止并结算该单据吗？"}
+              requestUrl={apiMap.qualitySettle}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getReviewList}
+              selectedKeys={selectedRowKeys}
+              operateText={"终止并结算"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+        </Table>
       ),
     },
     {
@@ -262,43 +280,7 @@ const Index = () => {
             onChange: onSelectChange,
           }}
           setPagesObj={setPagesObj}
-        >
-          {getPermission("pms_operation_analysis_todo_submit") && (
-            <BaseModalButton
-              buttonType={"cancel"}
-              buttonName={"提交"}
-              buttonIcon={"icon-zengzhishenhe"}
-              modalTitleIcon={"icon-c_zengzhishenhe"}
-              modalTitle={"提交操作"}
-              modalText={"确定要提交吗？"}
-              requestUrl={apiMap.writeOffReview}
-              is_remark={true}
-              inputField={"remark"}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"审核"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-          )}
-
-          {getPermission("pms_operation_analysis_todo_terminate") && (
-            <BaseModalButton
-              buttonType={"danger"}
-              buttonName={"终止并结算"}
-              buttonIcon={"icon-delete"}
-              modalTitleIcon={"icon-r_termination"}
-              modalTitle={"终止并结算操作"}
-              modalText={"确定要终止并结算该单据吗？"}
-              requestUrl={apiMap.qualitySettle}
-              is_remark={true}
-              inputField={"remark"}
-              refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"终止并结算"}
-              resetKeys={() => setSelectedRowKeys([])}
-            />
-          )}
-        </Table>
+        ></Table>
       ),
     },
   ];
