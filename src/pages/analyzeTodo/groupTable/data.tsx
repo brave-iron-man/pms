@@ -63,6 +63,12 @@ export const columns: any = (
       ),
     },
     {
+      title: "创建时间",
+      dataIndex: "insert_time",
+      width: 160,
+      sorter: true,
+    },
+    {
       title: "分组表状态",
       dataIndex: "check_status",
       width: 150,
