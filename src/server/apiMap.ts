@@ -210,6 +210,7 @@ export const apiMap: ApisMap = {
   // 分析待办
   getAnalysisList: "/pms/analysis/getAnalysisList", // 分析待办（待处理）自产
   exportAnalysisList: "/pms/analysis/excelAnalysisList", // 导出分析列表
+  finishAnalysisTask: "/pms/analysis/finishAnalysisTask", // 终止结算
   // 分组表
   groupOrderPage: "/pms/analysis/groupOrderPage", // 分组表-获取分组表列表
   exportGroupOrderList: "/pms/analysis/groupOrderExport", // 分组表-导出分组表列表

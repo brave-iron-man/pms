@@ -5,6 +5,7 @@ import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import { tabsStore, analyzeManageStore } from "@/stores";
 import BaseModalButton from "@/components/baseModalButton";
+import TerminateSettleButton from "./terminateSettleButton";
 import { columns } from "./data";
 import { getPermission } from "@/utils/tools";
 
@@ -54,7 +55,7 @@ const Index = () => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.m_project.id,
+            id: item.o_proposaltask.id,
             task_code: addHighlightEntrance(item),
             storage_codes: item.o_proposaltask.storage_codes,
             pending_type: item.o_proposaltask.pending_type,
@@ -174,20 +175,17 @@ const Index = () => {
           setPagesObj={setPagesObj}
         >
           {getPermission("pms_operation_analysis_todo_terminate") && (
-            <BaseModalButton
+            <TerminateSettleButton
               buttonType={"danger"}
               buttonName={"终止并结算"}
-              buttonIcon={"icon-delete"}
-              modalTitleIcon={"icon-r_termination"}
               modalTitle={"终止并结算操作"}
               modalText={"确定要终止并结算该单据吗？"}
-              requestUrl={apiMap.finishProposalTask}
-              is_remark={true}
-              inputField={"remark"}
+              buttonIcon={"icon-termination"}
+              requestUrl={apiMap.finishAnalysisTask}
+              id={selectedRowKeys}
               refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"终止并结算"}
               resetKeys={() => setSelectedRowKeys([])}
+              tab_status={180}
             />
           )}
         </Table>
@@ -216,20 +214,17 @@ const Index = () => {
           setPagesObj={setPagesObj}
         >
           {getPermission("pms_operation_analysis_todo_terminate") && (
-            <BaseModalButton
+            <TerminateSettleButton
               buttonType={"danger"}
               buttonName={"终止并结算"}
-              buttonIcon={"icon-delete"}
-              modalTitleIcon={"icon-r_termination"}
               modalTitle={"终止并结算操作"}
               modalText={"确定要终止并结算该单据吗？"}
-              requestUrl={apiMap.qualitySettle}
-              is_remark={true}
-              inputField={"remark"}
+              buttonIcon={"icon-termination"}
+              requestUrl={apiMap.finishAnalysisTask}
+              id={selectedRowKeys}
               refreshList={getReviewList}
-              selectedKeys={selectedRowKeys}
-              operateText={"终止并结算"}
               resetKeys={() => setSelectedRowKeys([])}
+              tab_status={181}
             />
           )}
         </Table>
