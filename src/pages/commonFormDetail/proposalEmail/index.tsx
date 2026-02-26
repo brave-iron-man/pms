@@ -49,6 +49,7 @@ const Index = ({
             getProposalEmailInfo();
         }
     }, [open]);
+
     // 获取开题单邮件信息
     const getProposalEmailInfo = async () => {
         const { data, status, msg } = await request.post(apiMap.getProposalEmailInfo, {
@@ -56,7 +57,9 @@ const Index = ({
         });
         if (status.value === 200) {
             // setProposalData(data);
-            listmodel(data);
+            setTimeout(() => {
+                listmodel(data);
+            }, 1000);
         } else {
             message.error(msg);
         }

@@ -5,11 +5,11 @@ import { decimalNumRe, numRe } from '@/utils/regular';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import './index.scss';
 
-const rulesChange = (title: React.ReactNode, type: string) => {
+const rulesChange = (title: React.ReactNode, type: string, dataIndex: string) => {
     if (type === 'input') {
         return [
             {
-                required: true,
+                required: !dataIndex.includes('settlement_remark'),
                 message: `请输入${title}`,
             },
         ];
@@ -111,7 +111,8 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
                 `customer_name_${i}`,
                 `product_name_${i}`,
                 `sample_num_${i}`,
-                `total_proposal_amount_${i}`
+                `total_proposal_amount_${i}`,
+                `settlement_remark_${i}`,
             );
         });
         return arr;
@@ -134,7 +135,7 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
             <Form.Item
                 style={{ margin: 0 }}
                 name={dataIndex}
-                rules={rules || rulesChange(title, componentType)}
+                rules={rules || rulesChange(title, componentType, dataIndex)}
                 initialValue={record[alias]}
                 preserve={false}
             >
