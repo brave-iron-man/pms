@@ -50,6 +50,7 @@ const SaleCreditManage = lazy(() => import("@/pages/saleCreditManage"));
 const SaleWriteOffManage = lazy(() => import("@/pages/saleWriteOffManage"));
 const SaleAdvanceManage = lazy(() => import("@/pages/saleAdvanceManage"));
 const SaleReceivableManage = lazy(() => import("@/pages/saleReceivableManage"));
+const TodoList = lazy(() => import("@/pages/todoList"));
 
 const menuRouters = [
   {
@@ -63,50 +64,50 @@ const menuRouters = [
         key: "contractManagement",
         path: "contractManagement",
         label: "合同管理",
-        element: <ContractManagement />
+        element: <ContractManagement />,
       },
       {
         code: "pms_business_value",
         key: "addedValueManage",
         path: "addedValueManage",
         label: "增值管理",
-        element: <AddedValueManage />
+        element: <AddedValueManage />,
       },
       {
         code: "pms_business_credit",
         key: "creditManage",
         path: "creditManage",
         label: "信用管理",
-        element: <CreditManage />
+        element: <CreditManage />,
       },
       {
         code: "pms_business_verification",
         key: "writeOffManage",
         path: "writeOffManage",
         label: "核销管理",
-        element: <WriteOffManage />
+        element: <WriteOffManage />,
       },
       {
         code: "pms_business_advance",
         key: "advanceManage",
         path: "advanceManage",
         label: "预收管理",
-        element: <AdvanceManage />
+        element: <AdvanceManage />,
       },
       {
         code: "pms_business_receivable",
         key: "receivableManage",
         path: "receivableManage",
         label: "应收管理",
-        element: <ReceivableManage />
-      }
+        element: <ReceivableManage />,
+      },
       // {
       //     key: 'bussinessLedger',
       //     path: 'bussinessLedger',
       //     label: '商务台账',
       //     element: <BussinessLedger />,
       // },
-    ]
+    ],
   },
   {
     code: "pms_operation",
@@ -124,16 +125,16 @@ const menuRouters = [
             key: "openingTask",
             path: "openingTask",
             label: "开题任务",
-            element: <ProposalTask />
+            element: <ProposalTask />,
           },
           {
             code: "pms_operation_proposal_exception",
             key: "exceptHanding",
             path: "exceptHanding",
             label: "异常处理",
-            element: <ExceptHanding />
-          }
-        ]
+            element: <ExceptHanding />,
+          },
+        ],
       },
       {
         code: "pms_operation_outsourcing",
@@ -145,23 +146,23 @@ const menuRouters = [
             key: "outsourceOrder",
             path: "outsourceOrder",
             label: "委外订单",
-            element: <OutsourceOrder />
+            element: <OutsourceOrder />,
           },
           {
             code: "pms_operation_outsourcing_task",
             key: "outsourceProposalTask",
             path: "outsourceProposalTask",
             label: "委外开题任务",
-            element: <OutsourceProposalTask />
+            element: <OutsourceProposalTask />,
           },
           {
             code: "pms_operation_outsourcing_data",
             key: "outsourceData",
             path: "outsourceData",
             label: "委外数据",
-            element: <OutsourceData />
-          }
-        ]
+            element: <OutsourceData />,
+          },
+        ],
       },
       {
         code: "pms_operation_analysis",
@@ -173,9 +174,9 @@ const menuRouters = [
             key: "analyzeTodo",
             path: "analyzeTodo",
             label: "分析待办",
-            element: <AnalyzeTodo />
-          }
-        ]
+            element: <AnalyzeTodo />,
+          },
+        ],
       },
       {
         code: "pms_operation_settlement",
@@ -187,44 +188,44 @@ const menuRouters = [
             key: "terminateSettleAgency",
             path: "terminateSettleAgency",
             label: "终止结算待办",
-            element: <TerminateSettleAgency />
+            element: <TerminateSettleAgency />,
           },
           {
             code: "pms_operation_settlement_todo",
             key: "settlementTodo",
             path: "settlementTodo",
             label: "结算待办",
-            element: <SettlementTodo />
+            element: <SettlementTodo />,
           },
           {
             code: "pms_operation_settlement_summary",
             key: "settlementOrderSummary",
             path: "settlementOrderSummary",
             label: "结算单汇总",
-            element: <SettlementOrderSummary />
+            element: <SettlementOrderSummary />,
           },
           {
             code: "pms_operation_settlement_change",
             key: "settleOrderUpdate",
             path: "settleOrderUpdate",
             label: "结算单变更",
-            element: <SettleOrderUpdate />
-          }
-        ]
+            element: <SettleOrderUpdate />,
+          },
+        ],
       },
       {
         code: "pms_operation_delivery",
         key: "deliveryMangement",
         path: "deliveryMangement",
         label: "交付管理",
-        element: <DeliveryMangement />
+        element: <DeliveryMangement />,
       },
       {
         code: "pms_operation_data",
         key: "dataManagement",
         path: "dataManagement",
         label: "数据管理",
-        element: <DataManagement />
+        element: <DataManagement />,
       },
       {
         // TODO：待定
@@ -232,9 +233,9 @@ const menuRouters = [
         key: "sampleOperateManage",
         path: "sampleOperateManage",
         label: "样品管理",
-        element: <SampleOperateManage />
-      }
-    ]
+        element: <SampleOperateManage />,
+      },
+    ],
   },
   {
     // TODO：待定
@@ -248,51 +249,51 @@ const menuRouters = [
         key: "saleContractManagement",
         path: "saleContractManagement",
         label: "合同管理",
-        element: <SaleContractManagement />
+        element: <SaleContractManagement />,
       },
       {
         code: "pms_sale_value",
         key: "saleAddedValueManage",
         path: "saleAddedValueManage",
         label: "增值管理",
-        element: <SaleAddedValueManage />
+        element: <SaleAddedValueManage />,
       },
       {
         code: "pms_sale_credit",
         key: "saleCreditManage",
         path: "saleCreditManage",
         label: "信用管理",
-        element: <SaleCreditManage />
+        element: <SaleCreditManage />,
       },
       {
         code: "pms_sale_verification",
         key: "saleWriteOffManage",
         path: "saleWriteOffManage",
         label: "核销管理",
-        element: <SaleWriteOffManage />
+        element: <SaleWriteOffManage />,
       },
       {
         code: "pms_sale_advance",
         key: "saleAdvanceManage",
         path: "saleAdvanceManage",
         label: "预收管理",
-        element: <SaleAdvanceManage />
+        element: <SaleAdvanceManage />,
       },
       {
         code: "pms_sale_receivable",
         key: "saleReceivableManage",
         path: "saleReceivableManage",
         label: "应收管理",
-        element: <SaleReceivableManage />
+        element: <SaleReceivableManage />,
       },
       {
         code: "pms_sale_sample",
         key: "sampleManagement",
         path: "sampleManagement",
         label: "样品管理",
-        element: <SampleManagement />
-      }
-    ]
+        element: <SampleManagement />,
+      },
+    ],
   },
   {
     // TODO：待定
@@ -313,7 +314,7 @@ const menuRouters = [
             key: "todoHandle",
             path: "todoHandle",
             label: "待处理任务",
-            element: <TodoHandle />
+            element: <TodoHandle />,
           },
           {
             // TODO：待定
@@ -321,12 +322,18 @@ const menuRouters = [
             key: "todoHandled",
             path: "todoHandled",
             label: "已处理任务",
-            element: <TodoHandled />
-          }
-        ]
-      }
-    ]
-  }
+            element: <TodoHandled />,
+          },
+          {
+            key: "todoList",
+            path: "todoList",
+            label: "销售待办",
+            element: <TodoList />,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 const getRouters = (arr: ObjType[] = []) => {
@@ -347,24 +354,24 @@ export const routers: IRouterModule[] = [
     key: "pms",
     path: "/pms",
     element: <Home />,
-    children: menuRouters
+    children: menuRouters,
   },
   {
     path: "/pms/settlementConfirmation/:id/:action",
-    element: <SettlementConfirmation />
+    element: <SettlementConfirmation />,
   },
   {
     path: "/pms/tos",
-    element: <TosComponent />
+    element: <TosComponent />,
   },
   {
     path: "/pms",
-    element: <Navigate to="/pms/contractManagement" />
+    element: <Navigate to="/pms/contractManagement" />,
   },
   {
     path: "/pms/*",
-    element: <NotFind />
-  }
+    element: <NotFind />,
+  },
 ];
 
 const RouterComponent = (): React.ReactElement | null => {
