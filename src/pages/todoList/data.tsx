@@ -1,3 +1,5 @@
+import ViewModal from "./viewModal";
+
 export const columns = [
   {
     title: "异常类型",
@@ -206,7 +208,7 @@ export const columns = [
     render: (data: ObjType) => {
       return (
         <>
-          <a style={{ marginRight: "10px" }}>查看</a>
+          <ViewModal />
           <a>处理</a>
         </>
       );
