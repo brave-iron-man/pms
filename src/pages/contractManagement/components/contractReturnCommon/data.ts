@@ -1,6 +1,6 @@
 export const taskCodeStyle = {
   cursor: "pointer",
-  color: "#4099ff"
+  color: "#4099ff",
 };
 
 export const columns: any = [
@@ -11,8 +11,8 @@ export const columns: any = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true
-    }
+      multiSearch: true,
+    },
   },
   {
     title: "合同生效日期",
@@ -20,8 +20,8 @@ export const columns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "合同状态",
@@ -33,30 +33,30 @@ export const columns: any = [
       checkboxOptions: [
         {
           label: "待处理",
-          value: -1
+          value: -1,
         },
         {
           label: "未启用",
-          value: 0
+          value: 0,
         },
         {
           label: "进行中",
-          value: 1
+          value: 1,
         },
         {
           label: "冻结",
-          value: 2
+          value: 2,
         },
         {
           label: "关闭",
-          value: 3
+          value: 3,
         },
         {
           label: "归档",
-          value: 4
-        }
-      ]
-    }
+          value: 4,
+        },
+      ],
+    },
   },
   {
     title: "返还状态",
@@ -68,22 +68,22 @@ export const columns: any = [
       checkboxOptions: [
         {
           label: "待处理",
-          value: -1
+          value: -1,
         },
         {
           label: "待返还",
-          value: 0
+          value: 0,
         },
         {
           label: "已返还",
-          value: 1
+          value: 1,
         },
         {
           label: "无需返还",
-          value: 2
-        }
-      ]
-    }
+          value: 2,
+        },
+      ],
+    },
   },
   {
     title: "合同签署方式",
@@ -91,8 +91,8 @@ export const columns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "合同名称",
@@ -101,8 +101,18 @@ export const columns: any = [
     width: 300,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
+  },
+  {
+    title: "合同金额",
+    dataIndex: "total_amount",
+    width: 120,
+    props: {
+      tableName: "m_contract",
+      singleSearch: true,
+      searchValueType: "number",
+    },
   },
   {
     title: "客户单位",
@@ -111,8 +121,8 @@ export const columns: any = [
     width: 300,
     props: {
       tableName: "m_customer",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "课题组",
@@ -121,8 +131,8 @@ export const columns: any = [
     width: 200,
     props: {
       tableName: "m_group",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "客户姓名",
@@ -131,8 +141,8 @@ export const columns: any = [
     width: 150,
     props: {
       tableName: "m_contact",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "合同创建人",
@@ -140,8 +150,8 @@ export const columns: any = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "乙方联系人",
@@ -149,13 +159,13 @@ export const columns: any = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "是否邮寄",
     dataIndex: "is_post",
-    width: 120
+    width: 120,
   },
   {
     title: "邮寄日期",
@@ -163,8 +173,8 @@ export const columns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "催返次数",
@@ -173,8 +183,8 @@ export const columns: any = [
     props: {
       tableName: "m_contract",
       singleSearch: true,
-      searchValueType: "number"
-    }
+      searchValueType: "number",
+    },
   },
   {
     title: "催返时间",
@@ -182,8 +192,8 @@ export const columns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "操作人员",
@@ -191,8 +201,8 @@ export const columns: any = [
     width: 120,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "备注",
@@ -200,8 +210,8 @@ export const columns: any = [
     width: 200,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "操作时间",
@@ -209,9 +219,9 @@ export const columns: any = [
     width: 200,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
-  }
+      showTime: true,
+    },
+  },
 ];
 export const returnedColumns: any = [
   {
@@ -221,8 +231,8 @@ export const returnedColumns: any = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true
-    }
+      multiSearch: true,
+    },
   },
   {
     title: "合同生效日期",
@@ -230,8 +240,8 @@ export const returnedColumns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "合同状态",
@@ -243,10 +253,10 @@ export const returnedColumns: any = [
       checkboxOptions: [
         {
           label: "测试",
-          value: 1
-        }
-      ]
-    }
+          value: 1,
+        },
+      ],
+    },
   },
   {
     title: "返还状态",
@@ -258,10 +268,10 @@ export const returnedColumns: any = [
       checkboxOptions: [
         {
           label: "测试",
-          value: 1
-        }
-      ]
-    }
+          value: 1,
+        },
+      ],
+    },
   },
   {
     title: "合同签署方式",
@@ -269,8 +279,8 @@ export const returnedColumns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "合同名称",
@@ -279,8 +289,8 @@ export const returnedColumns: any = [
     width: 300,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "客户单位",
@@ -289,8 +299,8 @@ export const returnedColumns: any = [
     width: 300,
     props: {
       tableName: "m_customer",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "课题组",
@@ -299,8 +309,8 @@ export const returnedColumns: any = [
     width: 200,
     props: {
       tableName: "m_group",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "客户姓名",
@@ -309,8 +319,8 @@ export const returnedColumns: any = [
     width: 150,
     props: {
       tableName: "m_contact",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "合同创建人",
@@ -318,8 +328,8 @@ export const returnedColumns: any = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "乙方联系人",
@@ -327,13 +337,13 @@ export const returnedColumns: any = [
     width: 150,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "是否邮寄",
     dataIndex: "is_post",
-    width: 120
+    width: 120,
   },
   {
     title: "邮寄日期",
@@ -341,8 +351,8 @@ export const returnedColumns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "返还签收人",
@@ -350,8 +360,8 @@ export const returnedColumns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "合同返还日期",
@@ -359,8 +369,8 @@ export const returnedColumns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "返还周期",
@@ -368,8 +378,8 @@ export const returnedColumns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "催返次数",
@@ -378,8 +388,8 @@ export const returnedColumns: any = [
     props: {
       tableName: "m_contract",
       singleSearch: true,
-      searchValueType: "number"
-    }
+      searchValueType: "number",
+    },
   },
   {
     title: "催返时间",
@@ -387,8 +397,8 @@ export const returnedColumns: any = [
     width: 180,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
+      showTime: true,
+    },
   },
   {
     title: "操作人员",
@@ -396,8 +406,8 @@ export const returnedColumns: any = [
     width: 120,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   // {
   //     title: '返还备注',
@@ -414,8 +424,8 @@ export const returnedColumns: any = [
     width: 200,
     props: {
       tableName: "m_contract",
-      singleSearch: true
-    }
+      singleSearch: true,
+    },
   },
   {
     title: "操作时间",
@@ -423,14 +433,14 @@ export const returnedColumns: any = [
     width: 200,
     props: {
       tableName: "m_contract",
-      showTime: true
-    }
-  }
+      showTime: true,
+    },
+  },
 ];
 
 export const fieldsMap: Record<string, string> = {
   contractName: "name_cn",
   customerName: "name_cn",
   groupName: "name_cn",
-  contactName: "name_cn"
+  contactName: "name_cn",
 };
