@@ -95,6 +95,7 @@ const Index = () => {
                         sale_dept: item.sale_dept,
                         total_collected_amount: item.m_contract.total_collected_amount,
                         proposed_amount: item.m_contract.proposed_amount,
+                        exception_submit_node: item.pl_operaterecordextend?.exception_submit_node?.label,
                     };
                 });
                 setDataSource(dataArr);
