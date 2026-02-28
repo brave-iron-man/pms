@@ -115,8 +115,15 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
                         return;
                     }
                     const lastData = data[data.length - 1];
-                    // 从大区开始
+                    // // 从区域开始
+                    // if (lastData[1]?.dept_level === 2) {
+                    //     if (lastData[1]?.dept_level === 2 && lastData[1]?.state === 0) {
+                    //         // 区域
+                    //         arr = getCreditAmountData(deptInfoList, lastData[1]?.dept_level);
+                    //     }
+                    // } else
                     if (lastData[1]?.dept_level === 1) {
+                        // 从大区开始
                         if (lastData[1]?.dept_level === 1 && lastData[1]?.state === 0) {
                             // 大区
                             arr = getCreditAmountData(deptInfoList, lastData[1]?.dept_level);
