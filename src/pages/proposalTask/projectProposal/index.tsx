@@ -375,7 +375,7 @@ const Index = () => {
     },
     {
       key: "3",
-      label: "已开题",
+      label: "预开题",
       children: (
         <Table
           style={{ marginTop: "20px" }}
@@ -400,11 +400,36 @@ const Index = () => {
     },
     {
       key: "4",
-      label: "已终止",
+      label: "已开题",
       children: (
         <Table
           style={{ marginTop: "20px" }}
           columns={columns("4")}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getProjectList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+        />
+      ),
+    },
+    {
+      key: "5",
+      label: "已终止",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns("5")}
           loading={loading}
           listData={listData}
           pageSize={pagesObj}

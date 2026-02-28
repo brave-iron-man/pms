@@ -19,13 +19,25 @@ export const columns: ObjType[] = [
     },
     {
         title: '终止节点',
-        // dataIndex: "contract_num",
-        // props: {
-        //   tableName: "o_proposaltask",
-        //   singleSearch: true,
-        // },
+        dataIndex: 'exception_submit_node',
+        props: {
+            tableName: 'pl_operaterecordextend',
+            checkboxOptions: [
+                {
+                    label: '开题订单',
+                    value: 1103,
+                },
+                {
+                    label: '委外数据返回',
+                    value: 1113,
+                },
+                {
+                    label: '分析订单',
+                    value: 1120,
+                },
+            ],
+        },
         width: 120,
-        render: () => '待定',
     },
     // {
     //   title: "提交终止时间",

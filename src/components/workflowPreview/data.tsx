@@ -84,7 +84,7 @@ export const getDescription = (item: ObjType[], j: number) => {
     return item[j].state === 4
         ? '已跳过'
         : item[j].workflow_status === 2
-          ? ''
+          ? item[j].suggestion || ' '
           : item[j].state === 0
             ? '待审批'
             : item[j].suggestion || (j === item.length - 1 ? undefined : ' ');

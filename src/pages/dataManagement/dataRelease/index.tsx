@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { BaseTabs, BaseButton } from "@/uiComponents";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
 import UpdateReleaseMethodButton from "./updateReleaseMethodButton";
 import AddLinkButton from "./addLinkButton";
 import BaseModalButton from "@/components/baseModalButton";
+import SendEmail from "./sendEmail";
 import { columns } from "./data";
 
 const Index = () => {
@@ -14,6 +15,7 @@ const Index = () => {
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [listData, setListData] = useState<TableListType>();
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
+  const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
     size: 100,
@@ -87,9 +89,10 @@ const Index = () => {
     setRequestParams({});
   }, []);
 
-  const onSelectChange = useCallback((selectedRowKeys: any) => {
+  const onSelectChange = (selectedRowKeys: any, rows: ObjType[]) => {
     setSelectedRowKeys(selectedRowKeys);
-  }, []);
+    setSelectedRows(rows);
+  };
 
   const tabItems = [
     {
@@ -115,20 +118,15 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <BaseButton
-            type={"cancel"}
-            icon={"icon-generate"}
-            style={{ marginRight: "10px" }}
-          >
-            提交
-          </BaseButton>
-
+          <SendEmail
+            ids={selectedRowKeys}
+            selectedRows={selectedRows}
+          />
           <UpdateReleaseMethodButton
             selectedKeys={selectedRowKeys}
             refreshList={() => getReviewList()}
             resetKeys={() => setSelectedRowKeys([])}
           />
-
           <AddLinkButton
             selectedKeys={selectedRowKeys}
             refreshList={() => getReviewList()}

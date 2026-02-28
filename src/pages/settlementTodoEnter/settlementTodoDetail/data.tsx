@@ -132,6 +132,13 @@ export const customerSettlementColumns: ObjType[] = [
         editable: true,
         componentType: 'numberDecimal',
     },
+    {
+        title: '结算说明',
+        dataIndex: 'settlement_remark',
+        align: 'center',
+        editable: true,
+        componentType: 'input',
+    },
 ];
 
 // 邮件
@@ -170,7 +177,14 @@ export const emailedColumns: ObjType[] = [
     },
 ];
 
-export const editFields = ['customer_unit', 'customer_name', 'product_name', 'sample_num', 'total_proposal_amount'];
+export const editFields = [
+    'customer_unit',
+    'customer_name',
+    'product_name',
+    'sample_num',
+    'total_proposal_amount',
+    'settlement_remark',
+];
 export const marginTitleStyle = { marginBottom: 16 };
 export const marginTableStyle = { margin: 16 };
 export const iconStyle = { width: 16, height: 16, cursor: 'pointer' };

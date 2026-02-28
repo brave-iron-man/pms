@@ -6,7 +6,6 @@ import MultiEmailInput from '@/components/multiEmailInput';
 import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
 import { customerSettlementColumns } from '../data';
-import { platform } from 'os';
 
 interface Props {
     id: string; // 结算单id
@@ -40,6 +39,8 @@ const Index = ({
     useEffect(() => {
         if (emailOpen && emailParams.task_code) {
             if (emailParams.task_code.includes('JS')) {
+                console.log(emailData);
+                console.log(emailParams);
                 if (emailData[emailParams.task_code]) {
                     form.setFieldsValue(emailData[emailParams.task_code].main);
                 } else {
@@ -67,7 +68,7 @@ const Index = ({
                     customerSettlement.forEach((item, i) => {
                         body += `<tr><td style="text-align: center; padding: 0 10px;">${i + 1}</td>`;
                         customerSettlementColumns.slice(1).forEach((subItem, j) => {
-                            body += `<td style="text-align: center; padding: 0 10px;">${item[subItem.dataIndex]}</td>`;
+                            body += `<td style="text-align: center; padding: 0 10px;">${item[subItem.dataIndex] ?? ''}</td>`;
                         });
                         body += '</tr>';
                     });
@@ -211,12 +212,9 @@ const Index = ({
                         </tr>
                     `;
                 });
-                // TODO：此处邮箱暂定先用付玉莹的邮箱写死，其他的地方目前不是
                 obj = {
-                    send_to: send_to.replace('${customer_emails}', 'fuyy@personalbio.cn'),
-                    send_cc: 'fuyy@personalbio.cn',
-                    // send_to: send_to.replace('${customer_emails}', settlementData.customerEmail.join(';')),
-                    // send_cc: send_cc.replace('${sale_emails}', settlementData.saleEmail.join(';')),
+                    send_to: send_to.replace('${customer_emails}', settlementData.customerEmail.join(';')),
+                    send_cc: send_cc.replace('${sale_emails}', settlementData.saleEmail.join(';')),
                     email_subject: email_subject
                         .replace('${project_name}', settlementData.projectName.join(';'))
                         .replace('${contract_num}', contractNum.join(';'))
@@ -297,6 +295,7 @@ const Index = ({
             title="邮件"
             open={emailOpen}
             closeIcon={false}
+            destroyOnHidden={false}
             okText={disabled ? '发送' : '确认'}
             onClose={() => setEmailOpen(false)}
             onOk={validatorChange}

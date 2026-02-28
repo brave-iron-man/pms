@@ -273,6 +273,7 @@ export const apiMap: ApisMap = {
   addLink: "/pms/datamanage/release/link", // 数据释放-添加链接
   updateReleaseMethod: "/pms/datamanage/release/change", // 数据释放-变更释放方式
   releaseAgain: "/pms/datamanage/release/again", // 数据释放-重新释放
+  getReleaseEmailInfo: "/pms/datamanage/release/getEmailInfo", // 数据管理-数据释放-获取数据释放邮件信息内容
   // 数据管理-数据拷贝
   dataCopyList: "/pms/datamanage/copy/list/", // {tag} 获取拷贝管理列表
   exportCopyList: "/pms/datamanage/copy/export/", // {tag} 导出拷贝管理列表
