@@ -12,7 +12,6 @@ import SubmitButtonModal from "./submitButtonModal";
 import { contractManageStore, tabsStore } from "@/stores";
 import { getPermission } from "@/utils/tools";
 import dayjs from "dayjs";
-import BaseModalButton from "@/components/baseModalButton";
 import { BaseButton } from "@/uiComponents";
 import WorkflowPreview from "@/components/workflowPreview";
 import SendBill from "../components/sendBill";
@@ -37,7 +36,6 @@ const Index = () => {
     proposalTaskInfo: [],
   });
   const { billApplicationDetail } = contractManageStore;
-  const { removeTabKeys } = tabsStore;
 
   // 创建对账单
   const createBill = async () => {
@@ -240,6 +238,7 @@ const Index = () => {
       />
       <SubTitle title={"合同开题列表"} />
       <ProposList
+        form={form}
         detailData={detailData.current}
         resultList={resultList}
         setResultList={setResultList}

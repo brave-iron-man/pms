@@ -80,8 +80,8 @@ const EditableCell: React.FC<React.PropsWithChildren<EditableCellProps>> = ({
           values[key] = transTime(values[key]);
         }
       }
-      toggleEdit();
       handleSave({ ...record, ...values });
+      toggleEdit();
     } catch (errInfo) {
       console.log("Save failed:", errInfo);
     }

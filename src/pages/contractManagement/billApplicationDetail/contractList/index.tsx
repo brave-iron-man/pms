@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { message, Table, TableProps } from "antd";
+import { Form, message, Table, TableProps } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import "../styles/edittable.scss";
@@ -20,7 +20,7 @@ interface IProps {
 
 type ColumnTypes = Exclude<TableProps<ObjType>["columns"], undefined>;
 const Index: React.FC<IProps> = (props) => {
-  const { resultList, setResultList } = props;
+  const { form, resultList, setResultList } = props;
   const { billApplicationDetail } = contractManageStore;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
@@ -29,6 +29,9 @@ const Index: React.FC<IProps> = (props) => {
   });
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [deleteModalOpen, setDeleteModalOpen] = useState<boolean>(false);
+  const reconcile_start = Form.useWatch("reconcile_start", form);
+  const reconcile_end = Form.useWatch("reconcile_end", form);
+  const dimension = Form.useWatch("dimension", form);
   const handleDelete = () => {
     if (!selectedRowKeys.length) {
       message.warning("请选择要删除的数据");
@@ -352,6 +355,25 @@ const Index: React.FC<IProps> = (props) => {
   useEffect(() => {
     setDataSource(resultList.contractInfo);
   }, [resultList]);
+
+  useEffect(() => {
+    if (dimension === 3 && reconcile_start && reconcile_end) {
+      const start = new Date(reconcile_start).getTime();
+      const end = new Date(reconcile_end).getTime();
+      const flag = dataSource.every((item: ObjType) => {
+        if (item.effective_date) {
+          return (
+            new Date(item.effective_date).getTime() > start &&
+            new Date(item.effective_date).getTime() < end
+          );
+        }
+        return true;
+      });
+      if (!flag) {
+        message.error(`合同生效日期不在对账起止日期内！`);
+      }
+    }
+  }, [dataSource, dimension, reconcile_start, reconcile_end]);
 
   return (
     <div style={{ padding: "16px" }}>

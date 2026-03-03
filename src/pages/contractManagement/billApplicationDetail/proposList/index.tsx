@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { DatePicker, message, Table } from "antd";
+import { DatePicker, Form, message, Table } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
 import ButtonModalPool from "../buttonModalPool";
-import "../styles/edittable.scss";
 import { TableRowSelection } from "antd/es/table/interface";
 import { contractManageStore } from "@/stores";
+import { FormInstance } from "antd/lib";
+import dayjs from "dayjs";
+import "../styles/edittable.scss";
 
 interface ListDataType {
   invoiceInfo: ObjType[];
@@ -14,6 +16,7 @@ interface ListDataType {
 }
 
 interface IProps {
+  form: FormInstance;
   detailData: ListDataType;
   resultList: ListDataType;
   setResultList: (data: ListDataType) => void;
@@ -40,7 +43,7 @@ const NAME_MAP: ObjType = {
 const Index: React.FC<IProps> = (props) => {
   const { billApplicationDetail } = contractManageStore;
   const { type } = billApplicationDetail;
-  const { detailData, resultList, setResultList } = props;
+  const { form, detailData, resultList, setResultList } = props;
   const [dataSource, setDataSource] = useState<ObjType[]>([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [deletedKeys, setDeletedKeys] = useState<React.Key[]>([]);
@@ -50,7 +53,9 @@ const Index: React.FC<IProps> = (props) => {
     size: 10,
   });
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
-
+  const reconcile_start = Form.useWatch("reconcile_start", form);
+  const reconcile_end = Form.useWatch("reconcile_end", form);
+  const dimension = Form.useWatch("dimension", form);
   const handleDelete = () => {
     if (!selectedRowKeys.length) {
       message.warning("请选择要删除的数据");
@@ -263,6 +268,39 @@ const Index: React.FC<IProps> = (props) => {
       setDeletedKeys([]);
     }
   }, [dataSource]);
+
+  useEffect(() => {
+    const FIELD_MAP: ObjType = {
+      0: {
+        label: "开题日期",
+        field: type === "create" ? "proposal_time" : "proposal_start",
+      },
+      1: {
+        label: "结题日期",
+        field: type === "create" ? "completion_time" : "proposal_end",
+      },
+      2: {
+        label: "收样日期",
+        field: "collect_date",
+      },
+    };
+    if (FIELD_MAP[dimension] && reconcile_start && reconcile_end) {
+      const start = new Date(reconcile_start).getTime();
+      const end = new Date(reconcile_end).getTime();
+      const flag = dataSource.every((item: ObjType) => {
+        if (item[FIELD_MAP[dimension].field]) {
+          return (
+            new Date(item[FIELD_MAP[dimension].field]).getTime() > start &&
+            new Date(item[FIELD_MAP[dimension].field]).getTime() < end
+          );
+        }
+        return true;
+      });
+      if (!flag) {
+        message.error(`${FIELD_MAP[dimension].label}不在对账起止日期内！`);
+      }
+    }
+  }, [dataSource, dimension, type, reconcile_start, reconcile_end]);
 
   return (
     <div style={{ padding: "16px" }}>
