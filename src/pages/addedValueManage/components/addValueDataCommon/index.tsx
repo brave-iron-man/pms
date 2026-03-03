@@ -166,6 +166,11 @@ const Index = ({ page }: Props) => {
                                   children: tableItem(columns),
                               },
                               {
+                                  key: '0',
+                                  label: '预增值管理',
+                                  children: tableItem(columns),
+                              },
+                              {
                                   key: '1',
                                   label: '增值启用管理',
                                   children: tableItem(invocationColumns),

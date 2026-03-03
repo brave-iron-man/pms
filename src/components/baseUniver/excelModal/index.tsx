@@ -40,7 +40,7 @@ interface Props {
     buttonIconType?: 'antd' | 'font' | 'symbol';
     buttonStyle?: React.CSSProperties;
     title?: string;
-    columns: ObjType[];
+    columns: ObjType[]; // 不能带序号
     requestParams?: ObjType;
     url?: string; // 请求接口地址
     partialFields?: string[]; // 部分字段-有时接口可能不需要保存所有字段
@@ -100,24 +100,50 @@ const Index = ({
             if (text) {
                 const obj: ObjType = {};
                 const str = text.endsWith('\r\n') ? text.slice(0, -2) : text;
-                // console.log(text.slice(0, -2));
-                // console.log(params);
-                // return;
-                str.split('\r\n').forEach((item: string, i: number) => {
+
+                const data = str.split('\r\n');
+                const newColumns: ObjType = {};
+                data[0].split('\t').forEach((value: string, index: number) => {
+                    const item = columns.find((col) => col.title === value);
+                    if (item) {
+                        newColumns[index] = item;
+                    }
+                });
+                data.forEach((item: string, i: number) => {
                     obj[i] = {};
+                    let index = 0;
                     item.split('\t').forEach((subItem: string, j: number) => {
-                        // 要求某列是数字类型（防止粘贴时是字符串数字）
-                        if (columns[j].isNumber) {
-                            if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
-                                obj[i][j] = Number(subItem);
+                        if (newColumns[j]) {
+                            // 要求某列是数字类型（防止粘贴时是字符串数字）
+                            if (newColumns[j].isNumber) {
+                                if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
+                                    obj[i][index] = subItem ? Number(subItem) : null;
+                                } else {
+                                    obj[i][index] = subItem === undefined ? null : subItem;
+                                }
                             } else {
-                                obj[i][j] = subItem === undefined ? null : subItem;
+                                obj[i][index] = subItem;
                             }
-                        } else {
-                            obj[i][j] = subItem;
+                            ++index;
                         }
                     });
                 });
+
+                // str.split('\r\n').forEach((item: string, i: number) => {
+                //     obj[i] = {};
+                //     item.split('\t').forEach((subItem: string, j: number) => {
+                //         // 要求某列是数字类型（防止粘贴时是字符串数字）
+                //         if (columns[j].isNumber) {
+                //             if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
+                //                 obj[i][j] = Number(subItem);
+                //             } else {
+                //                 obj[i][j] = subItem === undefined ? null : subItem;
+                //             }
+                //         } else {
+                //             obj[i][j] = subItem;
+                //         }
+                //     });
+                // });
                 const rowNum = text.split('\r\n').length + 1;
                 const columnsNum = text.split('\r\n')[0].split('\t').length;
                 const fWorkbook = univerRef.current.getActiveWorkbook();
@@ -160,8 +186,8 @@ const Index = ({
                         const tableName = subItem?.props?.tableName;
                         const k = subItem.alias || subItem.dataIndex;
                         const fieldMapObj = fieldsMap[k] || {};
-                        const value = (tableName ? item[tableName] : item)[k];
-                        obj[i + 1][j] = fieldMapObj[value] ?? value;
+                        const value = (tableName ? item[tableName] : item)[k]; // 可能是枚举值
+                        obj[i + 1][j] = fieldMapObj[value?.value ?? value] ?? value;
                     });
                 });
                 fRange.setValues(obj);
@@ -190,9 +216,10 @@ const Index = ({
             const wb = XLSX.read(bstr, { type: 'binary' });
             const wsname = wb.SheetNames[0]; // 获取第一个工作表的名称
             const ws = wb.Sheets[wsname]; // 获取工作表数据
-            const data = XLSX.utils.sheet_to_json(ws, { header: 1 }); // 转换为JSON数组，header: 1 表示第一行是标题行
+            const data: string[][] = XLSX.utils.sheet_to_json(ws, { header: 1 }); // 转换为JSON数组，header: 1 表示第一行是标题行
             const fWorkbook = univerRef.current.getActiveWorkbook();
             const fWorksheet = fWorkbook.getActiveSheet();
+
             if (data.length > 0) {
                 const rowCount = data.length;
                 const columnCount = Math.max(...data.map((item: any) => item.length));
@@ -200,24 +227,60 @@ const Index = ({
                 fWorksheet.setColumnCount(columnCount);
                 const fRange = fWorksheet.getRange(0, 0, rowCount, columnCount);
                 const row: ObjType = {};
+                const indexArr = Object.keys(data[0]);
+                data.slice(1).forEach((row: any) => {
+                    indexArr.forEach((key: string) => {
+                        row[key] ??= null;
+                    });
+                });
+
+                const newColumns: ObjType = {};
+                data[0].forEach((value: string, index: number) => {
+                    const item = columns.find((col) => col.title === value);
+                    if (item) {
+                        newColumns[index] = item;
+                    }
+                });
                 data.forEach((item: any, i: number) => {
                     row[i] = {};
+                    let index = 0;
                     item.forEach((subItem: any, j: number) => {
-                        // 要求某列是数字类型（防止粘贴时是字符串数字）
-                        if (columns[j].isNumber) {
-                            if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
-                                row[i][j] = Number(subItem);
+                        if (newColumns[j]) {
+                            // 要求某列是数字类型（防止粘贴时是字符串数字）
+                            if (newColumns[j].isNumber) {
+                                if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
+                                    row[i][index] = subItem ? Number(subItem) : null;
+                                } else {
+                                    row[i][index] = subItem === undefined ? null : subItem;
+                                }
+                            } else if (newColumns[j].isString) {
+                                // 要求某列是字符串数字类型（防止粘贴时是数字）
+                                row[i][index] = typeof subItem === 'number' ? '' + subItem : (subItem ?? '');
                             } else {
-                                row[i][j] = subItem === undefined ? null : subItem;
+                                row[i][index] = subItem;
                             }
-                        } else if (columns[j].isString) {
-                            // 要求某列是字符串数字类型（防止粘贴时是数字）
-                            row[i][j] = typeof subItem === 'number' ? '' + subItem : (subItem ?? '');
-                        } else {
-                            row[i][j] = subItem;
+                            ++index;
                         }
                     });
                 });
+                // data.forEach((item: any, i: number) => {
+                //     row[i] = {};
+                //     item.forEach((subItem: any, j: number) => {
+                //         // 要求某列是数字类型（防止粘贴时是字符串数字）
+                //         if (columns[j].isNumber) {
+                //             if (typeof subItem === 'string' && !isNaN(Number(subItem))) {
+                //                 row[i][j] = Number(subItem);
+                //             } else {
+                //                 row[i][j] = subItem === undefined ? null : subItem;
+                //             }
+                //         } else if (columns[j].isString) {
+                //             // 要求某列是字符串数字类型（防止粘贴时是数字）
+                //             row[i][j] = typeof subItem === 'number' ? '' + subItem : (subItem ?? '');
+                //         } else {
+                //             row[i][j] = subItem;
+                //         }
+                //     });
+                // });
                 fRange.setValues(row);
             }
         };
@@ -235,16 +298,30 @@ const Index = ({
             return;
         }
         const data: any = [];
-        // const newColumns: ObjType[] = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
+        const newColumns: ObjType = {};
+        for (const k in cellData[0]) {
+            const obj = columns.find((item) => item.title === cellData[0][k].v);
+            if (obj) {
+                newColumns[k] = obj;
+            }
+        }
         Object.values(cellData).forEach((item: any, i: number) => {
             data[i] = [];
-            columns.forEach((subItem, j) => {
-                data[i].push(item[j]?.v || item[j]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
-            });
-            // for (let k in item) {
-            //     data[i].push(item[k].v || item[k]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
-            // }
+            for (let j in newColumns) {
+                data[i].push(item[j]?.v ?? item[j]?.p?.body?.dataStream ?? null); // 如何有换行就会出现第二种
+            }
         });
+
+        // // const newColumns: ObjType[] = columns[0].dataIndex === 'sort_num' ? columns[0].slice(1) : columns;
+        // Object.values(cellData).forEach((item: any, i: number) => {
+        //     data[i] = [];
+        //     columns.forEach((subItem, j) => {
+        //         data[i].push(item[j]?.v || item[j]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
+        //     });
+        //     // for (let k in item) {
+        //     //     data[i].push(item[k].v || item[k]?.p?.body?.dataStream || ''); // 如何有换行就会出现第二种
+        //     // }
+        // });
         const workbook = XLSX.utils.book_new();
         // 将数据转换为工作表
         const worksheet = XLSX.utils.aoa_to_sheet(data);
@@ -308,28 +385,52 @@ const Index = ({
                         ? columns.filter((item) => partialFields.includes(item.dataIndex))
                         : columns;
 
-                    // 排除索引列
-                    // if (header[0].dataIndex === 'sort_num') {
-                    //     header = header.slice(1);
-                    // }
+                    const newColumns: ObjType = {};
+                    for (let k in cellData[0]) {
+                        const obj = header.find((item) => item.title === cellData[0][k].v);
+                        if (obj) {
+                            newColumns[k] = obj;
+                        }
+                    }
+
                     for (let j in cellData) {
                         const obj: ObjType = {};
-                        header.forEach((item: ObjType, index: number) => {
+                        for (let k in newColumns) {
                             let fieldMapObj: ObjType = {};
-                            if (fieldsMap[item.dataIndex]) {
+                            const dataIndex = newColumns[k].dataIndex;
+                            if (fieldsMap[dataIndex]) {
                                 fieldMapObj = Object.fromEntries(
-                                    Object.entries(fieldsMap[item.dataIndex]).map(([key, value]) => [
+                                    Object.entries(fieldsMap[dataIndex]).map(([key, value]) => [
                                         value,
                                         stringToNumber(key),
                                     ]),
                                 );
                             }
                             // 如何有换行就会出现第二种
-                            const value = (cellData[j][index]?.v ?? cellData[j][index]?.p?.body?.dataStream) || null;
-                            obj[item.dataIndex] = fieldMapObj[value] ?? value;
-                        });
+                            const value = (cellData[j][k]?.v ?? cellData[j][k]?.p?.body?.dataStream) || null;
+                            obj[dataIndex] = fieldMapObj[value] ?? value;
+                        }
                         data.push(obj);
                     }
+
+                    // for (let j in cellData) {
+                    //     const obj: ObjType = {};
+                    //     header.forEach((item: ObjType, index: number) => {
+                    //         let fieldMapObj: ObjType = {};
+                    //         if (fieldsMap[item.dataIndex]) {
+                    //             fieldMapObj = Object.fromEntries(
+                    //                 Object.entries(fieldsMap[item.dataIndex]).map(([key, value]) => [
+                    //                     value,
+                    //                     stringToNumber(key),
+                    //                 ]),
+                    //             );
+                    //         }
+                    //         // 如何有换行就会出现第二种
+                    //         const value = (cellData[j][index]?.v ?? cellData[j][index]?.p?.body?.dataStream) || null;
+                    //         obj[item.dataIndex] = fieldMapObj[value] ?? value;
+                    //     });
+                    //     data.push(obj);
+                    // }
                     list?.(data.slice(1));
                     handleCancel();
                 }}
