@@ -58,7 +58,12 @@ const Index: React.FC<IProps> = (props) => {
             fixed: 'left',
             ...getColumnSearchProps('subProjectCode', searchData, setSearchData, searchInputRef),
         },
-
+        {
+            title: '合同明细名称',
+            dataIndex: 'contractDetailName',
+            width: 200,
+            align: 'center',
+        },
         {
             title: '创建日期',
             dataIndex: 'createDate',
@@ -69,6 +74,12 @@ const Index: React.FC<IProps> = (props) => {
             title: '产品名称',
             dataIndex: 'productName',
             width: 300,
+            align: 'center',
+        },
+        {
+            title: '产品编码',
+            dataIndex: 'productCode',
+            width: 150,
             align: 'center',
         },
         {
