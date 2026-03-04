@@ -1,26 +1,31 @@
 import React from "react";
 import { SearchOutlined } from "@ant-design/icons";
 import type { FilterDropdownProps } from "antd/es/table/interface";
-import { Input, Space, Button } from "antd";
+import { Input, Space, Button, Popover } from "antd";
 
 export const getColumnSearchProps = (
   dataIndex: string,
   searchData: any,
   setSearchData: (data: any) => void,
-  searchInputRef: any
+  searchInputRef: any,
 ) => ({
   filterDropdown: ({
     setSelectedKeys,
     selectedKeys,
     confirm,
-    clearFilters
+    clearFilters,
   }: FilterDropdownProps) => (
-    <div style={{ padding: 8 }} onKeyDown={e => e.stopPropagation()}>
+    <div
+      style={{ padding: 8 }}
+      onKeyDown={(e) => e.stopPropagation()}
+    >
       <Input
         ref={searchInputRef}
         placeholder="查询"
         value={selectedKeys[0]}
-        onChange={e => setSelectedKeys(e.target.value ? [e.target.value] : [])}
+        onChange={(e) =>
+          setSelectedKeys(e.target.value ? [e.target.value] : [])
+        }
         onPressEnter={() => {
           confirm();
           searchData[dataIndex] = selectedKeys[0];
@@ -72,16 +77,29 @@ export const getColumnSearchProps = (
       searchData[dataIndex] !== "" &&
       searchData[dataIndex] !== undefined;
 
-    return haveData
-      ? highlightText(displayText.toString(), [searchData[dataIndex]])
-      : displayText;
-  }
+    return (
+      <Popover content={displayText}>
+        <div
+          style={{
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            maxWidth: 200,
+          }}
+        >
+          {haveData
+            ? highlightText(displayText.toString(), [searchData[dataIndex]])
+            : displayText}
+        </div>
+      </Popover>
+    );
+  },
 });
 
 // 自定义高亮函数，替代Highlighter组件
 const highlightText = (
   text: string,
-  searchWords: string[]
+  searchWords: string[],
 ): React.ReactNode => {
   if (!text || !searchWords || searchWords.length === 0) {
     return text;
@@ -89,12 +107,12 @@ const highlightText = (
 
   let highlightedText = text;
   // 对每个查询词进行高亮处理
-  searchWords.forEach(word => {
+  searchWords.forEach((word) => {
     if (word) {
       const regex = new RegExp(`(${word})`, "gi");
       highlightedText = highlightedText.replace(
         regex,
-        '<mark style="background-color: #ffc069; padding: 0;">$1</mark>'
+        '<mark style="background-color: #ffc069; padding: 0;">$1</mark>',
       );
     }
   });
