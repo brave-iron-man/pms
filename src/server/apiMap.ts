@@ -332,4 +332,8 @@ export const apiMap: ApisMap = {
   exceptionAnalysisAudit: "/pms/exception/analysis/audit", // 审核-分析异常
   exceptionAnalysisComplete: "/pms/exception/analysis/complete", // 终止并结算-分析异常
   exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
+  // 销售待办
+  proposaltodo: "/pms/proposaltodo/getPage", // 销售待办列表
+  proposaltodoDetail: "/pms/proposaltodo/detail/{id}", // 销售待办详情
+  proposaltodoDeal: "/pms/proposaltodo/deal", // 销售待办处理
 };
