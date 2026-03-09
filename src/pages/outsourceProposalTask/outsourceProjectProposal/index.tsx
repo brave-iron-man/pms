@@ -405,8 +405,8 @@ const Index = () => {
           pageSize={pagesObj}
           onRefresh={getPreList}
           onDownload={downloadList}
-          requestParams={requestParams}
-          setRequestParams={setRequestParams}
+          requestParams={requestPreParams}
+          setRequestParams={setRequestPreParams}
           paginationPosition={"bottom"}
           dataSource={dataSource}
           scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
