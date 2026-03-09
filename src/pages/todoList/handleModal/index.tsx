@@ -1,0 +1,111 @@
+import React, { useState } from "react";
+import { Dropdown } from "antd";
+import { BaseModal } from "@/uiComponents";
+import request, { apiMap } from "@/server";
+import { tabsStore, creditManageStore } from "@/stores";
+import { message } from "antd";
+
+interface IProps {
+  record: ObjType;
+  refreshList: () => void;
+}
+const Index: React.FC<IProps> = ({ record, refreshList }) => {
+  const { addTabKeys } = tabsStore;
+  const { setCreditAmountApplyDetail } = creditManageStore;
+  const [open, setOpen] = useState(false);
+  const openModal = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    setOpen(true);
+  };
+
+  const items = [
+    {
+      key: "1",
+      label: <a onClick={openModal}>回款开题</a>,
+    },
+    {
+      key: "2",
+      label: (
+        <a
+          onClick={() => {
+            setCreditAmountApplyDetail({
+              ids: [record.id],
+              type: "edit",
+              subNode: "pending",
+              node: "apply",
+              workflow_node: 1400,
+              credit_type: record.credit_type?.value || 0,
+              tab: 1,
+              list: refreshList,
+            });
+            setTimeout(() => {
+              addTabKeys("creditAmountApplyDetail");
+            }, 100);
+          }}
+        >
+          信用金额申请
+        </a>
+      ),
+    },
+  ];
+
+  const contractItems = [
+    {
+      key: "1",
+      label: <a onClick={openModal}>返还合同</a>,
+    },
+  ];
+
+  const content_map: ObjType = {
+    合同未返还: {
+      value: "RETURN_CONTRACT",
+      msg: "确认返还合同吗？",
+    },
+    开题金额不足: {
+      value: "PAYMENT_PROPOSAL",
+      msg: "确认回款开题吗？",
+    },
+  };
+
+  const handleOk = async () => {
+    try {
+      const data = await request.post(apiMap.proposaltodoDeal, {
+        id: record.id,
+        proposalTodoDeal: content_map[record.exception_type]?.value,
+      });
+      if (data.code === 200) {
+        message.success("处理成功！");
+        refreshList();
+      } else {
+        message.error(data.msg);
+      }
+    } catch (err) {
+      console.log(err);
+    } finally {
+      setOpen(false);
+    }
+  };
+
+  return (
+    <div style={{ display: "inline-block" }}>
+      <Dropdown
+        menu={{
+          items: record.exception_type === "合同未返还" ? contractItems : items,
+        }}
+        arrow={{ pointAtCenter: true }}
+      >
+        <a>处理</a>
+      </Dropdown>
+      <BaseModal
+        open={open}
+        title={"处理操作"}
+        onOk={handleOk}
+        onCancel={() => setOpen(false)}
+      >
+        <div>{content_map[record.exception_type]?.msg}</div>
+      </BaseModal>
+    </div>
+  );
+};
+
+export default Index;

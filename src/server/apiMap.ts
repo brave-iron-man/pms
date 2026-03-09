@@ -334,6 +334,6 @@ export const apiMap: ApisMap = {
   exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
   // 销售待办
   proposaltodo: "/pms/proposaltodo/getPage", // 销售待办列表
-  proposaltodoDetail: "/pms/proposaltodo/detail/{id}", // 销售待办详情
+  proposaltodoDetail: "/pms/proposaltodo/detail/", // {id}销售待办详情
   proposaltodoDeal: "/pms/proposaltodo/deal", // 销售待办处理
 };

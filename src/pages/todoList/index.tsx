@@ -26,39 +26,21 @@ const Index = () => {
     size: 10,
   });
 
-  const getTableList = async () => {
+  const getTableList = async (params: ObjType) => {
     try {
       const { status, data } = await request.post(apiMap.proposaltodo, {
         page_param: {
           current: listData.current,
           size: listData.size,
         },
-        sort_param: params.sortParams,
+        orders: params.sortParams,
         ...params.filterParams,
       });
       if (status.value === 200) {
-        // setListData({
-        //   ...listData,
-        //   records: data.records,
-        //   total: data.total,
-        // });
         setListData({
-          total: 1,
-          size: 100,
-          records: [
-            {
-              id: 1,
-              task_code: "SP12312dsd",
-              flow_name: "流程名称",
-              exception_type: "异常类型",
-              proposal_status: 0,
-              deal_opinion: "处理意见",
-              insert_time: "2024-06-12 12:00:00",
-              is_deal: 0,
-            },
-          ],
-          pages: 1,
-          current: 1,
+          ...listData,
+          records: data.records,
+          total: data.total,
         });
       }
     } catch (err) {
@@ -110,7 +92,7 @@ const Index = () => {
                 <span>
                   <BaseIcon
                     icon="icon-refresh"
-                    onClick={getTableList}
+                    onClick={() => getTableList(params)}
                     iconClass={loading ? style.refreshIcon : style.commonIcon}
                   />
                 </span>
@@ -131,7 +113,7 @@ const Index = () => {
             scroll={{ x: 600 }}
             rowKey={"id"}
             loading={loading}
-            columns={columns}
+            columns={columns(params, getTableList)}
             onChange={onChange}
             pagination={{
               total: listData.total,
@@ -150,8 +132,8 @@ const Index = () => {
   ];
 
   useEffect(() => {
-    withLoading(getTableList());
-  }, []);
+    withLoading(getTableList(params));
+  }, [pagesObj, params]);
 
   return (
     <div className="global-container">
