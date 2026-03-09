@@ -167,13 +167,17 @@ export const apiMap: ApisMap = {
   getEmailInfoSend: "/pms/outsource/quality/send", // 发送邮件
   // 委外项目开题
   outsourceProjectProposalList: "/pms/outsource/proposal/list/", // {tag} 获取委外项目开题列表
+  preOutsourceProposalList: "/pms/outsource/getPreProposalList", // 获取预开题列表
   copyOutsourceOrder: "/pms/outsource/proposal/copy", // 复制-委外项目开题
   outsourceTerminateSettle: "/pms/outsource/proposal/complete", // 终止并结算-委外项目开题
   outsourceProjectBack: "/pms/outsource/proposal/back", // 退回-委外项目开题
   exportOutsourceProjectProposalList: "/pms/outsource/proposal/export/", // {tag} 导出-委外项目开题
+  excelOutsourcePreProposalList: "/pms/outsource/excelPreProposalList", // 项目开题-委外预开题到处
   // 项目开题
   proposalPage: "/pms/proposal/proposalPage", // 项目开题列表
+  getPreProposalList: "/pms/proposal/getPreProposalList", // 获取预开题列表
   proposalPageExport: "/pms/proposal/proposalPageExport", // 项目开题列表--导出
+  preProposalListExport: "/pms/proposal/excelPreProposalList", // 项目开题预列表--导出
   finishOrderTask: "/pms/proposal/finishOrderTask", // 项目开题-完成任务
   deleteOrderTask: "/pms/proposal/delPartOrderTask", // 项目开题-部分开题删除
   back2OrderTask: "/pms/proposal/back2OrderTask", // 从项目开题退回到项目订单

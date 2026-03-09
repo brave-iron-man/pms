@@ -6,7 +6,7 @@ import React, {
   useState,
 } from "react";
 import { Popover } from "antd";
-import { BaseTabs } from "@/uiComponents";
+import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
@@ -58,6 +58,10 @@ const Index = () => {
       values.m_product["name_cn"] = values.m_product.product_name;
       delete values.m_product.product_name;
     }
+    if (values?.m_contact?.customer_name) {
+      values.m_contact["name_cn"] = values.m_contact.customer_name;
+      delete values.m_contact.customer_name;
+    }
     return values;
   }, [requestParams]);
 
@@ -78,7 +82,7 @@ const Index = () => {
             storage_code: item.o_ordertask.storage_code,
             tag_content: getContent(
               item.o_ordertask.tag_content,
-              item.o_ordertask?.tag_level?.value
+              item.o_ordertask?.tag_level?.value,
             ),
             contract_code: item.m_contract.contract_code,
             name_cn: item.m_contract.name_cn,
@@ -107,7 +111,7 @@ const Index = () => {
             source_tab_status: item.pl_operaterecord?.source_tab_status?.label,
             proposal_codes: getProposalCodes(
               item.o_ordertask.proposal_codes,
-              item.o_ordertask.proposal_ids
+              item.o_ordertask.proposal_ids,
             ),
           };
         });
@@ -121,13 +125,64 @@ const Index = () => {
     }
   }, [activeKey, pagesObj, requestParams]);
 
-  const downloadList = async () => {
+  const getPreProjectList = async () => {
     try {
-      const { status, data } = await request.post(apiMap.proposalPageExport, {
+      const res = await request.post(apiMap.getPreProposalList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestData,
       });
+      const { status, data } = res;
+      if (status.value === 200) {
+        const dataArr = data.result.map((item: ObjType) => {
+          return {
+            id: item.o_proposaltask.id,
+            exception_type: item.p_proposaltodo.exception_type,
+            contract_num: item.o_proposaltask.contract_num,
+            sub_project_code: item.o_proposaltask.sub_project_code,
+            storage_codes: item.o_proposaltask.storage_codes,
+            task_code: item.o_proposaltask?.task_code,
+            name_cn: item.m_contract.name_cn,
+            sale_man: item.m_contract.sale_man,
+            sample_num: item.o_proposaltask.sample_num,
+            task_level: item.o_proposaltask.task_level,
+            project_status: item.project_status,
+            product_name: item.m_product.name_cn,
+            sign_type: item.m_contract.sign_type,
+            total_amount: item.m_contract.total_amount,
+            proposal_amount: item.o_proposaltask.proposal_amount,
+            credit_amount: item.o_proposaltask.credit_amount,
+            operate_user_name: item.pl_operaterecord.operate_user_name,
+            operate_time: item.pl_operaterecord.operate_time,
+            deal_time: item.p_proposaltodo.deal_time,
+            return_status: item.m_contract.return_status?.label,
+            project_price: item.m_project.project_price,
+            customer_name: item.m_contact.name_cn,
+            total_collected_amount: item.m_contract.total_collected_amount,
+          };
+        });
+        setSelectedRowKeys([]);
+        setSelectedRows([]);
+        setDataSource(dataArr);
+        setListData(data);
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  const downloadList = async () => {
+    try {
+      const { status, data } = await request.post(
+        activeKey === "3"
+          ? apiMap.preProposalListExport
+          : apiMap.proposalPageExport,
+        {
+          page: pagesObj.page,
+          page_size: pagesObj.size,
+          data_params: requestData,
+        },
+      );
       if (status.value === 200) {
         window.open(data.url, "_self");
       }
@@ -185,8 +240,9 @@ const Index = () => {
     const TAB_MAP: ObjType = {
       "1": 100,
       "2": 101,
-      "3": 102,
-      "4": 103,
+      "3": 104,
+      "4": 102,
+      "5": 103,
     };
     setActiveKey(key);
     setRequestParams({});
@@ -215,7 +271,7 @@ const Index = () => {
       setSelectedRows(selectedRows);
       setSelectedRowKeys(selectedRowKeys);
     },
-    []
+    [],
   );
 
   const tabItems = [
@@ -383,7 +439,7 @@ const Index = () => {
           loading={loading}
           listData={listData}
           pageSize={pagesObj}
-          onRefresh={getProjectList}
+          onRefresh={getPreProjectList}
           onDownload={downloadList}
           requestParams={requestParams}
           setRequestParams={setRequestParams}
@@ -395,7 +451,9 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
           scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-        />
+        >
+          <BaseButton type={"primary"}>催办</BaseButton>
+        </Table>
       ),
     },
     {
@@ -451,8 +509,8 @@ const Index = () => {
   ];
 
   useEffect(() => {
-    withLoading(getProjectList());
-  }, [pagesObj, requestParams]);
+    withLoading(activeKey === "3" ? getPreProjectList() : getProjectList());
+  }, [pagesObj, requestParams, activeKey]);
 
   return (
     <div className="global-container">
