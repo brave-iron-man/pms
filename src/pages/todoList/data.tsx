@@ -1,217 +1,160 @@
+import { Popover, Tag, message } from "antd";
+import { CheckCircleOutlined, ClockCircleOutlined } from "@ant-design/icons";
 import ViewModal from "./viewModal";
+import HandleModal from "./handleModal";
+import request, { apiMap } from "@/server";
+import { getColumnSearchProps } from "@/utils/table";
+export const columns: any = (
+  params: ObjType,
+  getTableList: (params: ObjType) => void,
+) => {
+  return [
+    {
+      title: "单据编码",
+      dataIndex: "task_code",
+      width: 160,
+      fixed: "left",
+      render: (data: string) => {
+        return (
+          <Popover content={data}>
+            <div
+              style={{
+                width: "100%",
+                textOverflow: "ellipsis",
+                overflow: "hidden",
+              }}
+            >
+              {data}
+            </div>
+          </Popover>
+        );
+      },
+    },
+    {
+      title: "流程名称",
+      dataIndex: "flow_name",
+      width: 150,
+      render: (data: string) => {
+        return (
+          <Popover content={data}>
+            <div
+              style={{
+                width: "100%",
+                textOverflow: "ellipsis",
+                overflow: "hidden",
+              }}
+            >
+              {data}
+            </div>
+          </Popover>
+        );
+      },
+    },
+    {
+      title: "主题",
+      dataIndex: "exception_type",
+      width: 150,
+    },
+    {
+      title: "开题状态",
+      dataIndex: "proposal_status",
+      width: 120,
+      render: (data: ObjType) => data?.label,
+    },
+    {
+      title: "处理意见",
+      dataIndex: "deal_opinion",
+      width: 120,
+      render: (data: string) => {
+        return (
+          <Popover content={data}>
+            <div
+              style={{
+                width: "100%",
+                textOverflow: "ellipsis",
+                overflow: "hidden",
+              }}
+            >
+              {data}
+            </div>
+          </Popover>
+        );
+      },
+    },
+    {
+      title: "接收时间",
+      dataIndex: "insert_time",
+      width: 160,
+      render: (data: string) => {
+        return (
+          <Popover content={data}>
+            <div
+              style={{
+                width: "100%",
+                textOverflow: "ellipsis",
+                overflow: "hidden",
+              }}
+            >
+              {data}
+            </div>
+          </Popover>
+        );
+      },
+    },
+    {
+      title: "代办状态",
+      dataIndex: "is_deal",
+      width: 120,
+      render: (data: ObjType, record: ObjType) => {
+        const getDetailData = async () => {
+          try {
+            const data = await request.get(apiMap.proposaltodoDeal + record.id);
+            if (data.code === 200) {
+              message.success("处理成功！");
+              getTableList(params);
+            } else {
+              message.error(data.msg);
+            }
+          } catch (err) {
+            console.log(err);
+          }
+        };
 
-export const columns = [
-  {
-    title: "异常类型",
-    dataIndex: "storage_code",
-    width: 120,
-    fixed: "left",
-    props: {
-      tableName: "l_sampleorder",
-      singleSearch: true,
+        return (
+          data?.label && (
+            <Tag
+              style={{ borderRadius: 10 }}
+              onClick={getDetailData}
+              color={data.value === -1 ? "success" : "processing"}
+              icon={
+                data.value === -1 ? (
+                  <CheckCircleOutlined />
+                ) : (
+                  <ClockCircleOutlined />
+                )
+              }
+            >
+              {data?.label}
+            </Tag>
+          )
+        );
+      },
     },
-  },
-  {
-    title: "合同编号",
-    dataIndex: "refer_receive_username",
-    width: 150,
-    props: {
-      tableName: "p_credittask",
-      multiSearch: true,
+    {
+      title: "操作",
+      width: 120,
+      fixed: "right",
+      render: (record: ObjType) => {
+        return (
+          <>
+            <ViewModal id={record.id} />
+            <HandleModal
+              record={record}
+              refreshList={() => getTableList(params)}
+            />
+          </>
+        );
+      },
     },
-  },
-  {
-    title: "子项目编号",
-    dataIndex: "is_receive",
-    props: {
-      tableName: "o_ordertask",
-      checkboxOptions: [
-        {
-          label: "是",
-          value: 1,
-        },
-        {
-          label: "否",
-          value: -1,
-        },
-      ],
-    },
-    width: 150,
-    render: (num: number) => {
-      const NAME_MAP: ObjType = {
-        "-1": "否",
-        "1": "是",
-      };
-      return (
-        <a style={num === -1 ? { color: "red" } : { color: "#4099ff" }}>
-          {NAME_MAP[num]}
-        </a>
-      );
-    },
-  },
-  {
-    title: "入库单号",
-    dataIndex: "receive_type",
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
-    },
-    width: 120,
-  },
-  {
-    title: "开题单号",
-    dataIndex: "receive_username",
-    width: 120,
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
-    },
-  },
-  {
-    title: "合同名称",
-    dataIndex: "proposal_status",
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
-    },
-    width: 160,
-    render: (data: ObjType) => data?.label,
-  },
-  {
-    title: "客户名称",
-    dataIndex: "contract_code",
-    props: {
-      tableName: "m_contract",
-      singleSearch: true,
-    },
-    width: 120,
-  },
-  {
-    title: "销售姓名",
-    dataIndex: "name_cn",
-    props: {
-      tableName: "m_contract",
-      singleSearch: true,
-    },
-    width: 320,
-  },
-  {
-    title: "开题样本数量",
-    dataIndex: "project_code",
-    props: {
-      tableName: "m_project",
-      singleSearch: true,
-    },
-    width: 160,
-  },
-  {
-    title: "任务单级别",
-    dataIndex: "customer_name",
-    props: {
-      tableName: "l_sampleorder",
-      singleSearch: true,
-    },
-    width: 170,
-  },
-  {
-    title: "项目状态",
-    dataIndex: "sale_name",
-    props: {
-      tableName: "l_sampleorder",
-      singleSearch: true,
-    },
-    width: 170,
-  },
-  {
-    title: "产品名称",
-    dataIndex: "sale_area",
-    props: {
-      tableName: "l_sampleorder",
-      singleSearch: true,
-    },
-    width: 160,
-  },
-  {
-    title: "合同签署方式",
-    dataIndex: "total_num",
-    props: {
-      tableName: "l_sampleorder",
-      singleSearch: true,
-    },
-    width: 150,
-  },
-  {
-    title: "返还状态",
-    dataIndex: "sample_num",
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
-    },
-    width: 150,
-  },
-  {
-    title: "合同金额",
-    dataIndex: "result",
-    props: {
-      tableName: "o_ordertask",
-      singleSearch: true,
-    },
-    width: 150,
-  },
-  {
-    title: "回款金额",
-    dataIndex: "insert_time",
-    props: {
-      tableName: "o_ordertask",
-      showTime: true,
-    },
-    width: 160,
-  },
-  {
-    title: "子项目金额",
-    dataIndex: "is_topspeed",
-    props: {
-      tableName: "l_sampleorder",
-      singleSearch: true,
-    },
-    width: 150,
-    render: (num: number) => {
-      const NAME_MAP: ObjType = {
-        "-1": "否",
-        "1": "是",
-      };
-      return NAME_MAP[num];
-    },
-  },
-  {
-    title: "开题金额",
-    dataIndex: "product_name", // name_cn
-    props: {
-      tableName: "m_product",
-      singleSearch: true,
-    },
-    width: 300,
-  },
-  {
-    title: "开题信用金额",
-    dataIndex: "productline_name", // name_cn
-    props: {
-      tableName: "m_productline",
-      singleSearch: true,
-    },
-    width: 150,
-  },
-  {
-    title: "操作",
-    width: 120,
-    fixed: "right",
-    render: (data: ObjType) => {
-      return (
-        <>
-          <ViewModal />
-          <a>处理</a>
-        </>
-      );
-    },
-  },
-];
+  ];
+};

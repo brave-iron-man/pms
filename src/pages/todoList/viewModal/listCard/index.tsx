@@ -2,17 +2,17 @@ import React from "react";
 import style from "./index.module.scss";
 
 interface IProps {
-  title: string;
-  content: string;
+  label: string;
+  value: string;
 }
 
 const Index: React.FC<IProps> = (props) => {
-  const { title, content } = props;
+  const { label, value } = props;
 
   return (
     <div className={style.listCard}>
-      <div className={style.title}>{title}</div>
-      <div className={style.content}>{content}</div>
+      <div className={style.label}>{label}</div>
+      <div className={style.value}>{value}</div>
     </div>
   );
 };

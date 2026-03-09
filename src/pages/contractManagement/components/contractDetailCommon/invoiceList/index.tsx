@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Table, TableProps } from "antd";
+import { Popover, Table, TableProps } from "antd";
 import { getColumnSearchProps } from "../utils";
 import type { InputRef } from "antd";
 import "../styles/edittable.scss";
@@ -54,6 +54,8 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "序号",
       width: 50,
+      align: "center",
+      fixed: "left",
       render: (_: number, record: any, index: number) =>
         pagesObj?.size! * (pagesObj?.page! - 1) + index + 1,
     },
@@ -61,6 +63,8 @@ const Index: React.FC<IProps> = (props) => {
       title: "发票号",
       dataIndex: "invoiceNumber",
       width: 160,
+      align: "center",
+      fixed: "left",
       ...getColumnSearchProps(
         "invoiceNumber",
         searchData,
@@ -72,77 +76,92 @@ const Index: React.FC<IProps> = (props) => {
       title: "申请日期",
       dataIndex: "applyDate",
       width: 160,
+      align: "center",
     },
     {
       title: "发票申请人",
       dataIndex: "applicant",
       width: 160,
+      align: "center",
     },
     {
       title: "发票所有人",
       dataIndex: "invoiceOwner",
       // dataIndex: "recipientUnit",
       width: 140,
+      align: "center",
     },
     {
       title: "发票申请单号",
       dataIndex: "applyOrderNumber",
       width: 140,
+      align: "center",
     },
     {
       title: "发票状态",
       dataIndex: "invoiceStatus",
       width: 160,
+      align: "center",
     },
     {
       title: "发票账龄",
       dataIndex: "agingDays",
       width: 140,
+      align: "center",
     },
     {
       title: "开票日期",
       dataIndex: "issueDate",
       width: 160,
+      align: "center",
     },
     {
       title: "开票单位",
       dataIndex: "issuingUnit",
       width: 150,
+      align: "center",
     },
     {
       title: "开票抬头",
       dataIndex: "invoiceTitle",
       width: 150,
+      align: "center",
     },
     {
       title: "税率",
       dataIndex: "taxRate",
       width: 140,
+      align: "center",
     },
     {
       title: "不含税金额",
       dataIndex: "amountExcludingTax",
       width: 140,
+      align: "center",
     },
     {
       title: "税额",
       dataIndex: "taxAmount",
       width: 150,
+      align: "center",
     },
     {
       title: "价税合计",
       dataIndex: "totalAmount",
       width: 150,
+      align: "center",
     },
     {
       title: "已核销金额",
       dataIndex: "writtenOffAmount",
       width: 150,
+      align: "center",
     },
     {
       title: "应收余额",
       dataIndex: "outstandingAmount",
       width: 140,
+      align: "center",
     },
   ];
 

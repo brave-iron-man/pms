@@ -481,6 +481,206 @@ export const columns = (tab: string): any => {
     },
   ];
 
+  const preProposalColumn = [
+    {
+      title: "异常类型",
+      dataIndex: "exception_type",
+      width: 120,
+      fixed: "left",
+      props: {
+        tableName: "p_proposaltodo",
+        multiSearch: true,
+      },
+    },
+    {
+      title: "合同编号",
+      dataIndex: "contract_num",
+      width: 350,
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+    },
+    {
+      title: "子项目编号",
+      dataIndex: "sub_project_code",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "入库单号",
+      dataIndex: "storage_codes",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "开题单号",
+      dataIndex: "task_code",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "合同名称",
+      dataIndex: "name_cn",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "客户名称",
+      dataIndex: "customer_name",
+      props: {
+        alias: "name_cn",
+        tableName: "m_contact",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "销售姓名",
+      dataIndex: "sale_man",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "开题样本数量",
+      dataIndex: "sample_num",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "任务单级别",
+      dataIndex: "task_level",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "项目状态",
+      dataIndex: "project_status",
+      width: 150,
+    },
+    {
+      title: "产品名称",
+      dataIndex: "product_name",
+      props: {
+        tableName: "m_product",
+        alias: "name_cn",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "合同签署方式",
+      dataIndex: "sign_type",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "返还状态",
+      dataIndex: "return_status",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "合同金额",
+      dataIndex: "total_amount",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "总收款金额",
+      dataIndex: "total_collected_amount",
+      props: {
+        tableName: "m_contract",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "子项目金额",
+      dataIndex: "project_price",
+      props: {
+        tableName: "m_project",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "开题金额",
+      dataIndex: "proposal_amount",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "开题信用金额",
+      dataIndex: "credit_amount",
+      props: {
+        tableName: "o_proposaltask",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "操作时间",
+      dataIndex: "operate_time",
+      props: {
+        tableName: "pl_operaterecord",
+        showTime: true,
+      },
+      width: 150,
+    },
+    {
+      title: "操作人员",
+      dataIndex: "operate_user_name",
+      props: {
+        tableName: "pl_operaterecord",
+        singleSearch: true,
+      },
+      width: 150,
+    },
+    {
+      title: "处理时间",
+      dataIndex: "deal_time",
+      props: {
+        tableName: "p_proposaltodo",
+        showTime: true,
+      },
+      width: 150,
+    },
+  ];
+
   const proposaledColumn = [
     {
       title: "入库单号",
@@ -560,7 +760,7 @@ export const columns = (tab: string): any => {
   const COLUMN_MAP: Record<string, any> = {
     "1": waitProposalColumn,
     "2": partProposalColumn,
-    "3": stopColumn,
+    "3": preProposalColumn,
     "4": proposaledColumn,
     "5": stopColumn,
   };
