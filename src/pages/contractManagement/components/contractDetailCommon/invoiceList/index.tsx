@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Popover, Table, TableProps } from "antd";
+import { Table, TableProps } from "antd";
 import { getColumnSearchProps } from "../utils";
 import type { InputRef } from "antd";
 import "../styles/edittable.scss";
@@ -62,7 +62,7 @@ const Index: React.FC<IProps> = (props) => {
     {
       title: "发票号",
       dataIndex: "invoiceNumber",
-      width: 160,
+      width: 140,
       align: "center",
       fixed: "left",
       ...getColumnSearchProps(
