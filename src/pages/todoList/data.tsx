@@ -108,9 +108,9 @@ export const columns: any = (
       render: (data: ObjType, record: ObjType) => {
         const getDetailData = async () => {
           try {
-            const data = await request.get(
-              apiMap.proposaltodoDeal + `/${record.id}`,
-            );
+            const data = await request.post(apiMap.proposaltodoDeal, {
+              id: record.id,
+            });
             if (data.code === 200) {
               message.success("处理成功！");
               getTableList(params);
