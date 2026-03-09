@@ -26,7 +26,7 @@ const detailMap = [
       },
       {
         label: "开题样本数量",
-        field: "open_sample_num",
+        field: "sample_num",
       },
     ],
   },
