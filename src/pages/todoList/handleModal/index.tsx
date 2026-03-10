@@ -30,12 +30,12 @@ const Index: React.FC<IProps> = ({ record, refreshList }) => {
           onClick={() => {
             setCreditAmountApplyDetail({
               ids: [record.id],
-              type: "edit",
+              type: "add",
               subNode: "pending",
               node: "apply",
+              tab: 1,
               workflow_node: 1400,
               credit_type: record.credit_type?.value || 0,
-              tab: 1,
               list: refreshList,
             });
             setTimeout(() => {
