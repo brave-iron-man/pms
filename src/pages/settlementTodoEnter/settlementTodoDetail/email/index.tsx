@@ -41,10 +41,10 @@ const Index = ({
     const [emailRestValue, setEmailRestValue] = useState<ObjType>({});
 
     useEffect(() => {
+        console.log(emailData);
+        console.log(emailParams);
         if (emailOpen && emailParams.task_code) {
             if (emailParams.task_code.includes('JS')) {
-                console.log(emailData);
-                console.log(emailParams);
                 if (emailData[emailParams.task_code]) {
                     form.setFieldsValue(emailData[emailParams.task_code].main);
                 } else {
@@ -134,7 +134,7 @@ const Index = ({
         }
     }, [emailOpen]);
 
-    // 获取结算单邮件信息内容
+    // 获取结题邮件信息内容
     const getConclusionReportEmailInfo = async () => {
         const obj = customerSettlement.find((item) => item.task_code === emailParams.task_code) || {};
         const { data, status, msg } = await request.get(apiMap.getConclusionReportEmailInfo + emailParams.id);
@@ -182,28 +182,26 @@ const Index = ({
             if (emailParams.task_code.includes('JS')) {
                 const url = disabled
                     ? import.meta.env.VITE_WEBSITE_BASE_URL + `/pms/settlementConfirmation/${id}`
-                    : '${url}';
+                    : '{{url}}';
                 const refuse = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; margin-right: 30px; color: #555; border: 1px solid #555; border-radius: 4px;`;
                 const ok = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; color: #fff; border-radius: 4px; background: #4099ff;`;
                 const button = `<a href="${url}/-1" style="${refuse}">退回</a>    <a href="${url}/1" style="${ok}">确认结算</a>`;
 
                 obj = {
-                    // send_to: send_to.replace('${customer_emails}', 'fuyy@personalbio.cn'),
-                    // send_cc: 'fuyy@personalbio.cn',
-                    send_to: send_to.replace('${customer_emails}', settlementData.customer_email),
-                    send_cc: send_cc.replace('${sale_emails}', settlementData.sale_email),
+                    send_to: send_to.replace('{{customer_emails}}', settlementData.customer_email),
+                    send_cc: send_cc.replace('{{sale_emails}}', settlementData.sale_email),
                     email_subject: email_subject
-                        .replace('${contract_name}', settlementData.customer_name)
-                        .replace('${contract_num}', settlementData.contract_num)
-                        .replace('${sub_project_code}', settlementData.sub_project_code)
-                        .replace('${customer_name}', settlementData.customer_name)
-                        .replace('${customer_unit}', settlementData.customer_unit),
+                        .replace('{{contract_name}}', settlementData.customer_name)
+                        .replace('{{contract_num}}', settlementData.contract_num)
+                        .replace('{{sub_project_code}}', settlementData.sub_project_code)
+                        .replace('{{customer_name}}', settlementData.customer_name)
+                        .replace('{{customer_unit}}', settlementData.customer_unit),
                     content: content
-                        .replace('${customer_name}', settlementData.customer_name)
-                        .replace('${project_name}', settlementData.project_name)
-                        .replace('${settlement_info}', settlementData.settlement_info)
-                        .replace('${customer_settlement_info}', settlementData.customer_settlement_info)
-                        .replace('${button}', button),
+                        .replace('{{customer_name}}', settlementData.customer_name)
+                        .replace('{{project_name}}', settlementData.project_name)
+                        .replace('{{settlement_info}}', settlementData.settlement_info)
+                        .replace('{{customer_settlement_info}}', settlementData.customer_settlement_info)
+                        .replace('{{button}}', button),
                 };
             } else {
                 obj = {
