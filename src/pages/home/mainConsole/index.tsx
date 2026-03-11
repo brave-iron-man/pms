@@ -80,6 +80,8 @@ const Index = () => {
                 navigate('/pms/openingTask');
             } else if (permissions.some((item: ObjType) => item.startsWith('pms_sale'))) {
                 navigate('/pms/saleContractManagement');
+            } else {
+                return navigate('/pms/todoHandle');
             }
         }
         setSelectKeys([keys[2]]);
