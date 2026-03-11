@@ -34,7 +34,7 @@ const Index = ({
             message.warning('列表只剩一条数据，不能删除！');
             return;
         }
-        const arr = customerSettlement.filter((item) => !customerSelectedRowKeys.includes(item.contract_num));
+        const arr = customerSettlement.filter((item) => !customerSelectedRowKeys.includes(item.task_code));
         setDataSource([...customerSelectedRows, ...dataSource]);
         setCustomerSettlement(arr);
         setCustomerSelectedRowKeys([]);
@@ -45,7 +45,7 @@ const Index = ({
             message.warning('请至少选择一条数据！');
             return;
         }
-        const arr = dataSource.filter((item) => !selectedRowKeys.includes(item.contract_num));
+        const arr = dataSource.filter((item) => !selectedRowKeys.includes(item.task_code));
         setCustomerSettlement([...selectedRows, ...customerSettlement]);
         setDataSource(arr);
         setSelectedRowKeys([]);
@@ -76,7 +76,7 @@ const Index = ({
                 onOk={handleOk}
             >
                 <Table
-                    rowKey="contract_num"
+                    rowKey="task_code"
                     columns={customerSettlementColumns}
                     dataSource={dataSource}
                     pagination={false}

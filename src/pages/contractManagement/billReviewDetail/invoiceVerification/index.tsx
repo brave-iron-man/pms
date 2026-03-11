@@ -74,23 +74,24 @@ const Index: React.FC<IProps> = (props) => {
         {
             title: '发票账龄',
             dataIndex: 'invoice_age',
-            render: (value: string, record: ObjType) => {
-                // 计算发票账龄：今天日期 - 开票日期的天数
-                if (record.invoice_date) {
-                    const invoiceDate = new Date(record.invoice_date);
-                    const today = new Date();
+            // 现在改为后端返回了
+            // render: (value: string, record: ObjType) => {
+            //     // 计算发票账龄：今天日期 - 开票日期的天数
+            //     if (record.invoice_date) {
+            //         const invoiceDate = new Date(record.invoice_date);
+            //         const today = new Date();
 
-                    // 确保开票日期是有效的日期且早于今天
-                    if (!isNaN(invoiceDate.getTime()) && invoiceDate < today) {
-                        // 计算时间差（毫秒）
-                        const timeDiff = today.getTime() - invoiceDate.getTime();
-                        // 转换为天数
-                        const daysDiff = Math.floor(timeDiff / (1000 * 3600 * 24));
-                        return daysDiff;
-                    }
-                }
-                return value || '';
-            },
+            //         // 确保开票日期是有效的日期且早于今天
+            //         if (!isNaN(invoiceDate.getTime()) && invoiceDate < today) {
+            //             // 计算时间差（毫秒）
+            //             const timeDiff = today.getTime() - invoiceDate.getTime();
+            //             // 转换为天数
+            //             const daysDiff = Math.floor(timeDiff / (1000 * 3600 * 24));
+            //             return daysDiff;
+            //         }
+            //     }
+            //     return value || '';
+            // },
         },
         {
             title: '已核销金额',
