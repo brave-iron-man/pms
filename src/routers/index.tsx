@@ -216,8 +216,7 @@ const menuRouters = [
                 element: <DataManagement />,
             },
             {
-                // TODO：待定
-                code: 'pms_operation_data',
+                code: 'pms_operation_sample',
                 key: 'sampleOperateManage',
                 path: 'sampleOperateManage',
                 label: '样品管理',
