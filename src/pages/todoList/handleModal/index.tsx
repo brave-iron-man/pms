@@ -39,7 +39,7 @@ const Index: React.FC<IProps> = ({ record, refreshList }) => {
               list: refreshList,
             });
             setTimeout(() => {
-              addTabKeys("creditAmountApplyDetail");
+              addTabKeys("saleCreditAmountApplyDetail");
             }, 100);
           }}
         >
