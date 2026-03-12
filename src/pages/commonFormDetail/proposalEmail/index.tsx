@@ -37,14 +37,14 @@ const Index = ({
     const detailKey = tabsStore.activeKey;
     const { removeTabKeys } = tabsStore;
     const [form] = Form.useForm();
-    const [emailRestValue, setEmailRestValue] = useState<Record<string, any>>({});
+    const [emailRestValue, setEmailRestValue] = useState<ObjType>({});
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
     const [submitOpen, setSubmitOpen] = useState<boolean>(false);
-    const [emailList, setEmailList] = useState<ObjType[]>([]);
-    // const [proposalData, setProposalData] = useState<ObjType>({});
+    const [backupId, setBackupId] = useState<string>('');
 
     useEffect(() => {
-        if (open) {
+        if (open && (id !== backupId || !form.getFieldValue('send_to'))) {
+            setBackupId(id);
             setIsSubmit(false);
             getProposalEmailInfo();
         }
@@ -56,10 +56,7 @@ const Index = ({
             id,
         });
         if (status.value === 200) {
-            // setProposalData(data);
-            setTimeout(() => {
-                listmodel(data);
-            }, 1000);
+            listmodel(data);
         } else {
             message.error(msg);
         }
@@ -74,20 +71,20 @@ const Index = ({
             platform,
         });
         if (status.value === 200) {
-            // const arr: ObjType[] = [];
-            // data.result.forEach((item: ObjType) => {
-            //     arr.push({
-            //         label: item.model_name.substr(platform.length + 1),
-            //         value: item.id,
-            //     });
-            //     setEmailList(arr);
-            // });
             if (proposalType === 4) {
                 const obj = data.result.find((item: ObjType) => item.model_name === 'PMS运营开题单-仅分析');
-                getEmailPreview(obj?.id, proposalData);
+                if (!obj) {
+                    message.warning('缺少邮件模版！');
+                    return;
+                }
+                getEmailPreview(obj.id, proposalData);
             } else if (productlineCode) {
                 const obj = data.result.find((item: ObjType) => item.product_line_codes?.includes(productlineCode));
-                getEmailPreview(obj?.id, proposalData);
+                if (!obj) {
+                    message.warning('缺少邮件模版！');
+                    return;
+                }
+                getEmailPreview(obj.id, proposalData);
             } else {
                 message.warning('缺少产品线或产品线不对！');
             }
@@ -222,6 +219,7 @@ const Index = ({
                 cancelText="取消"
                 open={open}
                 closeIcon={false}
+                destroyOnHidden={false}
                 onClose={() => setOpen(false)}
                 onOk={validatorChange}
             >

@@ -388,6 +388,11 @@ const Index = ({
                         </Col>
                     );
                 })}
+                <Col span={24}>
+                    <Form.Item label="开题注意事项" name="proposal_notes">
+                        <Input.TextArea placeholder="开题注意事项" disabled />
+                    </Form.Item>
+                </Col>
             </Row>
             <ProposalModal
                 open={open}
