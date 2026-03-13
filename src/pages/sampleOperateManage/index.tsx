@@ -7,6 +7,7 @@ import { getPermission } from '@/utils/tools';
 
 const TAB_DATAMAP: ObjType = {
     sampleOperateSettlement: {
+        code: 'pms_operation_sample_list',
         icon: 'icon-receipt_data',
         label: '样品结算',
         color: '#2BBA25',
@@ -54,16 +55,12 @@ const Index = () => {
 
         const entryTabs: ObjType[] = [];
         dataset.forEach((item) => {
-            return entryTabs.push({
-                ...item,
-                ...TAB_DATAMAP[item.task_name],
-            });
-            // if (getPermission(TAB_DATAMAP[item.task_name].code)) {
-            //     entryTabs.push({
-            //         ...item,
-            //         ...TAB_DATAMAP[item.task_name],
-            //     });
-            // }
+            if (getPermission(TAB_DATAMAP[item.task_name].code)) {
+                entryTabs.push({
+                    ...item,
+                    ...TAB_DATAMAP[item.task_name],
+                });
+            }
         });
         setList(entryTabs);
         // } else {

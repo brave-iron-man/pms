@@ -86,9 +86,9 @@ const Index = () => {
                 operate: operateChange(item),
                 send_count: addHighlightEntrance(item),
             });
-            if (item.type === '结算单') {
-                setSettlementId(item.id);
-            }
+            // if (item.type === '结算单') {
+            //     setSettlementId(item.id);
+            // }
         });
         data.businessSettle.forEach((item: ObjType) => {
             businessArr.push({
@@ -128,9 +128,9 @@ const Index = () => {
                 onClick={() => {
                     setEmailOpen(true);
                     setEmailParams({
-                        id: item.proposaltask_id,
-                        task_code: item.task_code,
                         type: item.type,
+                        task_code: item.task_code,
+                        id: item.task_code?.startsWith('JS') ? item.proposaltask_id : item.task_id,
                     });
                 }}
             />
@@ -211,7 +211,7 @@ const Index = () => {
             <Form form={form}>
                 <SubTitle title="运营结算列表" containerStyle={marginTitleStyle} />
                 <Table
-                    rowKey="contract_num"
+                    rowKey="task_code"
                     columns={operationSettlementColumns}
                     dataSource={operationSettlement}
                     pagination={false}
@@ -236,7 +236,7 @@ const Index = () => {
                     setCustomerSelectedRows={setCustomerSelectedRows}
                 />
                 <Table
-                    rowKey="contract_num"
+                    rowKey="task_code"
                     columns={newColumns}
                     dataSource={customerSettlement}
                     pagination={false}

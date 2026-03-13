@@ -36,9 +36,12 @@ const Index = ({
     const [emailRestValue, setEmailRestValue] = useState<Record<string, any>>({});
     const [isSubmit, setIsSubmit] = useState<boolean>(false);
     const [submitOpen, setSubmitOpen] = useState<boolean>(false);
+    const [backupId, setBackupId] = useState<string>('');
 
     useEffect(() => {
-        if (open) {
+        if (open && (id !== backupId || !form.getFieldValue('send_to'))) {
+            form.resetFields();
+            setBackupId(id);
             setIsSubmit(false);
             listmodel();
             getProposalEmailInfo();
@@ -193,6 +196,7 @@ const Index = ({
                 cancelText="取消"
                 open={open}
                 closeIcon={false}
+                destroyOnHidden={false}
                 onClose={() => setOpen(false)}
                 onOk={validatorChange}
             >
