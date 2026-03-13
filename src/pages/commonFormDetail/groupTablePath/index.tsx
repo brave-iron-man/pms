@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { CloseOutlined } from '@ant-design/icons';
 import styles from './index.module.scss';
+import { tabsStore, analyzeManageStore } from '@/stores';
 
 interface Props {
     group_info?: string;

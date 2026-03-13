@@ -39,6 +39,7 @@ const SaleWriteOffManage = lazy(() => import('@/pages/saleWriteOffManage'));
 const SaleAdvanceManage = lazy(() => import('@/pages/saleAdvanceManage'));
 const SaleReceivableManage = lazy(() => import('@/pages/saleReceivableManage'));
 const TodoList = lazy(() => import('@/pages/todoList'));
+const OrderPreview = lazy(() => import('@/pages/orderData/previewPage'));
 
 const menuRouters = [
     {
@@ -345,6 +346,12 @@ export const routers: IRouterModule[] = [
     {
         path: '/pms/tos',
         element: <TosComponent />,
+    },
+    {
+        path: '/pms/orderPreview/:orderId',
+        key: 'orderPreview',
+        hidden: true,
+        element: <OrderPreview />,
     },
     {
         path: '/pms',

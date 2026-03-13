@@ -250,7 +250,9 @@ export const highThroughputData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -423,7 +425,9 @@ export const proteinMetabolismData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -573,7 +577,9 @@ export const onlyAnalyzeData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -915,7 +921,9 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -1087,7 +1095,9 @@ export const proposalAgencyProteinMetabolismData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -1249,7 +1259,9 @@ export const outsourceProjectProposalData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -1411,7 +1423,9 @@ export const outsourceDataReturn: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -1612,7 +1626,9 @@ export const analysisSelfHghThroughputData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -1788,7 +1804,9 @@ export const analysisSelfProteinMetabolismData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -1934,7 +1952,9 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -2129,9 +2149,11 @@ export const analysisCopyHighThroughputData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
-      // disabled: true,
+      disabled: true,
       placeholder: "入库单号",
     },
   },
@@ -2299,9 +2321,11 @@ export const analysisCopyProteinMetabolismData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
-      // disabled: true,
+      disabled: true,
       placeholder: "入库单号",
     },
   },
@@ -2440,9 +2464,11 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
-      // disabled: true,
+      disabled: true,
       placeholder: "入库单号",
     },
   },
@@ -2602,7 +2628,9 @@ export const anlysisOutsourceProposalData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -2910,7 +2938,9 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -3116,7 +3146,9 @@ export const terminateHighThroughputData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -3298,7 +3330,9 @@ export const terminateProteinMetabolismData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -3450,7 +3484,9 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
@@ -3768,7 +3804,9 @@ export const terminateOutsourceProposalData: ObjType[] = [
   {
     label: "入库单号",
     name: "storage_codes",
+    valuePropName: "storage_codes",
     component: "input",
+    // span: 24,
     props: {
       disabled: true,
       placeholder: "入库单号",
