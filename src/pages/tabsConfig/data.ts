@@ -118,10 +118,12 @@ export const componentTabs: ObjType = {
   saleAddValueChangeReview: "销售增值管理-增值变更审核",
   saleAddValueDataActivityDetail:
     "销售增值管理-增值数据-增值活动管理提前启用申请详情",
+  saleAddValueDataPreviewAdvanceEnableDetail:
+    "销售增值管理-增值数据-预增值管理提前启用申请详情",
   saleAddValueDataInvocationDetail:
     "销售增值管理-增值数据-增值启用管理变更申请详情",
-  saleAddValueDataDisabledDetail:
-    "销售增值管理-增值数据-增值禁用管理启用申请详情",
+  // saleAddValueDataDisabledDetail:
+  //   "销售增值管理-增值数据-增值禁用管理启用申请详情",
   saleAddValueApplyDetail: "销售销售增值管理-增值启用申请详情",
   saleAddValueReviewDetail: "增值管理-增值启用审核详情",
   saleAddValueChangeApplyDetail: "销售增值管理-增值变更申请详情",
