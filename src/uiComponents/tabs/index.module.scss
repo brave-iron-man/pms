@@ -10,8 +10,12 @@
     }
 
     .ant-tabs-nav {
-      box-shadow: none;
+      box-shadow: none !important;
       z-index: 10;
+    }
+
+    .ant-tabs-content {
+      padding-top: 20px !important;
     }
 
     .ant-tabs-nav {
