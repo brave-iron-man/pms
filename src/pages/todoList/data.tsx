@@ -10,7 +10,7 @@ export const columns: any = (
 ) => {
   return [
     {
-      title: "单据编码",
+      title: "开题单号",
       dataIndex: "task_code",
       width: 160,
       fixed: "left",
@@ -29,6 +29,11 @@ export const columns: any = (
           </Popover>
         );
       },
+    },
+    {
+      title: "合同编号",
+      dataIndex: "contract_num",
+      width: 150,
     },
     {
       title: "流程名称",
@@ -53,6 +58,11 @@ export const columns: any = (
     {
       title: "主题",
       dataIndex: "exception_type",
+      width: 150,
+    },
+    {
+      title: "开题差额",
+      dataIndex: "outstanding_fee",
       width: 150,
     },
     {
@@ -102,7 +112,7 @@ export const columns: any = (
       },
     },
     {
-      title: "代办状态",
+      title: "待办状态",
       dataIndex: "is_deal",
       width: 120,
       render: (data: ObjType, record: ObjType) => {
