@@ -1,0 +1,142 @@
+#ant-print-content {
+  height: inherit;
+  overflow: auto;
+  box-sizing: border-box;
+
+  .ant-table-cell {
+    padding: 2px !important;
+    font-weight: 400 !important;
+    word-break: break-all;
+    white-space: break-spaces;
+    color: rgba(0, 0, 0, 0.8) !important;
+  }
+}
+
+.ant-print-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 16px;
+  border-radius: 4px 4px 0 0;
+  background-color: #ecf3f7;
+}
+
+.ant-print-logo {
+  width: 102px;
+}
+
+.ant-print-info {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.ant-print-type {
+  margin-bottom: 5px;
+  line-height: 1;
+  font-size: 18px;
+  font-family: "PingFangSC";
+  color: rgba(0, 0, 0, 0.8);
+}
+
+.ant-print-number {
+  padding-left: 16px;
+  padding-right: 16px;
+  border-left: 1px solid #c7ccd1;
+  font-size: 14px;
+  font-family: "PingFangSC";
+  color: rgba(0, 0, 0, 0.8);
+
+  &:first-child {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
+}
+
+.ant-print-operate {
+  display: flex;
+  align-items: center;
+}
+
+.ant-print-btn {
+  margin-left: 16px;
+  border: 1px solid #4099ff !important;
+  background-color: transparent;
+}
+
+.ant-print-symbol {
+  font-size: 14px;
+}
+
+.ant-print-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 490px;
+}
+
+.ant-print-section {
+  padding: 0 16px;
+  overflow-x: auto;
+}
+
+.ant-print-bar {
+  display: flex;
+  align-items: center;
+  height: 38px;
+}
+
+.ant-print-title {
+  padding-left: 8px;
+  line-height: 1;
+  font-size: 14px;
+  font-family: "PingFangSC";
+  color: rgba(0, 0, 0, 0.8);
+  border-left: 2px solid #4099ff;
+}
+
+.ant-print-border {
+  padding: 8px 0;
+  border-top: 1px solid #f2f4f5;
+  border-bottom: 1px solid #f2f4f5;
+}
+
+.ant-print-top {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ant-print-block,
+.ant-print-textarea {
+  display: flex;
+  margin-top: 8px;
+  margin-bottom: 4px;
+  padding-left: 8px;
+  font-size: 12px;
+  font-family: "PingFangSC";
+  color: rgba(0, 0, 0, 0.8);
+  word-break: break-all;
+  box-sizing: border-box;
+}
+
+.ant-print-block {
+  width: calc((100% - 32px) / 3);
+  min-width: calc((100% - 32px) / 3);
+}
+
+.ant-print-label {
+  white-space: nowrap;
+  margin-right: 20px;
+}
+
+.ant-print-text {
+  color: rgba(0, 0, 0, 0.6);
+}

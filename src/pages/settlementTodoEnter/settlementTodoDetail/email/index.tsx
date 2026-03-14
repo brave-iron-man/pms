@@ -7,6 +7,10 @@ import FilesLocalUpload from '@/components/filesLocalUpload';
 import request, { apiMap } from '@/server';
 import { customerSettlementColumns } from '../data';
 
+const getResetTdStyle = () => {
+    return 'width: auto; text-align: center; border: 1px solid #000;';
+};
+
 interface Props {
     id: string; // 结算单id
     disabled: boolean;
@@ -37,38 +41,38 @@ const Index = ({
     const [emailRestValue, setEmailRestValue] = useState<ObjType>({});
 
     useEffect(() => {
+        console.log(emailData);
+        console.log(emailParams);
         if (emailOpen && emailParams.task_code) {
             if (emailParams.task_code.includes('JS')) {
-                console.log(emailData);
-                console.log(emailParams);
                 if (emailData[emailParams.task_code]) {
                     form.setFieldsValue(emailData[emailParams.task_code].main);
                 } else {
                     let settlement_info = `
-                        <table border="1" cellspacing="0" cellpadding="0">
+                        <table style="width: 100%; border-collapse: collapse; font-family: 微软雅黑; border: 1px solid #000;">
                         <tr>
-                        <td style="text-align: center;">结算单号</td>
-                        <td style="text-align: center;">结算单样本数量</td>
-                        <td style="text-align: center;">币种</td>
-                        <td style="text-align: center;">结算金额</td>
+                        <td style="${getResetTdStyle()}">结算单号</td>
+                        <td style="${getResetTdStyle()}">结算单样本数量</td>
+                        <td style="${getResetTdStyle()}">币种</td>
+                        <td style="${getResetTdStyle()}">结算金额</td>
                         </tr>
                         <tr>
-                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].settlement_code}</td>
-                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].settle_num}</td>
-                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].currency}</td>
-                        <td style="text-align: center; padding: 0 10px;">${settlementBaseInfo[0].settle_amount}</td>
+                        <td style="${getResetTdStyle()}">${settlementBaseInfo[0].settlement_code}</td>
+                        <td style="${getResetTdStyle()}">${settlementBaseInfo[0].settle_num}</td>
+                        <td style="${getResetTdStyle()}">${settlementBaseInfo[0].currency}</td>
+                        <td style="${getResetTdStyle()}">${settlementBaseInfo[0].settle_amount}</td>
                         </tr>
                         </table>
                     `;
                     let header = '';
                     let body = '';
                     customerSettlementColumns.forEach((item, i) => {
-                        header += `<td style="text-align: center;">${item.title}</td>`;
+                        header += `<td style="${getResetTdStyle()}">${item.title}</td>`;
                     });
                     customerSettlement.forEach((item, i) => {
-                        body += `<tr><td style="text-align: center; padding: 0 10px;">${i + 1}</td>`;
+                        body += `<tr><td style="${getResetTdStyle()}">${i + 1}</td>`;
                         customerSettlementColumns.slice(1).forEach((subItem, j) => {
-                            body += `<td style="text-align: center; padding: 0 10px;">${item[subItem.dataIndex] ?? ''}</td>`;
+                            body += `<td style="${getResetTdStyle()}">${item[subItem.dataIndex] ?? ''}</td>`;
                         });
                         body += '</tr>';
                     });
@@ -109,7 +113,7 @@ const Index = ({
                     });
                     listmodel({
                         settlement_info,
-                        customer_settlement_info: `<table border="1" cellspacing="0" cellpadding="0"><tr>${header}</tr>${body}</table>`,
+                        customer_settlement_info: `<table style="width: 100%; border-collapse: collapse; font-family: 微软雅黑; border: 1px solid #000;"><tr>${header}</tr>${body}</table>`,
                         project_name: projectName.join(';'),
                         customer_unit: customerUnit.join(';'),
                         customer_email: customerEmail.join(';'),
@@ -130,11 +134,26 @@ const Index = ({
         }
     }, [emailOpen]);
 
-    // 获取结算单邮件信息内容
+    // 获取结题邮件信息内容
     const getConclusionReportEmailInfo = async () => {
+        const obj = customerSettlement.find((item) => item.task_code === emailParams.task_code) || {};
         const { data, status, msg } = await request.get(apiMap.getConclusionReportEmailInfo + emailParams.id);
         if (status.value === 200) {
-            listmodel(data);
+            listmodel({
+                tos_url: data.tos_url || '',
+                tos_token: data.tos_token || '',
+                expire_time: data.expire_time || '',
+                project_name: data.project_name,
+                public_email: data.public_email,
+                customer_name: obj.customer_name,
+                customer_email: obj.customer_email,
+                sale_email: obj.sale_email,
+                contract_num: obj.contract_num,
+                sample_num: obj.sample_num,
+                customer_unit: obj.customer_unit,
+                product_name: obj.product_name,
+                task_code: obj.task_code,
+            });
         } else {
             message.error(msg);
         }
@@ -163,71 +182,52 @@ const Index = ({
             if (emailParams.task_code.includes('JS')) {
                 const url = disabled
                     ? import.meta.env.VITE_WEBSITE_BASE_URL + `/pms/settlementConfirmation/${id}`
-                    : '${url}';
+                    : '{{url}}';
                 const refuse = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; margin-right: 30px; color: #555; border: 1px solid #555; border-radius: 4px;`;
                 const ok = `display: inline-block; height: 32px; line-height: 32px; padding: 0 12px; color: #fff; border-radius: 4px; background: #4099ff;`;
                 const button = `<a href="${url}/-1" style="${refuse}">退回</a>    <a href="${url}/1" style="${ok}">确认结算</a>`;
 
                 obj = {
-                    // send_to: send_to.replace('${customer_emails}', 'fuyy@personalbio.cn'),
-                    // send_cc: 'fuyy@personalbio.cn',
-                    send_to: send_to.replace('${customer_emails}', settlementData.customer_email),
-                    send_cc: send_cc.replace('${sale_emails}', settlementData.sale_email),
+                    send_to: send_to.replace('{{customer_emails}}', settlementData.customer_email),
+                    send_cc: send_cc.replace('{{sale_emails}}', settlementData.sale_email),
                     email_subject: email_subject
-                        .replace('${contract_name}', settlementData.customer_name)
-                        .replace('${contract_num}', settlementData.contract_num)
-                        .replace('${sub_project_code}', settlementData.sub_project_code)
-                        .replace('${customer_name}', settlementData.customer_name)
-                        .replace('${customer_unit}', settlementData.customer_unit),
+                        .replace('{{contract_name}}', settlementData.customer_name)
+                        .replace('{{contract_num}}', settlementData.contract_num)
+                        .replace('{{sub_project_code}}', settlementData.sub_project_code)
+                        .replace('{{customer_name}}', settlementData.customer_name)
+                        .replace('{{customer_unit}}', settlementData.customer_unit),
                     content: content
-                        .replace('${customer_name}', settlementData.customer_name)
-                        .replace('${project_name}', settlementData.project_name)
-                        .replace('${settlement_info}', settlementData.settlement_info)
-                        .replace('${customer_settlement_info}', settlementData.customer_settlement_info)
-                        .replace('${button}', button),
+                        .replace('{{customer_name}}', settlementData.customer_name)
+                        .replace('{{project_name}}', settlementData.project_name)
+                        .replace('{{settlement_info}}', settlementData.settlement_info)
+                        .replace('{{customer_settlement_info}}', settlementData.customer_settlement_info)
+                        .replace('{{button}}', button),
                 };
             } else {
-                let contractNum: string[] = [];
-                let header = `
-                    <tr>
-                        <th>合同编号</th>
-                        <th>产品名称</th>
-                        <th>开题单号</th>
-                        <th>样品个数</th>
-                        <th>售后邮箱</th>
-                    </tr>
-                `;
-                let body = '';
-                settlementData.proposalList.forEach((item: ObjType) => {
-                    if (!contractNum.includes(item.contract_num)) {
-                        contractNum.push(item.contract_num);
-                    }
-                    body += `
-                        <tr>
-                            <td>${item.contract_num}</td>
-                            <td>${item.product_name}</td>
-                            <td>${item.task_code}</td>
-                            <td>${item.sample_num}</td>
-                            <td>${item.public_email}</td>
-                        </tr>
-                    `;
-                });
                 obj = {
-                    send_to: send_to.replace('${customer_emails}', settlementData.customerEmail.join(';')),
-                    send_cc: send_cc.replace('${sale_emails}', settlementData.saleEmail.join(';')),
+                    send_to: send_to.replace('{{customer_emails}}', settlementData.customer_email),
+                    send_cc: send_cc
+                        .replace('{{sale_emails}}', settlementData.sale_email)
+                        .replace('{{public_emails}}', settlementData.public_email),
                     email_subject: email_subject
-                        .replace('${project_name}', settlementData.projectName.join(';'))
-                        .replace('${contract_num}', contractNum.join(';'))
-                        .replace('${customer_name}', settlementData.customerName.join(';'))
-                        .replace('${customer_unit}', settlementData.customerUnit.join(';')),
+                        .replace('{{project_name}}', settlementData.project_name)
+                        .replace('{{contract_num}}', settlementData.contract_num)
+                        .replace('{{customer_name}}', settlementData.customer_name)
+                        .replace('{{customer_unit}}', settlementData.customer_unit),
                     content: content
-                        .replace('${customer_name}', settlementData.customer_name)
                         .replace(
-                            '${project_info}',
-                            `<table border="1" cellspacing="0" cellpadding="0">${header}${body}</table>`,
+                            '{{document}}',
+                            `<table style="width: 100%; border-collapse: collapse; font-family: 微软雅黑; border: 1px solid #000;"><tr><td style="${getResetTdStyle()}">使用教程</td><td style="${getResetTdStyle()}"><a href="https://personalbio.feishu.cn/docx/NtTAdIlLHoABzDx2THzcDUxZnZe">在线教程</a></td></tr></table>`,
                         )
-                        .replace('${tos}', settlementData.TOSUrl)
-                        .replace('${technical_public_mail}', settlementData.publicEmail.join(';')),
+                        .replace('{{customer_name}}', settlementData.customer_name)
+                        .replace('{{contract_num}}', settlementData.contract_num)
+                        .replace('{{product_name}}', settlementData.product_name)
+                        .replace('{{sample_num}}', settlementData.sample_num)
+                        .replace('{{task_code}}', settlementData.task_code)
+                        .replace('{{public_emails}}', settlementData.public_email)
+                        .replace('{{tos_url}}', settlementData.tos_url)
+                        .replace('{{tos_token}}', settlementData.tos_token)
+                        .replace('{{expire_time}}', settlementData.expire_time),
                 };
             }
             form.setFieldsValue(obj);

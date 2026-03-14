@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { FormInstance, message } from 'antd';
 import Big from 'big.js';
+import dayjs from 'dayjs';
 import { BaseButton } from '@/uiComponents';
 import request, { apiMap } from '@/server';
 import { tabsStore } from '@/stores';
@@ -27,6 +28,8 @@ const Index = ({
 }: Props) => {
     const { removeTabKeys } = tabsStore;
     const sendCodeRef = useRef<string[]>([]);
+
+    console.log(emailList);
 
     // 提交
     const settlementSubmit = async () => {
@@ -101,11 +104,20 @@ const Index = ({
         });
 
         if (status.value === 200) {
+            console.log(emailList);
             emailList.forEach((item) => {
-                emailData[item.task_code].main.content = emailData[item.task_code].main.content.replaceAll(
-                    '${url}',
-                    import.meta.env.VITE_WEBSITE_BASE_URL + `/pms/settlementConfirmation/${data.settlement_id}`
-                );
+                console.log(item);
+                if (item?.task_code?.startsWith('JS')) {
+                    emailData[item.task_code].main.content = emailData[item.task_code].main.content.replaceAll(
+                        '{{url}}',
+                        import.meta.env.VITE_WEBSITE_BASE_URL + `/pms/settlementConfirmation/${data.settlement_id}`,
+                    );
+                } else {
+                    emailData[item.task_code].main.content = emailData[item.task_code].main.content.replace(
+                        '{{send_date}}',
+                        dayjs().format('YYYY-MM-DD'),
+                    );
+                }
                 settlementEmailSend({
                     type: item.type,
                     id: data.settlement_id,
@@ -130,7 +142,7 @@ const Index = ({
             JSON.stringify({
                 ...other,
                 ...rest,
-            })
+            }),
         );
         if (fileInfo?.length) {
             fileInfo.forEach((file: any) => {
@@ -138,7 +150,7 @@ const Index = ({
             });
         }
         request
-            .post(apiMap.settlementEmailSend, formData, {
+            .post(apiMap.settlementEmailSend + `?task_code=${task_code}`, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' },
             })
             .then(({ status, msg }) => {

@@ -290,7 +290,7 @@ export const apiMap: ApisMap = {
   settlementSubmit: "/pms/settlement/settlementSubmit", // 结算待办-提交
   settlementEmailSend: "/pms/settlement/emailSend", // 结算待办-邮件发送
   getSettlementEmailInfo: "/pms/settlement/getSettlementEmailInfo/", // /pms/settlement/getSettlementEmailInfo/{settlementCode} 获取结算单邮件信息内容
-  getConclusionReportEmailInfo: "/settlement/getConclusionReportEmailInfo/", // /settlement/getConclusionReportEmailInfo/{proposalTaskId} 获取结题报告邮件信息内容
+  getConclusionReportEmailInfo: "/pms/settlement/getConclusionReportEmailInfo/", // /settlement/getConclusionReportEmailInfo/{proposalTaskId} 获取结题报告邮件信息内容
   getSettlementDetailInfo: "/pms/settlement/getSettlementDetailInfo", // 结算待办-获取结算单明细信息
   getEmailSendRecord: "/pms/settlement/getEmailSendRecord", // 结算待办-邮件发送记录查询
   emailCallBack: "/pms/settlement/emailCallBack/", // pms/settlement/emailCallBack/{id}/{action} 结算待办-邮件回调接口,
@@ -338,6 +338,7 @@ export const apiMap: ApisMap = {
   exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
   // 销售待办
   proposaltodo: "/pms/proposaltodo/getPage", // 销售待办列表
+  proposaltodoExport: "/pms/proposaltodo/downloadExcel", // 销售待办列表导出
   proposaltodoDetail: "/pms/proposaltodo/detail/", // {id}销售待办详情
   proposaltodoDeal: "/pms/proposaltodo/deal", // 销售待办处理
 };

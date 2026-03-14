@@ -21,7 +21,7 @@ const Index: React.FC<IProps> = ({ record, refreshList }) => {
   const items = [
     {
       key: "1",
-      label: <a onClick={openModal}>回款开题</a>,
+      label: <a onClick={openModal}>回款/转款开题</a>,
     },
     {
       key: "2",
@@ -52,14 +52,26 @@ const Index: React.FC<IProps> = ({ record, refreshList }) => {
   const contractItems = [
     {
       key: "1",
-      label: <a onClick={openModal}>返还合同</a>,
+      label: (
+        <a
+          onClick={
+            record.role.label === "销售"
+              ? openModal
+              : () => {
+                  addTabKeys("contractReturn");
+                }
+          }
+        >
+          返还合同
+        </a>
+      ),
     },
   ];
 
   const content_map: ObjType = {
     合同未返还: {
       value: "RETURN_CONTRACT",
-      msg: "确认返还合同吗？",
+      msg: "确认客户已返还合同，系统将通知对应商务人员处理合同返还状态更新",
     },
     开题金额不足: {
       value: "PAYMENT_PROPOSAL",

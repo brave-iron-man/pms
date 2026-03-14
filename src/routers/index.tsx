@@ -39,8 +39,7 @@ const SettlementConfirmation = lazy(
   () => import("@/pages/settlementTodoEnter/settlementConfirmation"),
 );
 const TosComponent = lazy(() => import("@/pages/dataManagement/tos"));
-const TodoHandle = lazy(() => import("@/pages/todoManage/todoHandle"));
-const TodoHandled = lazy(() => import("@/pages/todoManage/todoHandled"));
+const TodoManage = lazy(() => import("@/pages/todoManage"));
 
 const SaleContractManagement = lazy(
   () => import("@/pages/saleContractManagement"),
@@ -51,6 +50,7 @@ const SaleWriteOffManage = lazy(() => import("@/pages/saleWriteOffManage"));
 const SaleAdvanceManage = lazy(() => import("@/pages/saleAdvanceManage"));
 const SaleReceivableManage = lazy(() => import("@/pages/saleReceivableManage"));
 const TodoList = lazy(() => import("@/pages/todoList"));
+const OrderPreview = lazy(() => import("@/pages/orderData/previewPage"));
 
 const menuRouters = [
   {
@@ -228,8 +228,7 @@ const menuRouters = [
         element: <DataManagement />,
       },
       {
-        // TODO：待定
-        code: "pms_operation_data",
+        code: "pms_operation_sample",
         key: "sampleOperateManage",
         path: "sampleOperateManage",
         label: "样品管理",
@@ -238,7 +237,6 @@ const menuRouters = [
     ],
   },
   {
-    // TODO：待定
     code: "pms_sale",
     key: "saleCenter",
     label: "销售中心",
@@ -296,38 +294,24 @@ const menuRouters = [
     ],
   },
   {
-    // TODO：待定
-    code: "pms_business",
     key: "todoManage",
     label: "待办管理",
     icon: <MailOutlined />,
     children: [
       {
-        // TODO：待定
-        code: "pms_operation_settlement_terminate_todo",
         key: "task",
         label: "任务",
         children: [
           {
-            // TODO：待定
-            code: "pms_operation_settlement_terminate_todo",
-            key: "todoHandle",
-            path: "todoHandle",
-            label: "待处理任务",
-            element: <TodoHandle />,
-          },
-          {
-            // TODO：待定
-            code: "pms_operation_settlement_terminate_todo",
-            key: "todoHandled",
-            path: "todoHandled",
-            label: "已处理任务",
-            element: <TodoHandled />,
+            key: "todoManage",
+            path: "todoManage",
+            label: "审批任务",
+            element: <TodoManage />,
           },
           {
             key: "todoList",
             path: "todoList",
-            label: "销售待办",
+            label: "预开题任务",
             element: <TodoList />,
           },
         ],
@@ -337,15 +321,19 @@ const menuRouters = [
 ];
 
 const getRouters = (arr: ObjType[] = []) => {
-  arr.forEach((item, i) => {
-    if (getPermission(item.code)) {
-      if (item.children) {
-        getRouters(item.children);
+  let index = 0;
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[index].code) {
+      if (getPermission(arr[index].code)) {
+        ++index;
+        if (arr[index]?.children) {
+          getRouters(arr[index].children);
+        }
+      } else {
+        arr.splice(index, 1);
       }
-    } else {
-      arr.splice(i, 1);
     }
-  });
+  }
 };
 getRouters(menuRouters);
 
@@ -363,6 +351,12 @@ export const routers: IRouterModule[] = [
   {
     path: "/pms/tos",
     element: <TosComponent />,
+  },
+  {
+    path: "/pms/orderPreview/:orderId",
+    key: "orderPreview",
+    hidden: true,
+    element: <OrderPreview />,
   },
   {
     path: "/pms",

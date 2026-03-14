@@ -429,33 +429,33 @@ const Index = () => {
         </Table>
       ),
     },
-    // {
-    //   key: "3",
-    //   label: "预开题",
-    //   children: (
-    //     <Table
-    //       style={{ marginTop: "20px" }}
-    //       columns={columns("3")}
-    //       loading={loading}
-    //       listData={listData}
-    //       pageSize={pagesObj}
-    //       onRefresh={getPreProjectList}
-    //       onDownload={downloadList}
-    //       requestParams={requestParams}
-    //       setRequestParams={setRequestParams}
-    //       paginationPosition={"bottom"}
-    //       dataSource={dataSource}
-    //       rowSelection={{
-    //         selectedRowKeys: selectedRowKeys,
-    //         onChange: onSelectChange,
-    //       }}
-    //       setPagesObj={setPagesObj}
-    //       scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
-    //     >
-    //       <BaseButton type={"primary"}>催办</BaseButton>
-    //     </Table>
-    //   ),
-    // },
+    {
+      key: "3",
+      label: "预开题",
+      children: (
+        <Table
+          style={{ marginTop: "20px" }}
+          columns={columns("3")}
+          loading={loading}
+          listData={listData}
+          pageSize={pagesObj}
+          onRefresh={getPreProjectList}
+          onDownload={downloadList}
+          requestParams={requestParams}
+          setRequestParams={setRequestParams}
+          paginationPosition={"bottom"}
+          dataSource={dataSource}
+          rowSelection={{
+            selectedRowKeys: selectedRowKeys,
+            onChange: onSelectChange,
+          }}
+          setPagesObj={setPagesObj}
+          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+        >
+          <BaseButton type={"primary"}>催办</BaseButton>
+        </Table>
+      ),
+    },
     {
       key: "4",
       label: "已开题",
