@@ -5,6 +5,7 @@ import Big from 'big.js';
 import { BaseIcon } from '@/uiComponents';
 import UserAllListByDeptNo from '@/components/userAllListByDeptNo';
 import ProposalModal from '../proposalModal';
+import StorageCodes from '../storageCodes';
 import { numRe, negativeDecimalNumRe, decimalNumRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
 import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
@@ -18,6 +19,7 @@ const typeMap: Record<string, React.FC> = {
     search: Input.Search,
     textarea: Input.TextArea,
     time: DatePicker,
+    storageCodes: StorageCodes,
     userAllListByDeptNo: UserAllListByDeptNo,
 };
 
