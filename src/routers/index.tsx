@@ -51,6 +51,7 @@ const SaleAdvanceManage = lazy(() => import("@/pages/saleAdvanceManage"));
 const SaleReceivableManage = lazy(() => import("@/pages/saleReceivableManage"));
 const TodoList = lazy(() => import("@/pages/todoList"));
 const OrderPreview = lazy(() => import("@/pages/orderData/previewPage"));
+const ProposalSummary = lazy(() => import("@/pages/proposalSummary"));
 
 const menuRouters = [
   {
@@ -290,6 +291,12 @@ const menuRouters = [
         path: "sampleManagement",
         label: "样品管理",
         element: <SampleManagement />,
+      },
+      {
+        key: "proposalSummary",
+        path: "proposalSummary",
+        label: "开题汇总",
+        element: <ProposalSummary />,
       },
     ],
   },

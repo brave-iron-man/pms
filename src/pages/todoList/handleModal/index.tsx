@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Dropdown } from "antd";
 import { BaseModal } from "@/uiComponents";
 import request, { apiMap } from "@/server";
-import { tabsStore, creditManageStore } from "@/stores";
+import { tabsStore, saleCreditManageStore } from "@/stores";
 import { message } from "antd";
 
 interface IProps {
@@ -11,7 +11,7 @@ interface IProps {
 }
 const Index: React.FC<IProps> = ({ record, refreshList }) => {
   const { addTabKeys } = tabsStore;
-  const { setCreditAmountApplyDetail } = creditManageStore;
+  const { setSaleCreditAmountApplyDetail } = saleCreditManageStore;
   const [open, setOpen] = useState(false);
   const openModal = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -28,7 +28,7 @@ const Index: React.FC<IProps> = ({ record, refreshList }) => {
       label: (
         <a
           onClick={() => {
-            setCreditAmountApplyDetail({
+            setSaleCreditAmountApplyDetail({
               ids: [record.id],
               type: "add",
               subNode: "pending",

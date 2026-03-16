@@ -83,7 +83,8 @@ export const apiMap: ApisMap = {
   getContractInfoListByStorageCode:
     "/pms/credit/getContractInfoListByStorageCode", // 根据入库单号获取合同信息
   getContractInfoListByProposalCode:
-    "pms/credit/getContractInfoListByProposalCode", // 根据开题单号获取合同信息
+    "/pms/credit/getContractInfoListByProposalCode", // 根据开题单号获取合同信息
+  getCreditApplyInfo: "/pms/credit/getCreditApplyInfo", // 开题信用金申请填充信息
   // =====================================信用金额审核======================================
   creditApproval: "/pms/credit/approval", // 审核通过
   // =====================================信用金额核销======================================
@@ -336,6 +337,10 @@ export const apiMap: ApisMap = {
   exceptionAnalysisAudit: "/pms/exception/analysis/audit", // 审核-分析异常
   exceptionAnalysisComplete: "/pms/exception/analysis/complete", // 终止并结算-分析异常
   exceptionAnalysisBack: "/pms/exception/analysis/back", // 退回-分析异常
+
+  // 开题汇总
+  getSaleProposalList: "/pms/proposal/getSaleProposalList", // 获取开题汇总订单列表
+  excelSaleProposalList: "/pms/proposal/excelSaleProposalList", // 导出开题汇总订单列表
   // 销售待办
   proposaltodo: "/pms/proposaltodo/getPage", // 销售待办列表
   proposaltodoExport: "/pms/proposaltodo/downloadExcel", // 销售待办列表导出
