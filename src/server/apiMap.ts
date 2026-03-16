@@ -180,6 +180,8 @@ export const apiMap: ApisMap = {
   proposalPageExport: "/pms/proposal/proposalPageExport", // 项目开题列表--导出
   preProposalListExport: "/pms/proposal/excelPreProposalList", // 项目开题预列表--导出
   finishOrderTask: "/pms/proposal/finishOrderTask", // 项目开题-完成任务
+  finishPreProposalTask: "/pms/proposal/finishPreProposalTask", // 项目开题-预开题终止
+  backToProposalTask: "/pms/proposal/backToProposalTask", // 项目开题-预开题退回项目开题
   deleteOrderTask: "/pms/proposal/delPartOrderTask", // 项目开题-部分开题删除
   back2OrderTask: "/pms/proposal/back2OrderTask", // 从项目开题退回到项目订单
   projectPage: "/pms/proposal/projectPage", // 获取所有的子项列表

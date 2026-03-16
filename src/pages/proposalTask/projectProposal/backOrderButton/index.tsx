@@ -7,10 +7,11 @@ interface IProps {
   selectedKeys: string[];
   resetKeys?: () => void;
   refreshList?: () => void;
+  requestUrl: string;
 }
 
 const Index: React.FC<IProps> = (props) => {
-  const { selectedKeys, resetKeys, refreshList } = props;
+  const { selectedKeys, resetKeys, refreshList, requestUrl } = props;
 
   const [open, setOpen] = useState(false);
   const [inputData, setInputData] = useState<string>();
@@ -24,7 +25,7 @@ const Index: React.FC<IProps> = (props) => {
 
   const handleOk = async () => {
     try {
-      const res = await request.post(apiMap.back2OrderTask, {
+      const res = await request.post(requestUrl, {
         ids: selectedKeys,
         remark: inputData,
       });

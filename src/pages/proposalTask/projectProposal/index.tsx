@@ -5,7 +5,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { Popover } from "antd";
+import { message, Popover } from "antd";
 import { BaseButton, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
@@ -345,6 +345,7 @@ const Index = () => {
               selectedKeys={selectedRows.map((item) => item.task_id)}
               resetKeys={() => setSelectedRowKeys([])}
               refreshList={getProjectList}
+              requestUrl={apiMap.back2OrderTask}
             />
           )}
           <TagModal
@@ -452,7 +453,39 @@ const Index = () => {
           setPagesObj={setPagesObj}
           scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
         >
-          <BaseButton type={"primary"}>催办</BaseButton>
+          {getPermission("pms_operation_proposal_task_project_terminate") && (
+            <ButtonModal
+              buttonType={"danger"}
+              buttonName={"终止并结算"}
+              buttonIcon={"icon-termination"}
+              modalTitleIcon={"icon-r_termination"}
+              modalTitle={"终止并结算"}
+              modalText={"确定对单据进行终止并结算吗？"}
+              requestUrl={apiMap.finishPreProposalTask}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getPreProjectList}
+              selectedKeys={selectedRowKeys}
+              operateText={"终止并结算"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+          {getPermission("pms_operation_proposal_task_project_reject") && (
+            <BackOrderButton
+              selectedKeys={selectedRowKeys}
+              resetKeys={() => setSelectedRowKeys([])}
+              requestUrl={apiMap.backToProposalTask}
+              refreshList={getPreProjectList}
+            />
+          )}
+          <BaseButton
+            type={"primary"}
+            onClick={() => {
+              message.warning("暂时未开放");
+            }}
+          >
+            催办
+          </BaseButton>
         </Table>
       ),
     },
