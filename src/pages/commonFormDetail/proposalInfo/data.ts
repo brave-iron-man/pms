@@ -1,4 +1,4 @@
-import { numRe, negativeDecimalNumRe } from '@/utils/regular';
+import { numRe, negativeDecimalNumRe } from "@/utils/regular";
 import { getNumThousandth, getAmountThousandth } from "@/utils/tools";
 // 周期
 export const cycleChange = (title: string) => {
@@ -6,21 +6,22 @@ export const cycleChange = (title: string) => {
     {
       required: true,
       validator: (rule: any, value: string) => {
-        const v = typeof value === 'undefined' ? '' : value.toString();
+        const v = typeof value === "undefined" ? "" : value.toString();
         if (!v) {
           return Promise.reject(`请输入${title}`);
         } else if (!numRe.test(value)) {
           return Promise.reject(`${title}只能输入整数，请重新输入`);
         }
         return Promise.resolve();
-      }
-    }
-  ]
+      },
+    },
+  ];
 };
 
 // 金额校验
 export const amountValidator = (value: number, msg: string) => {
-  const v = typeof value === 'undefined' ? '' : value.toString().replace(/,/g, '');
+  const v =
+    typeof value === "undefined" ? "" : value.toString().replace(/,/g, "");
   if (!v) {
     return Promise.reject(`请输入${msg}`);
   } else if (!negativeDecimalNumRe.test(v)) {
@@ -33,42 +34,38 @@ export const amountValidator = (value: number, msg: string) => {
 export const getNumberProps = ({
   min,
   placeholder,
-  disabled = true
+  disabled = true,
 }: ObjType) => {
   return {
     min,
     step: 0.01,
     disabled,
     placeholder,
-    style: { width: '100%' },
+    style: { width: "100%" },
     formatter: (value: number | string) => getAmountThousandth({ value }),
-    parser: (value: string) => Number(value.replace(/,/g, ''))
-  }
+    parser: (value: string) => Number(value.replace(/,/g, "")),
+  };
+};
 
-}
-
-export const getRuleProps = ({
-  msg,
-  min,
-  disabled = true
-}: ObjType) => {
+export const getRuleProps = ({ msg, min, disabled = true }: ObjType) => {
   return {
-    rules: [{
-      required: true,
-      validator: (rule: any, value: number) => amountValidator(value, msg)
-    }],
+    rules: [
+      {
+        required: true,
+        validator: (rule: any, value: number) => amountValidator(value, msg),
+      },
+    ],
     props: {
       min,
       step: 0.01,
       disabled,
-      style: { width: '100%' },
+      style: { width: "100%" },
       placeholder: disabled ? msg : `请输入${msg}`,
       formatter: (value: number | string) => getAmountThousandth({ value }),
-      parser: (value: string) => Number(value.replace(/,/g, ''))
-    }
-  }
-}
-
+      parser: (value: string) => Number(value.replace(/,/g, "")),
+    },
+  };
+};
 
 // 项目开题-高通量、仅测序
 export const highThroughputData: ObjType[] = [
@@ -194,12 +191,12 @@ export const highThroughputData: ObjType[] = [
       placeholder: "请选择是否包lane",
       options: [
         {
-          label: '否',
-          value: -1
+          label: "否",
+          value: -1,
         },
         {
-          label: '是',
-          value: 1
+          label: "是",
+          value: 1,
         },
       ],
     },
@@ -209,9 +206,9 @@ export const highThroughputData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "增值金额",
@@ -219,9 +216,9 @@ export const highThroughputData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "信用金额 ",
@@ -384,9 +381,9 @@ export const proteinMetabolismData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "增值金额",
@@ -394,9 +391,9 @@ export const proteinMetabolismData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "信用金额 ",
@@ -431,6 +428,28 @@ export const proteinMetabolismData: ObjType[] = [
     props: {
       disabled: true,
       placeholder: "入库单号",
+    },
+  },
+  {
+    label: "允许数据量浮动范围",
+    name: "data_range",
+    component: "select",
+    props: {
+      placeholder: "请选择数据量浮动范围",
+      options: [
+        {
+          label: "浮动5%",
+          value: 0.05,
+        },
+        {
+          label: "浮动10%",
+          value: 0.1,
+        },
+        {
+          label: "不允许浮动",
+          value: 0,
+        },
+      ],
     },
   },
   {
@@ -508,12 +527,12 @@ export const onlyAnalyzeData: ObjType[] = [
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请选择技术支持",
       },
     ],
     props: {
       deptNos: [5, 8, 10, 21, 22, 23],
-      placeholder: '请选择技术支持',
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -536,9 +555,9 @@ export const onlyAnalyzeData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "增值金额",
@@ -546,9 +565,9 @@ export const onlyAnalyzeData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "信用金额 ",
@@ -685,9 +704,9 @@ export const onlyChargedData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "增值金额",
@@ -695,9 +714,9 @@ export const onlyChargedData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "信用金额 ",
@@ -830,12 +849,12 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请选择技术支持",
       },
     ],
     props: {
       deptNos: [5, 8, 10, 21, 22, 23],
-      placeholder: '请选择技术支持',
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -868,12 +887,12 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
       placeholder: "请选择是否包lane",
       options: [
         {
-          label: '否',
-          value: -1
+          label: "否",
+          value: -1,
         },
         {
-          label: '是',
-          value: 1
+          label: "是",
+          value: 1,
         },
       ],
     },
@@ -884,7 +903,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       msg: "开题金额",
-    })
+    }),
   },
   {
     label: "增值金额",
@@ -892,7 +911,7 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       msg: "增值金额",
-    })
+    }),
   },
   {
     label: "信用金额 ",
@@ -1028,12 +1047,12 @@ export const proposalAgencyProteinMetabolismData: ObjType[] = [
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请选择技术支持",
       },
     ],
     props: {
       deptNos: [5, 8, 10, 21, 22, 23],
-      placeholder: '请选择技术支持',
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -1058,7 +1077,7 @@ export const proposalAgencyProteinMetabolismData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       msg: "开题金额",
-    })
+    }),
   },
   {
     label: "增值金额",
@@ -1066,7 +1085,7 @@ export const proposalAgencyProteinMetabolismData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       msg: "增值金额",
-    })
+    }),
   },
   {
     label: "信用金额 ",
@@ -1205,12 +1224,12 @@ export const outsourceProjectProposalData: ObjType[] = [
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请选择技术支持",
       },
     ],
     props: {
       deptNos: [5, 8, 10, 21, 22, 23],
-      placeholder: '请选择技术支持',
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -1385,16 +1404,16 @@ export const outsourceDataReturn: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
-    })
+      msg: "开题金额",
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
-    })
+      msg: "增值金额",
+    }),
   },
   {
     label: "信用金额 ",
@@ -1573,12 +1592,12 @@ export const analysisSelfHghThroughputData: ObjType[] = [
       placeholder: "是否包lane",
       options: [
         {
-          label: '否',
-          value: -1
+          label: "否",
+          value: -1,
         },
         {
-          label: '是',
-          value: 1
+          label: "是",
+          value: 1,
         },
       ],
     },
@@ -1588,16 +1607,16 @@ export const analysisSelfHghThroughputData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
-    })
+      msg: "开题金额",
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
-    })
+      msg: "增值金额",
+    }),
   },
   {
     label: "信用金额 ",
@@ -1766,16 +1785,16 @@ export const analysisSelfProteinMetabolismData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
-    })
+      msg: "开题金额",
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
-    })
+      msg: "增值金额",
+    }),
   },
   {
     label: "信用金额 ",
@@ -1914,16 +1933,16 @@ export const analysisSelfOnlyAnalyzeData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
-    })
+      msg: "开题金额",
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
-    })
+      msg: "增值金额",
+    }),
   },
   {
     label: "信用金额 ",
@@ -2059,12 +2078,12 @@ export const analysisCopyHighThroughputData: ObjType[] = [
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请选择技术支持",
       },
     ],
     props: {
       deptNos: [5, 8, 10, 21, 22, 23],
-      placeholder: '请选择技术支持',
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -2096,12 +2115,12 @@ export const analysisCopyHighThroughputData: ObjType[] = [
       placeholder: "请选择是否包lane",
       options: [
         {
-          label: '否',
-          value: -1
+          label: "否",
+          value: -1,
         },
         {
-          label: '是',
-          value: 1
+          label: "是",
+          value: 1,
         },
       ],
     },
@@ -2111,16 +2130,16 @@ export const analysisCopyHighThroughputData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
-    })
+      msg: "开题金额",
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
-    })
+      msg: "增值金额",
+    }),
   },
   {
     label: "信用金额 ",
@@ -2255,12 +2274,12 @@ export const analysisCopyProteinMetabolismData: ObjType[] = [
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请选择技术支持",
       },
     ],
     props: {
       deptNos: [5, 8, 10, 21, 22, 23],
-      placeholder: '请选择技术支持',
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -2283,16 +2302,16 @@ export const analysisCopyProteinMetabolismData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
-    })
+      msg: "开题金额",
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
-    })
+      msg: "增值金额",
+    }),
   },
   {
     label: "信用金额 ",
@@ -2398,12 +2417,12 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     rules: [
       {
         required: true,
-        message: '请选择技术支持'
+        message: "请选择技术支持",
       },
     ],
     props: {
       deptNos: [5, 8, 10, 21, 22, 23],
-      placeholder: '请选择技术支持',
+      placeholder: "请选择技术支持",
     },
   },
   {
@@ -2426,16 +2445,16 @@ export const analysisCopyOnlyAnalyzeData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
-    })
+      msg: "开题金额",
+    }),
   },
   {
     label: "增值金额",
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
-    })
+      msg: "增值金额",
+    }),
   },
   {
     label: "信用金额 ",
@@ -2590,7 +2609,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额'
+      msg: "开题金额",
     }),
   },
   {
@@ -2598,7 +2617,7 @@ export const anlysisOutsourceProposalData: ObjType[] = [
     name: "increment_amount",
     component: "number",
     ...getRuleProps({
-      msg: '增值金额'
+      msg: "增值金额",
     }),
   },
   {
@@ -2736,7 +2755,7 @@ export const terminateOrderSettleSelfData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
     }),
   },
@@ -2746,7 +2765,7 @@ export const terminateOrderSettleSelfData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
     }),
   },
@@ -2897,7 +2916,7 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
     }),
   },
@@ -2907,7 +2926,7 @@ export const terminateOrderSettleOutsourceData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
     }),
   },
@@ -3090,12 +3109,12 @@ export const terminateHighThroughputData: ObjType[] = [
       placeholder: "请选择是否包lane",
       options: [
         {
-          label: '否',
-          value: -1
+          label: "否",
+          value: -1,
         },
         {
-          label: '是',
-          value: 1
+          label: "是",
+          value: 1,
         },
       ],
     },
@@ -3105,7 +3124,7 @@ export const terminateHighThroughputData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
     }),
   },
@@ -3115,7 +3134,7 @@ export const terminateHighThroughputData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
     }),
   },
@@ -3289,7 +3308,7 @@ export const terminateProteinMetabolismData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
     }),
   },
@@ -3299,7 +3318,7 @@ export const terminateProteinMetabolismData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
     }),
   },
@@ -3443,7 +3462,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
     }),
   },
@@ -3453,7 +3472,7 @@ export const terminateOnlyAnalyzeData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
     }),
   },
@@ -3594,9 +3613,9 @@ export const terminateOnlyChargedData: ObjType[] = [
     name: "proposal_amount",
     component: "number",
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "增值金额",
@@ -3604,9 +3623,9 @@ export const terminateOnlyChargedData: ObjType[] = [
     component: "number",
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
-    })
+    }),
   },
   {
     label: "信用金额 ",
@@ -3762,7 +3781,7 @@ export const terminateOutsourceProposalData: ObjType[] = [
     component: "number",
 
     ...getRuleProps({
-      msg: '开题金额',
+      msg: "开题金额",
       disabled: false,
     }),
   },
@@ -3773,7 +3792,7 @@ export const terminateOutsourceProposalData: ObjType[] = [
 
     ...getRuleProps({
       min: 0,
-      msg: '增值金额',
+      msg: "增值金额",
       disabled: false,
     }),
   },
@@ -3832,7 +3851,7 @@ export const getProposalData = ({
   analyzeTodoType,
   isOutsource,
 }: ObjType) => {
-  if (!webOperateType && webOperateType !== 0 || !proposalType) return [];
+  if ((!webOperateType && webOperateType !== 0) || !proposalType) return [];
   if (webOperateType === 0) {
     // 项目开题
     const obj: ObjType = {
@@ -3841,7 +3860,7 @@ export const getProposalData = ({
       2: highThroughputData,
       5: highThroughputData,
       4: onlyAnalyzeData,
-      7: onlyChargedData
+      7: onlyChargedData,
     };
     return obj[proposalType] || [];
   } else if (webOperateType === 1) {
@@ -3861,13 +3880,15 @@ export const getProposalData = ({
         2: highThroughputData,
         5: highThroughputData,
         4: onlyAnalyzeData,
-        7: onlyChargedData
+        7: onlyChargedData,
       };
       return obj[proposalType] || [];
     }
   } else if (webOperateType === 2) {
     // 委外项目开题、委外数据返回、委外数据审核
-    return outsourceType === 1 ? outsourceProjectProposalData : outsourceDataReturn;
+    return outsourceType === 1
+      ? outsourceProjectProposalData
+      : outsourceDataReturn;
   } else if (webOperateType === 3) {
     // 分析待办
     if (analyzeTodoType === 2) {
@@ -3893,7 +3914,9 @@ export const getProposalData = ({
     }
   } else if (webOperateType === 4) {
     // 终止订单
-    return isOutsource ? terminateOrderSettleOutsourceData : terminateOrderSettleSelfData
+    return isOutsource
+      ? terminateOrderSettleOutsourceData
+      : terminateOrderSettleSelfData;
   } else if (webOperateType === 5) {
     // 终止开题单
     if ([11, 12, 13].includes(proposalType)) {
@@ -3905,7 +3928,7 @@ export const getProposalData = ({
         2: terminateHighThroughputData,
         5: terminateHighThroughputData,
         4: terminateOnlyAnalyzeData,
-        7: terminateOnlyChargedData
+        7: terminateOnlyChargedData,
       };
       return obj[proposalType] || [];
     }
@@ -3979,7 +4002,12 @@ export const getReProductType = (proposalType: number) => {
 };
 
 // 任务单内类型
-export const getTaskType = ({ webOperateType, proposalType, analyzeTodoType, isOutsource }: ObjType) => {
+export const getTaskType = ({
+  webOperateType,
+  proposalType,
+  analyzeTodoType,
+  isOutsource,
+}: ObjType) => {
   const outsourceProposalTypes = [11, 12, 13];
   if (
     webOperateType === 0 ||
@@ -3988,8 +4016,8 @@ export const getTaskType = ({ webOperateType, proposalType, analyzeTodoType, isO
     (webOperateType === 4 && !isOutsource) ||
     (webOperateType === 5 && !outsourceProposalTypes.includes(proposalType))
   ) {
-    return 'proposal_task_type';
+    return "proposal_task_type";
   } else {
-    return 'proposal_outsource_task_type'
+    return "proposal_outsource_task_type";
   }
 };
