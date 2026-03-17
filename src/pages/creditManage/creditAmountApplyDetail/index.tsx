@@ -213,6 +213,10 @@ const Index = ({ page = "creditAmountApplyDetail" }: Props) => {
         id: ids[0],
       });
       if (code === 200) {
+        setSelectedOrder({
+          ...selectedOrder,
+          code: data.storage_code,
+        });
         form.setFieldsValue(data);
       }
     } catch (err) {
