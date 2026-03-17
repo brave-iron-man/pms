@@ -140,6 +140,16 @@ const Index = ({
             return;
         }
         form.validateFields().then(async (value) => {
+            value.content = value.content.replace(
+                /<table style="[^"]*">/g,
+                '<table style="width: 100%; border-collapse: collapse; font-size: 12px; font-family: 微软雅黑; border: 1px solid #000;">',
+            );
+            value.content = value.content.replace(
+                /<td\s+([^>]*?)style\s*=\s*(["'])(.*?)\2([^>]*)>/g,
+                (match: string, before: string, quote: string, oldStyle: string, after: string) =>
+                    `<td ${before} style="width: auto; text-align: center; border: 1px solid #000;" ${after}>`,
+                // '<td colSpan="1" rowSpan="1" style="width: auto; text-align: center; border: 1px solid #000;">',
+            );
             const { status, msg } = await request.post(apiMap.sendEmail, {
                 id: selectedRowKeys[0],
                 record_ids: recordIds,
