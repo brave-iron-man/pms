@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { Modal, Table, message } from "antd";
-import printJS from "print-js";
-import logo from "@/assets/personalbio_logo.png";
-import { BaseButton } from "@/uiComponents";
-import IconFontSymbol from "@/components/IconComponent/IconfontSymbol";
-import { TitleProps, BorderProps, Props } from "./data";
-import { listConfig } from "../config";
-import printStyles from "./styles";
-import "./index.scss";
-import request, { apiMap } from "@/server";
+import React, { useEffect, useState } from 'react';
+import { Modal, Table, message } from 'antd';
+import printJS from 'print-js';
+import logo from '@/assets/personalbio_logo.png';
+import { BaseButton } from '@/uiComponents';
+import { TitleProps, BorderProps, Props } from './data';
+import { listConfig } from '../config';
+import printStyles from './styles';
+import './index.scss';
+import request, { apiMap } from '@/server';
 
 const Title = (props: TitleProps) => {
     return (
@@ -24,8 +23,8 @@ const Border = (props: BorderProps) => {
 };
 
 const Index = ({ orderId, open, setOpen }: Props) => {
-    const [sampleBatch, setSampleBatch] = useState<string>("");
-    const [storageCode, setStorageCode] = useState<string>("");
+    const [sampleBatch, setSampleBatch] = useState<string>('');
+    const [storageCode, setStorageCode] = useState<string>('');
     const [orderType, setOrderType] = useState<number>(0);
     const [detailData, setDetailData] = useState<ObjType>({});
 
@@ -50,29 +49,29 @@ const Index = ({ orderId, open, setOpen }: Props) => {
     // 打印
     const printChange = () => {
         printJS({
-            type: "html",
+            type: 'html',
             scanStyles: false,
             style: printStyles,
-            printable: "ant-print-content",
-            ignoreElements: ["ant-print-preview", "ant-print-close"],
+            printable: 'ant-print-content',
+            ignoreElements: ['ant-print-preview', 'ant-print-close'],
         });
     };
 
     const getFieldValue = (values: any) => {
-        if (typeof values === "object" && !!values) {
+        if (typeof values === 'object' && !!values) {
             return values?.label;
         }
-        if (typeof values === "string") {
+        if (typeof values === 'string') {
             return values;
         }
         if ([1, -1].includes(values)) {
-            return values === 1 ? "是" : "否";
+            return values === 1 ? '是' : '否';
         }
         return values;
     };
 
     const tableData = (arr: ObjType[], name: string) => {
-        if (name === "混样/拆样策略" && arr) {
+        if (name === '混样/拆样策略' && arr) {
             return arr.filter((item: ObjType) => item?.mix_type?.value !== 0);
         }
         return arr;
@@ -96,7 +95,7 @@ const Index = ({ orderId, open, setOpen }: Props) => {
                             id="ant-print-preview"
                             onClick={printChange}
                             className="ant-print-btn"
-                            icon={<IconFontSymbol icon="icon-print" iconClass={`icon-symbol ant-print-symbol`} />}
+                            icon="icon-print"
                         >
                             打印
                         </BaseButton>
@@ -105,9 +104,7 @@ const Index = ({ orderId, open, setOpen }: Props) => {
                             id="ant-print-close"
                             className="ant-print-btn"
                             onClick={() => setOpen(false)}
-                            icon={
-                                <IconFontSymbol icon="icon-cancel_print" iconClass={`icon-symbol ant-print-symbol`} />
-                            }
+                            icon="icon-cancel_print"
                         >
                             关闭
                         </BaseButton>
@@ -123,10 +120,10 @@ const Index = ({ orderId, open, setOpen }: Props) => {
                                         <div className="ant-print-top">
                                             {item.options.map((data: ObjType, idx: number) => {
                                                 const values =
-                                                    data?.name === "sub_project_name"
-                                                        ? (detailData["projectName"] &&
-                                                              detailData["projectName"].name_cn) ||
-                                                          ""
+                                                    data?.name === 'sub_project_name'
+                                                        ? (detailData['projectName'] &&
+                                                              detailData['projectName'].name_cn) ||
+                                                          ''
                                                         : detailData[data?.tableName][data?.name];
                                                 return (
                                                     <div className="ant-print-block" key={idx}>
@@ -148,7 +145,7 @@ const Index = ({ orderId, open, setOpen }: Props) => {
                             detailData &&
                             detailData[item.tableName] &&
                             detailData[item.tableName].length === 0 &&
-                            item.tableName === "samplePrimerInfo"
+                            item.tableName === 'samplePrimerInfo'
                         )
                             return null;
                         return (
@@ -157,7 +154,7 @@ const Index = ({ orderId, open, setOpen }: Props) => {
                                 <Border>
                                     <Table
                                         columns={item.columns}
-                                        rowKey={"id"}
+                                        rowKey={'id'}
                                         pagination={false}
                                         dataSource={tableData(detailData[item.tableName], item.tableTitle)}
                                     />

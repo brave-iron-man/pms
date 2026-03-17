@@ -96,7 +96,7 @@ const Index = () => {
                         id="ant-print-preview"
                         onClick={printChange}
                         className="ant-print-btn"
-                        icon={<BaseIcon icon="icon-print" iconClass="ant-print-symbol" />}
+                        icon="icon-print"
                     >
                         打印
                     </BaseButton>
