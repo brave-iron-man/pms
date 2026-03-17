@@ -105,8 +105,16 @@ const Index = ({
     const getSubmitData = () => {
         const proposalTask: ObjType = { id, proposal_type: proposalType, web_operate_type: webOperateType };
         const proposalAnalysis: ObjType = { id: proposalAnalysisId };
-        const { project_cycle, project_finish_time, productline_name, approval_cycle, proposal_notes, ...rest } =
-            form.getFieldsValue();
+        const {
+            project_cycle,
+            project_finish_time,
+            productline_name,
+            approval_cycle,
+            proposal_notes,
+            groupOrderList,
+            storage_codes,
+            ...rest
+        } = form.getFieldsValue();
         const keys = Object.keys(rest);
         const outsourceData = getOutsourceData({
             webOperateType,
