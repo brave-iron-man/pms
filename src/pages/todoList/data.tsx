@@ -116,27 +116,10 @@ export const columns: any = (
       dataIndex: "is_deal",
       width: 120,
       render: (data: ObjType, record: ObjType) => {
-        const handleData = async (num: number) => {
-          try {
-            const data = await request.post(apiMap.proposaltodoDeal, {
-              id: record.id,
-            });
-            if (data.code === 200) {
-              message.success("处理成功！");
-              getTableList(params);
-            } else {
-              message.error(data.msg);
-            }
-          } catch (err) {
-            console.log(err);
-          }
-        };
-
         return (
           data?.label && (
             <Tag
               style={{ borderRadius: 10, cursor: "pointer" }}
-              onClick={() => handleData(data.value)}
               color={data.value === 1 ? "success" : "processing"}
               icon={
                 data.value === 1 ? (
