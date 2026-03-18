@@ -89,6 +89,7 @@ const Index = ({
     const [analyzeTodoType, setAnalyzeTodoType] = useState<number | undefined>(undefined); // 分析待办：1-自产、2-自产复制、3-委外
     const [productlineCode, setProductlineCode] = useState<string>(''); // 产品线编号
     const [projectTypeCount, setProjectTypeCount] = useState<number>(0); // 建库类型数量
+    const [orderIds, setOrderIds] = useState<string>(''); // 订单id用于预览订单信息
 
     useEffect(() => {
         // 获取详情
@@ -248,6 +249,7 @@ const Index = ({
                     : data.proposalAnalysis[item.name];
             });
 
+            setOrderIds(data.proposalTask?.order_ids);
             setProductlineCode(data.contractInfo?.productline_code);
             setMixInfo(data.mixInfo);
             setSupportManLabel(data.proposalTask.support_man || data.contractInfo?.support_man);
@@ -424,6 +426,7 @@ const Index = ({
                             }).length && (
                                 <ProposalInfo
                                     form={form}
+                                    orderIds={orderIds}
                                     webOperateType={webOperateType!}
                                     outsourceType={outsourceType!}
                                     isRedo={isRedo!}

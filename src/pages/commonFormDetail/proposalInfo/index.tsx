@@ -25,6 +25,7 @@ const typeMap: Record<string, React.FC> = {
 
 interface Props {
     form: FormInstance;
+    orderIds: string;
     webOperateType: number;
     proposalType: number;
     outsourceType: number;
@@ -39,6 +40,7 @@ interface Props {
 
 const Index = ({
     form,
+    orderIds,
     webOperateType,
     proposalType,
     outsourceType,
@@ -356,6 +358,8 @@ const Index = ({
                     } else if (rest.name === 'node_flow') {
                         obj.options = nodeFlow;
                         obj.optionFilterProp = 'label';
+                    } else if (rest.name === 'storage_codes') {
+                        obj.orderIds = orderIds;
                     }
 
                     if (webOperateType === 0 || webOperateType === 1) {

@@ -118,6 +118,16 @@ const Index = ({
                         dayjs().format('YYYY-MM-DD'),
                     );
                 }
+                emailData[item.task_code].main.content = emailData[item.task_code].main.content.replace(
+                    /<table style="[^"]*">/g,
+                    '<table style="width: 100%; border-collapse: collapse; font-size: 12px; font-family: 微软雅黑; border: 1px solid #000;">',
+                );
+                emailData[item.task_code].main.content = emailData[item.task_code].main.content.replace(
+                    /<td\s+([^>]*?)style\s*=\s*(["'])(.*?)\2([^>]*)>/g,
+                    (match: string, before: string, quote: string, oldStyle: string, after: string) =>
+                        `<td ${before} style="width: auto; text-align: center; border: 1px solid #000;" ${after}>`,
+                    // '<td colSpan="1" rowSpan="1" style="width: auto; text-align: center; border: 1px solid #000;">',
+                );
                 settlementEmailSend({
                     type: item.type,
                     id: data.settlement_id,
@@ -165,6 +175,8 @@ const Index = ({
     };
     const removeTabChange = (code: string) => {
         sendCodeRef.current.push(code);
+        console.log(sendCodeRef.current);
+        console.log(emailList);
         if (sendCodeRef.current.length === emailList.length) {
             removeTabKeys('settlementTodoDetail');
             list?.();

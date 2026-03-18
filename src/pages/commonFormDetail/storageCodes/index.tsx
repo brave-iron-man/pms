@@ -1,18 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import { CloseOutlined } from '@ant-design/icons';
 import styles from './index.module.scss';
-import { tabsStore, analyzeManageStore } from '@/stores';
 
 interface Props {
+    orderIds?: string;
     storage_codes?: string;
     onChange?: (value: string) => void;
 }
-const Index = ({ storage_codes, onChange }: Props) => {
-    const [data, setData] = useState<ObjType[]>([]);
-
+const Index = ({ orderIds, storage_codes, onChange }: Props) => {
     return (
         <div className={styles.container}>
-            <div className={styles.block}>SP251202042</div>
+            {storage_codes?.split(';')?.map((item, index) => (
+                <div
+                    className={styles.block}
+                    key={index}
+                    onClick={() => {
+                        const ids = orderIds?.split(';') || [];
+                        window.open(window.location.origin + `/pms/orderPreview/${ids[index]}`);
+                    }}
+                >
+                    {item}
+                </div>
+            ))}
         </div>
     );
 };
