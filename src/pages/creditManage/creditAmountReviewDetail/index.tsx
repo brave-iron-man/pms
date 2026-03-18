@@ -38,6 +38,17 @@ const creditAmountMap: ObjType = {
     },
 };
 
+const codeMap: ObjType = {
+    creditAmountReviewDetail: {
+        pass: 'pms_business_credit_audit_approve',
+        return: 'pms_business_credit_audit_reject',
+    },
+    saleCreditAmountReviewDetail: {
+        pass: 'pms_sale_credit_audit_pass',
+        return: 'pms_sale_credit_audit_return',
+    },
+};
+
 interface Props {
     page?: string;
 }
@@ -218,10 +229,10 @@ const Index = ({ page = 'creditAmountReviewDetail' }: Props) => {
         <div className="detail-container">
             <WorkflowPreview business_id={ids[0]} workflow_id={workflow_node!} />
             <DetailHeader text={CREDIT_DETAIL_NAME[credit_type]}>
-                {getPermission('pms_business_credit_audit_approve') && subNode !== 'processed' && (
+                {getPermission(codeMap[page].pass) && subNode !== 'processed' && (
                     <SubmitButtonModal type={'approved'} id={ids[0]} list={list} />
                 )}
-                {getPermission('pms_business_credit_audit_reject') && subNode !== 'processed' && (
+                {getPermission(codeMap[page].return) && subNode !== 'processed' && (
                     <SubmitButtonModal type={'back'} id={ids[0]} list={list} />
                 )}
             </DetailHeader>

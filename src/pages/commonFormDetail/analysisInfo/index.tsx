@@ -3,7 +3,7 @@ import { Row, Col, Form, Input, InputNumber, Select, DatePicker, FormInstance, S
 import dayjs, { Dayjs } from 'dayjs';
 import FilesUpload from '@/components/filesUpload';
 import AnalysisProject from '../analysisProject';
-import GroupTablePath from '../groupTablePath';
+import GroupOrderList from '../groupOrderList';
 import { numRe } from '@/utils/regular';
 import request, { apiMap } from '@/server';
 import { getGroupCloudFile, getExtraDisabled, getAnalysisType } from './data';
@@ -320,8 +320,8 @@ const Index = ({
                                     );
                                 })}
                                 <Col span={24}>
-                                    <Form.Item label="分组信息" name="group_info" valuePropName="group_info">
-                                        <GroupTablePath />
+                                    <Form.Item label="分组信息" name="groupOrderList" valuePropName="groupOrderList">
+                                        <GroupOrderList />
                                     </Form.Item>
                                 </Col>
                             </Fragment>
