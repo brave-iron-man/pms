@@ -42,7 +42,7 @@ const Index = () => {
             is_cloud: item.o_proposalanalysis.is_cloud,
             contract_num: item.o_proposaltask.contract_num,
             customer_name: item.o_proposaltask.customer_name,
-            sale_man: item.o_proposaltask.sale_man,
+            sale_man: item.m_contract.sale_man,
             task_code: item.o_proposaltask.task_code,
             settlement_code: item.p_settlement.settlement_code,
             storage_codes: item.o_proposaltask.storage_codes,
@@ -51,6 +51,10 @@ const Index = () => {
             data_free_credit_amount: item.m_contract.data_free_credit_amount,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_time: item.pl_operaterecord.operate_time,
+            completion_amount: item.completion_amount,
+            rec_amt: item.rec_amt,
+            completion_time: item.completion_time,
+            sale_area: item.sale_area,
           };
         });
         setDataSource(dataArr);
@@ -69,7 +73,7 @@ const Index = () => {
           page: pagesObj.page,
           page_size: pagesObj.size,
           data_params: requestParams,
-        }
+        },
       );
       if (status.value === 200) {
         window.open(data.url, "_self");
