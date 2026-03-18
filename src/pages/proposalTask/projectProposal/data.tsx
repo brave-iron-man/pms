@@ -1,4 +1,5 @@
 import { Popover } from "antd";
+import { tabsStore, proposalManageStore } from "@/stores";
 
 export const tagLevelMap: ObjType = {
   HIGH: "red",
@@ -6,6 +7,8 @@ export const tagLevelMap: ObjType = {
   LOW: "black",
 };
 export const columns = (tab: string): any => {
+  const { addTabKeys } = tabsStore;
+  const { setProposalAgency } = proposalManageStore;
   const waitProposalColumn = [
     {
       title: "标签",
@@ -527,6 +530,31 @@ export const columns = (tab: string): any => {
         singleSearch: true,
       },
       width: 150,
+      render: (text: string, record: ObjType) => {
+        return (
+          <Popover
+            content={text}
+            trigger="hover"
+          >
+            <a
+              onClick={(e) => {
+                e.preventDefault();
+                setProposalAgency({
+                  list: () => {},
+                  web_operate_type: 1,
+                  proposal_id: record.id,
+                  disabled: tab !== "1",
+                  // 重生产、重结算（重开题是正常的单子）
+                  // isRedo: record.exception_type === '重生产' || record.exception_type === '重结算',
+                });
+                setTimeout(() => addTabKeys("proposalAgencyDetail"));
+              }}
+            >
+              {text}
+            </a>
+          </Popover>
+        );
+      },
     },
     {
       title: "合同名称",

@@ -59,20 +59,16 @@ export const columns = (tab: string) => {
       title: "销售姓名",
       dataIndex: "sale_man",
       props: {
-        tableName: "o_proposaltask",
+        tableName: "m_contract",
         singleSearch: true,
       },
       width: 120,
     },
-    // {
-    //   title: "销售区域",
-    //   dataIndex: "node_flow",
-    //   props: {
-    //     tableName: "o_proposaltask",
-    //     singleSearch: true,
-    //   },
-    //   width: 120,
-    // },
+    {
+      title: "销售区域",
+      dataIndex: "sale_area",
+      width: 120,
+    },
     {
       title: "开题单号",
       dataIndex: "task_code",
@@ -250,13 +246,14 @@ export const columns = (tab: string) => {
       title: "销售姓名",
       dataIndex: "sale_man",
       props: {
-        tableName: "o_proposaltask",
+        tableName: "m_contract",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "销售区域",
+      dataIndex: "sale_area",
       width: 120,
     },
     {

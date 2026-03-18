@@ -1,6 +1,5 @@
 import { tabsStore, proposalManageStore } from "@/stores";
 import { Popover } from "antd";
-import { render } from "react-dom";
 const { addTabKeys } = tabsStore;
 const { setProposalAgency } = proposalManageStore;
 

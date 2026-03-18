@@ -79,11 +79,11 @@ const Index: React.FC<IProps> = (props) => {
           <div className={style.content}>
             <Checkbox.Group
               options={[
-                { label: "百度网盘", value: "1" },
-                { label: "TOS", value: "2" },
-                { label: "硬盘拷贝", value: "3" },
-                { label: "其他", value: "4" },
-                { label: "返样", value: "5" },
+                { label: "百度网盘", value: "2" },
+                { label: "TOS", value: "3" },
+                { label: "硬盘拷贝", value: "4" },
+                { label: "其他", value: "5" },
+                { label: "返样", value: "6" },
               ]}
               value={values}
               onChange={platformChange}
