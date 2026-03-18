@@ -148,6 +148,7 @@ const Index: React.FC<IProps> = ({ id }) => {
         width={1200}
         open={open}
         onCancel={() => setOpen(false)}
+        footer={null}
         title={"项目详情"}
       >
         {detailMap.map((item: ObjType, index: number) => {
