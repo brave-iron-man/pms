@@ -83,18 +83,14 @@ export const columns = (tab: "1" | "2") => {
       title: "销售姓名",
       dataIndex: "sale_man",
       props: {
-        tableName: "o_proposaltask",
+        tableName: "m_contract",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "销售区域",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   singleSearch: true,
-      // },
+      dataIndex: "sale_area",
       width: 120,
     },
     {
@@ -144,20 +140,12 @@ export const columns = (tab: "1" | "2") => {
     },
     {
       title: "结题金额",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   singleSearch: true,
-      // },
+      dataIndex: "completion_amount",
       width: 120,
     },
     {
       title: "结题应收",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   singleSearch: true,
-      // },
+      dataIndex: "rec_amt",
       width: 120,
     },
     {
@@ -180,20 +168,16 @@ export const columns = (tab: "1" | "2") => {
     },
     {
       title: "结题时间",
-      dataIndex: "insert_time",
-      props: {
-        tableName: "p_settlementchangetask",
-        showTime: true,
-      },
+      dataIndex: "completion_time",
       width: 120,
     },
     {
       title: "结算时间",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   showTime: true,
-      // },
+      dataIndex: "insert_time",
+      props: {
+        tableName: "p_settlement",
+        showTime: true,
+      },
       width: 120,
     },
     {
@@ -291,18 +275,14 @@ export const columns = (tab: "1" | "2") => {
       title: "销售名字",
       dataIndex: "sale_man",
       props: {
-        tableName: "o_proposaltask",
+        tableName: "m_contract",
         singleSearch: true,
       },
       width: 120,
     },
     {
       title: "销售区域",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   singleSearch: true,
-      // },
+      dataIndex: "sale_area",
       width: 120,
     },
     {
@@ -352,20 +332,12 @@ export const columns = (tab: "1" | "2") => {
     },
     {
       title: "结题金额",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   singleSearch: true,
-      // },
+      dataIndex: "completion_amount",
       width: 120,
     },
     {
       title: "结题应收",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   singleSearch: true,
-      // },
+      dataIndex: "rec_amt",
       width: 120,
     },
     {
@@ -388,20 +360,16 @@ export const columns = (tab: "1" | "2") => {
     },
     {
       title: "结题时间",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   showTime: true,
-      // },
+      dataIndex: "completion_time",
       width: 120,
     },
     {
       title: "结算时间",
-      // dataIndex: "insert_time",
-      // props: {
-      //   tableName: "p_settlementchangetask",
-      //   showTime: true,
-      // },
+      dataIndex: "insert_time",
+      props: {
+        tableName: "p_settlement",
+        showTime: true,
+      },
       width: 120,
     },
     {
