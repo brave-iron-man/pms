@@ -27,6 +27,7 @@ const Index = ({
   isNeedSubmitButton = true,
   title = "提交并发送",
   okText = "提交并发送",
+  list,
 }: Props) => {
   const [form] = Form.useForm();
   const [emailRestValue, setEmailRestValue] = useState<Record<string, any>>({});
@@ -39,7 +40,7 @@ const Index = ({
       apiMap.getReleaseEmailInfo,
       {
         id: ids[0],
-      }
+      },
     );
     if (status.value === 200) {
       listmodel(data);
@@ -54,7 +55,7 @@ const Index = ({
       return;
     }
     const value = selectedRows[0];
-    if (!value.content?.label || !value.result_type?.label) {
+    if (!value.data_type?.label && !value.result_type?.label) {
       message.warning("请选择正确的数据！");
       return;
     }
@@ -71,13 +72,16 @@ const Index = ({
     });
 
     if (status.value === 200) {
-      const targetData =
-        selectedRows[0].content.label +
-        `（${selectedRows[0].result_type.label}）`;
+      let targetData = "";
+      if (selectedRows[0]?.content.label === "分析结果") {
+        targetData = "分析结果" + `（${selectedRows[0].result_type.label}）`;
+      } else {
+        targetData = "原始数据" + `（${selectedRows[0].data_type.label}）`;
+      }
 
       if (targetData) {
         const obj = data.result.find((item: ObjType) =>
-          item.model_name.includes(targetData)
+          item.model_name.includes(targetData),
         );
         getEmailPreview(obj?.id, proposalData);
       } else {
@@ -90,7 +94,7 @@ const Index = ({
   // 获取模板数据
   const getEmailPreview = async (emailId: string, proposalData: ObjType) => {
     const { data, status, msg }: any = await request.get(
-      apiMap.emailPreview + emailId
+      apiMap.emailPreview + emailId,
     );
     if (status.value === 200) {
       const {
@@ -106,7 +110,7 @@ const Index = ({
       form.setFieldsValue({
         send_to: send_to.replace(
           "{{customer_email}}",
-          proposalData.customer_email
+          proposalData.customer_email,
         ),
         send_cc: send_cc
           .replace("{{sale_email}}", proposalData.sale_email)
@@ -115,7 +119,8 @@ const Index = ({
           .replace("{{project_name}}", proposalData.project_name)
           .replace("{{contract_code}}", proposalData.contract_code)
           .replace("{{customer_name}}", proposalData.customer_name)
-          .replace("{{customer_unit}}", proposalData.customer_unit),
+          .replace("{{customer_unit}}", proposalData.customer_unit)
+          .replace("{{contract_num}}", proposalData.contract_num),
         content: content
           .replace("{{customer_name}}", proposalData.customer_name)
           .replace("{{contract_num}}", proposalData.contract_num)
@@ -158,7 +163,7 @@ const Index = ({
       JSON.stringify({
         ...rest,
         ...emailRestValue,
-      })
+      }),
     );
     if (fileInfo?.length) {
       fileInfo.forEach((file: any) => {
@@ -171,10 +176,11 @@ const Index = ({
       formData,
       {
         headers: { "Content-Type": "multipart/form-data" },
-      }
+      },
     );
     if (status.value === 200) {
       message.success("发送成功！");
+      list?.();
       setOpen(false);
     } else {
       message.error(msg);
