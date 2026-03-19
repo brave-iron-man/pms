@@ -47,7 +47,7 @@ const Index = () => {
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.o_ordertask.id,
-            storage_code: item.l_sampleorder.storage_code,
+            storage_code: item.o_ordertask.storage_code,
             refer_receive_username: item?.p_credittask?.refer_receive_username,
             is_receive: item.o_ordertask.is_receive,
             receive_type: item.o_ordertask.receive_type,
@@ -146,7 +146,7 @@ const Index = () => {
               buttonIcon={"icon-order_form1"}
               modalTitleIcon={"icon-b_order_form"}
               modalTitle={"复制操作"}
-              modalText={`列表会新增一条${selectedRows[0]?.storage_code}-01 的数据，确定要复制订单吗？`}
+              modalText={`列表会新增一条${selectedRows[0]?.storage_code}的数据，确定要复制订单吗？`}
               requestUrl={apiMap.copyOrderTask}
               is_remark={true}
               inputField={"remark"}
