@@ -196,6 +196,7 @@ export const apiMap: ApisMap = {
   outsourceDataReturnList: "/pms/outsource/data/list/", // {tag} 委外数据返回列表
   exportOutsourceDataReturnList: "/pms/outsource/data/export/", // {tag} 导出委外数据返回列表
   finishOutsourceDataReturn: "/pms/outsource/data/complete", // 终止并结算-委外数据
+  outsourceDataDetailSubmit: "/pms/outsource/data/submit", // 委外数据返回详情-提交
   outsourceDataBack: "/pms/outsource/data/back", // 退回-委外数据
 
   genProposalInfo: "/pms/proposal/genProposalInfo", // 开题管理-生成开题单信息
