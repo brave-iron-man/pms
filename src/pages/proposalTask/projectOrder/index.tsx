@@ -48,7 +48,6 @@ const Index = () => {
           return {
             id: item.o_ordertask.id,
             storage_code: item.o_ordertask.storage_code,
-            refer_receive_username: item?.p_credittask?.refer_receive_username,
             is_receive: item.o_ordertask.is_receive,
             receive_type: item.o_ordertask.receive_type,
             receive_username: item.o_ordertask.receive_username,
@@ -68,12 +67,13 @@ const Index = () => {
             order_type: item.l_sampleorder.order_type,
             task_platform: item.o_ordertask.task_platform,
             seq_name: item.o_ordertask.seq_name,
-            pms_proj_type: item.m_product.pms_proj_type,
-            analysis_type: item.m_product.analysis_type,
+            analysis_type: item.m_product_relation.analysis_type,
             update_username: item.o_ordertask.update_username,
             remark: item.o_ordertask.remark,
             update_time: item.o_ordertask.update_time,
             sale_area: item.l_sampleorder.sale_area,
+            opr_name: item.m_salesopr.opr_name,
+            pms_proj_type_dict: item?.pms_proj_type_dict.label,
           };
         });
         setDataSource(dataArr);
