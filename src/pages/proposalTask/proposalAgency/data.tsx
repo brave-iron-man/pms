@@ -135,11 +135,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
     },
     {
       title: "销售区域",
-      // dataIndex: "cancel_amount",
-      // props: {
-      //   tableName: "p_cancelverification",
-      //   singleSearch: true,
-      // },
+      dataIndex: "sale_dept",
       width: 150,
     },
     {
@@ -292,7 +288,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
     },
     {
       title: "测序策略",
-      dataIndex: "seq_type",
+      dataIndex: "seq_name",
       props: {
         tableName: "o_proposaltask",
         singleSearch: true,
@@ -301,7 +297,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
     },
     {
       title: "建库类型/项目类型",
-      dataIndex: "pms_proj_type",
+      dataIndex: "pms_proj_type_dict",
       width: 190,
     },
     {

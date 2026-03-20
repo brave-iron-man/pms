@@ -177,9 +177,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "实验平台",
-      dataIndex: "seq_machine",
+      dataIndex: "task_platform",
       props: {
-        tableName: "m_product",
+        tableName: "o_ordertask",
         singleSearch: true,
       },
       width: 120,
@@ -421,9 +421,9 @@ export const columns = (tab: string): any => {
     },
     {
       title: "实验平台",
-      dataIndex: "node_flow",
+      dataIndex: "task_platform",
       props: {
-        tableName: "m_product",
+        tableName: "o_ordertask",
         singleSearch: true,
       },
       width: 150,

@@ -3875,8 +3875,14 @@ export const getProposalData = ({
       return obj[proposalType] || [];
     } else {
       const obj: ObjType = {
-        1: proteinMetabolismData,
-        6: proteinMetabolismData,
+        1: [
+          ...proteinMetabolismData.slice(0, 15),
+          ...proteinMetabolismData.slice(15),
+        ],
+        6: [
+          ...proteinMetabolismData.slice(0, 15),
+          ...proteinMetabolismData.slice(15),
+        ],
         2: highThroughputData,
         5: highThroughputData,
         4: onlyAnalyzeData,

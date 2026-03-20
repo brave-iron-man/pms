@@ -11,10 +11,10 @@ export const columns = [
   },
   {
     title: "参考接收人",
-    dataIndex: "refer_receive_username",
+    dataIndex: "opr_name",
     width: 150,
     props: {
-      tableName: "p_credittask",
+      tableName: "m_salesopr",
       multiSearch: true,
     },
   },
@@ -247,18 +247,14 @@ export const columns = [
   },
   {
     title: "建库类型/项目类型",
-    dataIndex: "pms_proj_type",
-    props: {
-      tableName: "m_product",
-      singleSearch: true,
-    },
+    dataIndex: "pms_proj_type_dict",
     width: 190,
   },
   {
     title: "分析类型",
     dataIndex: "analysis_type",
     props: {
-      tableName: "m_product",
+      tableName: "m_product_relation",
       singleSearch: true,
     },
     width: 150,

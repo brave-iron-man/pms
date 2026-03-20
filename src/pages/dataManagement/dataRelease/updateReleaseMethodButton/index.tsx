@@ -35,14 +35,14 @@ const Index: React.FC<IProps> = (props) => {
           result: values.join(";"),
         },
       });
-      const { status } = res;
+      const { status, msg } = res;
       if (status.value === 200) {
         message.success("释放成功");
         refreshList?.();
         resetKeys?.();
         setOpen(false);
       } else {
-        message.error("释放失败");
+        message.error(msg);
       }
     } catch (err) {
       console.log(err);
