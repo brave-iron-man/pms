@@ -36,11 +36,23 @@ const Index = () => {
 
   // 待提交列表
   const getOrderList = useCallback(async () => {
+    const data_params = JSON.parse(JSON.stringify(requestParams));
+    if (data_params?.m_product?.product_name) {
+      data_params.m_product.name_cn = {
+        ...data_params.m_product.product_name,
+      };
+      delete data_params.m_product.product_name;
+    } else if (data_params?.m_productline?.productline_name) {
+      data_params.m_productline.name_cn = {
+        ...data_params.m_productline.productline_name,
+      };
+      delete data_params.m_productline.productline_name;
+    }
     try {
       const res = await request.post(apiMap.getOrderList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params,
       });
       const { status, data } = res;
       if (status.value === 200) {
@@ -101,11 +113,23 @@ const Index = () => {
   };
 
   const downloadList = async () => {
+    const data_params = JSON.parse(JSON.stringify(requestParams));
+    if (data_params?.m_product?.product_name) {
+      data_params.m_product.name_cn = {
+        ...data_params.m_product.product_name,
+      };
+      delete data_params.m_product.product_name;
+    } else if (data_params?.m_productline?.productline_name) {
+      data_params.m_productline.name_cn = {
+        ...data_params.m_productline.productline_name,
+      };
+      delete data_params.m_productline.productline_name;
+    }
     try {
       const { status, data } = await request.post(apiMap.excelOrderList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params,
       });
       if (status.value === 200) {
         window.open(data.url, "_self");
@@ -146,7 +170,7 @@ const Index = () => {
               buttonIcon={"icon-order_form1"}
               modalTitleIcon={"icon-b_order_form"}
               modalTitle={"复制操作"}
-              modalText={`列表会新增一条${selectedRows[0]?.storage_code}的数据，确定要复制订单吗？`}
+              modalText={`列表会新增一条${selectedRows[0]?.storage_code}-01 的数据，确定要复制订单吗？`}
               requestUrl={apiMap.copyOrderTask}
               is_remark={true}
               inputField={"remark"}
