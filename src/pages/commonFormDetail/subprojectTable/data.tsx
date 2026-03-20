@@ -68,7 +68,7 @@ export const addColumns: ObjType[] = [
         title: '合同编号',
         dataIndex: 'contract_code',
         fixed: 'left',
-        width: 140,
+        width: 150,
         props: {
             tableName: 'm_project',
             singleSearch: true,
@@ -84,7 +84,7 @@ export const addColumns: ObjType[] = [
     {
         title: '子项目编号',
         dataIndex: 'project_code',
-        width: 150,
+        width: 180,
         props: {
             tableName: 'm_project',
             singleSearch: true,
@@ -101,7 +101,7 @@ export const addColumns: ObjType[] = [
         title: '子项目名称',
         dataIndex: 'project_name',
         alias: 'name_cn',
-        width: 150,
+        width: 300,
         props: {
             tableName: 'm_project',
             singleSearch: true,
@@ -135,7 +135,7 @@ export const addColumns: ObjType[] = [
         title: '客户单位',
         dataIndex: 'customer_name',
         alias: 'name_cn',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'm_customer',
             singleSearch: true,
@@ -151,7 +151,8 @@ export const addColumns: ObjType[] = [
     {
         title: '子项目金额',
         dataIndex: 'project_price',
-        align: 'right',
+        // align: 'right',
+        width: 150,
         props: {
             tableName: 'm_project',
             singleSearch: true,
@@ -160,7 +161,7 @@ export const addColumns: ObjType[] = [
         render: (value: number) => {
             return (
                 <Popover content={getAmountThousandth({ value })}>
-                    <div>{getAmountThousandth({ value })}</div>
+                    <div style={{ textAlign: 'right' }}>{getAmountThousandth({ value })}</div>
                 </Popover>
             );
         },
