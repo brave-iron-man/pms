@@ -10,6 +10,13 @@ import { getProposalIncrementDisabled } from './data';
 import { columns, addColumns, editFields, fieldsMap } from './data';
 import styles from './index.module.scss';
 
+const amountChange = (value: string | number) => {
+    if (typeof value === 'string') {
+        return value.replace(/,/g, '');
+    }
+    return value ?? 0;
+};
+
 interface ButtonTableProps {
     form: FormInstance;
     disabled: boolean;
@@ -119,13 +126,13 @@ const ButtonTable = ({
         }
 
         const data = proposalProjectInfo.filter(
-            (item: ObjType) => !proposalProjectInfoRowKeys.includes(item.project_code)
+            (item: ObjType) => !proposalProjectInfoRowKeys.includes(item.project_code),
         );
 
         const proposalAmount = [];
         const incrementAmount = [];
-        const proposal_amount = form.getFieldValue('proposal_amount') || 0;
-        const increment_amount = form.getFieldValue('increment_amount') || 0;
+        const proposal_amount = amountChange(form.getFieldValue('proposal_amount'));
+        const increment_amount = amountChange(form.getFieldValue('increment_amount'));
         data.forEach((item: ObjType, index: number) => {
             const actual_proposal_amount = new Big(`${item.proposal_amount}`)
                 .plus(`${item.increment_amount}`)
@@ -153,7 +160,6 @@ const ButtonTable = ({
                 value: actual_total_proposal_amount,
             }),
         });
-
         setProposalProjectInfo(data);
         setProposalProjectInfoRowKeys([]);
     };
@@ -188,7 +194,7 @@ const ButtonTable = ({
                     删除
                 </BaseButton>
             </div>
-            <BaseModal title="子项目列表" width={1000} open={open} onCancel={handleCancel} onOk={handleOk}>
+            <BaseModal title="子项目列表" width={1200} open={open} onCancel={handleCancel} onOk={handleOk}>
                 <TableComponent
                     rowKey="project_code"
                     columns={addColumns}
@@ -199,7 +205,7 @@ const ButtonTable = ({
                     requestParams={requestParams}
                     setRequestParams={setRequestParams}
                     setPagesObj={setPagesObj}
-                    scroll={{ x: 1000, y: 500 }}
+                    scroll={{ x: 2100, y: 500 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
@@ -228,8 +234,8 @@ const Index = ({
         const proposalAmount = [];
         const incrementAmount = [];
         const keys = Object.keys(row);
-        const proposal_amount = form.getFieldValue('proposal_amount') || 0;
-        const increment_amount = form.getFieldValue('increment_amount') || 0;
+        const proposal_amount = amountChange(form.getFieldValue('proposal_amount'));
+        const increment_amount = amountChange(form.getFieldValue('increment_amount'));
         proposalProjectInfo.forEach((item: ObjType, index: number) => {
             if (item.project_code === row.project_code) {
                 editFields.forEach((k) => {
