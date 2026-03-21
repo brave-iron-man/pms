@@ -408,7 +408,6 @@ const Index = ({
         open={open}
         setOpen={setOpen}
         list={outsourceType === 2 ? handleSubmit : submitProposal}
-        outsourceType={outsourceType}
         content={
           <CustomTooltip
             proposal_amount={getAmount(form.getFieldValue("proposal_amount"))}

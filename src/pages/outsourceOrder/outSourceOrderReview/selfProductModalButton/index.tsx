@@ -13,12 +13,11 @@ const Index: React.FC<PropsType> = (props) => {
   const [form] = Form.useForm();
 
   const openModal = () => {
-    // if (ids.length < 1) {
-    //   message.warning("请选择数据进行操作！");
-    //   return;
-    // }
-    // setOpen(true);
-    message.warning("功能暂未开放！");
+    if (ids.length < 1) {
+      message.warning("请选择数据进行操作！");
+      return;
+    }
+    setOpen(true);
   };
 
   const handleOk = async () => {
@@ -54,6 +53,7 @@ const Index: React.FC<PropsType> = (props) => {
         onOk={handleOk}
         afterClose={() => form.resetFields()}
       >
+        <div>确定要把订单转派到Lims？</div>
         <Form
           form={form}
           layout="vertical"
