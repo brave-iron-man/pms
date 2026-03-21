@@ -12,6 +12,13 @@ import { getNumThousandth, getAmountThousandth } from '@/utils/tools';
 import { getReProductType, getTaskType } from './data';
 import { getProposalData } from './data';
 
+const amountChange = (value: string | number) => {
+    if (typeof value === 'string') {
+        return value.replace(/,/g, '');
+    }
+    return value ?? 0;
+};
+
 const typeMap: Record<string, React.FC> = {
     input: Input,
     number: InputNumber,
@@ -250,9 +257,9 @@ const Index = ({
         const proposalAmount: number[] = [];
         const incrementAmount: number[] = [];
         // 子项目的可开题金额
-        const open_proposal_amt = Number(form.getFieldValue('open_proposal_amt') ?? 0);
+        const open_proposal_amt = Number(amountChange(form.getFieldValue('open_proposal_amt')));
         const proposal_amount = negativeDecimalNumRe.test(value) ? value : 0;
-        const increment_amount = form.getFieldValue('increment_amount') || 0;
+        const increment_amount = Number(amountChange(form.getFieldValue('increment_amount')));
         proposalProjectInfo.forEach((item) => {
             proposalAmount.push(item.proposal_amount || 0);
             incrementAmount.push(item.increment_amount || 0);
@@ -286,7 +293,7 @@ const Index = ({
         const amountArr = [];
         const value = e.target.value.replaceAll(',', '');
         const increment_amount = decimalNumRe.test(value) ? value : 0;
-        const proposal_amount = form.getFieldValue('proposal_amount') || 0;
+        const proposal_amount = Number(amountChange(form.getFieldValue('proposal_amount')));
         proposalProjectInfo.forEach((item) => {
             amountArr.push(item.proposal_amount || 0, item.increment_amount || 0);
         });
