@@ -264,13 +264,16 @@ const Index = ({
     }
   };
 
-  const handleSubmit = async (data: ObjType) => {
+  const handleSubmit = async () => {
     try {
       const { status, msg } = await request.post(
         apiMap.outsourceDataDetailSubmit,
         {
           ids: [id],
-          datas: data,
+          datas: {
+            outsource_path: form.getFieldValue("outsource_path"),
+            outsource_auth: form.getFieldValue("outsource_auth"),
+          },
         },
       );
       if (status.value === 200) {
