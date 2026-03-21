@@ -86,6 +86,7 @@ const Index = () => {
             sale_area: item.l_sampleorder.sale_area,
             opr_name: item.m_salesopr.opr_name,
             pms_proj_type_dict: item?.pms_proj_type_dict.label,
+            refer_receive_username: item?.o_ordertask.refer_receive_username,
           };
         });
         setDataSource(dataArr);
