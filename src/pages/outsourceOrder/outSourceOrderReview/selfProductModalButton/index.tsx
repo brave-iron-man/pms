@@ -5,12 +5,14 @@ import request, { apiMap } from "@/server";
 
 interface PropsType {
   ids: string[];
+  refreshList: () => void;
 }
 
 const Index: React.FC<PropsType> = (props) => {
-  const { ids } = props;
+  const { ids, refreshList } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [form] = Form.useForm();
+  const [platformData, setPlatformData] = useState<OptionsType[]>([]);
 
   const openModal = () => {
     if (ids.length < 1) {
@@ -23,16 +25,55 @@ const Index: React.FC<PropsType> = (props) => {
   const handleOk = async () => {
     try {
       const values = await form.validateFields();
-      const { status, data } = await request.post(apiMap.outSourceOrderReview);
+      const { status, msg } = await request.post(apiMap.assignLibGroup, {
+        ids: ids,
+        datas: values,
+      });
       if (status.value === 200) {
         message.success("转自产成功");
         setOpen(false);
+        refreshList();
+      } else {
+        message.error(msg);
       }
-      console.log(data);
     } catch (err) {
       console.log(err);
     }
   };
+
+  const getPlatforms = async () => {
+    try {
+      const { data, status } = await request.post(apiMap.getLibGroupList, {
+        page: 1,
+        page_size: 999,
+        data_params: {
+          b_executivegroup: {
+            data_status: {
+              value: 0,
+              is_null: -1,
+              is_precision: 1,
+            },
+          },
+        },
+      });
+      if (status.value === 200) {
+        setPlatformData(
+          data.map((item: string) => ({
+            label: item,
+            value: item,
+          })),
+        );
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  };
+
+  useEffect(() => {
+    if (open) {
+      getPlatforms();
+    }
+  }, [open]);
 
   return (
     <>
@@ -61,21 +102,20 @@ const Index: React.FC<PropsType> = (props) => {
           <Row>
             <Col span={24}>
               <Form.Item
-                name="a"
+                name="lib_group"
                 label="实验平台"
+                rules={[{ required: true, message: "请选择实验平台" }]}
               >
                 <Select
-                  options={[
-                    { label: "基因工程", value: "1" },
-                    { label: "蛋白代谢", value: "2" },
-                  ]}
+                  options={platformData}
+                  placeholder="请选择实验平台"
                 />
               </Form.Item>
             </Col>
 
             <Col span={24}>
               <Form.Item
-                name="b"
+                name="remark"
                 label="备注"
               >
                 <Input.TextArea />

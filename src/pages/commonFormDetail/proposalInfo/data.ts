@@ -256,6 +256,28 @@ export const highThroughputData: ObjType[] = [
     },
   },
   {
+    label: "允许数据量浮动范围",
+    name: "data_range",
+    component: "select",
+    props: {
+      placeholder: "请选择数据量浮动范围",
+      options: [
+        {
+          label: "浮动5%",
+          value: 0.05,
+        },
+        {
+          label: "浮动10%",
+          value: 0.1,
+        },
+        {
+          label: "不允许浮动",
+          value: 0,
+        },
+      ],
+    },
+  },
+  {
     label: "开题备注",
     name: "remark",
     component: "textarea",
@@ -946,6 +968,28 @@ export const proposalAgencyHighThroughputData: ObjType[] = [
     props: {
       disabled: true,
       placeholder: "入库单号",
+    },
+  },
+  {
+    label: "允许数据量浮动范围",
+    name: "data_range",
+    component: "select",
+    props: {
+      placeholder: "请选择数据量浮动范围",
+      options: [
+        {
+          label: "浮动5%",
+          value: 0.05,
+        },
+        {
+          label: "浮动10%",
+          value: 0.1,
+        },
+        {
+          label: "不允许浮动",
+          value: 0,
+        },
+      ],
     },
   },
   {
@@ -3875,14 +3919,8 @@ export const getProposalData = ({
       return obj[proposalType] || [];
     } else {
       const obj: ObjType = {
-        1: [
-          ...proteinMetabolismData.slice(0, 15),
-          ...proteinMetabolismData.slice(15),
-        ],
-        6: [
-          ...proteinMetabolismData.slice(0, 15),
-          ...proteinMetabolismData.slice(15),
-        ],
+        1: proteinMetabolismData,
+        6: proteinMetabolismData,
         2: highThroughputData,
         5: highThroughputData,
         4: onlyAnalyzeData,

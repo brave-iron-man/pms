@@ -39,7 +39,7 @@ const Index = () => {
           page: pagesObj.page,
           page_size: pagesObj.size,
           data_params: requestParams,
-        }
+        },
       );
       const { status, data } = res;
       if (status.value === 200) {
@@ -80,7 +80,7 @@ const Index = () => {
           page: pagesObj.page,
           page_size: pagesObj.size,
           data_params: requestParams,
-        }
+        },
       );
       if (status.value === 200) {
         window.open(data.url, "_self");
@@ -105,7 +105,7 @@ const Index = () => {
       setSelectedRowKeys(selectedRowKeys);
       setSelectedRows(selectedRows);
     },
-    []
+    [],
   );
 
   const tabItems = [
@@ -149,7 +149,10 @@ const Index = () => {
           )}
 
           {getPermission("pms_operation_outsourcing_order_audit_transfer") && (
-            <SelfProductModalButton ids={selectedRowKeys} />
+            <SelfProductModalButton
+              ids={selectedRowKeys}
+              refreshList={getReviewList}
+            />
           )}
         </Table>
       ),

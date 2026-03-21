@@ -167,6 +167,7 @@ export const apiMap: ApisMap = {
   qualityExport: "/pms/outsource/quality/export/", //{tag} 导出-委外订单质检
   getEmailInfo: "/pms/outsource/quality/getEmailInfo", // 获取邮件信息
   getEmailInfoSend: "/pms/outsource/quality/send", // 发送邮件
+  assignLibGroup: "/pms/outsource/order/assignLibGroup", // 转自产
   // 委外项目开题
   outsourceProjectProposalList: "/pms/outsource/proposal/list/", // {tag} 获取委外项目开题列表
   preOutsourceProposalList: "/pms/outsource/getPreProposalList", // 获取预开题列表
@@ -198,6 +199,7 @@ export const apiMap: ApisMap = {
   finishOutsourceDataReturn: "/pms/outsource/data/complete", // 终止并结算-委外数据
   outsourceDataDetailSubmit: "/pms/outsource/data/submit", // 委外数据返回详情-提交
   outsourceDataBack: "/pms/outsource/data/back", // 退回-委外数据
+  getLibGroupList: "/sample/reviewOrder/getLibGroupList", // 获取实验小组列表
 
   genProposalInfo: "/pms/proposal/genProposalInfo", // 开题管理-生成开题单信息
   getProposalInfo: "/pms/proposal/getProposalInfo", // 开题管理-获取开题单信息
