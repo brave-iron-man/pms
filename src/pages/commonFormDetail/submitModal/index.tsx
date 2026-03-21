@@ -8,9 +8,8 @@ interface Props {
   open: boolean;
   setOpen: (value: boolean) => void;
   list: (value: ObjType) => void;
-  outsourceType?: number;
 }
-const Index = ({ content, open, setOpen, list, outsourceType }: Props) => {
+const Index = ({ content, open, setOpen, list }: Props) => {
   const [form] = Form.useForm();
   return (
     <BaseModal
@@ -28,26 +27,6 @@ const Index = ({ content, open, setOpen, list, outsourceType }: Props) => {
         form={form}
         clearOnDestroy={true}
       >
-        {outsourceType === 2 && (
-          <Form.Item
-            label="委外数据路径"
-            name="outsource_path"
-            style={marginBottom}
-          >
-            <Input placeholder="请输入委外数据路径" />
-          </Form.Item>
-        )}
-
-        {outsourceType === 2 && (
-          <Form.Item
-            label="供应商账号密码"
-            name="outsource_auth"
-            style={marginBottom}
-          >
-            <Input placeholder="请输入供应商账号密码" />
-          </Form.Item>
-        )}
-
         <Form.Item
           label="备注"
           name="remark"

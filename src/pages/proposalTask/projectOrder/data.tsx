@@ -11,10 +11,10 @@ export const columns = [
   },
   {
     title: "参考接收人",
-    dataIndex: "opr_name",
+    dataIndex: "refer_receive_username",
     width: 150,
     props: {
-      tableName: "m_salesopr",
+      tableName: "o_ordertask",
       multiSearch: true,
     },
   },
