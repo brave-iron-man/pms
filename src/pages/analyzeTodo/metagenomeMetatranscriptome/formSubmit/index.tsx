@@ -8,7 +8,7 @@ import {
   Modal,
   Radio,
   Row,
-  Select,
+  Select
 } from "antd";
 import { FormInstance } from "antd/lib";
 import AddHistoryButton from "../../components/addHistoryButton";
@@ -25,12 +25,12 @@ interface IProps {
 
 const options = [
   { label: "是", value: 1 },
-  { label: "否", value: -1 },
+  { label: "否", value: -1 }
 ];
 
 const { confirm } = Modal;
 
-const Index: React.FC<IProps> = (props) => {
+const Index: React.FC<IProps> = props => {
   const { form, setHistoryProjectData, otherDataChange } = props;
   const [isOtherData, setIsOtherData] = useState<boolean>(false);
   const [isCloudSystem, setIsCloudSystem] = useState<boolean>(true);
@@ -43,13 +43,13 @@ const Index: React.FC<IProps> = (props) => {
     try {
       const { data } = await httpClient.post(apiMap.dictList, {
         datas: {
-          type: "proposal_cloud_system",
-        },
+          type: "proposal_cloud_system"
+        }
       });
       const result = data.s_dict.slice(1).map((item: ObjType) => {
         return {
           label: item.label,
-          value: item.label,
+          value: item.label
         };
       });
       setCloudSystemOptions(result);
@@ -70,7 +70,7 @@ const Index: React.FC<IProps> = (props) => {
       onOk: () => {
         setIsCloudSystem(false);
         message.success("申请成功");
-      },
+      }
     });
   };
 
@@ -83,10 +83,7 @@ const Index: React.FC<IProps> = (props) => {
   }, [form.getFieldValue("cloud_system")]);
 
   return (
-    <Form
-      form={form}
-      layout={"horizontal"}
-    >
+    <Form form={form} layout={"horizontal"}>
       <Card title={"项目信息"}>
         <Row>
           <Col span={7}>
@@ -95,42 +92,27 @@ const Index: React.FC<IProps> = (props) => {
               name="sample_bath"
               rules={[{ required: true, message: "请输入订单编号" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入订单编号"
-              />
+              <Input disabled placeholder="请输入订单编号" />
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="合同编号"
               name={"contract_code"}
               rules={[{ required: true, message: "请输入合同编号" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入合同编号"
-              />
+              <Input disabled placeholder="请输入合同编号" />
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="产品名称"
               name="name_cn"
               rules={[{ required: true, message: "请输入产品名称" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入产品名称"
-              />
+              <Input disabled placeholder="请输入产品名称" />
             </Form.Item>
           </Col>
 
@@ -140,18 +122,12 @@ const Index: React.FC<IProps> = (props) => {
               name="project_type"
               rules={[{ required: true, message: "请输入建库类型" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入建库类型"
-              />
+              <Input disabled placeholder="请输入建库类型" />
             </Form.Item>
           </Col>
 
           {isCloudSystem && (
-            <Col
-              span={7}
-              offset={1}
-            >
+            <Col span={7} offset={1}>
               <Form.Item
                 label="云平台账号"
                 name={"account"}
@@ -177,8 +153,8 @@ const Index: React.FC<IProps> = (props) => {
                           return Promise.reject(new Error("云平台账号不存在"));
                         }
                       }
-                    },
-                  },
+                    }
+                  }
                 ]}
               >
                 <Input
@@ -192,10 +168,7 @@ const Index: React.FC<IProps> = (props) => {
           )}
 
           {isCloudSystem && (
-            <Col
-              span={7}
-              offset={1}
-            >
+            <Col span={7} offset={1}>
               <Form.Item
                 label="云平台系统"
                 name={"cloud_system"}
@@ -220,16 +193,13 @@ const Index: React.FC<IProps> = (props) => {
                   color: "#888",
                   fontSize: "16px",
                   margin: "6px 0 0 10px",
-                  cursor: "pointer",
+                  cursor: "pointer"
                 }}
               />
             </Col>
           )}
 
-          <Col
-            span={isCloudSystem ? 14 : 13}
-            offset={isCloudSystem ? 0 : 1}
-          >
+          <Col span={isCloudSystem ? 14 : 13} offset={isCloudSystem ? 0 : 1}>
             <Form.Item
               label="是否跟历史项目一起分析"
               name="is_his"
@@ -252,10 +222,10 @@ const Index: React.FC<IProps> = (props) => {
                 disabled={
                   groupTableDetail?.metagenomeMetatranscriptome?.tab === 2
                 }
-                onChange={(data) =>
+                onChange={data =>
                   setHistoryProjectData(((preData: any) => [
                     ...data,
-                    ...preData,
+                    ...preData
                   ]) as any)
                 }
               />
@@ -273,7 +243,7 @@ const Index: React.FC<IProps> = (props) => {
                 }
                 placeholder="请选择"
                 options={options}
-                onChange={(value) => setIsOtherData(value === 1)}
+                onChange={value => setIsOtherData(value === 1)}
               />
             </Form.Item>
           </Col>
@@ -285,10 +255,7 @@ const Index: React.FC<IProps> = (props) => {
           setOpen={setIsOtherData}
         />
       </Card>
-      <Card
-        title="剔除宿主与数据库选择"
-        style={{ marginTop: 20 }}
-      >
+      <Card title="剔除宿主与数据库选择" style={{ marginTop: 20 }}>
         <Col span={7}>
           <Form.Item
             label="是否需要剔除宿主"
@@ -305,10 +272,7 @@ const Index: React.FC<IProps> = (props) => {
         </Col>
 
         {is_remove_host === 1 && (
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="链接"
               name="host_link"
@@ -334,10 +298,14 @@ const Index: React.FC<IProps> = (props) => {
               disabled={
                 groupTableDetail?.metagenomeMetatranscriptome?.tab === 2
               }
-              options={[
-                { label: "GTDB", value: "GTDB" },
-                { label: "NCBI", value: "NCBI" },
-              ]}
+              options={
+                isCloudSystem
+                  ? [
+                      { label: "GTDB", value: "GTDB" },
+                      { label: "NCBI", value: "NCBI" }
+                    ]
+                  : [{ label: "NCBI", value: "NCBI" }]
+              }
             />
           </Form.Item>
         </Col>
