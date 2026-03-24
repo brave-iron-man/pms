@@ -75,6 +75,7 @@ const Index = ({ webOperateType, analyzeTodoType, isOutsource, open, setOpen, is
         >
             <div>开题单号</div>
             <Select
+                showSearch
                 style={{
                     width: '100%',
                     marginTop: 12,
