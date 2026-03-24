@@ -7,6 +7,7 @@ import SpeciesExplain from "../speciesExplain";
 import httpClient, { apiMap } from "@/server";
 import { useRouter } from "@/hooks";
 import { BaseButton } from "@/uiComponents";
+import type { RuleObject } from "antd/es/form";
 
 interface IProps {
   form: FormInstance;
@@ -16,9 +17,9 @@ interface IProps {
 
 const options = [
   { label: "是", value: 1 },
-  { label: "否", value: -1 },
+  { label: "否", value: -1 }
 ];
-const Index: React.FC<IProps> = (props) => {
+const Index: React.FC<IProps> = props => {
   const { location } = useRouter();
   const { form, setHistoryProjectData, otherDataChange } = props;
   const [isOtherData, setIsOtherData] = useState<boolean>(false);
@@ -32,13 +33,13 @@ const Index: React.FC<IProps> = (props) => {
     try {
       const { data } = await httpClient.post(apiMap.dictList, {
         datas: {
-          type: "group_species",
-        },
+          type: "group_species"
+        }
       });
       const result = data.s_dict.map((item: ObjType) => {
         return {
           label: item.label,
-          value: item.label,
+          value: item.label
         };
       });
       setSpeciesOptions(result);
@@ -51,11 +52,28 @@ const Index: React.FC<IProps> = (props) => {
     getSpeciesOption();
   }, []);
 
+  // 自定义校验逻辑
+  const checkNumberRules = (_: RuleObject, value: any) => {
+    if (!value) {
+      return Promise.resolve();
+    }
+
+    // 判断首个字符是否为数字 (\d 代表数字 0-9)
+    if (/^\d/.test(value)) {
+      // 如果首字符是数字，再判断整个字符串是否全为数字
+      if (!/^\d+$/.test(value)) {
+        return Promise.reject(
+          new Error("首字符为数字时，后续内容也必须全是数字")
+        );
+      }
+    }
+
+    // 首字符不是数字的情况，直接校验通过
+    return Promise.resolve();
+  };
+
   return (
-    <Form
-      form={form}
-      layout={"horizontal"}
-    >
+    <Form form={form} layout={"horizontal"}>
       <Card title={"项目信息"}>
         <Row>
           <Col span={7}>
@@ -64,42 +82,27 @@ const Index: React.FC<IProps> = (props) => {
               name="sample_bath"
               rules={[{ required: true, message: "请输入订单编号" }]}
             >
-              <Input
-                placeholder="请输入订单编号"
-                disabled={true}
-              />
+              <Input placeholder="请输入订单编号" disabled={true} />
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="合同编号"
               name={"contract_code"}
               rules={[{ required: true, message: "请输入合同编号" }]}
             >
-              <Input
-                placeholder="请输入合同编号"
-                disabled={true}
-              />
+              <Input placeholder="请输入合同编号" disabled={true} />
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="产品类型"
               name="name_cn"
               rules={[{ required: true, message: "请输入产品名称" }]}
             >
-              <Input
-                placeholder="请输入产品名称"
-                disabled={true}
-              />
+              <Input placeholder="请输入产品名称" disabled={true} />
             </Form.Item>
           </Col>
 
@@ -109,17 +112,11 @@ const Index: React.FC<IProps> = (props) => {
               name="project_type"
               rules={[{ required: true, message: "请输入建库类型" }]}
             >
-              <Input
-                placeholder="请输入建库类型"
-                disabled={true}
-              />
+              <Input placeholder="请输入建库类型" disabled={true} />
             </Form.Item>
           </Col>
 
-          <Col
-            span={13}
-            offset={1}
-          >
+          <Col span={13} offset={1}>
             <Form.Item
               label="是否跟历史项目一起分析"
               name="is_his"
@@ -137,10 +134,10 @@ const Index: React.FC<IProps> = (props) => {
             <AddHistoryButton
               sample_bath={sample_bath}
               disabled={location.state?.tab === 2}
-              onChange={(data) =>
+              onChange={data =>
                 setHistoryProjectData(((preData: any) => [
                   ...data,
-                  ...preData,
+                  ...preData
                 ]) as any)
               }
             />
@@ -155,7 +152,7 @@ const Index: React.FC<IProps> = (props) => {
                 placeholder="请选择"
                 options={options}
                 disabled={location.state?.tab === 2}
-                onChange={(value) => setIsOtherData(value === 1)}
+                onChange={value => setIsOtherData(value === 1)}
               />
             </Form.Item>
           </Col>
@@ -168,10 +165,7 @@ const Index: React.FC<IProps> = (props) => {
         />
       </Card>
       <SpeciesExplain />
-      <Card
-        title={"物种信息"}
-        style={{ marginTop: "20px" }}
-      >
+      <Card title={"物种信息"} style={{ marginTop: "20px" }}>
         <Row>
           <Col span={7}>
             <Form.Item
@@ -186,10 +180,7 @@ const Index: React.FC<IProps> = (props) => {
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="物种拉丁名"
               name="spec_ld"
@@ -202,10 +193,7 @@ const Index: React.FC<IProps> = (props) => {
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="物种大类"
               name="species"
@@ -220,10 +208,7 @@ const Index: React.FC<IProps> = (props) => {
           </Col>
 
           <Col span={24}>
-            <Form.Item
-              label="是否有参"
-              name="is_para"
-            >
+            <Form.Item label="是否有参" name="is_para">
               <Radio.Group
                 options={options}
                 disabled={location.state?.tab === 2}
@@ -236,6 +221,10 @@ const Index: React.FC<IProps> = (props) => {
               <Form.Item
                 label="有参链接"
                 name="para_link"
+                rules={[
+                  { required: true, message: "请输入有参链接" },
+                  { validator: checkNumberRules } // 绑定自定义校验
+                ]}
               >
                 <Input
                   disabled={location.state?.tab === 2}
@@ -247,10 +236,7 @@ const Index: React.FC<IProps> = (props) => {
           {init_isPara === 1 && (
             <>
               <Col span={24}></Col>
-              <Col
-                span={7}
-                offset={2}
-              >
+              <Col span={7} offset={2}>
                 <BaseButton
                   type={"cancel"}
                   icon={"icon-down"}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   Card,
   Col,
@@ -9,7 +9,7 @@ import {
   Select,
   Modal,
   message,
-  Checkbox,
+  Checkbox
 } from "antd";
 import { QuestionCircleOutlined } from "@ant-design/icons";
 import { FormInstance } from "antd/lib";
@@ -30,15 +30,15 @@ const { confirm } = Modal;
 
 const options = [
   { label: "是", value: 1 },
-  { label: "否", value: -1 },
+  { label: "否", value: -1 }
 ];
-const Index: React.FC<IProps> = (props) => {
+const Index: React.FC<IProps> = props => {
   const {
     form,
     setHistoryProjectData,
     otherDataChange,
     isCloudSystem,
-    setIsCloudSystem,
+    setIsCloudSystem
   } = props;
   const [isOtherData, setIsOtherData] = useState<boolean>(false);
   const [cloudSystemOptions, setCloudSystemOptions] = useState<any>([]);
@@ -46,20 +46,21 @@ const Index: React.FC<IProps> = (props) => {
   const database_selection = Form.useWatch("database_selection", form);
   const sample_bath = Form.useWatch("sample_bath", form);
   const { groupTableDetail } = analyzeManageStore;
+  const validSeqTrimRef = useRef([]);
 
   const getCloudSystemOptions = async () => {
     try {
       const { data } = await request.post(apiMap.dictList, {
         datas: {
-          type: "proposal_cloud_system",
-        },
+          type: "proposal_cloud_system"
+        }
       });
       const result = data.s_dict
         .map((item: ObjType, index: number) => {
           if (index > 0) {
             return {
               label: item.label,
-              value: item.label,
+              value: item.label
             };
           }
         })
@@ -82,7 +83,7 @@ const Index: React.FC<IProps> = (props) => {
       onOk: () => {
         setIsCloudSystem(false);
         message.success("申请成功");
-      },
+      }
     });
   };
 
@@ -96,11 +97,24 @@ const Index: React.FC<IProps> = (props) => {
     setIsCloudSystem(!!form.getFieldValue("cloud_system"));
   }, [form.getFieldValue("cloud_system")]);
 
+  const handleCheckboxChange = (value: any) => {
+    const list = [
+      "需要去除非细菌序列",
+      "需要去除非古菌序列",
+      "需要去除非真菌序列"
+    ];
+    const selected = value.filter((v: any) => list.includes(v));
+    if (selected.length > 1) {
+      form.setFieldsValue({ seq_trim: validSeqTrimRef.current });
+      message.error("不能同时选择需要去除非细菌/古菌/真菌序列选项！");
+    } else {
+      validSeqTrimRef.current = value;
+      form.setFieldsValue({ seq_trim: value });
+    }
+  };
+
   return (
-    <Form
-      form={form}
-      layout={"horizontal"}
-    >
+    <Form form={form} layout={"horizontal"}>
       <Card title={"项目信息"}>
         <Row>
           <Col span={7}>
@@ -109,42 +123,27 @@ const Index: React.FC<IProps> = (props) => {
               name="sample_bath"
               rules={[{ required: true, message: "请输入订单编号" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入订单编号"
-              />
+              <Input disabled placeholder="请输入订单编号" />
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="合同编号"
               name={"contract_code"}
               rules={[{ required: true, message: "请输入合同编号" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入合同编号"
-              />
+              <Input disabled placeholder="请输入合同编号" />
             </Form.Item>
           </Col>
 
-          <Col
-            span={7}
-            offset={1}
-          >
+          <Col span={7} offset={1}>
             <Form.Item
               label="产品名称"
               name="name_cn"
               rules={[{ required: true, message: "请输入产品名称" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入产品名称"
-              />
+              <Input disabled placeholder="请输入产品名称" />
             </Form.Item>
           </Col>
 
@@ -154,18 +153,12 @@ const Index: React.FC<IProps> = (props) => {
               name="project_type"
               rules={[{ required: true, message: "请输入建库类型" }]}
             >
-              <Input
-                disabled
-                placeholder="请输入建库类型"
-              />
+              <Input disabled placeholder="请输入建库类型" />
             </Form.Item>
           </Col>
 
           {isCloudSystem && (
-            <Col
-              span={7}
-              offset={1}
-            >
+            <Col span={7} offset={1}>
               <Form.Item
                 label="云平台账号"
                 name={"account"}
@@ -191,8 +184,8 @@ const Index: React.FC<IProps> = (props) => {
                           return Promise.reject(new Error("云平台账号不存在"));
                         }
                       }
-                    },
-                  },
+                    }
+                  }
                 ]}
               >
                 <Input
@@ -204,10 +197,7 @@ const Index: React.FC<IProps> = (props) => {
           )}
 
           {isCloudSystem && (
-            <Col
-              span={7}
-              offset={1}
-            >
+            <Col span={7} offset={1}>
               <Form.Item
                 label="云平台系统"
                 name={"cloud_system"}
@@ -230,16 +220,13 @@ const Index: React.FC<IProps> = (props) => {
                   color: "#888",
                   fontSize: "16px",
                   margin: "6px 0 0 10px",
-                  cursor: "pointer",
+                  cursor: "pointer"
                 }}
               />
             </Col>
           )}
 
-          <Col
-            span={isCloudSystem ? 14 : 13}
-            offset={isCloudSystem ? 0 : 1}
-          >
+          <Col span={isCloudSystem ? 14 : 13} offset={isCloudSystem ? 0 : 1}>
             <Form.Item
               label="是否跟历史项目一起分析"
               name="is_his"
@@ -257,10 +244,10 @@ const Index: React.FC<IProps> = (props) => {
               <AddHistoryButton
                 disabled={groupTableDetail?.microbiome?.tab === 2}
                 sample_bath={sample_bath}
-                onChange={(data) =>
+                onChange={data =>
                   setHistoryProjectData(((preData: any) => [
                     ...data,
-                    ...preData,
+                    ...preData
                   ]) as any)
                 }
               />
@@ -276,7 +263,7 @@ const Index: React.FC<IProps> = (props) => {
                 disabled={groupTableDetail?.microbiome?.tab === 2}
                 placeholder="请选择"
                 options={options}
-                onChange={(value) => setIsOtherData(value === 1)}
+                onChange={value => setIsOtherData(value === 1)}
               />
             </Form.Item>
           </Col>
@@ -289,10 +276,7 @@ const Index: React.FC<IProps> = (props) => {
         />
       </Card>
 
-      <Card
-        title={"数据库选择与序列去除设置"}
-        style={{ marginTop: "20px" }}
-      >
+      <Card title={"数据库选择与序列去除设置"} style={{ marginTop: "20px" }}>
         <Row>
           <Col span={24}>
             <Form.Item
@@ -310,17 +294,14 @@ const Index: React.FC<IProps> = (props) => {
                   { label: "Unite", value: "Unite" },
                   { label: "HOMD", value: "HOMD" },
                   { label: "Maarjam", value: "Maarjam" },
-                  { label: "其他，请提供链接", value: 0 },
+                  { label: "其他，请提供链接", value: 0 }
                 ]}
               />
             </Form.Item>
           </Col>
 
           {database_selection === 0 && (
-            <Col
-              span={10}
-              offset={1}
-            >
+            <Col span={10} offset={1}>
               <Form.Item
                 label="链接"
                 name="database_selection_link"
@@ -335,24 +316,23 @@ const Index: React.FC<IProps> = (props) => {
           )}
 
           <Col span={24}>
-            <Form.Item
-              label="序列去除选择"
-              name="seq_trim"
-            >
+            <Form.Item label="序列去除选择" name="seq_trim">
               <Checkbox.Group
                 disabled={groupTableDetail?.microbiome?.tab === 2}
                 options={[
                   { label: "需要去除非细菌序列", value: "需要去除非细菌序列" },
                   { label: "需要去除非古菌序列", value: "需要去除非古菌序列" },
+                  { label: "需要去除非真菌序列", value: "需要去除非真菌序列" },
                   {
                     label: "需要去除动物宿主序列（如线粒体、叶绿体）",
-                    value: "需要去除动物宿主序列（如线粒体、叶绿体）",
+                    value: "需要去除动物宿主序列（如线粒体、叶绿体）"
                   },
                   {
                     label: "需要去除植物宿主序列（如线粒体、叶绿体）",
-                    value: "需要去除植物宿主序列（如线粒体、叶绿体）",
-                  },
+                    value: "需要去除植物宿主序列（如线粒体、叶绿体）"
+                  }
                 ]}
+                onChange={handleCheckboxChange}
               />
             </Form.Item>
           </Col>
