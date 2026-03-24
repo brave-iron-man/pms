@@ -13,6 +13,7 @@ interface IProps {
     form: FormInstance;
     type: string;
     page: string;
+    tab?: number;
     credit_type?: number;
     fileInfo: ObjType[];
     selectedSale: ObjType;
@@ -75,7 +76,7 @@ const Index: React.FC<IProps> = (props) => {
                         <UserAllListByDeptNo
                             deptNos={[3]}
                             callback={saleChange}
-                            disabled={page === 'saleCreditAmountApplyDetail'}
+                            disabled={page === 'saleCreditAmountApplyDetail' ? true : type === 'view'}
                         />
                     </Form.Item>
                 </Col>
@@ -222,6 +223,7 @@ const Index: React.FC<IProps> = (props) => {
                         <FilesUpload
                             id={targetId}
                             fileInfo={fileInfo}
+                            disabled={type === 'view'}
                             beforeUploadMethod={beforeSave}
                             path={'pms.credit.credits'}
                         />

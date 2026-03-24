@@ -18,6 +18,7 @@ export const columns = (tab: string, page: string, list: () => void): any => {
             title: '申请单号',
             dataIndex: 'flow_no',
             width: 120,
+            fixed: 'left',
             props: {
                 tableName: 'p_credittask',
                 singleSearch: true,
@@ -198,6 +199,7 @@ export const columns = (tab: string, page: string, list: () => void): any => {
             title: '申请单号',
             dataIndex: 'flow_no',
             width: 150,
+            fixed: 'left',
             props: {
                 tableName: 'p_credittask',
                 singleSearch: true,
