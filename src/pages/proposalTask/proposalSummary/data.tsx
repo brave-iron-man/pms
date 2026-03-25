@@ -56,7 +56,7 @@ export const columns: ObjType[] = [
         dataIndex: 'analysis_check_finish_time',
         width: 180,
         props: {
-            tableName: 'o_proposaltask',
+            tableName: 'o_proposalanalysis',
             showTime: true,
         },
     },

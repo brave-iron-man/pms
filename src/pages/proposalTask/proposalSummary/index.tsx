@@ -73,6 +73,7 @@ const Index = () => {
                         analysis_type: item?.m_product_relation.analysis_type,
                         seq_name: item.o_proposaltask.seq_name,
                         task_type: item.o_proposaltask.task_type,
+                        analysis_check_finish_time: item.o_proposalanalysis?.analysis_check_finish_time,
                     };
                 });
                 setDataSource(dataArr);
