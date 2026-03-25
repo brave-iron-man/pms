@@ -3943,8 +3943,10 @@ export const getProposalData = ({
         6: analysisCopyProteinMetabolismData,
         4: analysisCopyOnlyAnalyzeData,
       };
+      console.log(obj[proposalType]);
       return obj[proposalType] || [];
     } else if (analyzeTodoType === 3) {
+      console.log(anlysisOutsourceProposalData);
       return anlysisOutsourceProposalData;
     } else {
       const obj: ObjType = {
@@ -3954,6 +3956,7 @@ export const getProposalData = ({
         5: analysisSelfHghThroughputData,
         4: analysisSelfOnlyAnalyzeData,
       };
+      console.log(obj[proposalType]);
       return obj[proposalType] || [];
     }
   } else if (webOperateType === 4) {
