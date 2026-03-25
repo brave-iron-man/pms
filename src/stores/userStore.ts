@@ -22,7 +22,7 @@ class UserStore {
       stringify: true,
     })
       .then(res => {
-        if (!Object.keys(this.userInfo).length) {
+        if (!Object.keys(this.userInfo).length && !window.location.pathname.startsWith('/pms/settlementConfirmation')) {
           if (import.meta.env.MODE === "development") {
             location.href = 'http://localhost:3000/centre/login';
           } else {
