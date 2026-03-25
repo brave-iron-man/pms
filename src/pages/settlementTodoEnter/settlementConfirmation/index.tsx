@@ -13,7 +13,7 @@ const Index = () => {
         emailCallBack();
     }, []);
     const emailCallBack = async () => {
-        const { data, status, msg } = await request.get(apiMap.emailCallBack + `/${id}/${action}`);
+        const { data, status, msg } = await request.get(apiMap.emailCallBack + `${id}/${action}`);
         if (status.value === 200) {
             setSettlementStatus(data);
         } else {
