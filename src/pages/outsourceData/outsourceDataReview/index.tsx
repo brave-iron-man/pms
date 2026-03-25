@@ -10,7 +10,7 @@ import { getPermission } from '@/utils/tools';
 
 const Index = () => {
     const { addTabKeys } = tabsStore;
-    const { setOutsourceDataReturn } = outsourceManageStore;
+    const { setOutsourceDataReview } = outsourceManageStore;
     const [activeKey, setActiveKey] = useState<string>('4');
     const [loading, withLoading] = useLoading();
     const [dataSource, setDataSource] = useState<ObjType[]>([]);
@@ -101,7 +101,7 @@ const Index = () => {
             <span
                 className="global-highlight-entry"
                 onClick={() => {
-                    setOutsourceDataReturn({
+                    setOutsourceDataReview({
                         outsourceType: 3,
                         disabled: activeKey === '5',
                         proposal_id: item.o_proposaltask.id,
