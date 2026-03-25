@@ -129,9 +129,11 @@ const Index = ({
           .replace("{{public_email}}", proposalData.public_email)
           .replace("{{task_code}}", proposalData.task_code)
           .replace("{{date}}", proposalData.date)
-          .replace("{{tos_token}}", tos_token)
-          .replace("{{link}}", link)
-          .replace("{{expire_time}}", proposalData.expire_time),
+          .replace("{{tos_token}}", proposalData.tos_token)
+          .replace("{{link}}", proposalData.link)
+          .replace("{{expire_time}}", proposalData.expire_time)
+          .replace("{{release_time}}", proposalData.release_time)
+          .replace("{{cloud_auth}}", proposalData.cloud_auth),
       });
       setEmailRestValue(rest);
     } else {
