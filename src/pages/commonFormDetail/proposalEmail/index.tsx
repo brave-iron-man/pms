@@ -147,10 +147,10 @@ const Index = ({
     };
 
     // 提交接口
-    const submitProposal = async (remark: string) => {
+    const submitProposal = async (params: ObjType) => {
         const { status, msg } = await request.post(apiMap.submitProposal, {
             ...getSubmitData?.(),
-            remark,
+            ...params,
         });
         if (status.value === 200) {
             sendProposal();

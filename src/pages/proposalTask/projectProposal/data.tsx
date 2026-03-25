@@ -188,7 +188,7 @@ export const columns = (tab: string): any => {
       title: "测序策略",
       dataIndex: "seq_type",
       props: {
-        tableName: "m_product",
+        tableName: "o_ordertask",
         singleSearch: true,
       },
       width: 120,
@@ -430,7 +430,7 @@ export const columns = (tab: string): any => {
     },
     {
       title: "测序策略",
-      dataIndex: "seq_name",
+      dataIndex: "seq_type",
       props: {
         tableName: "o_ordertask",
         singleSearch: true,

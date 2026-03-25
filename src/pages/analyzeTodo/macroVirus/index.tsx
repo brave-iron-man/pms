@@ -27,7 +27,7 @@ const Index = () => {
       // 预处理样本数据：只遍历一次sampleList数组，同时构建两个所需的数组
       const groupSample: ObjType[] = [];
       const groupSampleExp: ObjType[] = [];
-      sampleList.forEach((item) => {
+      sampleList.forEach(item => {
         const { otherFields, targetFields } = separateGroupNameFields(
           item,
           "groupName"
@@ -35,7 +35,7 @@ const Index = () => {
         groupSample.push(otherFields);
         groupSampleExp.push({
           rep_samName: item.rep_samName,
-          json_content: JSON.stringify(targetFields),
+          json_content: JSON.stringify(targetFields)
         });
       });
 
@@ -49,17 +49,18 @@ const Index = () => {
           contract_code: values.contract_code,
           is_his: values.is_his,
           is_other_sources: values.is_other_sources,
-          sources_link: outSourceLink,
+          sources_link: outSourceLink
         },
         groupExp: {
           json_content: JSON.stringify({
             is_remove_host: values.is_remove_host,
             host_link: values.host_link,
             database_selection: values.database_selection,
-          }),
+            focus_content: values.focus_content
+          })
         },
         GroupSample: groupSample,
-        GroupSampleExp: groupSampleExp,
+        GroupSampleExp: groupSampleExp
       });
 
       if (data?.result === "success") {
@@ -80,6 +81,7 @@ const Index = () => {
       let groupexp_json = {
         is_remove_host: -1,
         host_link: "",
+        focus_content: ""
       };
       if (data?.l_groupexp?.json_content) {
         try {
@@ -111,7 +113,7 @@ const Index = () => {
                 remark: item.remark || "",
                 rep_samName: item.rep_samName || "",
                 sample_bath: item.sample_bath || "",
-                ...sample_json,
+                ...sample_json
               };
             } catch (parseError) {
               console.error(`解析第${index}个样本的数据失败:`, parseError);
@@ -134,7 +136,7 @@ const Index = () => {
               name_cn: item.name_cn || "",
               sample_bath: item.sample_bath || "",
               remark: item.remark || "",
-              rep_samName: item.rep_samName || "",
+              rep_samName: item.rep_samName || ""
             };
           })
           .filter(Boolean);
@@ -159,10 +161,11 @@ const Index = () => {
           is_remove_host: groupexp_json?.is_remove_host,
           host_link: groupexp_json?.host_link,
           database_selection: "NCBI",
+          focus_content: groupexp_json?.focus_content,
           contract_code: data.l_sampleorder?.[0]?.contract_code || "",
           project_type: data.l_sampleorder?.[0]?.project_type || "",
           name_cn: data.l_sampleorder?.[0]?.name_cn || "",
-          sample_bath: data.l_sampleorder?.[0]?.sample_bath,
+          sample_bath: data.l_sampleorder?.[0]?.sample_bath
         });
         setSampleList(sample_list);
         setFullSampleList(getOrderDetailSamples());
@@ -175,7 +178,7 @@ const Index = () => {
   const otherDataChange = (values: ObjType) => {
     // 校验插入数据的rep_samName与现有sampleList中的rep_samName是否重复
     const existingRepSamNames = new Set(
-      sampleList.map((item) => item.rep_samName)
+      sampleList.map(item => item.rep_samName)
     );
     const duplicateRepSamNames = values.sampleList.filter((item: ObjType) =>
       existingRepSamNames.has(item.rep_samName)
@@ -225,14 +228,8 @@ const Index = () => {
         </div>
       </div>
       <div className={style.content}>
-        <Form
-          form={remarkForm}
-          layout="vertical"
-        >
-          <Form.Item
-            label="分组表备注"
-            name="remark"
-          >
+        <Form form={remarkForm} layout="vertical">
+          <Form.Item label="分组表备注" name="remark">
             <Input.TextArea
               autoSize={{ minRows: 2, maxRows: 4 }}
               placeholder={"请输入分组表备注"}
