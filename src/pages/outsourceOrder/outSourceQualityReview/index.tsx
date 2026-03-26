@@ -17,14 +17,14 @@ const Index = () => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<string[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
-    size: 100,
+    size: 100
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
     pl_operaterecord: {
       operate_time: {
-        order_type: "DESC",
-      },
-    },
+        order_type: "DESC"
+      }
+    }
   });
 
   // 待提交列表
@@ -33,7 +33,7 @@ const Index = () => {
       const res = await request.post(apiMap.qualityList + activeKey, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params: requestParams
       });
       const { status, data } = res;
       if (status.value === 200) {
@@ -67,6 +67,7 @@ const Index = () => {
             out_send_time: l_outorder.out_send_time || "",
             out_express_code: l_outorder.out_express_code || "",
             sale_dept: item.sale_dept || "",
+            order_id: item.l_sampleorder?.id
           };
         });
         setDataSource(dataArr);
@@ -83,7 +84,7 @@ const Index = () => {
     setSelectedRowKeys([]);
     setPagesObj({
       page: 1,
-      size: 100,
+      size: 100
     });
   }, []);
 
@@ -96,7 +97,7 @@ const Index = () => {
       const { status, data } = await request.post(apiMap.qualityExport, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params: requestParams,
+        data_params: requestParams
       });
       if (status.value === 200) {
         window.open(data.url, "_self");
@@ -127,7 +128,7 @@ const Index = () => {
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange
             }}
             setPagesObj={setPagesObj}
           >
@@ -142,10 +143,7 @@ const Index = () => {
             )}
 
             {getPermission("pms_operation_outsourcing_order_quality_send") && (
-              <Email
-                selectedRowKeys={selectedRowKeys}
-                list={getReviewList}
-              />
+              <Email selectedRowKeys={selectedRowKeys} list={getReviewList} />
             )}
 
             {getPermission(
@@ -168,7 +166,7 @@ const Index = () => {
               />
             )}
           </Table>
-        ),
+        )
       },
       {
         key: "2",
@@ -188,7 +186,7 @@ const Index = () => {
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange
             }}
             setPagesObj={setPagesObj}
           >
@@ -204,7 +202,7 @@ const Index = () => {
               />
             )}
           </Table>
-        ),
+        )
       },
       {
         key: "3",
@@ -224,12 +222,12 @@ const Index = () => {
             scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
             rowSelection={{
               selectedRowKeys: selectedRowKeys,
-              onChange: onSelectChange,
+              onChange: onSelectChange
             }}
             setPagesObj={setPagesObj}
           />
-        ),
-      },
+        )
+      }
     ];
   }, [
     dataSource,
@@ -239,7 +237,7 @@ const Index = () => {
     getReviewList,
     selectedRowKeys,
     pagesObj,
-    listData,
+    listData
   ]);
 
   useEffect(() => {
@@ -248,11 +246,7 @@ const Index = () => {
 
   return (
     <div className="global-container">
-      <BaseTabs
-        activeKey={activeKey}
-        onChange={tabChange}
-        items={tabItems}
-      />
+      <BaseTabs activeKey={activeKey} onChange={tabChange} items={tabItems} />
     </div>
   );
 };
