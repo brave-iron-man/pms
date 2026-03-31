@@ -264,19 +264,27 @@ const Index = ({
     }
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (data: ObjType) => {
     try {
       const { status, msg } = await request.post(
-        apiMap.outsourceDataDetailSubmit,
+        outsourceType === 2
+          ? apiMap.outsourceDataDetailSubmit
+          : apiMap.outsourceDataAudit,
         {
           ids: [id],
-          datas: {
-            outsource_path: form.getFieldValue("outsource_path"),
-            outsource_auth: form.getFieldValue("outsource_auth"),
-          },
+          datas:
+            outsourceType === 2
+              ? {
+                  outsource_path: form.getFieldValue("outsource_path"),
+                  outsource_auth: form.getFieldValue("outsource_auth"),
+                }
+              : {
+                  remark: data.remark,
+                },
         },
       );
       if (status.value === 200) {
+        message.success("提交成功！");
         removeTabKeys(detailKey);
         list?.();
       } else {
@@ -410,7 +418,11 @@ const Index = ({
       <SubmitModal
         open={open}
         setOpen={setOpen}
-        list={outsourceType === 2 ? handleSubmit : submitProposal}
+        list={
+          [2, 3].includes(outsourceType as number)
+            ? handleSubmit
+            : submitProposal
+        }
         content={
           <CustomTooltip
             proposal_amount={getAmount(form.getFieldValue("proposal_amount"))}
