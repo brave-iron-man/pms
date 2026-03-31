@@ -200,6 +200,7 @@ export const apiMap: ApisMap = {
   outsourceDataDetailSubmit: "/pms/outsource/data/submit", // 委外数据返回详情-提交
   outsourceDataBack: "/pms/outsource/data/back", // 退回-委外数据
   getLibGroupList: "/sample/reviewOrder/getLibGroupList", // 获取实验小组列表
+  outsourceDataAudit: "/pms/outsource/data/audit", // 委外数据返回详情-审核
 
   genProposalInfo: "/pms/proposal/genProposalInfo", // 开题管理-生成开题单信息
   getProposalInfo: "/pms/proposal/getProposalInfo", // 开题管理-获取开题单信息
