@@ -17,21 +17,21 @@ const Index = () => {
   const [selectedRows, setSelectedRows] = useState<ObjType[]>([]);
   const [pagesObj, setPagesObj] = useState<PageSizeType>({
     page: 1,
-    size: 100,
+    size: 100
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
     o_ordertask: {
       data_status: {
         value: 0,
         is_null: -1,
-        is_precision: 1,
+        is_precision: 1
       },
       is_outsource: {
         value: -1,
         is_null: -1,
-        is_precision: 1,
-      },
-    },
+        is_precision: 1
+      }
+    }
   });
 
   // 待提交列表
@@ -39,12 +39,12 @@ const Index = () => {
     const data_params = JSON.parse(JSON.stringify(requestParams));
     if (data_params?.m_product?.product_name) {
       data_params.m_product.name_cn = {
-        ...data_params.m_product.product_name,
+        ...data_params.m_product.product_name
       };
       delete data_params.m_product.product_name;
     } else if (data_params?.m_productline?.productline_name) {
       data_params.m_productline.name_cn = {
-        ...data_params.m_productline.productline_name,
+        ...data_params.m_productline.productline_name
       };
       delete data_params.m_productline.productline_name;
     }
@@ -52,7 +52,7 @@ const Index = () => {
       const res = await request.post(apiMap.getOrderList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params,
+        data_params
       });
       const { status, data } = res;
       if (status.value === 200) {
@@ -86,6 +86,7 @@ const Index = () => {
             sale_area: item.l_sampleorder.sale_area,
             pms_proj_type_dict: item?.pms_proj_type_dict.label,
             refer_receive_username: item?.o_ordertask.refer_receive_username,
+            order_id: item.l_sampleorder?.id
           };
         });
         setDataSource(dataArr);
@@ -103,7 +104,7 @@ const Index = () => {
     setSelectedRows([]);
     setPagesObj({
       page: 1,
-      size: 100,
+      size: 100
     });
   }, []);
 
@@ -116,12 +117,12 @@ const Index = () => {
     const data_params = JSON.parse(JSON.stringify(requestParams));
     if (data_params?.m_product?.product_name) {
       data_params.m_product.name_cn = {
-        ...data_params.m_product.product_name,
+        ...data_params.m_product.product_name
       };
       delete data_params.m_product.product_name;
     } else if (data_params?.m_productline?.productline_name) {
       data_params.m_productline.name_cn = {
-        ...data_params.m_productline.productline_name,
+        ...data_params.m_productline.productline_name
       };
       delete data_params.m_productline.productline_name;
     }
@@ -129,7 +130,7 @@ const Index = () => {
       const { status, data } = await request.post(apiMap.excelOrderList, {
         page: pagesObj.page,
         page_size: pagesObj.size,
-        data_params,
+        data_params
       });
       if (status.value === 200) {
         window.open(data.url, "_self");
@@ -159,7 +160,7 @@ const Index = () => {
           scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
-            onChange: onSelectChange,
+            onChange: onSelectChange
           }}
           setPagesObj={setPagesObj}
         >
@@ -208,8 +209,8 @@ const Index = () => {
             />
           )}
         </Table>
-      ),
-    },
+      )
+    }
   ];
 
   useEffect(() => {
@@ -218,11 +219,7 @@ const Index = () => {
 
   return (
     <div className="global-container">
-      <BaseTabs
-        activeKey={activeKey}
-        onChange={tabChange}
-        items={tabItems}
-      />
+      <BaseTabs activeKey={activeKey} onChange={tabChange} items={tabItems} />
     </div>
   );
 };

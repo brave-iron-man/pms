@@ -18,6 +18,9 @@ const OutsourceProposalTask = lazy(
   () => import("@/pages/outsourceProposalTask"),
 );
 const OutsourceData = lazy(() => import("@/pages/outsourceData"));
+const OutsourceBillApplication = lazy(
+  () => import("@/pages/outsourceBillApplication"),
+);
 const AnalyzeTodo = lazy(() => import("@/pages/analyzeTodo"));
 const ExceptHanding = lazy(() => import("@/pages/exceptHanding"));
 const TerminateSettleAgency = lazy(
@@ -162,6 +165,12 @@ const menuRouters = [
             path: "outsourceData",
             label: "委外数据",
             element: <OutsourceData />,
+          },
+          {
+            key: "outsourceBillApplication",
+            path: "outsourceBillApplication",
+            label: "委外对账单",
+            element: <OutsourceBillApplication />,
           },
         ],
       },
