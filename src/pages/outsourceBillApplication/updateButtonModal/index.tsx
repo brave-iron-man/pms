@@ -72,6 +72,7 @@ const Index: React.FC<IProps> = (props) => {
       getOptions();
       form.setFieldsValue({
         outsource_amount: selectedRows?.[0].outsource_amount,
+        outsource_id: selectedRows?.[0].outsource_id,
       });
     }
   }, [open, selectedRows]);
