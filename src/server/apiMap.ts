@@ -201,6 +201,13 @@ export const apiMap: ApisMap = {
   outsourceDataBack: "/pms/outsource/data/back", // 退回-委外数据
   getLibGroupList: "/sample/reviewOrder/getLibGroupList", // 获取实验小组列表
   outsourceDataAudit: "/pms/outsource/data/audit", // 委外数据返回详情-审核
+  // 委外对账单
+  outsourceStatementList: "/pms/outsource/statement/list/", // {tag} 委外对账单列表
+  exportOutsourceStatementList: "/pms/outsource/statement/export/", // {tag} 导出委外对账单列表
+  submitOutsourceStatement: "/pms/outsource/statement/submit", // 委外对账单提交
+  finishOutsourceStatement: "/pms/outsource/statement/complete", // 委外对账单-终止并结算
+  backOutsourceStatement: "/pms/outsource/statement/back", // 退回-委外对账单
+  changeOutsourceStatement: "/pms/outsource/statement/change", // 委外对账单-更改
 
   genProposalInfo: "/pms/proposal/genProposalInfo", // 开题管理-生成开题单信息
   getProposalInfo: "/pms/proposal/getProposalInfo", // 开题管理-获取开题单信息
