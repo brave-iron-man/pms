@@ -8,6 +8,7 @@ import AllDelivery from "./allDelivery";
 import { BaseButton } from "@/uiComponents";
 import { useLoading } from "@/hooks";
 import { columns } from "./data";
+import { getPermission } from "@/utils/tools";
 
 const Index = () => {
   const [activeKey, setActiveKey] = useState<string>("220");
@@ -140,15 +141,19 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <BaseButton
-            type="cancel"
-            style={{ marginRight: "20px" }}
-            onClick={downloadList}
-            icon={"icon-derive"}
-          >
-            导出
-          </BaseButton>
-          <BaseButton type="cancel">结题报告</BaseButton>
+          {getPermission("pms_operation_delivery_audit_export") && (
+            <BaseButton
+              type="cancel"
+              style={{ marginRight: "20px" }}
+              onClick={downloadList}
+              icon={"icon-derive"}
+            >
+              导出
+            </BaseButton>
+          )}
+          {getPermission("pms_operation_delivery_audit_compReport") && (
+            <BaseButton type="cancel">结题报告</BaseButton>
+          )}
         </Table>
       ),
     },
@@ -175,33 +180,39 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <AnalysisResultDelivery
-            selectedKeys={selectedRowKeys}
-            resetKeys={() => setSelectedRowKeys([])}
-            refreshList={getDeliveryList}
-          />
+          {getPermission("pms_operation_delivery_audit_analysisRes") && (
+            <AnalysisResultDelivery
+              selectedKeys={selectedRowKeys}
+              resetKeys={() => setSelectedRowKeys([])}
+              refreshList={getDeliveryList}
+            />
+          )}
 
-          <AllDelivery
-            type={deliveryType}
-            selectedKeys={selectedRowKeys}
-            resetKeys={() => setSelectedRowKeys([])}
-            refreshList={getDeliveryList}
-          />
+          {getPermission("pms_operation_delivery_audit_fullResult") && (
+            <AllDelivery
+              type={deliveryType}
+              selectedKeys={selectedRowKeys}
+              resetKeys={() => setSelectedRowKeys([])}
+              refreshList={getDeliveryList}
+            />
+          )}
 
-          <BaseModalButton
-            buttonType={"warning"}
-            buttonName={"暂缓交付"}
-            buttonIcon={"icon-postpone_delivery"}
-            modalTitleIcon={"icon-statement_submit"}
-            modalTitle={"暂缓交付"}
-            modalText={"确定要暂缓交付吗？"}
-            requestUrl={apiMap.deferDelivery}
-            is_remark={true}
-            refreshList={getDeliveryList}
-            selectedKeys={selectedRowKeys}
-            operateText={"暂缓"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+          {getPermission("pms_operation_delivery_audit_delay") && (
+            <BaseModalButton
+              buttonType={"warning"}
+              buttonName={"暂缓交付"}
+              buttonIcon={"icon-postpone_delivery"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"暂缓交付"}
+              modalText={"确定要暂缓交付吗？"}
+              requestUrl={apiMap.deferDelivery}
+              is_remark={true}
+              refreshList={getDeliveryList}
+              selectedKeys={selectedRowKeys}
+              operateText={"暂缓"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
         </Table>
       ),
     },
@@ -228,27 +239,31 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <AllDelivery
-            type={"c"}
-            selectedKeys={selectedRowKeys}
-            resetKeys={() => setSelectedRowKeys([])}
-            refreshList={getDeliveryList}
-          />
+          {getPermission("pms_operation_delivery_audit_fullResult") && (
+            <AllDelivery
+              type={"c"}
+              selectedKeys={selectedRowKeys}
+              resetKeys={() => setSelectedRowKeys([])}
+              refreshList={getDeliveryList}
+            />
+          )}
 
-          <BaseModalButton
-            buttonType={"warning"}
-            buttonName={"暂缓交付"}
-            buttonIcon={"icon-postpone_delivery"}
-            modalTitleIcon={"icon-statement_submit"}
-            modalTitle={"暂缓交付"}
-            modalText={"确定要暂缓交付吗？"}
-            requestUrl={apiMap.deferDelivery}
-            is_remark={true}
-            refreshList={getDeliveryList}
-            selectedKeys={selectedRowKeys}
-            operateText={"暂缓"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+          {getPermission("pms_operation_delivery_audit_delay") && (
+            <BaseModalButton
+              buttonType={"warning"}
+              buttonName={"暂缓交付"}
+              buttonIcon={"icon-postpone_delivery"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"暂缓交付"}
+              modalText={"确定要暂缓交付吗？"}
+              requestUrl={apiMap.deferDelivery}
+              is_remark={true}
+              refreshList={getDeliveryList}
+              selectedKeys={selectedRowKeys}
+              operateText={"暂缓"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
         </Table>
       ),
     },
@@ -300,21 +315,23 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <BaseModalButton
-            buttonType={"danger"}
-            buttonName={"退回"}
-            buttonIcon={"icon-back3"}
-            modalTitleIcon={"icon-statement_submit"}
-            modalTitle={"退回操作"}
-            modalText={"确定要退回吗？"}
-            requestUrl={apiMap.deliveryBack}
-            is_remark={true}
-            inputField={"remark"}
-            refreshList={getDeliveryList}
-            selectedKeys={selectedRowKeys}
-            operateText={"复制"}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+          {getPermission("pms_operation_delivery_audit_back") && (
+            <BaseModalButton
+              buttonType={"danger"}
+              buttonName={"退回"}
+              buttonIcon={"icon-back3"}
+              modalTitleIcon={"icon-statement_submit"}
+              modalTitle={"退回操作"}
+              modalText={"确定要退回吗？"}
+              requestUrl={apiMap.deliveryBack}
+              is_remark={true}
+              inputField={"remark"}
+              refreshList={getDeliveryList}
+              selectedKeys={selectedRowKeys}
+              operateText={"复制"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
         </Table>
       ),
     },

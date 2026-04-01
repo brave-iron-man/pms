@@ -8,6 +8,7 @@ import AddLinkButton from "./addLinkButton";
 import BaseModalButton from "@/components/baseModalButton";
 import SendEmail from "./sendEmail";
 import { columns } from "./data";
+import { getPermission } from "@/utils/tools";
 
 const Index = () => {
   const [activeKey, setActiveKey] = useState<string>("230");
@@ -122,20 +123,26 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <SendEmail
-            ids={selectedRowKeys}
-            selectedRows={selectedRows}
-          />
-          <UpdateReleaseMethodButton
-            selectedKeys={selectedRowKeys}
-            refreshList={() => getReviewList()}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
-          <AddLinkButton
-            selectedKeys={selectedRowKeys}
-            refreshList={() => getReviewList()}
-            resetKeys={() => setSelectedRowKeys([])}
-          />
+          {getPermission("pms_operation_data_release_submit") && (
+            <SendEmail
+              ids={selectedRowKeys}
+              selectedRows={selectedRows}
+            />
+          )}
+          {getPermission("pms_operation_data_release_modifyType") && (
+            <UpdateReleaseMethodButton
+              selectedKeys={selectedRowKeys}
+              refreshList={() => getReviewList()}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+          {getPermission("pms_operation_data_release_addLink") && (
+            <AddLinkButton
+              selectedKeys={selectedRowKeys}
+              refreshList={() => getReviewList()}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
         </Table>
       ),
     },
@@ -162,17 +169,19 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <BaseModalButton
-            selectedKeys={selectedRowKeys}
-            buttonName={"重新释放"}
-            buttonType={"success"}
-            buttonIcon={"icon-release"}
-            modalTitle={"重新释放"}
-            modalTitleIcon={"icon-r_release"}
-            modalText={"确认是否提交到待释放吗？"}
-            requestUrl={apiMap.releaseAgain}
-            operateText={"重新释放"}
-          />
+          {getPermission("pms_operation_data_release_reRelease") && (
+            <BaseModalButton
+              selectedKeys={selectedRowKeys}
+              buttonName={"重新释放"}
+              buttonType={"success"}
+              buttonIcon={"icon-release"}
+              modalTitle={"重新释放"}
+              modalTitleIcon={"icon-r_release"}
+              modalText={"确认是否提交到待释放吗？"}
+              requestUrl={apiMap.releaseAgain}
+              operateText={"重新释放"}
+            />
+          )}
         </Table>
       ),
     },
