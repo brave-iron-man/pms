@@ -63,12 +63,12 @@ const Index = () => {
             key: nanoid(),
             name_cn: item.m_contract.name_cn,
             product_name: item.m_project.name_cn,
-            pms_proj_type: item.m_project.pms_proj_type,
+            project_type: item.o_proposaltask.project_type,
             productline_name: item.m_productline.name_cn,
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
-            analysis_type: item.m_product.analysis_type,
+            analysis_type: item.o_proposalanalysis.analysis_type,
           };
         });
         setDataSource(dataArr);
