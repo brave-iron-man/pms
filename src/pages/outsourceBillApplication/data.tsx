@@ -82,6 +82,7 @@ export const columns = [
   },
   {
     title: "销售区域",
+    dataIndex: "sale_area",
     width: 120,
   },
   {

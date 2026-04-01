@@ -62,6 +62,7 @@ const Index = () => {
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
+            sale_area: item.sale_area,
           };
         });
         setDataSource(dataArr);
