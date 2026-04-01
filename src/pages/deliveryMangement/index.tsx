@@ -3,6 +3,7 @@ import { EntryTabsNum } from "@/components/projectEntryTabs";
 import { message, TabsProps, Tabs } from "antd";
 import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
+import { getPermission } from "@/utils/tools";
 
 const TAB_DATAMAP: ObjType = {
   deliveryReview: {
@@ -10,6 +11,7 @@ const TAB_DATAMAP: ObjType = {
     label: "交付审核",
     color: "#4099ff",
     task_name: "deliveryReview",
+    code: "pms_operation_delivery_audit",
   },
 };
 
@@ -50,11 +52,17 @@ const Index = () => {
       },
     ];
 
-    const entryTabs = dataset.map((item) => ({
-      ...item,
-      num: 10,
-      ...TAB_DATAMAP[item.task_name],
-    }));
+    const entryTabs = dataset
+      .map((item) => {
+        if (getPermission(TAB_DATAMAP[item.task_name].code)) {
+          return {
+            ...item,
+            num: 10,
+            ...TAB_DATAMAP[item.task_name],
+          };
+        }
+      })
+      .filter(Boolean);
     setList(entryTabs);
     // } else {
     //     message.error(msg);

@@ -3,6 +3,7 @@ import { EntryTabsNum } from "@/components/projectEntryTabs";
 import { message, TabsProps, Tabs } from "antd";
 import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
+import { getPermission } from "@/utils/tools";
 
 const TAB_DATAMAP: ObjType = {
   dataRelease: {
@@ -10,30 +11,35 @@ const TAB_DATAMAP: ObjType = {
     label: "数据释放",
     color: "#FF6666",
     task_name: "dataRelease",
+    code: "pms_operation_data_release",
   },
   hardDiskManage: {
     icon: "icon-hd_management",
     label: "硬盘管理",
     color: "#4099FF",
     task_name: "hardDiskManage",
+    code: "pms_operation_data_disk",
   },
   copyManage: {
     icon: "icon-copy_management",
     label: "拷贝管理",
     color: "#2BBA25",
     task_name: "copyManage",
+    code: "pms_operation_data_copy",
   },
   dataQueryRecovery: {
     icon: "icon-data_recovery",
     label: "数据查询和恢复",
     color: "#4099FF",
     task_name: "dataQueryRecovery",
+    code: "pms_operation_data_queryRec",
   },
   projectArchiving: {
     icon: "icon-delivery_review1",
     label: "项目归档",
     color: "#FFAA0B",
     task_name: "projectArchiving",
+    code: "pms_operation_data_projectFiling",
   },
 };
 
@@ -86,11 +92,17 @@ const Index = () => {
       },
     ];
 
-    const entryTabs = dataset.map((item) => ({
-      ...item,
-      num: 10,
-      ...TAB_DATAMAP[item.task_name],
-    }));
+    const entryTabs = dataset
+      .map((item) => {
+        if (getPermission(TAB_DATAMAP[item.task_name].code)) {
+          return {
+            ...item,
+            num: 10,
+            ...TAB_DATAMAP[item.task_name],
+          };
+        }
+      })
+      .filter(Boolean);
     setList(entryTabs);
     // } else {
     //     message.error(msg);

@@ -8,6 +8,7 @@ import SubmitModalButton from "./submitModalButton";
 import HardDiskUpdateButton from "./hardDiskUpdateButton";
 import CopySubmitModalButton from "./copySubmitModalButton";
 import { columns } from "./data";
+import { getPermission } from "@/utils/tools";
 
 const Index = () => {
   const [activeKey, setActiveKey] = useState<string>("233");
@@ -70,7 +71,7 @@ const Index = () => {
           page: pagesObj.page,
           page_size: pagesObj.size,
           data_params: requestParams,
-        }
+        },
       );
       if (status.value === 200) {
         window.open(data.url, "_self");
@@ -96,7 +97,7 @@ const Index = () => {
       setSelectedRowKeys(selectedRowKeys);
       setSelectedRows(selectedRows);
     },
-    []
+    [],
   );
 
   const tabItems = [
@@ -123,11 +124,13 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <SubmitModalButton
-            selectedRows={selectedRows}
-            ids={selectedRowKeys}
-            refreshList={getCopyList}
-          />
+          {getPermission("pms_operation_data_copy_submit") && (
+            <SubmitModalButton
+              selectedRows={selectedRows}
+              ids={selectedRowKeys}
+              refreshList={getCopyList}
+            />
+          )}
         </Table>
       ),
     },
@@ -154,12 +157,16 @@ const Index = () => {
           }}
           setPagesObj={setPagesObj}
         >
-          <CopySubmitModalButton
-            selectedRows={selectedRows}
-            ids={selectedRowKeys}
-            refreshList={getCopyList}
-          />
-          <HardDiskUpdateButton ids={selectedRowKeys} />
+          {getPermission("pms_operation_data_copy_submit") && (
+            <CopySubmitModalButton
+              selectedRows={selectedRows}
+              ids={selectedRowKeys}
+              refreshList={getCopyList}
+            />
+          )}
+          {getPermission("pms_operation_data_copy_diskChange") && (
+            <HardDiskUpdateButton ids={selectedRowKeys} />
+          )}
         </Table>
       ),
     },
