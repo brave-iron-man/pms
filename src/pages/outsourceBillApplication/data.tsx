@@ -10,7 +10,7 @@ export const columns = [
   },
   {
     title: "委外单号",
-    dataIndex: "out_code",
+    dataIndex: "outsource_code",
     width: 150,
     props: {
       tableName: "o_proposaltask",
@@ -34,6 +34,7 @@ export const columns = [
       tableName: "p_outstatement",
       singleSearch: true,
     },
+    render: (data: ObjType) => data?.label,
   },
   {
     title: "入库单号",
@@ -75,14 +76,14 @@ export const columns = [
     title: "销售姓名",
     dataIndex: "sale_man",
     props: {
-      tableName: "o_proposaltask",
+      tableName: "m_contract",
       singleSearch: true,
     },
     width: 150,
   },
   {
     title: "销售区域",
-    dataIndex: "sale_area",
+    dataIndex: "sale_dept",
     width: 120,
   },
   {
@@ -92,11 +93,11 @@ export const columns = [
       tableName: "o_proposaltask",
       singleSearch: true,
     },
-    width: 120,
+    width: 160,
   },
   {
     title: "开题金额",
-    dataIndex: "task_money",
+    dataIndex: "proposal_amount",
     props: {
       tableName: "o_proposaltask",
       singleSearch: true,

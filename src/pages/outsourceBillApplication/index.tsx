@@ -23,22 +23,23 @@ const Index = () => {
     size: 100,
   });
   const [requestParams, setRequestParams] = useState<ObjType>({
-    p_outstatement: {
-      //   operate_time: {
-      //     order_type: "DESC",
-      //   },
-    },
+    p_outstatement: {},
   });
 
   // 待提交列表
   const getReviewList = useCallback(async () => {
     try {
+      const data_params = JSON.parse(JSON.stringify(requestParams));
+      if (data_params?.m_product?.product_name) {
+        data_params.m_product["name_cn"] = data_params.m_product.product_name;
+        delete data_params.m_product.product_name;
+      }
       const res = await request.post(
         apiMap.outsourceStatementList + activeKey,
         {
           page: pagesObj.page,
           page_size: pagesObj.size,
-          data_params: requestParams,
+          data_params,
         },
       );
       const { status, data } = res;
@@ -47,14 +48,14 @@ const Index = () => {
           return {
             id: item.p_outstatement.id,
             task_code: item.o_proposaltask.task_code,
-            out_code: item.o_proposaltask.out_code,
+            outsource_code: item.o_proposaltask.outsource_code,
             storage_codes: item.o_proposaltask.storage_codes,
             contract_num: item.o_proposaltask.contract_num,
             sub_project_code: item.o_proposaltask.sub_project_code,
             customer_name: item.o_proposaltask.customer_name,
-            sale_man: item.o_proposaltask.sale_man,
+            sale_man: item.m_contract.sale_man,
             sample_num: item.o_proposaltask.sample_num,
-            name_cn: item.m_project.name_cn,
+            name_cn: item.m_outsource.name_cn,
             product_name: item.m_product.name_cn,
             task_level: item.o_proposaltask.task_level,
             outsource_unit: item.o_proposaltask.name_cn,
@@ -62,7 +63,12 @@ const Index = () => {
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.operate_remark,
             operate_time: item.pl_operaterecord.operate_time,
-            sale_area: item.sale_area,
+            outsource_amount: item.o_proposaltask.outsource_amount,
+            statement_status: item.p_outstatement.statement_status,
+            complete_time: item.p_outstatement.complete_time,
+            profit_rate: item.p_outstatement.profit_rate,
+            proposal_amount: item.o_proposaltask.proposal_amount,
+            sale_dept: item.sale_dept,
           };
         });
         setDataSource(dataArr);
@@ -75,12 +81,17 @@ const Index = () => {
 
   const downloadList = async () => {
     try {
+      const data_params = JSON.parse(JSON.stringify(requestParams));
+      if (data_params?.m_product?.product_name) {
+        data_params.m_product["name_cn"] = data_params.m_product.product_name;
+        delete data_params.m_product.product_name;
+      }
       const { status, data } = await request.post(
         apiMap.exportOutsourceStatementList + activeKey,
         {
           page: pagesObj.page,
           page_size: pagesObj.size,
-          data_params: requestParams,
+          data_params,
         },
       );
       if (status.value === 200) {
@@ -152,7 +163,7 @@ const Index = () => {
             buttonType={"cancel"}
             buttonName={"提交"}
             buttonIcon={"icon-b_submit"}
-            modalTitleIcon={"icon-r_termination"}
+            modalTitleIcon={"icon-generate"}
             modalTitle={"提交提示"}
             modalText={"确定要把单据提交到已对账页面吗？"}
             requestUrl={apiMap.submitOutsourceStatement}
@@ -160,7 +171,7 @@ const Index = () => {
             inputField={"remark"}
             refreshList={getReviewList}
             selectedKeys={selectedRowKeys}
-            operateText={"终止并结算"}
+            operateText={"提交"}
             resetKeys={() => setSelectedRowKeys([])}
           />
           <UpdateButtonModal
@@ -182,7 +193,7 @@ const Index = () => {
               inputField={"remark"}
               refreshList={getReviewList}
               selectedKeys={selectedRowKeys}
-              operateText={"终止"}
+              operateText={"终止对账"}
               resetKeys={() => setSelectedRowKeys([])}
             />
           )}
