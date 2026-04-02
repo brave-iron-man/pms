@@ -8,6 +8,8 @@ export const apiMap: ApisMap = {
   getPermsRootNodeName: "/auth/apiAuth/getPerms/", // /auth/apiAuth/getPerms/{rootNodeName} 获取指定系统权限列表
   getUerListByDeptNo: "/system/sysUser/userListByDeptNo", // 查询指定部门下的用户列表2
   getOrderListDetail: "/css/SampleList/detail/", //{id} 订单列表详情接口
+  getHisContractData: "/css/GroupMange/getHisContractData", // 分组表获取历史项目
+  getHisSampleData: "/css/GroupMange/getHisSampleData",
   // ==========================================合同管理==============================
   // ==========================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表

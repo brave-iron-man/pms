@@ -2,6 +2,7 @@ import { getColumnSearchProps } from '@/utils/table';
 import { tabsStore, analyzeManageStore } from '@/stores';
 import { Popover } from 'antd';
 
+// lims生信分析也有分组表详情，如果这块修改了记得把lims那块也改下
 export const PAGE_MAP: ObjType = {
     0: 'transcriptome',
     1: 'microbiome',
