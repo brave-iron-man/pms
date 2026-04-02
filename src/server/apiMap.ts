@@ -8,6 +8,8 @@ export const apiMap: ApisMap = {
   getPermsRootNodeName: "/auth/apiAuth/getPerms/", // /auth/apiAuth/getPerms/{rootNodeName} 获取指定系统权限列表
   getUerListByDeptNo: "/system/sysUser/userListByDeptNo", // 查询指定部门下的用户列表2
   getOrderListDetail: "/css/SampleList/detail/", //{id} 订单列表详情接口
+  getHisContractData: "/css/GroupMange/getHisContractData", // 分组表获取历史项目
+  getHisSampleData: "/css/GroupMange/getHisSampleData",
   // ==========================================合同管理==============================
   // ==========================================对账单申请============================
   getContractInfoList: "/pms/statement/getContractInfoList", // 获取合同信息列表
@@ -201,6 +203,13 @@ export const apiMap: ApisMap = {
   outsourceDataBack: "/pms/outsource/data/back", // 退回-委外数据
   getLibGroupList: "/sample/reviewOrder/getLibGroupList", // 获取实验小组列表
   outsourceDataAudit: "/pms/outsource/data/audit", // 委外数据返回详情-审核
+  // 委外对账单
+  outsourceStatementList: "/pms/outsource/statement/list/", // {tag} 委外对账单列表
+  exportOutsourceStatementList: "/pms/outsource/statement/export/", // {tag} 导出委外对账单列表
+  submitOutsourceStatement: "/pms/outsource/statement/submit", // 委外对账单提交
+  finishOutsourceStatement: "/pms/outsource/statement/complete", // 委外对账单-终止并结算
+  backOutsourceStatement: "/pms/outsource/statement/back", // 退回-委外对账单
+  changeOutsourceStatement: "/pms/outsource/statement/change", // 委外对账单-更改
 
   genProposalInfo: "/pms/proposal/genProposalInfo", // 开题管理-生成开题单信息
   getProposalInfo: "/pms/proposal/getProposalInfo", // 开题管理-获取开题单信息

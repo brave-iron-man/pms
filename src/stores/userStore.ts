@@ -22,6 +22,7 @@ class UserStore {
       stringify: true,
     })
       .then(res => {
+        // 排除结算单确认页面
         if (!Object.keys(this.userInfo).length && !window.location.pathname.startsWith('/pms/settlementConfirmation')) {
           if (import.meta.env.MODE === "development") {
             location.href = 'http://localhost:3000/centre/login';

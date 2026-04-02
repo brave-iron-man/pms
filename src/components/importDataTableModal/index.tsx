@@ -94,7 +94,7 @@ const Index = ({
                     }),
                     dataSource,
                     isHeader,
-                })
+                }),
             );
             clearTimeout(timerRef.current);
         }, 50);
