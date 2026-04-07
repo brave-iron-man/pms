@@ -88,7 +88,7 @@ const MixedSampleTable = ({
         if (selectedRows.length < 2) {
             message.warning('请至少选择两条数据!');
             return;
-        } else if (selectedRows.some((item) => item.psn_code.includes('S') || item.psn_code.includes('_'))) {
+        } else if (selectedRows.some((item) => item?.mix_type?.value)) {
             message.warning('衍生样本不可混样，请重新选择!');
             return true;
         } else {
@@ -428,7 +428,7 @@ const SampleButton = ({
         if (!selectedRows.length) {
             message.warning('请至少选择一条数据!');
             return true;
-        } else if (selectedRows.some((item) => item.psn_code.includes('S') || item.psn_code.includes('_'))) {
+        } else if (selectedRows.some((item) => item?.mix_type?.value)) {
             message.warning('衍生样本不可二次拆样，请重新选择！');
             return true;
         }
