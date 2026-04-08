@@ -283,6 +283,11 @@ export const metabolismInfoOrder = (data: any) => {
         tableName: "metDetailList",
         columns: [
           {
+            title: "序号",
+            align: "center",
+            render: (text: any, record: any, index: number) => index + 1,
+          },
+          {
             title: "混拆类型",
             dataIndex: "mix_type",
             align: "center",
@@ -670,6 +675,11 @@ export const originalInfoOrder = (data: any) => {
         tableTitle: "混样/拆样策略",
         tableName: "oriDetailList",
         columns: [
+          {
+            title: "序号",
+            align: "center",
+            render: (text: any, record: any, index: number) => index + 1,
+          },
           {
             title: "混拆类型",
             dataIndex: "mix_type",
@@ -1063,6 +1073,11 @@ export const nucleinInfoOrder = (data: any) => {
         tableTitle: "混样/拆样策略",
         tableName: "nucDetailList",
         columns: [
+          {
+            title: "序号",
+            align: "center",
+            render: (text: any, record: any, index: number) => index + 1,
+          },
           {
             title: "混拆类型",
             dataIndex: "mix_type",
@@ -1674,6 +1689,11 @@ export const geneticInfoOrder = (data: any) => {
         tableName: "genDetailList",
         columns: [
           {
+            title: "序号",
+            align: "center",
+            render: (text: any, record: any, index: number) => index + 1,
+          },
+          {
             title: "混拆类型",
             dataIndex: "mix_type",
             align: "center",
@@ -1999,6 +2019,11 @@ export const proteinInfoOrder = (data: any) => {
         tableTitle: "混样/拆样策略",
         tableName: "albDetailList",
         columns: [
+          {
+            title: "序号",
+            align: "center",
+            render: (text: any, record: any, index: number) => index + 1,
+          },
           {
             title: "混拆类型",
             dataIndex: "mix_type",
@@ -2401,6 +2426,11 @@ export const singleCellInfoOrder = (data: any) => {
         tableTitle: "混样/拆样策略",
         tableName: "monDetailList",
         columns: [
+          {
+            title: "序号",
+            align: "center",
+            render: (text: any, record: any, index: number) => index + 1,
+          },
           {
             title: "混拆类型",
             dataIndex: "mix_type",
