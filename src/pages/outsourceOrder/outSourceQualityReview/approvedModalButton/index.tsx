@@ -5,12 +5,13 @@ import request, { apiMap } from "@/server";
 
 interface PropsType {
   ids: string[];
+  rows: ObjType[];
   refreshList: () => void;
   resetKeys: () => void;
 }
 
 const Index: React.FC<PropsType> = (props) => {
-  const { ids, refreshList, resetKeys } = props;
+  const { ids, rows, refreshList, resetKeys } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [form] = Form.useForm();
 
@@ -45,6 +46,14 @@ const Index: React.FC<PropsType> = (props) => {
     }
   };
 
+  useEffect(() => {
+    if (open && rows.length > 0) {
+      form.setFieldsValue({
+        out_contract_code: rows[0].out_contract_code,
+      });
+    }
+  }, [rows, open]);
+
   return (
     <>
       <BaseButton
@@ -75,12 +84,22 @@ const Index: React.FC<PropsType> = (props) => {
                 label="质检结果"
               >
                 <Select
+                  placeholder="请选择质检结果"
                   options={[
                     { label: "合格", value: "合格" },
                     { label: "部分合格", value: "部分合格" },
                     { label: "不合格", value: "不合格" },
                   ]}
                 />
+              </Form.Item>
+            </Col>
+
+            <Col span={24}>
+              <Form.Item
+                name="out_contract_code"
+                label="委外合同号"
+              >
+                <Input placeholder="请填写委外合同号" />
               </Form.Item>
             </Col>
 

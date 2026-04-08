@@ -8,7 +8,7 @@ export const columns = (tab: string) => {
       width: 120,
       props: {
         tableName: "o_ordertask",
-        multiSearch: true
+        multiSearch: true,
       },
       render: (text: any, record: any) => (
         <div>
@@ -18,12 +18,12 @@ export const columns = (tab: string) => {
               marginRight: 5,
               color: "#1677ff",
               cursor: "pointer",
-              fontSize: 13
+              fontSize: 13,
             }}
           />
           {text}
         </div>
-      )
+      ),
     },
     {
       title: "合同编号",
@@ -31,26 +31,26 @@ export const columns = (tab: string) => {
       width: 150,
       props: {
         tableName: "o_ordertask",
-        singleSearch: true
-      }
+        singleSearch: true,
+      },
     },
     {
       title: "子项目编号",
       dataIndex: "project_code",
       props: {
         tableName: "o_ordertask",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 150
+      width: 150,
     },
     {
       title: "客户姓名",
       dataIndex: "customer_name",
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 170
+      width: 170,
     },
     {
       title: "销售姓名",
@@ -58,86 +58,86 @@ export const columns = (tab: string) => {
       width: 160,
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true
-      }
+        singleSearch: true,
+      },
     },
     {
       title: "销售区域",
       dataIndex: "sale_dept",
-      width: 120
+      width: 120,
     },
     {
       title: "入库样本数量",
       dataIndex: "total_num",
       props: {
         tableName: "l_sampleorder",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 150
+      width: 150,
     },
     {
       title: "产品名称",
       dataIndex: "name_cn",
       props: {
         tableName: "m_product",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 150
+      width: 150,
     },
     {
       title: "寄送日期",
       dataIndex: "out_send_time",
       props: {
         tableName: "l_outorder",
-        showTime: true
+        showTime: true,
       },
-      width: 170
+      width: 170,
     },
     {
       title: "物流单号",
       dataIndex: "out_express_code",
       props: {
         tableName: "l_outorder",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 170
+      width: 170,
     },
     {
       title: "委外单位",
       dataIndex: "outsource_unit", // name_cn
       props: {
         tableName: "m_outsource",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 150
+      width: 150,
     },
     {
       title: "委外联系人",
       dataIndex: "contact_name",
       props: {
         tableName: "m_outsource",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 170
+      width: 170,
     },
     {
       title: "操作人员",
       dataIndex: "operate_user_name",
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 150
+      width: 150,
     },
     {
       title: "操作时间",
       dataIndex: "operate_time",
       props: {
         tableName: "pl_operaterecord",
-        showTime: true
+        showTime: true,
       },
-      width: 120
-    }
+      width: 120,
+    },
   ];
 
   const reviewedColumn = [
@@ -151,21 +151,30 @@ export const columns = (tab: string) => {
         checkboxOptions: [
           {
             value: "1",
-            label: "是"
+            label: "是",
           },
           {
             value: "-1",
-            label: "否"
-          }
-        ]
+            label: "否",
+          },
+        ],
       },
       render: (num: string) => {
         const NUM_MAP: ObjType = {
           "1": "是",
-          "-1": "否"
+          "-1": "否",
         };
         return NUM_MAP[num];
-      }
+      },
+    },
+    {
+      title: "委外订单质检审核",
+      dataIndex: "out_contract_code",
+      props: {
+        tableName: "o_ordertask",
+        singleSearch: true,
+      },
+      width: 180,
     },
     ...waitReviewColumn.slice(1, 8),
     {
@@ -173,11 +182,11 @@ export const columns = (tab: string) => {
       dataIndex: "result",
       props: {
         tableName: "o_ordertask",
-        singleSearch: true
+        singleSearch: true,
       },
-      width: 170
+      width: 170,
     },
-    ...waitReviewColumn.slice(8)
+    ...waitReviewColumn.slice(8),
   ];
 
   const stopColumn = [
@@ -188,16 +197,16 @@ export const columns = (tab: string) => {
       width: 150,
       props: {
         tableName: "pl_operaterecord",
-        singleSearch: true
-      }
+        singleSearch: true,
+      },
     },
-    ...waitReviewColumn.slice(5)
+    ...waitReviewColumn.slice(5),
   ];
 
   const COLUMN_MAP: ObjType = {
     "1": waitReviewColumn,
     "2": reviewedColumn,
-    "3": stopColumn
+    "3": stopColumn,
   };
 
   return COLUMN_MAP[tab] || waitReviewColumn;
