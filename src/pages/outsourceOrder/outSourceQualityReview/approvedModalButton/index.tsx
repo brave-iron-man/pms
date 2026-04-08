@@ -5,13 +5,12 @@ import request, { apiMap } from "@/server";
 
 interface PropsType {
   ids: string[];
-  rows: ObjType[];
   refreshList: () => void;
   resetKeys: () => void;
 }
 
 const Index: React.FC<PropsType> = (props) => {
-  const { ids, rows, refreshList, resetKeys } = props;
+  const { ids, refreshList, resetKeys } = props;
   const [open, setOpen] = useState<boolean>(false);
   const [form] = Form.useForm();
 
@@ -45,14 +44,6 @@ const Index: React.FC<PropsType> = (props) => {
       console.log(err);
     }
   };
-
-  useEffect(() => {
-    if (open && rows.length > 0) {
-      form.setFieldsValue({
-        out_contract_code: rows[0].out_contract_code,
-      });
-    }
-  }, [rows, open]);
 
   return (
     <>

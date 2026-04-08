@@ -144,7 +144,6 @@ const Index = () => {
             ) && (
               <ApprovedModalButton
                 ids={selectedRowKeys}
-                rows={selectedRows}
                 refreshList={getReviewList}
                 resetKeys={() => setSelectedRowKeys([])}
               />
