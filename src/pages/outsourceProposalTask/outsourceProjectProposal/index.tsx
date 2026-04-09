@@ -92,6 +92,7 @@ const Index = () => {
             operate_user_name: item.pl_operaterecord.operate_user_name,
             operate_remark: item.pl_operaterecord.remark,
             operate_time: item.pl_operaterecord.operate_time,
+            receive_username: item.o_ordertask.receive_username,
             proposal_codes: getProposalCodes(
               item.o_ordertask.proposal_codes,
               item.o_ordertask.proposal_ids,
@@ -124,7 +125,6 @@ const Index = () => {
       });
       const { status, data } = res;
       if (status.value === 200) {
-        console.log(data);
         const dataArr = data.result.map((item: ObjType) => {
           return {
             id: item.o_proposaltask.id,
@@ -150,7 +150,6 @@ const Index = () => {
             project_price: item.m_project.project_price,
             customer_name: item.m_contact.name_cn,
             total_collected_amount: item.m_contract.total_collected_amount,
-            receiver_name: item.o_ordertask.receiver_name,
           };
         });
         setDataSource(dataArr);
