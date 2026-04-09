@@ -168,7 +168,7 @@ export const columns = (tab: string) => {
       },
     },
     {
-      title: "委外订单质检审核",
+      title: "委外合同号",
       dataIndex: "out_contract_code",
       props: {
         tableName: "o_ordertask",
