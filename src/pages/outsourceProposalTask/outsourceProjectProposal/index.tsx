@@ -9,6 +9,7 @@ import BaseModalButton from "@/components/baseModalButton";
 import CopyOrderModalButton from "./copyOrderModalButton";
 import ProposalButton from "./proposalButton";
 import ChainProjectButton from "./chaingProjectButton";
+import ReceiveButtonModal from "./receiveButtonModal";
 import { columns } from "./data";
 import { getPermission } from "@/utils/tools";
 
@@ -334,6 +335,13 @@ const Index = () => {
               refreshList={getReviewList}
               selectedKeys={selectedRowKeys}
               operateText={"退回"}
+              resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+          {getPermission("pms_operation_outsourcing_task_project_receive") && (
+            <ReceiveButtonModal
+              ids={selectedRowKeys}
+              refreshList={getReviewList}
               resetKeys={() => setSelectedRowKeys([])}
             />
           )}
