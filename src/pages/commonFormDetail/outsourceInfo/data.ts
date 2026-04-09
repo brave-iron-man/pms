@@ -89,7 +89,7 @@ export const outsourceDataReturn = [
   },
   {
     label: "委外合同号",
-    name: "outsource_contract_code",
+    name: "out_contract_code",
     type: "input",
     props: {
       disabled: true,
