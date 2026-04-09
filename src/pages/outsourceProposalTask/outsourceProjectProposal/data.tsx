@@ -55,6 +55,15 @@ export const columns = (tab: string): any => {
       },
     },
     {
+      title: "接收人",
+      dataIndex: "receiver_name",
+      width: 120,
+      props: {
+        tableName: "o_ordertask",
+        singleSearch: true,
+      },
+    },
+    {
       title: "销售区域",
       // dataIndex: "name_cn",
       // props: {

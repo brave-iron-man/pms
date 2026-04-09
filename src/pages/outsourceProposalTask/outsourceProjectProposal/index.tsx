@@ -150,6 +150,7 @@ const Index = () => {
             project_price: item.m_project.project_price,
             customer_name: item.m_contact.name_cn,
             total_collected_amount: item.m_contract.total_collected_amount,
+            receiver_name: item.o_ordertask.receiver_name,
           };
         });
         setDataSource(dataArr);
