@@ -441,9 +441,9 @@ export const columns: ObjType[] = [
       singleSearch: true,
     },
     width: 120,
-    render: (data: ObjType) => {
+    render: (data: string) => {
       return (
-        <Popover content={data?.label || ""}>
+        <Popover content={data || ""}>
           <div
             style={{
               width: 120,
@@ -452,7 +452,7 @@ export const columns: ObjType[] = [
               whiteSpace: "nowrap",
             }}
           >
-            {data?.label || ""}
+            {data || ""}
           </div>
         </Popover>
       );
