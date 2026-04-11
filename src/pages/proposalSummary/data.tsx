@@ -15,19 +15,26 @@ export const columns: ObjType[] = [
     },
     render: (text: string, record: ObjType) => {
       return (
-        <a
-          onClick={(e) => {
-            e.preventDefault();
-            setProposalSummary({
-              disabled: true,
-              proposal_id: record.id,
-              // isRedo: ['重生产', '重结算'].includes(record.exception_type),
-            });
-            addTabKeys("proposalSummaryDetail");
-          }}
-        >
-          {text}
-        </a>
+        <Popover content={text}>
+          <div
+            style={{
+              width: 120,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              color: "#4077ff",
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+              setProposalSummary({
+                disabled: true,
+                proposal_id: record.id,
+              });
+              addTabKeys("proposalSummaryDetail");
+            }}
+          >
+            {text}
+          </div>
+        </Popover>
       );
     },
   },

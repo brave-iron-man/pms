@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { BaseButton, BaseTabs } from "@/uiComponents";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import BaseModalButton from "@/components/baseModalButton";
