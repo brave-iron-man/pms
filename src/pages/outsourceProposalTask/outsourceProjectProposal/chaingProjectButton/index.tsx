@@ -116,7 +116,7 @@ const Index: React.FC<IProps> = (props) => {
     if (open) {
       getList();
     }
-  }, [open]);
+  }, [open, requestParams, pagesObj]);
 
   return (
     <>
