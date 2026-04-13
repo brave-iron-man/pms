@@ -51,7 +51,7 @@ const Index: React.FC<IProps> = (props) => {
       setSelectedRowKeys(selectedRowKeys);
       setSelectedRows(selectedRowDatas);
     },
-    []
+    [],
   );
 
   const getList = useCallback(async () => {
@@ -65,13 +65,13 @@ const Index: React.FC<IProps> = (props) => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.m_project.id,
-            project_code: item.m_project.project_code,
-            contract_code: item.m_project.contract_code,
-            name_cn: item.m_project.name_cn,
-            contract_name: item.m_contract.contract_name,
-            customer_name: item.m_customer.name_cn,
-            project_price: item.m_project.project_price,
+            id: item?.m_project?.id,
+            project_code: item?.m_project?.project_code,
+            contract_code: item?.m_project?.contract_code,
+            name_cn: item?.m_project?.name_cn,
+            m_contact: item?.m_contact?.name_cn,
+            customer_name: item?.m_customer?.name_cn,
+            project_price: item?.m_project?.project_price,
           };
         });
         setDataSource(dataArr);
