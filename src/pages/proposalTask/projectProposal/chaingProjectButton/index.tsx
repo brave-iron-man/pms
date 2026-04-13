@@ -69,7 +69,7 @@ const Index: React.FC<IProps> = (props) => {
             project_code: item?.m_project?.project_code,
             contract_code: item?.m_project?.contract_code,
             name_cn: item?.m_project?.name_cn,
-            m_contact: item?.m_contact?.name_cn,
+            contact_name: item?.m_contact?.name_cn,
             customer_name: item?.m_customer?.name_cn,
             project_price: item?.m_project?.project_price,
           };
