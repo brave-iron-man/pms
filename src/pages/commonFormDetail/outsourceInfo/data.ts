@@ -107,7 +107,7 @@ export const outsourceDataReturn = [
   },
   {
     label: "委外联系人",
-    name: "contact_name",
+    name: "out_contact_name",
     type: "input",
     props: {
       disabled: true,

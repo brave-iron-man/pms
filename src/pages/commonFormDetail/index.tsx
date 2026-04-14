@@ -337,7 +337,8 @@ const Index = ({
         }),
         out_contract_code: data.proposalTask?.out_contract_code,
         name_cn: data.outsourceInfo?.name_cn,
-        contact_name: data.outsourceInfo?.contact_name,
+        out_contact_name: data.outsourceInfo?.contact_name,
+        contact_name: data.contractInfo.contact_name,
         address: data.outsourceInfo?.address,
       });
     } else {
