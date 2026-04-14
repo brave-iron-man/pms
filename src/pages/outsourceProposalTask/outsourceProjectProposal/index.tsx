@@ -10,6 +10,8 @@ import CopyOrderModalButton from "./copyOrderModalButton";
 import ProposalButton from "./proposalButton";
 import ChainProjectButton from "./chaingProjectButton";
 import ReceiveButtonModal from "./receiveButtonModal";
+import TagModal from "./tagModal";
+import CancelTagModal from "./cancelTagModal";
 import { columns } from "./data";
 import { getPermission } from "@/utils/tools";
 
@@ -345,6 +347,20 @@ const Index = () => {
               resetKeys={() => setSelectedRowKeys([])}
             />
           )}
+          {getPermission("pms_operation_outsourcing_task_project_addTag") && (
+            <TagModal
+              selectedRows={selectedRows}
+              list={getReviewList}
+            />
+          )}
+          {getPermission(
+            "pms_operation_outsourcing_task_project_cancelTag",
+          ) && (
+            <CancelTagModal
+              selectedRows={selectedRows}
+              list={getReviewList}
+            />
+          )}
         </Table>
       ),
     },
@@ -396,6 +412,20 @@ const Index = () => {
               selectedKeys={selectedRowKeys}
               operateText={"终止并结算"}
               resetKeys={() => setSelectedRowKeys([])}
+            />
+          )}
+          {getPermission("pms_operation_outsourcing_task_project_addTag") && (
+            <TagModal
+              selectedRows={selectedRows}
+              list={getReviewList}
+            />
+          )}
+          {getPermission(
+            "pms_operation_outsourcing_task_project_cancelTag",
+          ) && (
+            <CancelTagModal
+              selectedRows={selectedRows}
+              list={getReviewList}
             />
           )}
         </Table>

@@ -349,14 +349,18 @@ const Index = () => {
               requestUrl={apiMap.back2OrderTask}
             />
           )}
-          <TagModal
-            selectedRows={selectedRows}
-            list={getProjectList}
-          />
-          <CancelTagModal
-            selectedRows={selectedRows}
-            list={getProjectList}
-          />
+          {getPermission("pms_operation_proposal_task_project_addTag") && (
+            <TagModal
+              selectedRows={selectedRows}
+              list={getProjectList}
+            />
+          )}
+          {getPermission("pms_operation_proposal_task_project_cancelTag") && (
+            <CancelTagModal
+              selectedRows={selectedRows}
+              list={getProjectList}
+            />
+          )}
         </Table>
       ),
     },
@@ -420,14 +424,18 @@ const Index = () => {
             selectedKeys={selectedRows.map((item) => item.task_id)}
             resetKeys={() => setSelectedRowKeys([])}
           />
-          <TagModal
-            selectedRows={selectedRows}
-            list={getProjectList}
-          />
-          <CancelTagModal
-            selectedRows={selectedRows}
-            list={getProjectList}
-          />
+          {getPermission("pms_operation_proposal_task_project_addTag") && (
+            <TagModal
+              selectedRows={selectedRows}
+              list={getProjectList}
+            />
+          )}
+          {getPermission("pms_operation_proposal_task_project_cancelTag") && (
+            <CancelTagModal
+              selectedRows={selectedRows}
+              list={getProjectList}
+            />
+          )}
         </Table>
       ),
     },
