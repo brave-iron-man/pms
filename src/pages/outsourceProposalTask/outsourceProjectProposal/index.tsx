@@ -349,7 +349,7 @@ const Index = () => {
           )}
           {getPermission("pms_operation_outsourcing_task_project_addTag") && (
             <TagModal
-              selectedRows={selectedRows}
+              ids={selectedRowKeys}
               list={getReviewList}
             />
           )}
@@ -357,7 +357,7 @@ const Index = () => {
             "pms_operation_outsourcing_task_project_cancelTag",
           ) && (
             <CancelTagModal
-              selectedRows={selectedRows}
+              ids={selectedRowKeys}
               list={getReviewList}
             />
           )}
@@ -416,7 +416,7 @@ const Index = () => {
           )}
           {getPermission("pms_operation_outsourcing_task_project_addTag") && (
             <TagModal
-              selectedRows={selectedRows}
+              ids={selectedRowKeys}
               list={getReviewList}
             />
           )}
@@ -424,7 +424,7 @@ const Index = () => {
             "pms_operation_outsourcing_task_project_cancelTag",
           ) && (
             <CancelTagModal
-              selectedRows={selectedRows}
+              ids={selectedRowKeys}
               list={getReviewList}
             />
           )}
