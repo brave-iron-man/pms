@@ -56,12 +56,12 @@ const Index: React.FC<IProps> = (props) => {
 
   const getList = useCallback(async () => {
     try {
-      const res = await request.post(apiMap.projectPage, {
+      const { status, data } = await request.post(apiMap.projectPage, {
         page: pagesObj.page,
         page_size: pagesObj.size,
         data_params: requestParams,
       });
-      const { status, data } = res;
+
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
