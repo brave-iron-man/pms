@@ -192,6 +192,8 @@ export const apiMap: ApisMap = {
   changeProject: "/pms/proposal/changeProject", // 更改挂链项目
   addTag: "/pms/proposal/addTag", // 项目开题-添加标签
   cancelTag: "/pms/proposal/cancelTag", // 项目开题-取消标签
+  outsourceAddTag: "/pms/outsource/addTag", // 委外开题-添加标签
+  outsourceCancelTag: "/pms/outsource/cancelTag", // 委外开题-取消标签
   // 委外开题汇总
   outsourceProposalSumList: "/pms/outsource/proposal/listSum", // 获取委外开题汇总列表
   exportOutsourceProposalSumList: "/pms/outsource/proposal/exportSum", // 委外开题汇总列表--导出

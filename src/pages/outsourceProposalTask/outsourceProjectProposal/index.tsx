@@ -95,6 +95,8 @@ const Index = () => {
             operate_remark: item.pl_operaterecord.remark,
             operate_time: item.pl_operaterecord.operate_time,
             receive_username: item.o_ordertask.receive_username,
+            tag_content: item.o_ordertask.tag_content,
+            sale_dept: item?.sale_dept,
             proposal_codes: getProposalCodes(
               item.o_ordertask.proposal_codes,
               item.o_ordertask.proposal_ids,

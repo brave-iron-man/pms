@@ -13,7 +13,7 @@ const Index = ({ style = { marginLeft: 10 }, ids, list }: Props) => {
 
   // 取消标签
   const cancelTag = async () => {
-    const { status, msg } = await request.post(apiMap.cancelTag, {
+    const { status, msg } = await request.post(apiMap.outsourceCancelTag, {
       ids,
     });
     if (status.value === 200) {
