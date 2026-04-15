@@ -76,13 +76,13 @@ export const columns = (tab: string): any => {
         },
         {
             title: '销售区域',
-            // dataIndex: "name_cn",
+            dataIndex: 'sale_dept',
             // props: {
             //   tableName: "m_contact",
             //   singleSearch: true,
             // },
             width: 120,
-            render: () => '待定',
+            // render: () => '待定',
         },
         {
             title: '入库样本数量',
@@ -281,7 +281,7 @@ export const columns = (tab: string): any => {
         },
         {
             title: '销售区域',
-            // dataIndex: "name_cn",
+            dataIndex: 'sale_dept',
             // props: {
             //   tableName: "m_contact",
             //   singleSearch: true,
