@@ -93,6 +93,7 @@ const Index = () => {
                         operate_time: item.pl_operaterecord.operate_time,
                         receive_username: item.o_ordertask.receive_username,
                         tag_content: item.o_ordertask.tag_content,
+                        sale_dept: item?.sale_dept,
                         proposal_codes: getProposalCodes(
                             item.o_ordertask.proposal_codes,
                             item.o_ordertask.proposal_ids,
@@ -264,7 +265,7 @@ const Index = () => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 1800, y: screen.availHeight - 480 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
