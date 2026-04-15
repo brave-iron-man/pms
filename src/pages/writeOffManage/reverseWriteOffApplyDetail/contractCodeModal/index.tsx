@@ -32,17 +32,17 @@ const Index: React.FC<IProps> = (props) => {
             title: '合同编号',
             dataIndex: 'contract_code',
             key: 'contract_code',
-            width: 120,
+            width: 150,
             props: {
                 tableName: 'm_contract',
-                multiSearch: true,
+                batchSearch: true,
             },
         },
         {
             title: '合同生效日期',
             dataIndex: 'effective_date',
             key: 'effective_date',
-            width: 150,
+            width: 180,
             props: {
                 tableName: 'm_contract',
                 showTime: true,
@@ -62,7 +62,7 @@ const Index: React.FC<IProps> = (props) => {
             title: '客户单位',
             dataIndex: 'customer_unit',
             key: 'customer_unit',
-            width: 120,
+            width: 200,
             props: {
                 tableName: 'm_customer',
                 singleSearch: true,
@@ -222,7 +222,7 @@ const Index: React.FC<IProps> = (props) => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'default'}
                     dataSource={dataSource}
-                    scroll={{ x: 1400, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 1250, y: 500 }}
                     rowSelection={{
                         type: 'radio',
                         selectedRowKeys: selectedRowKeys,

@@ -98,7 +98,7 @@ export const columns = (tab: string, page: string, refreshChange?: () => void): 
             dataIndex: 'contract_code',
             props: {
                 tableName: 'p_creditcontract',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },
@@ -143,7 +143,7 @@ export const columns = (tab: string, page: string, refreshChange?: () => void): 
             dataIndex: 'storage_code',
             props: {
                 tableName: 'p_creditcontract',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 150,
         },
@@ -152,7 +152,7 @@ export const columns = (tab: string, page: string, refreshChange?: () => void): 
             dataIndex: 'task_code',
             props: {
                 tableName: 'p_creditcontract',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 140,
         },
@@ -276,7 +276,7 @@ export const columns = (tab: string, page: string, refreshChange?: () => void): 
             width: 150,
             props: {
                 tableName: 'p_creditcontract',
-                multiSearch: true,
+                batchSearch: true,
             },
         },
         {
@@ -321,7 +321,7 @@ export const columns = (tab: string, page: string, refreshChange?: () => void): 
             width: 150,
             props: {
                 tableName: 'p_creditcontract',
-                singleSearch: true,
+                batchSearch: true,
             },
         },
         {
@@ -330,7 +330,7 @@ export const columns = (tab: string, page: string, refreshChange?: () => void): 
             width: 150,
             props: {
                 tableName: 'p_creditcontract',
-                singleSearch: true,
+                batchSearch: true,
             },
         },
         {

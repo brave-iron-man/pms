@@ -117,7 +117,7 @@ const Index = () => {
                 setRequestParams={setRequestParams}
                 setPagesObj={setPagesObj}
                 paginationPosition={'bottom'}
-                scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                scroll={{ x: 2830, y: screen.availHeight - 480 }}
                 onRefresh={contractRecordPage}
                 rowSelection={{
                     selectedRowKeys,

@@ -11,7 +11,7 @@ export const columns: ObjType[] = [
         fixed: 'left',
         props: {
             tableName: 'o_proposaltask',
-            singleSearch: true,
+            batchSearch: true,
         },
         render: (text: string, record: ObjType) => {
             return (
@@ -66,7 +66,7 @@ export const columns: ObjType[] = [
         width: 120,
         props: {
             tableName: 'o_proposaltask',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -412,7 +412,7 @@ export const columns: ObjType[] = [
     },
     {
         title: '建库类型/项目类型',
-        dataIndex: 'pms_proj_type_dict',
+        dataIndex: 'project_type',
         width: 180,
         render: (text: string) => {
             return (
@@ -460,13 +460,13 @@ export const columns: ObjType[] = [
         title: '分析类型',
         dataIndex: 'analysis_type',
         props: {
-            tableName: 'm_product_relation',
+            tableName: 'o_proposalanalysis',
             singleSearch: true,
         },
         width: 120,
-        render: (data: ObjType) => {
+        render: (data: string) => {
             return (
-                <Popover content={data?.label || ''}>
+                <Popover content={data || ''}>
                     <div
                         style={{
                             width: 120,
@@ -475,7 +475,7 @@ export const columns: ObjType[] = [
                             whiteSpace: 'nowrap',
                         }}
                     >
-                        {data?.label || ''}
+                        {data || ''}
                     </div>
                 </Popover>
             );

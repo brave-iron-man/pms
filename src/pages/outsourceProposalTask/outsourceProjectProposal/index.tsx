@@ -10,6 +10,8 @@ import CopyOrderModalButton from "./copyOrderModalButton";
 import ProposalButton from "./proposalButton";
 import ChainProjectButton from "./chaingProjectButton";
 import ReceiveButtonModal from "./receiveButtonModal";
+import TagModal from "./tagModal";
+import CancelTagModal from "./cancelTagModal";
 import { columns } from "./data";
 import { getPermission } from "@/utils/tools";
 
@@ -345,6 +347,20 @@ const Index = () => {
               resetKeys={() => setSelectedRowKeys([])}
             />
           )}
+          {getPermission("pms_operation_outsourcing_task_project_addTag") && (
+            <TagModal
+              ids={selectedRowKeys}
+              list={getReviewList}
+            />
+          )}
+          {getPermission(
+            "pms_operation_outsourcing_task_project_cancelTag",
+          ) && (
+            <CancelTagModal
+              ids={selectedRowKeys}
+              list={getReviewList}
+            />
+          )}
         </Table>
       ),
     },
@@ -364,7 +380,7 @@ const Index = () => {
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
           dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          scroll={{ x: 1800, y: screen.availHeight - 480 }}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
             onChange: onSelectChange,
@@ -398,6 +414,20 @@ const Index = () => {
               resetKeys={() => setSelectedRowKeys([])}
             />
           )}
+          {getPermission("pms_operation_outsourcing_task_project_addTag") && (
+            <TagModal
+              ids={selectedRowKeys}
+              list={getReviewList}
+            />
+          )}
+          {getPermission(
+            "pms_operation_outsourcing_task_project_cancelTag",
+          ) && (
+            <CancelTagModal
+              ids={selectedRowKeys}
+              list={getReviewList}
+            />
+          )}
         </Table>
       ),
     },
@@ -417,7 +447,7 @@ const Index = () => {
           setRequestParams={setRequestPreParams}
           paginationPosition={"bottom"}
           dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          scroll={{ x: 1800, y: screen.availHeight - 480 }}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
             onChange: onSelectChange,
@@ -442,7 +472,7 @@ const Index = () => {
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
           dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          scroll={{ x: 1800, y: screen.availHeight - 480 }}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
             onChange: onSelectChange,
@@ -467,7 +497,7 @@ const Index = () => {
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
           dataSource={dataSource}
-          scroll={{ x: 1800, y: "calc(100vh - 340px)" }}
+          scroll={{ x: 1800, y: screen.availHeight - 480 }}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
             onChange: onSelectChange,

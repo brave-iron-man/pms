@@ -9,6 +9,12 @@ import { downloadChange } from '@/utils/request';
 import { getItem, handleRequestParams } from '@/utils/tools';
 import { columns, invocationColumns, disabledColumns, fieldsMap, activeKeyMap } from './data';
 
+const scrollX: ObjType = {
+    '-1': 3610,
+    0: 3610,
+    1: 3540,
+    2: 3650,
+};
 const getDefaultParams = (key: string) => {
     return {
         m_contract: {
@@ -104,7 +110,7 @@ const Index = ({ page }: Props) => {
                 setRequestParams={setRequestParams}
                 setPagesObj={setPagesObj}
                 paginationPosition={'bottom'}
-                scroll={{ x: 1800, y: 'calc(100vh - 380px)' }}
+                scroll={{ x: scrollX[activeKey], y: screen.availHeight - 480 }}
                 rowSelection={{
                     type: 'radio',
                     selectedRowKeys: selectedRowKeys,

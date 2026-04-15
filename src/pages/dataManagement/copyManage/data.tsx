@@ -61,7 +61,7 @@ export const columns = (tab: '1' | '2' | '3') => {
             dataIndex: 'task_code',
             props: {
                 tableName: 'o_proposaltask',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },
@@ -79,7 +79,7 @@ export const columns = (tab: '1' | '2' | '3') => {
             dataIndex: 'storage_codes',
             props: {
                 tableName: 'o_proposaltask',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },
@@ -262,7 +262,7 @@ export const columns = (tab: '1' | '2' | '3') => {
             dataIndex: 'task_code',
             props: {
                 tableName: 'o_proposaltask',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },
@@ -280,7 +280,7 @@ export const columns = (tab: '1' | '2' | '3') => {
             dataIndex: 'storage_codes',
             props: {
                 tableName: 'o_proposaltask',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },
@@ -427,7 +427,7 @@ export const columns = (tab: '1' | '2' | '3') => {
             dataIndex: 'task_code',
             props: {
                 tableName: 'o_proposaltask',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },
@@ -445,7 +445,7 @@ export const columns = (tab: '1' | '2' | '3') => {
             dataIndex: 'storage_codes',
             props: {
                 tableName: 'o_proposaltask',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },

@@ -28,9 +28,9 @@ export const columns = [
   },
   {
     title: "客户名称",
-    dataIndex: "contract_name", // name_cn
+    dataIndex: "contact_name", // name_cn
     props: {
-      tableName: "m_contract",
+      tableName: "m_contact",
       singleSearch: true,
     },
     width: 200,

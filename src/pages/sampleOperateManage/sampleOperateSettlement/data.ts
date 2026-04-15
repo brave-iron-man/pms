@@ -73,7 +73,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: "l_sampleorder",
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -160,7 +160,7 @@ export const columnsed = [
         fixed: "left",
         props: {
             tableName: "o_proposaltask",
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -178,7 +178,7 @@ export const columnsed = [
         width: 150,
         props: {
             tableName: "o_proposaltask",
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {

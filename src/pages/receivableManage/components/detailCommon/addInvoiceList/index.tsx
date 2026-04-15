@@ -6,6 +6,13 @@ import request, { apiMap } from '@/server';
 import { downloadChange } from '@/utils/request';
 import { handleRequestParams } from '@/utils/tools';
 import { invoiceColumns } from '../data';
+const columns = invoiceColumns.slice(1, -1);
+columns[0].width = 200;
+columns[1].width = 250;
+columns[2].width = 200;
+columns[3].width = 150;
+columns[4].width = 150;
+columns[5].width = 150;
 
 interface Props {
     ids: string[];
@@ -55,7 +62,7 @@ const Index = ({ ids, open, setOpen, tableData, setTableData }: Props) => {
         if (status.value === 200) {
             data.result.forEach((item: ObjType) => {
                 let obj: ObjType = {};
-                invoiceColumns.slice(1, -1).forEach((subItem: ObjType) => {
+                columns.forEach((subItem: ObjType) => {
                     obj[subItem.dataIndex] = item[subItem.props.tableName][subItem.alias || subItem.dataIndex];
                 });
                 arr.push(obj);
@@ -100,7 +107,7 @@ const Index = ({ ids, open, setOpen, tableData, setTableData }: Props) => {
             <Table
                 rowKey="invoice_no"
                 style={{ marginTop: '20px' }}
-                columns={invoiceColumns.slice(1, -1)}
+                columns={columns}
                 loading={loading}
                 listData={listData}
                 pageSize={pagesObj}
@@ -108,7 +115,7 @@ const Index = ({ ids, open, setOpen, tableData, setTableData }: Props) => {
                 requestParams={requestParams}
                 setRequestParams={setRequestParams}
                 setPagesObj={setPagesObj}
-                scroll={{ x: 1000, y: 500 }}
+                scroll={{ x: 1220, y: 500 }}
                 rowSelection={{
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,

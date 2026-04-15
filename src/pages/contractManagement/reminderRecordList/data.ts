@@ -6,7 +6,7 @@ export const columns: any = [
         width: 150,
         props: {
             tableName: 'm_contract',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {

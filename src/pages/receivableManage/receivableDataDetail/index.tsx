@@ -30,49 +30,49 @@ const Index = ({ page = 'receivableData' }: Props) => {
                   {
                       key: '1',
                       label: '合同列表',
-                      children: <Table tableType="contract" />,
+                      children: <Table tableType="contract" scrollX={3250} />,
                       style: marginBottom,
                   },
                   {
                       key: '2',
                       label: '发票列表',
-                      children: <Table tableType="invoice" />,
+                      children: <Table tableType="invoice" scrollX={2660} />,
                       style: marginBottom,
                   },
                   {
                       key: '3',
                       label: '项目应收',
-                      children: <Table tableType="project" />,
+                      children: <Table tableType="project" scrollX={2200} />,
                   },
               ]
             : activeKey === '1'
-            ? [
-                  {
-                      key: '1',
-                      label: '合同列表',
-                      children: <Table tableType="contract" />,
-                      style: marginBottom,
-                  },
-                  {
-                      key: '2',
-                      label: '发票列表',
-                      children: <Table tableType="invoice" />,
-                      style: marginBottom,
-                  },
-              ]
-            : [
-                  {
-                      key: '1',
-                      label: '合同列表',
-                      children: <Table tableType="contract" />,
-                      style: marginBottom,
-                  },
-                  {
-                      key: '3',
-                      label: '项目应收',
-                      children: <Table tableType="project" />,
-                  },
-              ];
+              ? [
+                    {
+                        key: '1',
+                        label: '合同列表',
+                        children: <Table tableType="contract" scrollX={3250} />,
+                        style: marginBottom,
+                    },
+                    {
+                        key: '2',
+                        label: '发票列表',
+                        children: <Table tableType="invoice" scrollX={2660} />,
+                        style: marginBottom,
+                    },
+                ]
+              : [
+                    {
+                        key: '1',
+                        label: '合同列表',
+                        children: <Table tableType="contract" scrollX={3250} />,
+                        style: marginBottom,
+                    },
+                    {
+                        key: '3',
+                        label: '项目应收',
+                        children: <Table tableType="project" scrollX={2200} />,
+                    },
+                ];
     }, [pageMap[page].data]);
     return (
         <div className="detail-container">

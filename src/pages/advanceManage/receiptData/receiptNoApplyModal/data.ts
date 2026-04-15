@@ -42,7 +42,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: 'p_advances',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -81,7 +81,7 @@ export const columns = [
         width: 150,
         props: {
             tableName: "p_advances",
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {

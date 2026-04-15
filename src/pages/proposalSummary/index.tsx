@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { BaseButton, BaseTabs } from "@/uiComponents";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import BaseModalButton from "@/components/baseModalButton";
@@ -61,14 +61,14 @@ const Index = () => {
           return {
             ...item.o_proposaltask,
             key: nanoid(),
-            name_cn: item.m_contract.name_cn,
-            product_name: item.m_project.name_cn,
-            project_type: item.o_proposaltask.project_type,
-            productline_name: item.m_productline.name_cn,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_remark: item.pl_operaterecord.operate_remark,
-            operate_time: item.pl_operaterecord.operate_time,
-            analysis_type: item.o_proposalanalysis.analysis_type,
+            name_cn: item?.m_contract?.name_cn,
+            product_name: item?.m_project?.name_cn,
+            project_type: item?.o_proposaltask?.project_type,
+            productline_name: item?.m_productline?.name_cn,
+            operate_user_name: item?.pl_operaterecord?.operate_user_name,
+            operate_remark: item?.pl_operaterecord?.operate_remark,
+            operate_time: item?.pl_operaterecord?.operate_time,
+            analysis_type: item?.o_proposalanalysis?.analysis_type,
           };
         });
         setDataSource(dataArr);
@@ -142,7 +142,7 @@ const Index = () => {
           setRequestParams={setRequestParams}
           paginationPosition={"bottom"}
           dataSource={dataSource}
-          scroll={{ x: 4000, y: "calc(100vh - 340px)" }}
+          scroll={{ x: 4000, y: screen.availHeight - 480 }}
           rowKey={"key"}
           rowSelection={{
             selectedRowKeys: selectedRowKeys,
