@@ -62,7 +62,7 @@ export const columns = (tab: string): any => {
             title: '客户姓名',
             dataIndex: 'customer_name',
             props: {
-                tableName: 'l_sampleorder',
+                tableName: 'm_contact',
                 singleSearch: true,
             },
             width: 120,
@@ -77,7 +77,7 @@ export const columns = (tab: string): any => {
             },
         },
         {
-            title: '销售区域',
+            title: '销售部门',
             dataIndex: 'sale_area',
             props: {
                 tableName: 'l_sampleorder',
@@ -114,7 +114,7 @@ export const columns = (tab: string): any => {
         },
         {
             title: '质检完成时间',
-            dataIndex: 'insert_time',
+            dataIndex: 'detection_time',
             props: {
                 tableName: 'o_ordertask',
                 showTime: true,
@@ -302,7 +302,7 @@ export const columns = (tab: string): any => {
             title: '客户姓名',
             dataIndex: 'customer_name',
             props: {
-                tableName: 'l_sampleorder',
+                tableName: 'm_contact',
                 singleSearch: true,
             },
             width: 120,
@@ -317,7 +317,7 @@ export const columns = (tab: string): any => {
             },
         },
         {
-            title: '销售区域',
+            title: '销售部门',
             width: 160,
             dataIndex: 'sale_area',
             props: {
@@ -365,7 +365,7 @@ export const columns = (tab: string): any => {
             title: '质检完成时间',
             dataIndex: 'insert_time',
             props: {
-                tableName: 'o_ordertask',
+                tableName: 'detection_time',
                 showTime: true,
             },
             width: 160,
