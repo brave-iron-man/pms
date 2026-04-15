@@ -125,7 +125,7 @@ export const columns = [
     },
     {
         title: '客户姓名',
-        dataIndex: 'name_cn',
+        dataIndex: 'customer_name',
         props: {
             tableName: 'm_contact',
             singleSearch: true,
