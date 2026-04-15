@@ -86,7 +86,7 @@ const Index: React.FC<IProps> = (props) => {
             width: 140,
             props: {
                 tableName: 'm_contract',
-                multiSearch: true,
+                batchSearch: true,
             },
         },
         {
@@ -257,7 +257,7 @@ const Index: React.FC<IProps> = (props) => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'default'}
                     dataSource={dataSource}
-                    scroll={{ x: 1400, y: 500 }}
+                    scroll={{ x: 1470, y: 500 }}
                     rowSelection={{
                         type: 'radio',
                         selectedRowKeys: selectedRowKeys,

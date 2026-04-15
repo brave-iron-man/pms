@@ -11,7 +11,7 @@ export const columns = [
     fixed: "left",
     props: {
       tableName: "m_contract",
-      multiSearch: true
+      batchSearch: true
     }
   },
   {

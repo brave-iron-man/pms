@@ -162,7 +162,7 @@ const Index = () => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 1300, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 1300, y: screen.availHeight - 480 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
@@ -186,7 +186,7 @@ const Index = () => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 1000, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 1000, y: screen.availHeight - 480 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,

@@ -115,7 +115,7 @@ const Index = ({ open, setOpen, sale_id, tableData, setTableData }: Props) => {
                 requestParams={requestParams}
                 setRequestParams={setRequestParams}
                 setPagesObj={setPagesObj}
-                scroll={{ x: 1800, y: 500 }}
+                scroll={{ x: 6085, y: 500 }}
                 rowSelection={{
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,

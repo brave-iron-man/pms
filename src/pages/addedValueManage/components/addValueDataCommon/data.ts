@@ -7,7 +7,7 @@ export const columns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -187,7 +187,7 @@ export const invocationColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -367,7 +367,7 @@ export const disabledColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {

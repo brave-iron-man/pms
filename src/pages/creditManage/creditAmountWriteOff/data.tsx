@@ -145,7 +145,7 @@ export const columns = (tab: string): any => {
             dataIndex: 'storage_code',
             props: {
                 tableName: 'p_creditcontract',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 140,
         },
@@ -154,7 +154,7 @@ export const columns = (tab: string): any => {
             dataIndex: 'task_code',
             props: {
                 tableName: 'p_creditcontract',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 140,
         },
@@ -163,7 +163,7 @@ export const columns = (tab: string): any => {
             dataIndex: 'contract_code',
             props: {
                 tableName: 'p_creditcontract',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 150,
         },
@@ -279,7 +279,7 @@ export const columns = (tab: string): any => {
             width: 120,
             props: {
                 tableName: 'p_creditcontract',
-                multiSearch: true,
+                batchSearch: true,
             },
         },
         {
@@ -288,7 +288,7 @@ export const columns = (tab: string): any => {
             width: 150,
             props: {
                 tableName: 'p_creditcontract',
-                singleSearch: true,
+                batchSearch: true,
             },
         },
         {
@@ -297,7 +297,7 @@ export const columns = (tab: string): any => {
             width: 150,
             props: {
                 tableName: 'p_creditcontract',
-                multiSearch: true,
+                batchSearch: true,
             },
         },
         {

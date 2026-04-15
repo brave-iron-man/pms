@@ -25,7 +25,7 @@ export const columns = (tag: '1' | '2' | '3' | '4') => {
             dataIndex: 'psn_code',
             props: {
                 tableName: 'm_harddisk',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 180,
         },
@@ -145,7 +145,7 @@ export const columns = (tag: '1' | '2' | '3' | '4') => {
             dataIndex: 'psn_code',
             props: {
                 tableName: 'm_harddisk',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 180,
         },
@@ -274,7 +274,7 @@ export const columns = (tag: '1' | '2' | '3' | '4') => {
             dataIndex: 'psn_code',
             props: {
                 tableName: 'm_harddisk',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 180,
         },
@@ -355,7 +355,7 @@ export const columns = (tag: '1' | '2' | '3' | '4') => {
             dataIndex: 'task_code',
             props: {
                 tableName: 'm_harddisk',
-                singleSearch: true,
+                batchSearch: true,
             },
             width: 120,
         },

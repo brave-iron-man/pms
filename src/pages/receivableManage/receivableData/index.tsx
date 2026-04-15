@@ -101,7 +101,7 @@ const Index = ({ page = 'receivableData' }: Props) => {
                 setRequestParams={setRequestParams}
                 setPagesObj={setPagesObj}
                 paginationPosition={'bottom'}
-                scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                scroll={{ x: 8770, y: screen.availHeight - 480 }}
                 rowSelection={{
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,

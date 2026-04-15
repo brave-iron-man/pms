@@ -1,6 +1,6 @@
 import { Layout, Menu, MenuProps } from 'antd';
 import { useRouter } from '@/hooks';
-import { routers } from '@/routers';
+import { routers, menuRouters } from '@/routers';
 import { getItem } from '@/utils/tools';
 import { LoadingComponent } from '@/components';
 import { useEffect, useState } from 'react';
@@ -55,6 +55,16 @@ const renderItems = (routers: IRouterModule[]): MenuItem[] | undefined => {
     return result.length > 0 ? result : void 0;
 };
 
+const getPath = (data: ObjType[]) => {
+    for (let i = 0; i < data.length; i++) {
+        if (data[i].path) {
+            return data[i].path;
+        } else if (data[i].children) {
+            return getPath(data[i].children);
+        }
+    }
+};
+
 const Index = () => {
     const [selectedKeys, setSelectKeys] = useState<string[]>(['']);
     const [openKeys, setOpenKeys] = useState<string[]>(['']);
@@ -75,11 +85,17 @@ const Index = () => {
             if (isAdmin) {
                 navigate('/pms/contractManagement');
             } else if (permissions.some((item: ObjType) => item.startsWith('pms_business'))) {
-                navigate('/pms/contractManagement');
+                const arr = menuRouters.filter((item) => item.code?.startsWith('pms_business'));
+                const path = getPath(arr);
+                navigate(`/pms/${path}`);
             } else if (permissions.some((item: ObjType) => item.startsWith('pms_operation'))) {
-                navigate('/pms/openingTask');
+                const arr = menuRouters.filter((item) => item.code?.startsWith('pms_operation'));
+                const path = getPath(arr);
+                navigate(`/pms/${path}`);
             } else if (permissions.some((item: ObjType) => item.startsWith('pms_sale'))) {
-                navigate('/pms/saleContractManagement');
+                const arr = menuRouters.filter((item) => item.code?.startsWith('pms_sale'));
+                const path = getPath(arr);
+                navigate(`/pms/${path}`);
             } else {
                 return navigate('/pms/todoHandle');
             }

@@ -351,7 +351,7 @@ export const proposalColumns: ObjType[] = [
     width: 150,
     align: "center",
     props: {
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -398,7 +398,7 @@ export const proposalColumns: ObjType[] = [
     width: 5,
     align: "center",
     props: {
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {

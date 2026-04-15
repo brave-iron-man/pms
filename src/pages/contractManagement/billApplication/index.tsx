@@ -261,7 +261,7 @@ const Index = () => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 4430, y: screen.availHeight - 480 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
@@ -296,7 +296,7 @@ const Index = () => {
                         onChange: onSelectChange,
                     }}
                     setPagesObj={setPagesObj}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 3070, y: screen.availHeight - 480 }}
                 >
                     {getPermission('pms_business_contract_apply_submit') && (
                         <BaseModalButton
@@ -355,7 +355,7 @@ const Index = () => {
                         onChange: onSelectChange,
                     }}
                     setPagesObj={setPagesObj}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 3250, y: screen.availHeight - 480 }}
                 >
                     {getPermission('pms_business_contract_apply_withdraw') && (
                         <BaseModalButton
@@ -427,7 +427,7 @@ const Index = () => {
                         onChange: onSelectChange,
                     }}
                     setPagesObj={setPagesObj}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 3130, y: screen.availHeight - 480 }}
                 >
                     {getPermission('pms_business_contract_apply_export') && (
                         <BaseButton

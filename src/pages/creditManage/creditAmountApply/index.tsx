@@ -199,7 +199,7 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 2210, y: screen.availHeight - 480 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
@@ -264,7 +264,7 @@ const Index = ({ page = 'creditAmountApply' }: Props) => {
                         onChange: onSelectChange,
                     }}
                     setPagesObj={setPagesObj}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 2310, y: screen.availHeight - 480 }}
                 >
                     {getPermission(codeMap[page].withdraw) && (
                         <BaseModalButton

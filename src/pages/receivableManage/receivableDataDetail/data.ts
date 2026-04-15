@@ -7,7 +7,7 @@ export const contractColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -373,7 +373,7 @@ export const projectColumns = [
     width: 150,
     props: {
       tableName: "o_proposaltask",
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -481,7 +481,7 @@ export const projectColumns = [
     width: 150,
     props: {
       tableName: "o_proposaltask",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {

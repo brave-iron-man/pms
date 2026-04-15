@@ -140,7 +140,7 @@ const Index = () => {
                 paginationPosition={'bottom'}
                 dataSource={dataSource}
                 setPagesObj={setPagesObj}
-                scroll={{ x: 2000, y: 'calc(100vh - 340px)' }}
+                scroll={{ x: 2000, y: screen.availHeight - 480 }}
             />
         </Container>
     );

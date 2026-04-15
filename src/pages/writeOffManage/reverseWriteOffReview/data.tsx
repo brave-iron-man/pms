@@ -83,7 +83,7 @@ export const columns = (tab: string, page: string): any => {
             dataIndex: 'cancel_contract_code',
             props: {
                 tableName: 'p_cancelverification',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 170,
         },
@@ -137,7 +137,7 @@ export const columns = (tab: string, page: string): any => {
             dataIndex: 'redo_contract_code',
             props: {
                 tableName: 'p_cancelverification',
-                multiSearch: true,
+                batchSearch: true,
             },
             width: 170,
         },

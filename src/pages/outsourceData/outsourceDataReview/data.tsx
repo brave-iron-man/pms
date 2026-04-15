@@ -7,7 +7,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'o_proposaltask',
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -24,7 +24,7 @@ export const columns = [
         dataIndex: 'storage_codes',
         props: {
             tableName: 'o_proposaltask',
-            multiSearch: true,
+            batchSearch: true,
         },
         width: 170,
     },

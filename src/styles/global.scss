@@ -20,6 +20,12 @@ body,
   background: #dfdfdf;
 }
 
+
+.ant-table-tbody-virtual-scrollbar-thumb {
+  background-color: #b8b8be !important;
+}
+
+
 .global-container {
   height: calc(100vh - 118px);
   margin: 12px;

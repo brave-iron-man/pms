@@ -138,7 +138,7 @@ const Index: React.FC<IProps> = (props) => {
                     columns={column}
                     loading={loading}
                     dataSource={dataSource}
-                    scroll={{ y: 'calc(100vh - 340px)' }}
+                    scroll={{ y: screen.availHeight - 480 }}
                     rowKey={'id'}
                     rowSelection={{
                         type: 'radio',
