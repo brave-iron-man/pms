@@ -29,7 +29,7 @@ export const projectColumns: ObjType[] = [
         align: 'center',
         props: {
             tableName: 'm_contract',
-            multiSearch: true,
+            batchSearch: true,
         }
     },
     {
@@ -548,17 +548,17 @@ export const invoiceColumns: ObjType[] = [
         dataIndex: 'contract_code',
         align: 'center',
         fixed: 'left',
-        // width: 150,
+        // width: 300,
         props: {
             tableName: 'm_contract',
-            multiSearch: true,
+            batchSearch: true,
         }
     },
     {
         title: '发票号',
         dataIndex: 'invoice_no',
         align: 'center',
-        // width: 150,
+        // width: 300,
         props: {
             tableName: 'm_invoice',
             singleSearch: true,

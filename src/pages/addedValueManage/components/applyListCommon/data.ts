@@ -70,7 +70,7 @@ export const applyColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -287,7 +287,7 @@ export const applyColumnsed = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -504,7 +504,7 @@ export const changeApplyColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -741,7 +741,7 @@ export const changeApplyColumnsed = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -980,7 +980,7 @@ export const disabledApplyColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -1179,7 +1179,7 @@ export const disabledApplyColumnsed = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {

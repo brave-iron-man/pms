@@ -88,7 +88,7 @@ export const getColumns = (activeKey: string = "0") => {
           width: 180,
           props: {
             tableName: "l_sampleorder",
-            multiSearch: true,
+            batchSearch: true,
           },
         },
         {
@@ -97,7 +97,7 @@ export const getColumns = (activeKey: string = "0") => {
           width: 180,
           props: {
             tableName: "o_ordertask",
-            singleSearch: true,
+            batchSearch: true,
           },
         },
         {
@@ -320,7 +320,7 @@ export const getColumns = (activeKey: string = "0") => {
           width: 180,
           props: {
             tableName: "l_sampleorder",
-            multiSearch: true,
+            batchSearch: true,
           },
         },
         {

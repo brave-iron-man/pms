@@ -5,7 +5,7 @@ export const applyColumns = [
         title: '申请单号',
         dataIndex: 'application_code',
         fixed: 'left',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'p_baddebt',
             singleSearch: true,
@@ -68,16 +68,16 @@ export const applyColumns = [
     {
         title: '合同编号',
         dataIndex: 'contract_code',
-        width: 150,
+        width: 250,
         props: {
             tableName: 'p_baddebt',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
         title: '申请原因',
         dataIndex: 'reason',
-        width: 120,
+        width: 220,
         props: {
             tableName: 'p_baddebt',
             singleSearch: true,
@@ -118,7 +118,7 @@ export const applyColumnsed = [
         title: '申请单号',
         dataIndex: 'application_code',
         fixed: 'left',
-        width: 150,
+        width: 200,
         props: {
             tableName: 'p_baddebt',
             singleSearch: true,
@@ -181,16 +181,16 @@ export const applyColumnsed = [
     {
         title: '合同编号',
         dataIndex: 'contract_code',
-        width: 150,
+        width: 250,
         props: {
             tableName: 'p_baddebt',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
         title: '申请原因',
         dataIndex: 'reason',
-        width: 120,
+        width: 220,
         props: {
             tableName: 'p_baddebt',
             singleSearch: true,

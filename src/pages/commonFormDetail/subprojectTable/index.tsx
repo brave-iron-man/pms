@@ -205,7 +205,7 @@ const ButtonTable = ({
                     requestParams={requestParams}
                     setRequestParams={setRequestParams}
                     setPagesObj={setPagesObj}
-                    scroll={{ x: 2100, y: 500 }}
+                    scroll={{ x: 1250, y: 500 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,

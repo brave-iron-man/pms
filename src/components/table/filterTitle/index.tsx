@@ -30,7 +30,7 @@ interface FilterTitleProps {
     showTime?: boolean;
     singleSearch?: boolean;
     rangeSearch?: boolean;
-    multiSearch?: boolean;
+    batchSearch?: boolean;
     searchValueType?: 'number' | 'string';
     tableName: string;
     allowEmpty?: [boolean, boolean];
@@ -59,7 +59,7 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
         showTime = false,
         singleSearch = false,
         rangeSearch = false,
-        multiSearch = false,
+        batchSearch = false,
         allowEmpty = [true, true],
         isNull = true,
         isPrecision = true,
@@ -77,14 +77,14 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
     const [precision, setPrecision] = useState<number>(-1);
     const [rangeStart, setRangeStart] = useState<number | null>(null);
     const [rangeEnd, setRangeEnd] = useState<number | null>(null);
-    const [multiSearchValue, setMultiSearchValue] = useState<string>('');
+    const [batchSearchValue, setBatchSearchValue] = useState<string>('');
 
     useEffect(() => {
         if (!filterValue) {
             setEmpty(false);
             setDisabled(false);
             setSearchValue('');
-            setMultiSearchValue('');
+            setBatchSearchValue('');
             setCheckboxValue([]);
             setTime([null, null]);
             setSearchDisabled(false);
@@ -201,8 +201,8 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                 params[tableName] = data;
                 // params[tableName] = empty || searchValue ? data : undefined;
             }
-            if (multiSearch) {
-                const multiArr = multiSearchValue.split('\n');
+            if (batchSearch) {
+                const multiArr = batchSearchValue.split('\n');
                 const valueKey = multiArr.length === 1 ? 'value' : 'values';
                 tagData = {
                     tableName,
@@ -278,14 +278,14 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                 placeholder="搜索关键字"
                             />
                         )}
-                        {multiSearch && (
+                        {batchSearch && (
                             <Input.TextArea
                                 allowClear
                                 rows={4}
-                                value={multiSearchValue}
+                                value={batchSearchValue}
                                 className={style.textArea}
                                 placeholder="多值时换行输入"
-                                onChange={(e: any) => inputChange(e.target.value, setMultiSearchValue)}
+                                onChange={(e: any) => inputChange(e.target.value, setBatchSearchValue)}
                             />
                         )}
                         {checkboxOptions.length > 0 && (
@@ -358,12 +358,12 @@ const FilterTitle: React.FC<FilterTitleProps> = (props) => {
                                 </Row>
                             </Form>
                         )}
-                        {isNull && (showTime || singleSearch || rangeSearch || multiSearch) && (
+                        {isNull && (showTime || singleSearch || rangeSearch || batchSearch) && (
                             <Checkbox disabled={disabled} checked={empty} onChange={emptyChange}>
                                 内容为空
                             </Checkbox>
                         )}
-                        {isPrecision && ((singleSearch && searchValueType !== 'number') || multiSearch) && (
+                        {isPrecision && ((singleSearch && searchValueType !== 'number') || batchSearch) && (
                             <Checkbox
                                 disabled={empty}
                                 checked={precision === 1}

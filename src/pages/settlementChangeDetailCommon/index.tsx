@@ -197,7 +197,7 @@ const Index = ({ id, type = 'apply', change_type = 0, disabled, list }: Props) =
                     columns={newColumns}
                     dataSource={dataSource}
                     pagination={false}
-                    scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 1800, y: screen.availHeight - 480 }}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,

@@ -147,7 +147,7 @@ const Index = ({ type, module }: Props) => {
                 setRequestParams={setRequestParams}
                 setPagesObj={setPagesObj}
                 paginationPosition={'bottom'}
-                scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                scroll={{ x: 3340, y: screen.availHeight - 480 }}
                 rowSelection={{
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,

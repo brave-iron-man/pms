@@ -26,6 +26,7 @@ interface ColumnsConfigType {
 }
 const Index: React.FC<BaseTableProps> = (props) => {
     const {
+        virtual = true,
         columns = [],
         dataSource,
         onDownload,
@@ -40,6 +41,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
         showSetColumn = true,
         mouseEnterDelay = 1,
         setPagesObj,
+        rowSelection,
         ...rest
     } = props;
 
@@ -212,7 +214,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
         const serialColumn = {
             title: '序号',
             fixed: 'left',
-            width: 50,
+            width: 80,
             align: 'center',
             render: (_: number, __: any, index: number) => pageSize?.size! * (pageSize?.page! - 1) + index + 1,
         };
@@ -240,6 +242,7 @@ const Index: React.FC<BaseTableProps> = (props) => {
                                     width: '100%',
                                     overflow: 'hidden',
                                     textOverflow: 'ellipsis',
+                                    whiteSpace: 'nowrap',
                                     margin: '0 auto',
                                 }}
                             >
@@ -351,11 +354,13 @@ const Index: React.FC<BaseTableProps> = (props) => {
             </div>
             <Tags tagData={tagsDataSource} deleteTag={deleteTag} />
             <Table
+                virtual={virtual}
                 dataSource={dataSource}
                 columns={columnsConfig.visible}
                 onChange={tableChange}
                 className={style.virtualTable}
                 rowKey={rest.rowKey || 'id'}
+                rowSelection={rowSelection ? { columnWidth: 48, ...rowSelection } : undefined}
                 pagination={{
                     total: listData?.total_size,
                     showTotal: (total) => `共 ${total} 条`,

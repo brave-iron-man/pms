@@ -187,7 +187,7 @@ const Index = () => {
                         setRequestParams={setRequestParams}
                         paginationPosition={'bottom'}
                         dataSource={dataSource}
-                        scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                        scroll={{ x: 2920, y: screen.availHeight - 480 }}
                         rowSelection={{
                             selectedRowKeys: selectedRowKeys,
                             onChange: onSelectChange as any,
@@ -245,7 +245,7 @@ const Index = () => {
                             onChange: onSelectChange as any,
                         }}
                         setPagesObj={setPagesObj}
-                        scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                        scroll={{ x: 2920, y: screen.availHeight - 480 }}
                     >
                         {getPermission('pms_business_contract_audit_send') && (
                             <SendBill
@@ -299,7 +299,7 @@ const Index = () => {
                             onChange: onSelectChange as any,
                         }}
                         setPagesObj={setPagesObj}
-                        scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                        scroll={{ x: 2980, y: screen.availHeight - 480 }}
                     >
                         {getPermission('pms_business_contract_audit_export') && (
                             <BaseButton type="cancel" icon="icon-statement_export">

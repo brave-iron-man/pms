@@ -26,7 +26,7 @@ export const applyAmountColumns = [
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -155,7 +155,7 @@ export const applyProductColumns = [
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -301,7 +301,7 @@ export const reviewAmountColumns = [
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -427,7 +427,7 @@ export const reviewProductColumns = [
         align: 'center',
         props: {
             tableName: 'settlementChangeList',
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {

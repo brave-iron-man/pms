@@ -166,7 +166,7 @@ const Index = () => {
                         setRequestParams={setRequestParams}
                         paginationPosition={'bottom'}
                         dataSource={dataSource}
-                        scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                        scroll={{ x: 1800, y: screen.availHeight - 480 }}
                         rowSelection={{
                             selectedRowKeys: selectedRowKeys,
                             onChange: onSelectChange,
@@ -231,7 +231,7 @@ const Index = () => {
                             onChange: onSelectChange,
                         }}
                         setPagesObj={setPagesObj}
-                        scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                        scroll={{ x: 1800, y: screen.availHeight - 480 }}
                     >
                         {getPermission('pms_operation_proposal_task_todo_send') && (
                             <SendButton selectedRowKeys={selectedRowKeys} list={getSubmitList} />
@@ -260,7 +260,7 @@ const Index = () => {
                             onChange: onSelectChange,
                         }}
                         setPagesObj={setPagesObj}
-                        scroll={{ x: 1800, y: 'calc(100vh - 340px)' }}
+                        scroll={{ x: 1800, y: screen.availHeight - 480 }}
                     />
                 ),
             },

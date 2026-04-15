@@ -10,7 +10,7 @@ export const columns = [
         width: 120,
         props: {
             tableName: 'o_proposaltask',
-            singleSearch: true,
+            batchSearch: true,
         },
         render: (text: string, record: ObjType) => {
             return (
@@ -44,7 +44,7 @@ export const columns = [
         dataIndex: 'storage_codes',
         props: {
             tableName: 'o_proposaltask',
-            multiSearch: true,
+            batchSearch: true,
         },
         width: 170,
     },

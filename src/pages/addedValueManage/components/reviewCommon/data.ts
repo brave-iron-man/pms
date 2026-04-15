@@ -70,7 +70,7 @@ export const reviewColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -287,7 +287,7 @@ export const changeReviewColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -526,7 +526,7 @@ export const disabledReviewColumns = [
     width: 150,
     props: {
       tableName: "m_contract",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {

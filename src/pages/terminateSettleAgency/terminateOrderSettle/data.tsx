@@ -7,7 +7,7 @@ export const columns: ObjType[] = [
         width: 150,
         props: {
             tableName: 'o_ordertask',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -149,7 +149,7 @@ export const columnsed: ObjType[] = [
         width: 150,
         props: {
             tableName: 'o_ordertask',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -157,7 +157,7 @@ export const columnsed: ObjType[] = [
         dataIndex: 'proposal_codes',
         props: {
             tableName: 'o_ordertask',
-            singleSearch: true,
+            batchSearch: true,
         },
         width: 150,
         ellipsis: true,

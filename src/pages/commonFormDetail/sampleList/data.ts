@@ -10,7 +10,7 @@ export const highThroughputColumns: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -19,7 +19,7 @@ export const highThroughputColumns: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -190,10 +190,10 @@ export const proteinMetabolismColumn: ObjType[] = [
     title: "入库单号",
     dataIndex: "storage_code",
     fixed: "left",
-    width: 150,
+    width: 200,
     props: {
       tableName: "o_proposaldetail",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -202,13 +202,13 @@ export const proteinMetabolismColumn: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {
     title: "样本名称",
     dataIndex: "name_cn",
-    width: 120,
+    width: 150,
     props: {
       tableName: "o_proposaldetail",
       singleSearch: true,
@@ -217,7 +217,7 @@ export const proteinMetabolismColumn: ObjType[] = [
   {
     title: "样本类型",
     dataIndex: "sample_type",
-    width: 120,
+    width: 180,
     props: {
       tableName: "o_proposaldetail",
       singleSearch: true,
@@ -235,7 +235,7 @@ export const proteinMetabolismColumn: ObjType[] = [
   {
     title: "质检完成时间",
     dataIndex: "detection_time",
-    width: 180,
+    width: 200,
     props: {
       tableName: "o_proposaldetail",
       showTime: true,
@@ -245,7 +245,7 @@ export const proteinMetabolismColumn: ObjType[] = [
     // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
     title: "扩增区域",
     dataIndex: "lib_name",
-    width: 120,
+    width: 150,
     props: {
       tableName: "o_proposaldetail",
       // singleSearch: true
@@ -254,7 +254,7 @@ export const proteinMetabolismColumn: ObjType[] = [
   {
     title: "项目类型",
     dataIndex: "lib_name",
-    width: 120,
+    width: 150,
     props: {
       tableName: "o_proposaldetail",
       singleSearch: true,
@@ -282,7 +282,7 @@ export const proteinMetabolismColumn: ObjType[] = [
   {
     title: "备注",
     dataIndex: "remark",
-    width: 150,
+    width: 220,
     props: {
       tableName: "o_proposaldetail",
       singleSearch: true,
@@ -302,7 +302,7 @@ export const onlySequencingColumns: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -311,7 +311,7 @@ export const onlySequencingColumns: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -438,25 +438,25 @@ export const onlyAnalyzeColumns: ObjType[] = [
     title: "入库单号",
     dataIndex: "storage_code",
     fixed: "left",
-    width: 150,
+    width: 200,
     props: {
       tableName: "o_proposaldetail",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
     title: "派森诺编号",
     dataIndex: "psn_code",
-    width: 150,
+    // width: 150,
     props: {
       tableName: "o_proposaldetail",
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {
     title: "样本名称",
     dataIndex: "name_cn",
-    width: 120,
+    // width: 120,
     props: {
       tableName: "o_proposaldetail",
       singleSearch: true,
@@ -466,7 +466,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
     // TODO：要求是和建库类型/项目类型一样（因表和字段一样没法同时做搜索与排序）
     title: "扩增区域",
     dataIndex: "lib_name",
-    width: 120,
+    // width: 120,
     props: {
       tableName: "o_proposaldetail",
       // singleSearch: true
@@ -475,7 +475,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
   {
     title: "建库类型",
     dataIndex: "lib_name",
-    width: 120,
+    // width: 120,
     props: {
       tableName: "o_proposaldetail",
       singleSearch: true,
@@ -484,7 +484,7 @@ export const onlyAnalyzeColumns: ObjType[] = [
   {
     title: "备注",
     dataIndex: "remark",
-    width: 150,
+    // width: 150,
     props: {
       tableName: "o_proposaldetail",
       singleSearch: true,
@@ -503,7 +503,7 @@ export const projectProposalSequencingColumn: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -512,7 +512,7 @@ export const projectProposalSequencingColumn: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -601,7 +601,7 @@ export const projectProposalOnlyAnalyzeColumn: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      multiSearch: true,
+      batchSearch: true,
     },
   },
   {
@@ -610,7 +610,7 @@ export const projectProposalOnlyAnalyzeColumn: ObjType[] = [
     width: 150,
     props: {
       tableName: "o_proposaldetail",
-      singleSearch: true,
+      batchSearch: true,
     },
   },
   {

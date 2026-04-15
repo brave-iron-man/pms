@@ -105,7 +105,7 @@ const Index = () => {
                 setRequestParams={setRequestParams}
                 setPagesObj={setPagesObj}
                 paginationPosition={'bottom'}
-                scroll={{ x: 2000, y: 'calc(100vh - 340px)' }}
+                scroll={{ x: 2000, y: screen.availHeight - 480 }}
                 rowSelection={{
                     selectedRowKeys: selectedRowKeys,
                     onChange: onSelectChange,
@@ -124,7 +124,7 @@ const Index = () => {
                 )}
             </Table>
         ),
-        [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys]
+        [activeKey, loading, pagesObj, requestParams, dataSource, selectedRowKeys],
     );
 
     return (

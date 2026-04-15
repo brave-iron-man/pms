@@ -8,13 +8,13 @@ import { handleRequestParams } from '@/utils/tools';
 import { receivableManageStore } from '@/stores';
 import { columnsMap, fieldsMap } from './../data';
 
-type Props = { tableType: string };
+type Props = { tableType: string; scrollX: number };
 const apis: Record<string, string> = {
     contract: apiMap.receivableDataContractList,
     invoice: apiMap.receivableDataInvoiceList,
     project: apiMap.receivableDataProjectList,
 };
-const Index = ({ tableType }: Props) => {
+const Index = ({ tableType, scrollX }: Props) => {
     const { receivableData } = receivableManageStore;
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
@@ -52,8 +52,8 @@ const Index = ({ tableType }: Props) => {
                     tableType === 'contract'
                         ? { id: item.m_contract.id }
                         : tableType === 'invoice'
-                        ? { id: index.toString() }
-                        : { id: index.toString() };
+                          ? { id: index.toString() }
+                          : { id: index.toString() };
                 columnsMap[tableType].forEach((subItem: ObjType) => {
                     obj[subItem.dataIndex] = item[subItem.props.tableName]?.[subItem.alias || subItem.dataIndex];
                 });
@@ -84,7 +84,7 @@ const Index = ({ tableType }: Props) => {
             requestParams={requestParams}
             setRequestParams={setRequestParams}
             setPagesObj={setPagesObj}
-            scroll={{ x: 1800, y: 600 }}
+            scroll={{ x: scrollX, y: 600 }}
             rowSelection={{
                 selectedRowKeys: selectedRowKeys,
                 onChange: onSelectChange,

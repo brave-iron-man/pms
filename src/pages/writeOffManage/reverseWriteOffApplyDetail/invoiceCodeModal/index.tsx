@@ -32,7 +32,7 @@ const Index: React.FC<IProps> = (props) => {
             title: '发票号',
             dataIndex: 'invoice_no',
             key: 'invoice_no',
-            width: 120,
+            width: 260,
             props: {
                 tableName: 'm_invoice',
                 singleSearch: true,
@@ -42,7 +42,7 @@ const Index: React.FC<IProps> = (props) => {
             title: '开票日期',
             dataIndex: 'invoice_date',
             key: 'invoice_date',
-            width: 150,
+            width: 260,
             props: {
                 tableName: 'm_invoice',
                 showTime: true,
@@ -52,7 +52,7 @@ const Index: React.FC<IProps> = (props) => {
             title: '发票金额',
             dataIndex: 'total_amount',
             key: 'total_amount',
-            width: 120,
+            width: 250,
             props: {
                 tableName: 'm_invoice',
                 rangeSearch: true,
@@ -62,7 +62,7 @@ const Index: React.FC<IProps> = (props) => {
             title: '发票类型',
             dataIndex: 'type',
             key: 'type',
-            width: 120,
+            width: 250,
             props: {
                 tableName: 'm_invoice',
                 singleSearch: true,
@@ -177,7 +177,7 @@ const Index: React.FC<IProps> = (props) => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'default'}
                     dataSource={dataSource}
-                    scroll={{ y: 'calc(100vh - 340px)' }}
+                    scroll={{ y: 500 }}
                     rowSelection={{
                         type: 'radio',
                         selectedRowKeys: selectedRowKeys,

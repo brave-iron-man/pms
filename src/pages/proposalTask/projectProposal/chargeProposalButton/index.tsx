@@ -143,7 +143,7 @@ const Index: React.FC<IProps> = (props) => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'default'}
                     dataSource={dataSource}
-                    scroll={{ x: 2000, y: 'calc(100vh - 340px)' }}
+                    scroll={{ x: 1390, y: 500 }}
                     rowSelection={{
                         type: 'radio',
                         selectedRowKeys: selectedRowKeys,

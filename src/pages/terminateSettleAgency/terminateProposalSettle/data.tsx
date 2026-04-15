@@ -5,7 +5,7 @@ export const columns: ObjType[] = [
         width: 150,
         props: {
             tableName: 'o_proposaltask',
-            singleSearch: true,
+            batchSearch: true,
         },
     },
     {
@@ -14,7 +14,7 @@ export const columns: ObjType[] = [
         width: 150,
         props: {
             tableName: 'o_proposaltask',
-            multiSearch: true,
+            batchSearch: true,
         },
     },
     {
