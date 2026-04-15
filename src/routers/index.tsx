@@ -305,8 +305,8 @@ export const menuRouters = [
                 label: '任务',
                 children: [
                     {
-                        key: 'todoManage',
-                        path: 'todoManage',
+                        key: 'todoHandle',
+                        path: 'todoHandle',
                         label: '审批任务',
                         element: <TodoManage />,
                     },
@@ -336,25 +336,6 @@ const getRouters = (arr: ObjType[] = []) => {
         }
     }
 };
-// const getRouters = (arr: ObjType[] = []) => {
-//     console.log(arr);
-//     let index = 0;
-//     for (let i = 0; i < arr.length; i++) {
-//         if (arr[index].code) {
-//             if (getPermission(arr[index].code)) {
-//                 console.log(arr[index].code, 22);
-//                 console.log(arr[index].children);
-//                 ++index;
-//                 if (arr[index]?.children) {
-//                     getRouters(arr[index].children);
-//                 }
-//             } else {
-//                 // console.log(arr[index].code, 11);
-//                 arr.splice(index, 1);
-//             }
-//         }
-//     }
-// };
 getRouters(menuRouters);
 
 export const routers: IRouterModule[] = [
