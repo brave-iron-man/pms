@@ -1,6 +1,17 @@
 export const columns = (tab: string): any => {
     const waitProposalColumn = [
         {
+            title: '标签',
+            dataIndex: 'tag_content',
+            width: 140,
+            fixed: 'left',
+            ellipsis: true,
+            props: {
+                tableName: 'o_ordertask',
+                singleSearch: true,
+            },
+        },
+        {
             title: '入库单号',
             dataIndex: 'storage_code',
             width: 120,
@@ -192,6 +203,17 @@ export const columns = (tab: string): any => {
     ];
 
     const proposaledColumn = [
+        {
+            title: '标签',
+            dataIndex: 'tag_content',
+            width: 140,
+            fixed: 'left',
+            ellipsis: true,
+            props: {
+                tableName: 'o_ordertask',
+                singleSearch: true,
+            },
+        },
         {
             title: '入库单号',
             dataIndex: 'storage_code',
