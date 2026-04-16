@@ -127,7 +127,7 @@ export const columns = [
         title: '客户姓名',
         dataIndex: 'customer_name',
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contact',
             singleSearch: true,
         },
         width: 170,
@@ -142,7 +142,7 @@ export const columns = [
         width: 170,
     },
     {
-        title: '销售区域',
+        title: '销售部门',
         dataIndex: 'sale_area',
         props: {
             tableName: 'l_sampleorder',
@@ -179,7 +179,7 @@ export const columns = [
     },
     {
         title: '质检完成时间',
-        dataIndex: 'insert_time',
+        dataIndex: 'detection_time',
         props: {
             tableName: 'o_ordertask',
             showTime: true,
