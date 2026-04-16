@@ -563,7 +563,7 @@ export const columns = (tab: string): any => {
             width: 150,
         },
         {
-            title: '客户名称',
+            title: '客户姓名',
             dataIndex: 'customer_name',
             props: {
                 alias: 'name_cn',
