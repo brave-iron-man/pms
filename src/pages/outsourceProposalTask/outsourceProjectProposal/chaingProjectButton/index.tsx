@@ -72,6 +72,8 @@ const Index: React.FC<IProps> = (props) => {
             contract_name: item.m_contract.contract_name,
             customer_name: item.m_customer.name_cn,
             project_price: item.m_project.project_price,
+            sample_num: item.m_project.sample_num,
+            insert_time: item.m_project.insert_time,
           };
         });
         setDataSource(dataArr);
