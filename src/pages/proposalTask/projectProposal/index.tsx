@@ -138,30 +138,30 @@ const Index = () => {
       if (status.value === 200) {
         const dataArr = data.result.map((item: ObjType) => {
           return {
-            id: item.o_proposaltask.id,
-            exception_type: item.p_proposaltodo.exception_type,
-            contract_num: item.o_proposaltask.contract_num,
-            sub_project_code: item.o_proposaltask.sub_project_code,
-            storage_codes: item.o_proposaltask.storage_codes,
-            task_code: item.o_proposaltask?.task_code,
-            name_cn: item.m_contract.name_cn,
-            sale_man: item.m_contract.sale_man,
-            sample_num: item.o_proposaltask.sample_num,
-            task_level: item.o_proposaltask.task_level,
-            project_status: item.project_status,
-            product_name: item.m_product.name_cn,
-            sign_type: item.m_contract.sign_type,
-            total_amount: item.m_contract.total_amount,
-            proposal_amount: item.o_proposaltask.proposal_amount,
-            credit_amount: item.o_proposaltask.credit_amount,
-            operate_user_name: item.pl_operaterecord.operate_user_name,
-            operate_time: item.pl_operaterecord.operate_time,
-            deal_time: item.p_proposaltodo.deal_time,
-            return_status: item.m_contract.return_status?.label,
-            project_price: item.m_project.project_price,
-            customer_name: item.m_contact.name_cn,
-            detection_time: item.o_ordertask.detection_time,
-            total_collected_amount: item.m_contract.total_collected_amount,
+            id: item?.o_proposaltask?.id,
+            exception_type: item?.p_proposaltodo?.exception_type,
+            contract_num: item?.o_proposaltask?.contract_num,
+            sub_project_code: item?.o_proposaltask?.sub_project_code,
+            storage_codes: item?.o_proposaltask?.storage_codes,
+            task_code: item?.o_proposaltask?.task_code,
+            name_cn: item?.m_contract?.name_cn,
+            sale_man: item?.m_contract?.sale_man,
+            sample_num: item?.o_proposaltask?.sample_num,
+            task_level: item?.o_proposaltask?.task_level,
+            project_status: item?.project_status,
+            product_name: item?.m_product?.name_cn,
+            sign_type: item?.m_contract?.sign_type,
+            total_amount: item?.m_contract?.total_amount,
+            proposal_amount: item?.o_proposaltask?.proposal_amount,
+            credit_amount: item?.o_proposaltask?.credit_amount,
+            operate_user_name: item?.pl_operaterecord?.operate_user_name,
+            operate_time: item?.pl_operaterecord?.operate_time,
+            deal_time: item?.p_proposaltodo?.deal_time,
+            return_status: item?.m_contract?.return_status?.label,
+            project_price: item?.m_project?.project_price,
+            customer_name: item?.m_contact?.name_cn,
+            detection_time: item?.o_ordertask?.detection_time,
+            total_collected_amount: item?.m_contract?.total_collected_amount,
           };
         });
         setSelectedRowKeys([]);
@@ -248,7 +248,6 @@ const Index = () => {
       "5": 103,
     };
     setActiveKey(key);
-    setRequestParams({});
     setSelectedRowKeys([]);
     setSelectedRows([]);
     setPagesObj({

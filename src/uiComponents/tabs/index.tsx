@@ -4,7 +4,10 @@ import style from "./index.module.scss";
 const BaseTabs: React.FC<TabsProps> = (props) => {
   return (
     <div className={style.baseTabs}>
-      <Tabs {...props} />
+      <Tabs
+        {...props}
+        destroyOnHidden={true}
+      />
     </div>
   );
 };
