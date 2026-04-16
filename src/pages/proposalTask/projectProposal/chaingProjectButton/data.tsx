@@ -45,6 +45,24 @@ export const columns = [
     width: 170,
   },
   {
+    title: "样本个数",
+    dataIndex: "sample_num",
+    width: 120,
+    props: {
+      tableName: "m_project",
+      singleSearch: true,
+    },
+  },
+  {
+    title: "创建时间",
+    dataIndex: "insert_time",
+    width: 120,
+    props: {
+      tableName: "m_project",
+      showTime: true,
+    },
+  },
+  {
     title: "子项目金额",
     dataIndex: "project_price",
     width: 150,
