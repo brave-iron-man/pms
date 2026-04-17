@@ -134,18 +134,18 @@ export const columns = [
     },
     {
         title: '销售姓名',
-        dataIndex: 'sale_name',
+        dataIndex: 'sale_man',
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             singleSearch: true,
         },
-        width: 170,
+        width: 160,
     },
     {
         title: '销售部门',
-        dataIndex: 'sale_area',
+        dataIndex: 'sale_dept',
         props: {
-            tableName: 'l_sampleorder',
+            tableName: 'm_contract',
             singleSearch: true,
         },
         width: 160,

@@ -1,5 +1,5 @@
-import { Popover } from 'antd';
-import { tabsStore, proposalManageStore } from '@/stores';
+import {Popover} from 'antd';
+import {tabsStore, proposalManageStore} from '@/stores';
 
 export const tagLevelMap: ObjType = {
     HIGH: 'red',
@@ -7,8 +7,8 @@ export const tagLevelMap: ObjType = {
     LOW: 'black',
 };
 export const columns = (tab: string): any => {
-    const { addTabKeys } = tabsStore;
-    const { setProposalAgency } = proposalManageStore;
+    const {addTabKeys} = tabsStore;
+    const {setProposalAgency} = proposalManageStore;
     const waitProposalColumn = [
         {
             title: '标签',
@@ -309,21 +309,21 @@ export const columns = (tab: string): any => {
         },
         {
             title: '销售姓名',
-            dataIndex: 'sale_name',
-            width: 120,
+            dataIndex: 'sale_man',
             props: {
-                tableName: 'l_sampleorder',
+                tableName: 'm_contract',
                 singleSearch: true,
             },
+            width: 160,
         },
         {
             title: '销售部门',
-            width: 160,
-            dataIndex: 'sale_area',
+            dataIndex: 'sale_dept',
             props: {
-                tableName: 'l_sampleorder',
+                tableName: 'm_contract',
                 singleSearch: true,
             },
+            width: 160,
         },
         {
             title: '入库样本数量',
@@ -498,7 +498,7 @@ export const columns = (tab: string): any => {
         {
             title: '合同编号',
             dataIndex: 'contract_num',
-            width: 350,
+            width: 160,
             props: {
                 tableName: 'o_proposaltask',
                 singleSearch: true,
@@ -511,7 +511,7 @@ export const columns = (tab: string): any => {
                 tableName: 'o_proposaltask',
                 singleSearch: true,
             },
-            width: 150,
+            width: 180,
         },
         {
             title: '入库单号',
@@ -520,7 +520,7 @@ export const columns = (tab: string): any => {
                 tableName: 'o_proposaltask',
                 batchSearch: true,
             },
-            width: 150,
+            width: 160,
         },
         {
             title: '开题单号',
@@ -529,7 +529,7 @@ export const columns = (tab: string): any => {
                 tableName: 'o_proposaltask',
                 batchSearch: true,
             },
-            width: 150,
+            width: 160,
             render: (text: string, record: ObjType) => {
                 return (
                     <Popover content={text} trigger="hover">
@@ -537,7 +537,8 @@ export const columns = (tab: string): any => {
                             onClick={(e) => {
                                 e.preventDefault();
                                 setProposalAgency({
-                                    list: () => {},
+                                    list: () => {
+                                    },
                                     web_operate_type: 1,
                                     proposal_id: record.id,
                                     disabled: tab !== '1',
@@ -560,7 +561,7 @@ export const columns = (tab: string): any => {
                 tableName: 'm_contract',
                 singleSearch: true,
             },
-            width: 150,
+            width: 260,
         },
         {
             title: '客户姓名',
@@ -579,7 +580,16 @@ export const columns = (tab: string): any => {
                 tableName: 'm_contract',
                 singleSearch: true,
             },
-            width: 150,
+            width: 160,
+        },
+        {
+            title: '销售部门',
+            dataIndex: 'sale_dept',
+            props: {
+                tableName: 'm_contract',
+                singleSearch: true,
+            },
+            width: 160,
         },
         {
             title: '开题样本数量',
@@ -612,7 +622,7 @@ export const columns = (tab: string): any => {
                 alias: 'name_cn',
                 singleSearch: true,
             },
-            width: 150,
+            width: 260,
         },
         {
             title: '合同签署方式',
