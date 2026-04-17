@@ -4,7 +4,7 @@ import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import BaseModalButton from '@/components/baseModalButton';
 import { useLoading } from '@/hooks';
-import { columns } from './data';
+import { getColumns } from './data';
 import { getPermission } from '@/utils/tools';
 
 const Index = () => {
@@ -33,7 +33,7 @@ const Index = () => {
             if (status.value === 200) {
                 data.result.forEach((item: ObjType) => {
                     const obj: ObjType = {};
-                    columns.forEach((col: ObjType) => {
+                    getColumns().forEach((col: ObjType) => {
                         obj[col.dataIndex] = item[col.props.tableName][col.dataIndex];
                     });
                     list.push({
@@ -88,7 +88,7 @@ const Index = () => {
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns}
+                    columns={getColumns()}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -169,7 +169,7 @@ const Index = () => {
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns}
+                    columns={getColumns()}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -232,7 +232,7 @@ const Index = () => {
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns}
+                    columns={getColumns()}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -257,7 +257,7 @@ const Index = () => {
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns}
+                    columns={getColumns()}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
