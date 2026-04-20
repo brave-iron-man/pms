@@ -38,6 +38,15 @@ export const columns = (tab: string, refreshList?: () => void): any => {
             },
         },
         {
+            title: '任务单级别',
+            dataIndex: 'task_level',
+            props: {
+                tableName: 'o_proposaltask',
+                singleSearch: true,
+            },
+            width: 150,
+        },
+        {
             title: '入库单号',
             dataIndex: 'storage_codes',
             width: 140,
@@ -90,7 +99,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         {
             title: '合同名称',
             dataIndex: 'name_cn',
-            width: 150,
+            width: 260,
             props: {
                 tableName: 'm_contract',
                 singleSearch: true,
@@ -122,9 +131,13 @@ export const columns = (tab: string, refreshList?: () => void): any => {
             width: 160,
         },
         {
-            title: '销售区域',
+            title: '销售部门',
             dataIndex: 'sale_dept',
-            width: 150,
+            props: {
+                tableName: 'm_contract',
+                singleSearch: true,
+            },
+            width: 160,
         },
         {
             title: '开题样本数量',
@@ -144,18 +157,18 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         //   },
         //   width: 170,
         // },
-        {
-            title: '是否极速项目',
-            dataIndex: 'is_topspeed',
-            props: {
-                tableName: 'o_proposaltask',
-                singleSearch: true,
-            },
-            width: 170,
-            render: (text: number) => {
-                return text === 1 ? '是' : '否';
-            },
-        },
+        // {
+        //     title: '是否极速项目',
+        //     dataIndex: 'is_topspeed',
+        //     props: {
+        //         tableName: 'o_proposaltask',
+        //         singleSearch: true,
+        //     },
+        //     width: 170,
+        //     render: (text: number) => {
+        //         return text === 1 ? '是' : '否';
+        //     },
+        // },
         {
             title: '项目状态',
             dataIndex: 'project_status',
@@ -234,7 +247,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
                 tableName: 'm_project',
                 singleSearch: true,
             },
-            width: 200,
+            width: 260,
             // render: (text: string) => {
             //     return (
             //         <Popover content={text} trigger="hover">
@@ -279,7 +292,11 @@ export const columns = (tab: string, refreshList?: () => void): any => {
         },
         {
             title: '建库类型/项目类型',
-            dataIndex: 'pms_proj_type_dict',
+            dataIndex: 'project_type',
+            props: {
+                tableName: 'o_proposaltask',
+                singleSearch: true,
+            },
             width: 190,
         },
         {
@@ -295,7 +312,7 @@ export const columns = (tab: string, refreshList?: () => void): any => {
             title: '分析类型',
             dataIndex: 'analysis_type',
             props: {
-                tableName: 'm_product_relation',
+                tableName: 'o_proposalanalysis',
                 singleSearch: true,
             },
             width: 120,

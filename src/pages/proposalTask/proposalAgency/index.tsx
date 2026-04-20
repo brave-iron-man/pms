@@ -69,16 +69,15 @@ const Index = () => {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
                         ...item.o_proposaltask,
-                        analysis_type: item?.m_product_relation?.analysis_type,
+                        analysis_type: item.o_proposalanalysis.analysis_type,
                         sale_man: item.m_contract.sale_man,
+                        sale_dept: item.m_contract.sale_dept,
                         name_cn: item.m_contract.name_cn,
                         product_name: item.m_project.name_cn,
-                        pms_proj_type_dict: item?.pms_proj_type_dict?.label,
                         productline_name: item.m_productline.name_cn,
                         operate_user_name: item.pl_operaterecord.operate_user_name,
                         operate_remark: item.pl_operaterecord.operate_remark,
                         operate_time: item.pl_operaterecord.operate_time,
-                        sale_dept: item.sale_dept,
                         seq_name: item.o_proposaltask.seq_name,
                     };
                 });

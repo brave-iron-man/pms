@@ -1,12 +1,12 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { BaseTabs } from '@/uiComponents';
-import request, { apiMap } from '@/server';
+import React, {useCallback, useEffect, useState} from 'react';
+import {BaseTabs} from '@/uiComponents';
+import request, {apiMap} from '@/server';
 import Table from '@/components/table';
-import { useLoading } from '@/hooks';
+import {useLoading} from '@/hooks';
 import BaseModalButton from '@/components/baseModalButton';
 import ReceiveButtonModal from './receiveButtonModal';
-import { columns } from './data';
-import { getPermission } from '@/utils/tools';
+import {columns} from './data';
+import {getPermission} from '@/utils/tools';
 
 const Index = () => {
     const [activeKey, setActiveKey] = useState<string>('1');
@@ -54,7 +54,7 @@ const Index = () => {
                 page_size: pagesObj.size,
                 data_params,
             });
-            const { status, data } = res;
+            const {status, data} = res;
             if (status.value === 200) {
                 const dataArr = data.result.map((item: ObjType) => {
                     return {
@@ -68,7 +68,8 @@ const Index = () => {
                         name_cn: item.m_contract.name_cn,
                         project_code: item.m_project.project_code,
                         customer_name: item.m_contact.name_cn,
-                        sale_name: item.l_sampleorder.sale_name,
+                        sale_man: item.m_contract.sale_man,
+                        sale_dept: item.m_contract.sale_dept,
                         total_num: item.l_sampleorder.total_num,
                         sample_num: item.o_ordertask.sample_num,
                         result: item.o_ordertask.result,
@@ -83,7 +84,6 @@ const Index = () => {
                         update_username: item.o_ordertask.update_username,
                         remark: item.o_ordertask.remark,
                         update_time: item.o_ordertask.update_time,
-                        sale_area: item.l_sampleorder.sale_area,
                         pms_proj_type_dict: item?.pms_proj_type_dict.label,
                         refer_receive_username: item?.o_ordertask.refer_receive_username,
                         order_id: item.l_sampleorder?.id,
@@ -127,7 +127,7 @@ const Index = () => {
             delete data_params.m_productline.productline_name;
         }
         try {
-            const { status, data } = await request.post(apiMap.excelOrderList, {
+            const {status, data} = await request.post(apiMap.excelOrderList, {
                 page: pagesObj.page,
                 page_size: pagesObj.size,
                 data_params,
@@ -146,7 +146,7 @@ const Index = () => {
             label: '项目订单',
             children: (
                 <Table
-                    style={{ marginTop: '20px' }}
+                    style={{marginTop: '20px'}}
                     columns={columns}
                     loading={loading}
                     listData={listData}
@@ -157,7 +157,7 @@ const Index = () => {
                     setRequestParams={setRequestParams}
                     paginationPosition={'bottom'}
                     dataSource={dataSource}
-                    scroll={{ x: 3000, y: screen.availHeight - 480 }}
+                    scroll={{x: 3000, y: screen.availHeight - 480}}
                     rowSelection={{
                         selectedRowKeys: selectedRowKeys,
                         onChange: onSelectChange,
@@ -219,7 +219,7 @@ const Index = () => {
 
     return (
         <div className="global-container">
-            <BaseTabs activeKey={activeKey} onChange={tabChange} items={tabItems} />
+            <BaseTabs activeKey={activeKey} onChange={tabChange} items={tabItems}/>
         </div>
     );
 };

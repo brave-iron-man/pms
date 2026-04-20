@@ -61,18 +61,15 @@ const Index = () => {
                     return {
                         ...item.o_proposaltask,
                         key: nanoid(),
-                        sale_dept: item?.sale_dept,
-                        sale_man: item?.m_contract?.sale_man,
+                        sale_man: item.m_contract.sale_man,
+                        sale_dept: item.m_contract.sale_dept,
                         name_cn: item?.m_contract?.name_cn,
                         product_name: item?.m_project?.name_cn,
-                        project_type: item?.o_proposaltask?.project_type,
                         productline_name: item?.m_productline?.name_cn,
                         operate_user_name: item?.pl_operaterecord?.operate_user_name,
                         operate_remark: item?.pl_operaterecord?.operate_remark,
                         operate_time: item?.pl_operaterecord?.operate_time,
                         analysis_type: item?.o_proposalanalysis?.analysis_type,
-                        seq_name: item?.o_proposaltask?.seq_name,
-                        task_type: item?.o_proposaltask?.task_type,
                         analysis_check_finish_time: item?.o_proposalanalysis?.analysis_check_finish_time,
                     };
                 });

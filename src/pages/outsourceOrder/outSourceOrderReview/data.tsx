@@ -5,7 +5,7 @@ export const columns = (tab: string) => {
         {
             title: '入库单号',
             dataIndex: 'storage_code',
-            width: 120,
+            width: 160,
             props: {
                 tableName: 'o_ordertask',
                 batchSearch: true,
@@ -28,7 +28,7 @@ export const columns = (tab: string) => {
         {
             title: '合同编号',
             dataIndex: 'contract_code',
-            width: 120,
+            width: 160,
             props: {
                 tableName: 'o_ordertask',
                 singleSearch: true,
@@ -38,33 +38,37 @@ export const columns = (tab: string) => {
             title: '子项目编号',
             dataIndex: 'project_code',
             props: {
-                tableName: 'o_ordertask',
+                tableName: 'm_project',
                 singleSearch: true,
             },
-            width: 150,
+            width: 180,
         },
         {
             title: '客户姓名',
             dataIndex: 'customer_name',
             props: {
-                tableName: 'l_sampleorder',
+                tableName: 'm_contact',
                 singleSearch: true,
             },
-            width: 120,
+            width: 160,
         },
         {
             title: '销售姓名',
-            dataIndex: 'sale_name',
-            width: 120,
+            dataIndex: 'sale_man',
             props: {
-                tableName: 'l_sampleorder',
+                tableName: 'm_contract',
                 singleSearch: true,
             },
+            width: 160,
         },
         {
-            title: '销售区域',
+            title: '销售部门',
             dataIndex: 'sale_dept',
-            width: 190,
+            props: {
+                tableName: 'm_contract',
+                singleSearch: true,
+            },
+            width: 160,
         },
         {
             title: '入库样本数量',
@@ -73,16 +77,16 @@ export const columns = (tab: string) => {
                 tableName: 'l_sampleorder',
                 singleSearch: true,
             },
-            width: 150,
+            width: 160,
         },
         {
             title: '产品名称',
-            dataIndex: 'name_cn',
+            dataIndex: 'product_name',
             props: {
                 tableName: 'm_product',
                 singleSearch: true,
             },
-            width: 190,
+            width: 260,
         },
         {
             title: '操作人员',
@@ -91,7 +95,7 @@ export const columns = (tab: string) => {
                 tableName: 'pl_operaterecord',
                 singleSearch: true,
             },
-            width: 120,
+            width: 160,
         },
         {
             title: '备注',
@@ -100,7 +104,7 @@ export const columns = (tab: string) => {
                 tableName: 'pl_operaterecord',
                 singleSearch: true,
             },
-            width: 120,
+            width: 160,
         },
         {
             title: '操作时间',
@@ -109,93 +113,12 @@ export const columns = (tab: string) => {
                 tableName: 'pl_operaterecord',
                 showTime: true,
             },
-            width: 180,
+            width: 160,
         },
     ];
 
     const reviewedColumn = [
-        {
-            title: '入库单号',
-            dataIndex: 'storage_code',
-            width: 120,
-            props: {
-                tableName: 'o_ordertask',
-                batchSearch: true,
-            },
-            render: (text: any, record: any) => (
-                <div>
-                    <EyeOutlined
-                        onClick={() => window.open(`/pms/orderPreview/${record.order_id}`)}
-                        style={{
-                            marginRight: 5,
-                            color: '#1677ff',
-                            cursor: 'pointer',
-                            fontSize: 13,
-                        }}
-                    />
-                    {text}
-                </div>
-            ),
-        },
-        {
-            title: '合同编号',
-            dataIndex: 'contract_code',
-            width: 150,
-            props: {
-                tableName: 'o_ordertask',
-                singleSearch: true,
-            },
-        },
-        {
-            title: '子项目编号',
-            dataIndex: 'project_code',
-            props: {
-                tableName: 'o_ordertask',
-                singleSearch: true,
-            },
-            width: 190,
-        },
-        {
-            title: '客户姓名',
-            dataIndex: 'customer_name',
-            props: {
-                tableName: 'l_sampleorder',
-                singleSearch: true,
-            },
-            width: 190,
-        },
-        {
-            title: '销售姓名',
-            dataIndex: 'sale_name',
-            width: 160,
-            props: {
-                tableName: 'l_sampleorder',
-                singleSearch: true,
-            },
-        },
-        {
-            title: '销售区域',
-            dataIndex: 'sale_dept',
-            width: 190,
-        },
-        {
-            title: '入库样本数量',
-            dataIndex: 'total_num',
-            props: {
-                tableName: 'l_sampleorder',
-                singleSearch: true,
-            },
-            width: 150,
-        },
-        {
-            title: '产品名称',
-            dataIndex: 'name_cn',
-            props: {
-                tableName: 'm_product',
-                singleSearch: true,
-            },
-            width: 190,
-        },
+        ...waitReviewColumn.slice(0, 8),
         {
             title: '是否寄送',
             dataIndex: 'is_send',
@@ -233,7 +156,7 @@ export const columns = (tab: string) => {
                 tableName: 'l_outorder',
                 singleSearch: true,
             },
-            width: 120,
+            width: 160,
         },
         {
             title: '委外单位',
@@ -242,7 +165,7 @@ export const columns = (tab: string) => {
                 tableName: 'm_outsource',
                 singleSearch: true,
             },
-            width: 120,
+            width: 260,
         },
         {
             title: '委外联系人',
@@ -253,37 +176,11 @@ export const columns = (tab: string) => {
             },
             width: 160,
         },
-        {
-            title: '操作人员',
-            dataIndex: 'operate_user_name',
-            props: {
-                tableName: 'pl_operaterecord',
-                singleSearch: true,
-            },
-            width: 120,
-        },
-        {
-            title: '备注',
-            dataIndex: 'operate_remark',
-            props: {
-                tableName: 'pl_operaterecord',
-                singleSearch: true,
-            },
-            width: 120,
-        },
-        {
-            title: '操作时间',
-            dataIndex: 'operate_time',
-            props: {
-                tableName: 'pl_operaterecord',
-                showTime: true,
-            },
-            width: 180,
-        },
+        ...waitReviewColumn.slice(8, 11),
     ];
 
     const deleteColumn = [
-        ...reviewedColumn.slice(0, 8),
+        ...waitReviewColumn.slice(0, 8),
         {
             title: '删除原因',
             dataIndex: 'operate_remark',
