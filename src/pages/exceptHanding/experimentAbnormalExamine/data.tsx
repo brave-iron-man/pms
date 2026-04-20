@@ -41,7 +41,7 @@ export const getColumns = (page = 'experimentAbnormal') => {
         {
             title: '入库单号',
             dataIndex: 'storage_codes',
-            width: 120,
+            width: 180,
             props: {
                 tableName: 'o_proposaltask',
                 batchSearch: true,
@@ -108,16 +108,16 @@ export const getColumns = (page = 'experimentAbnormal') => {
                 tableName: 'o_proposaltask',
                 singleSearch: true,
             },
-            width: 120,
+            width: 180,
         },
         {
             title: '客户姓名',
-            dataIndex: 'name_cn',
+            dataIndex: 'customer_name',
             props: {
-                tableName: 'm_contract',
+                tableName: 'm_contact',
                 singleSearch: true,
             },
-            width: 120,
+            width: 160,
         },
         {
             title: '销售姓名',
@@ -130,7 +130,7 @@ export const getColumns = (page = 'experimentAbnormal') => {
         },
         {
             title: '销售部门',
-            dataIndex: 'sales_department',
+            dataIndex: 'sale_dept',
             props: {
                 tableName: 'm_contract',
                 singleSearch: true,

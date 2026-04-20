@@ -68,7 +68,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
-        width: 150,
+        width: 180,
     },
     {
         title: '合同名称',
@@ -98,7 +98,7 @@ export const columns: ObjType[] = [
         },
     },
     {
-        title: '销售名称',
+        title: '销售姓名',
         dataIndex: 'sale_man',
         props: {
             tableName: 'm_contract',
