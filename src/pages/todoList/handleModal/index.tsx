@@ -4,6 +4,7 @@ import { BaseModal } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import { tabsStore, saleCreditManageStore } from "@/stores";
 import { message } from "antd";
+import { contractReturnStore } from "@/stores";
 
 interface IProps {
   record: ObjType;
@@ -11,6 +12,7 @@ interface IProps {
 }
 const Index: React.FC<IProps> = ({ record, refreshList }) => {
   const { addTabKeys } = tabsStore;
+  const { setContractCode } = contractReturnStore;
   const { setSaleCreditAmountApplyDetail } = saleCreditManageStore;
   const [open, setOpen] = useState(false);
   const openModal = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -58,7 +60,10 @@ const Index: React.FC<IProps> = ({ record, refreshList }) => {
             record.role.label === "销售"
               ? openModal
               : () => {
-                  addTabKeys("contractReturn");
+                  setContractCode(record.contract_code);
+                  setTimeout(() => {
+                    addTabKeys("contractReturn");
+                  }, 100);
                 }
           }
         >
