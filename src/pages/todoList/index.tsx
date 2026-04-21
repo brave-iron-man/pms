@@ -1,10 +1,9 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { BaseIcon, BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import { Table, TableProps, Tooltip } from "antd";
 import { useLoading } from "@/hooks";
 import { columns } from "./data";
-import { getPermission } from "@/utils/tools";
 import style from "./index.module.scss";
 
 const Index = () => {

@@ -18,3 +18,4 @@ export { default as saleWriteOffManageStore } from "./saleWriteOffManageStore";
 export { default as saleAdvanceManageStore } from "./saleAdvanceManageStore";
 export { default as saleReceivableManageStore } from "./saleReceivableManageStore";
 export { default as exceptHandingStore } from "./exceptHandingStore";
+export { default as contractReturnStore } from "./contractReturnStore";
