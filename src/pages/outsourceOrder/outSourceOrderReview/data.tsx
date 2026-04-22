@@ -156,7 +156,7 @@ export const columns = (tab: string) => {
                 tableName: 'l_outorder',
                 singleSearch: true,
             },
-            width: 160,
+            width: 180,
         },
         {
             title: '委外单位',
@@ -190,7 +190,7 @@ export const columns = (tab: string) => {
                 singleSearch: true,
             },
         },
-        ...reviewedColumn.slice(8),
+        ...waitReviewColumn.slice(8),
     ];
 
     const COLUMN_MAP: ObjType = {

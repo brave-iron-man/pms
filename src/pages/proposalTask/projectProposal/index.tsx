@@ -86,7 +86,7 @@ const Index = () => {
                         ),
                         contract_code: item.m_contract.contract_code,
                         name_cn: item.m_contract.name_cn,
-                        project_code: item.l_sampleorder.project_code,
+                        project_code: item.m_project.project_code,
                         customer_name: item.m_contact.name_cn,
                         sale_man: item.m_contract.sale_man,
                         sale_dept: item.m_contract.sale_dept,

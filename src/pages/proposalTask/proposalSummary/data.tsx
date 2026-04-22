@@ -1,17 +1,44 @@
-import { Popover } from 'antd';
-import { proposalManageStore, tabsStore } from '@/stores';
-const { setProposalSummary } = proposalManageStore;
-const { addTabKeys } = tabsStore;
+import {Popover} from 'antd';
+import {proposalManageStore, tabsStore} from '@/stores';
+
+const {setProposalSummary} = proposalManageStore;
+const {addTabKeys} = tabsStore;
 
 export const columns: ObjType[] = [
     {
         title: '开题单号',
         dataIndex: 'task_code',
-        width: 120,
+        width: 180,
         fixed: 'left',
         props: {
             tableName: 'o_proposaltask',
             batchSearch: true,
+        },
+        render: (text: string, record: ObjType) => {
+            return (
+                <a
+                    onClick={(e) => {
+                        e.preventDefault();
+                        setProposalSummary({
+                            disabled: true,
+                            proposal_id: record.id,
+                            // isRedo: ['重生产', '重结算'].includes(record.exception_type),
+                        });
+                        addTabKeys('proposalSummaryDetail');
+                    }}
+                >
+                    {text}
+                </a>
+            );
+        },
+    },
+    {
+        title: '开题金额',
+        dataIndex: 'actual_total_proposal_amount',
+        width: 180,
+        props: {
+            tableName: 'o_proposaltask',
+            rangeSearch: true,
         },
     },
     {
@@ -27,7 +54,7 @@ export const columns: ObjType[] = [
         // TODO：暂不支持搜索
         title: '项目整体周期',
         dataIndex: 'overall_project_cycle',
-        width: 150,
+        width: 180,
         // props: {
         //     tableName: 'o_proposaltask',
         //     singleSearch: true,
@@ -46,7 +73,7 @@ export const columns: ObjType[] = [
     {
         title: '入库单号',
         dataIndex: 'storage_codes',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'o_proposaltask',
             batchSearch: true,
@@ -59,7 +86,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '子项目编号',
@@ -77,21 +104,12 @@ export const columns: ObjType[] = [
             tableName: 'm_contract',
             singleSearch: true,
         },
-        width: 120,
-    },
-    {
-        title: '开题金额',
-        dataIndex: 'actual_total_proposal_amount',
-        width: 150,
-        props: {
-            tableName: 'o_proposaltask',
-            rangeSearch: true,
-        },
+        width: 260,
     },
     {
         title: '客户姓名',
         dataIndex: 'customer_name',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'o_proposaltask',
             singleSearch: true,
@@ -104,7 +122,7 @@ export const columns: ObjType[] = [
             tableName: 'm_contract',
             singleSearch: true,
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '销售部门',
@@ -113,7 +131,7 @@ export const columns: ObjType[] = [
             tableName: 'm_contract',
             singleSearch: true,
         },
-        width: 160,
+        width: 180,
     },
     {
         title: '开题样本数量',
@@ -122,7 +140,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
-        width: 150,
+        width: 180,
     },
     {
         title: '任务单级别',
@@ -131,7 +149,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
-        width: 150,
+        width: 180,
     },
     {
         title: '项目状态',
@@ -201,7 +219,7 @@ export const columns: ObjType[] = [
                 },
             ],
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '产品名称',
@@ -210,7 +228,7 @@ export const columns: ObjType[] = [
             tableName: 'm_project',
             singleSearch: true,
         },
-        width: 120,
+        width: 260,
     },
     {
         title: '产品线',
@@ -219,7 +237,7 @@ export const columns: ObjType[] = [
             tableName: 'm_productline',
             singleSearch: true,
         },
-        width: 130,
+        width: 180,
     },
     {
         title: '节点流向',
@@ -228,7 +246,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '测序策略',
@@ -237,7 +255,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '建库类型/项目类型',
@@ -255,7 +273,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposaltask',
             singleSearch: true,
         },
-        width: 140,
+        width: 180,
     },
     {
         title: '分析类型',
@@ -264,7 +282,7 @@ export const columns: ObjType[] = [
             tableName: 'o_proposalanalysis',
             singleSearch: true,
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '操作人员',
@@ -273,7 +291,7 @@ export const columns: ObjType[] = [
             tableName: 'pl_operaterecord',
             singleSearch: true,
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '备注',
@@ -282,7 +300,7 @@ export const columns: ObjType[] = [
             tableName: 'pl_operaterecord',
             singleSearch: true,
         },
-        width: 120,
+        width: 180,
     },
     {
         title: '操作时间',
@@ -292,6 +310,6 @@ export const columns: ObjType[] = [
             tableName: 'pl_operaterecord',
             showTime: true,
         },
-        width: 140,
+        width: 180,
     },
 ];

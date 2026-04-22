@@ -144,7 +144,7 @@ export const getColumns = (page = 'experimentAbnormal') => {
                 tableName: 'm_product',
                 singleSearch: true,
             },
-            width: 120,
+            width: 260,
         },
         {
             title: '技术支持',

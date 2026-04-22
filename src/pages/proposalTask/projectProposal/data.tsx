@@ -68,7 +68,7 @@ export const columns = (tab: string): any => {
             title: '子项目编号',
             dataIndex: 'project_code',
             props: {
-                tableName: 'l_sampleorder',
+                tableName: 'm_project',
                 singleSearch: true,
             },
             width: 180,

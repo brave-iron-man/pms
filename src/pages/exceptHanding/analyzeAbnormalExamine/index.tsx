@@ -44,6 +44,7 @@ const Index = () => {
                     list.push({
                         ...obj,
                         id: item.o_proposaltask.id,
+                        customer_name: item.m_contact.name_cn,
                         exception_submit_node:
                             item.pl_operaterecordextend.exception_submit_node &&
                             item.pl_operaterecordextend.exception_submit_node.label,

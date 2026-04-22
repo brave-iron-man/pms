@@ -4,6 +4,7 @@ import request, { apiMap } from '@/server';
 import Table from '@/components/table';
 import { useLoading } from '@/hooks';
 import { columns } from './data';
+import {nanoid} from "nanoid";
 
 const Index = () => {
     const [activeKey, setActiveKey] = useState<string>('1');
@@ -31,13 +32,17 @@ const Index = () => {
                     return {
                         id: item.o_proposaltask.id,
                         ...item.o_proposaltask,
-                        name_cn: item.m_contract.name_cn,
-                        product_name: item.m_project.name_cn,
-                        productline_name: item.m_productline.productline_name,
-                        outsource_unit: item.m_outsource.outsource_unit,
-                        operate_user_name: item.pl_operaterecord.operate_user_name,
-                        remark: item.p_cancelverification.remark,
-                        operate_time: item.pl_operaterecord.operate_time,
+                        outsource_unit: item.m_outsource.name_cn,
+                        sale_man: item.m_contract.sale_man,
+                        sale_dept: item.m_contract.sale_dept,
+                        name_cn: item?.m_contract?.name_cn,
+                        product_name: item?.m_project?.name_cn,
+                        productline_name: item?.m_productline?.name_cn,
+                        operate_user_name: item?.pl_operaterecord?.operate_user_name,
+                        operate_remark: item?.pl_operaterecord?.operate_remark,
+                        operate_time: item?.pl_operaterecord?.operate_time,
+                        analysis_type: item?.o_proposalanalysis?.analysis_type,
+                        analysis_check_finish_time: item?.o_proposalanalysis?.analysis_check_finish_time,
                     };
                 });
                 setDataSource(dataArr);

@@ -59,7 +59,7 @@ const Index = () => {
                         total_num: l_sampleorder.total_num || 0,
                         finish_num: l_sampleorder.total_num || 0,
                         product_name: item.m_product?.name_cn,
-                        outsource_unit: m_outsource.name_cn || "",
+                        outsource_name: item.m_outsource?.name_cn,
                         contact_name: m_outsource.contact_name || "",
                         operate_user_name: pl_operaterecord.operate_user_name || "",
                         operate_remark: pl_operaterecord.operate_remark || "",
