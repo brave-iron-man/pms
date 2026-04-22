@@ -33,7 +33,7 @@ export const columns: ObjType[] = [
         },
     },
     {
-        title: '开题金额',
+        title: '实际开题总金额',
         dataIndex: 'actual_total_proposal_amount',
         width: 180,
         props: {
