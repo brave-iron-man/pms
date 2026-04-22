@@ -405,12 +405,12 @@ const Index = () => {
             ),
         },
         {
-            key: '5',
+            key: '3',
             label: '预开题',
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns('5')}
+                    columns={columns('3')}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -430,12 +430,12 @@ const Index = () => {
             ),
         },
         {
-            key: '3',
+            key: '4',
             label: '已开题',
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns('2')}
+                    columns={columns('4')}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}
@@ -455,12 +455,12 @@ const Index = () => {
             ),
         },
         {
-            key: '4',
+            key: '5',
             label: '已终止',
             children: (
                 <Table
                     style={{ marginTop: '20px' }}
-                    columns={columns('1')}
+                    columns={columns('5')}
                     loading={loading}
                     listData={listData}
                     pageSize={pagesObj}

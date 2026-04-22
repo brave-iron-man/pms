@@ -27,7 +27,7 @@ const Index = ({
     const [dataSource, setDataSource] = useState<string[]>([]);
 
     useEffect(() => {
-        const arr = pooled_analysis_codes?.split(';') || [];
+        const arr = pooled_analysis_codes ? pooled_analysis_codes.split(';') || [] : [];
         setDataSource(arr);
     }, [pooled_analysis_codes]);
 
