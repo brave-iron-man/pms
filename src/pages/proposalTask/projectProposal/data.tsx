@@ -7,6 +7,8 @@ export const tagLevelMap: ObjType = {
     MEDIUM: 'green',
     LOW: 'black',
 };
+
+// 注意：此列表被 outsourceProjectProposal/data 文件引用，修改字段时请注意
 export const columns = (tab: string): any => {
     const {addTabKeys} = tabsStore;
     const {setProposalAgency} = proposalManageStore;

@@ -4,6 +4,7 @@ import {proposalManageStore, tabsStore} from '@/stores';
 const {setProposalSummary} = proposalManageStore;
 const {addTabKeys} = tabsStore;
 
+// 注意：此列表被 outsourceProposalSummary/data 文件引用，修改字段时请注意
 export const columns: ObjType[] = [
     {
         title: '开题单号',
