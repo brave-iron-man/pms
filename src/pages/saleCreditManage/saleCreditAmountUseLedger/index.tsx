@@ -1,7 +1,7 @@
-import React, { Component } from 'react';
-import CreditAmountUseLedger from '@/pages/creditManage/creditAmountUseLedger';
+import React, { Component } from "react";
+import CreditAmountUseLedger from "@/pages/creditManage/creditAmountUseLedger";
 
 const Index = () => {
-    return <CreditAmountUseLedger />;
+  return <CreditAmountUseLedger />;
 };
 export default Index;
