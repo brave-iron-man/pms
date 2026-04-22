@@ -13,7 +13,7 @@ const Index = ({ style = { marginLeft: 10 }, ids, list }: Props) => {
 
   // 取消标签
   const cancelTag = async () => {
-    const { status, msg } = await request.post(apiMap.outsourceCancelTag, {
+    const { status, msg } = await request.post(apiMap.cancelTag, {
       ids,
     });
     if (status.value === 200) {
@@ -31,6 +31,7 @@ const Index = ({ style = { marginLeft: 10 }, ids, list }: Props) => {
     }
     setOpen(true);
   };
+
   return (
     <Fragment>
       <BaseButton

@@ -15,7 +15,7 @@ const Index = ({ style = { marginLeft: 10 }, ids, list }: Props) => {
   // 标记标签
   const addTag = async () => {
     form.validateFields().then(async (values) => {
-      const { status, msg } = await request.post(apiMap.outsourceAddTag, {
+      const { status, msg } = await request.post(apiMap.addTag, {
         ...values,
         ids,
       });
