@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useState, useMemo } from 'react';
 import { Table, Input, Form, message } from 'antd';
 import dayjs from 'dayjs';
 import BaseTable from '@/components/table';
@@ -19,6 +19,8 @@ import {
     getAddDeleteButton,
     getMixedDisassemblyButton,
     getMixedTable,
+    mergeColumns,
+    outsourceColumns,
 } from './data';
 
 interface MixedSampleTableProps {
@@ -548,6 +550,7 @@ const Index = ({
     setSampleData,
     setProjectTypeCount,
 }: Props) => {
+    const [activeKey, setActiveKey] = useState<string>('1');
     const [loading, setLoading] = useState<boolean>(false);
     const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
     const [selectedRows, setSelectedRows] = useState<Record<string, any>[]>([]);
@@ -629,6 +632,73 @@ const Index = ({
         setSelectedRows(selectedRows);
     };
 
+    const getButton = () => {
+        if (activeKey === '1') {
+            return (
+                <SampleButton
+                    id={id}
+                    webOperateType={webOperateType}
+                    proposalType={proposalType}
+                    outsourceType={outsourceType}
+                    isRedo={isRedo}
+                    setMixInfo={setMixInfo}
+                    requestParams={requestParams}
+                    disabled={disabled}
+                    selectedRowKeys={selectedRowKeys}
+                    selectedRows={selectedRows}
+                    list={getProposalSampleList}
+                    checkDetailProjectType={checkDetailProjectType}
+                />
+            );
+        }
+    };
+    const customTable = useMemo(() => {
+        return (columns: ObjType[]) => (
+            <Fragment>
+                <BaseTable
+                    style={{ marginTop: '20px' }}
+                    columns={columns}
+                    loading={loading}
+                    listData={listData}
+                    pageSize={pagesObj}
+                    dataSource={dataSource}
+                    requestParams={requestParams}
+                    setRequestParams={setRequestParams}
+                    setPagesObj={setPagesObj}
+                    scroll={{ x: 1800, y: 600 }}
+                    rowSelection={{
+                        selectedRowKeys: selectedRowKeys,
+                        onChange: onSelectChange,
+                    }}
+                    onRefresh={getProposalSampleList}
+                    onDownload={downloadChange({
+                        api: apiMap.getProposalSampleListExport + proposalType,
+                        databaseTable: 'o_proposaldetail',
+                        ids: selectedRowKeys,
+                        pagination: pagesObj,
+                        requestParams,
+                    })}
+                >
+                    {getButton()}
+                </BaseTable>
+                {getMixedTable({ webOperateType, proposalType }) && <MixedSampleRelationTable mixInfo={mixInfo} />}
+            </Fragment>
+        );
+    }, [
+        id,
+        disabled,
+        isRedo,
+        mixInfo,
+        outsourceType,
+        proposalType,
+        webOperateType,
+        pagesObj,
+        requestParams,
+        selectedRowKeys,
+        loading,
+        activeKey,
+    ]);
+
     return (
         <BaseTabs
             defaultActiveKey="1"
@@ -636,6 +706,7 @@ const Index = ({
                 {
                     key: '1',
                     label: '此单样本',
+                    // children: customTable(getColumns({ webOperateType, proposalType })),
                     children: (
                         <Fragment>
                             <BaseTable
@@ -683,6 +754,16 @@ const Index = ({
                         </Fragment>
                     ),
                 },
+                // {
+                //     key: '2',
+                //     label: '合并分析样本',
+                //     children: customTable(mergeColumns),
+                // },
+                // {
+                //     key: '3',
+                //     label: '外源样本',
+                //     children: customTable(outsourceColumns),
+                // },
             ]}
         />
     );
