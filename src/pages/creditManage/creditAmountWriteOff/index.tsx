@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { BaseButton, BaseTabs } from "@/uiComponents";
+import { BaseTabs } from "@/uiComponents";
 import request, { apiMap } from "@/server";
 import Table from "@/components/table";
 import { useLoading } from "@/hooks";
@@ -221,7 +221,7 @@ const Index = ({ module = "business" }: Props) => {
             }}
             setPagesObj={setPagesObj}
             scroll={{ x: 2170, y: screen.availHeight - 480 }}
-          ></Table>
+          />
         ),
       },
     ];
