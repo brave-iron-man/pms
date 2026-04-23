@@ -7,7 +7,7 @@ export const columns = [
     {
         title: '开题单号',
         dataIndex: 'task_code',
-        width: 120,
+        width: 180,
         props: {
             tableName: 'o_proposaltask',
             batchSearch: true,
