@@ -36,7 +36,7 @@ const Index = () => {
                         productline_name: item.m_productline.productline_name,
                         outsource_unit: item.m_outsource.outsource_unit,
                         operate_user_name: item.pl_operaterecord.operate_user_name,
-                        remark: item.p_cancelverification.remark,
+                        remark: item.p_cancelverification?.remark,
                         operate_time: item.pl_operaterecord.operate_time,
                     };
                 });
