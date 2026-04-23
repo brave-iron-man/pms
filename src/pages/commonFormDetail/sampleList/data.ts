@@ -689,6 +689,70 @@ export const mixedColumns: ObjType[] = [
   },
 ];
 
+
+// 合并分析样本
+export const mergeColumns: ObjType[] = [
+  {
+    title: "入库单号",
+    dataIndex: "storage_code",
+    width: 150,
+    fixed: 'left',
+    props: { batchSearch: true, tableName: 'a_analysisdetail' },
+  },
+  {
+    title: "开题单号",
+    dataIndex: "proposal_code",
+    width: 150,
+    props: { batchSearch: true, tableName: 'a_analysisdetail' },
+  },
+  {
+    title: "派森诺编号",
+    dataIndex: "psn_code",
+    width: 150,
+    props: { batchSearch: true, tableName: 'a_analysisdetail' },
+  },
+  {
+    title: "样品名称",
+    dataIndex: "name_cn",
+    width: 120,
+    props: { showSearch: true, tableName: 'a_analysisdetail' },
+  },
+  {
+    title: "样本类型",
+    dataIndex: "sample_type",
+    width: 120,
+    props: { showSearch: true, tableName: 'a_analysisdetail' },
+  },
+  {
+    title: "建库/项目类型",
+    dataIndex: "lib_name",
+    width: 120,
+    props: { showSearch: true, tableName: 'a_analysisdetail' },
+  },
+  {
+    title: "备注",
+    dataIndex: "remark",
+    width: 180,
+    props: { showSearch: true, tableName: 'a_analysisdetail' },
+  },
+];
+
+// 外源样本
+export const outsourceColumns: ObjType[] = [
+  {
+    title: "样品名称",
+    dataIndex: "name_cn",
+    width: 120,
+    props: { showSearch: true, tableName: 'a_analysisdetail' },
+  },
+  {
+    title: "备注",
+    dataIndex: "remark",
+    width: 180,
+    props: { showSearch: true, tableName: 'a_analysisdetail' },
+  },
+];
+
 // 获取样本表头
 export const getColumns = ({ webOperateType, proposalType }: ObjType) => {
   if (!webOperateType && webOperateType !== 0 || !proposalType) return [];
