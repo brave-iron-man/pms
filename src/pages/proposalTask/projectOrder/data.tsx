@@ -218,7 +218,7 @@ export const columns = [
             tableName: 'm_product',
             singleSearch: true,
         },
-        width: 300,
+        width: 260,
     },
     {
         title: '产品线',
@@ -227,7 +227,7 @@ export const columns = [
             tableName: 'm_productline',
             singleSearch: true,
         },
-        width: 150,
+        width: 180,
     },
     {
         title: '订单类型',

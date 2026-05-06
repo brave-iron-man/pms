@@ -4,7 +4,7 @@ export const columns = (tab: '1' | '2') => {
         {
             title: '开题单号',
             dataIndex: 'task_code',
-            width: 120,
+            width: 180,
             props: {
                 tableName: 'o_proposaltask',
                 batchSearch: true,
@@ -13,7 +13,7 @@ export const columns = (tab: '1' | '2') => {
         {
             title: '入库单号',
             dataIndex: 'storage_codes',
-            width: 120,
+            width: 180,
             props: {
                 tableName: 'o_proposaltask',
                 batchSearch: true,
@@ -26,30 +26,49 @@ export const columns = (tab: '1' | '2') => {
                 tableName: 'o_proposaltask',
                 singleSearch: true,
             },
-            width: 150,
+            width: 180,
+        },
+        {
+            title: '是否需要分组表',
+            dataIndex: 'need_group',
+            props: {
+                tableName: 'o_proposalanalysis',
+                singleSearch: true,
+            },
+            width: 180,
+            render: (num: number) => {
+                const NAME_MAP: ObjType = {
+                    '-1': '否',
+                    '1': '是',
+                };
+                return NAME_MAP[num];
+            },
+        },
+        {
+            title: '分组信息是否审核',
+            dataIndex: 'is_group_audit',
+            width: 180,
+            render: (num: number) => {
+                const NAME_MAP: ObjType = {
+                    '-1': '否',
+                    '1': '是',
+                };
+                return NAME_MAP[num];
+            },
         },
         {
             title: '合同编号',
             dataIndex: 'contract_num',
-            width: 150,
+            width: 180,
             props: {
                 tableName: 'o_proposaltask',
                 singleSearch: true,
             },
         },
         {
-            title: '产品类型',
-            dataIndex: 'name_cn',
-            props: {
-                tableName: 'm_product',
-                singleSearch: true,
-            },
-            width: 120,
-        },
-        {
             title: '客户姓名',
             dataIndex: 'customer_name',
-            width: 160,
+            width: 180,
             props: {
                 tableName: 'o_proposaltask',
                 singleSearch: true,
@@ -59,130 +78,28 @@ export const columns = (tab: '1' | '2') => {
             title: '销售姓名',
             dataIndex: 'sale_man',
             props: {
-                tableName: 'o_proposaltask',
+                tableName: 'm_contract',
                 singleSearch: true,
             },
-            width: 120,
+            width: 180,
         },
         {
-            title: '销售区域',
-            // dataIndex: "total_num",
-            // props: {
-            //   tableName: "l_sampleorder",
-            //   singleSearch: true,
-            // },
-            width: 120,
-        },
-        {
-            title: '分析类型',
-            dataIndex: 'analysis_type',
+            title: '销售部门',
+            dataIndex: 'sale_dept',
             props: {
-                tableName: 'o_proposalanalysis',
+                tableName: 'm_contract',
                 singleSearch: true,
             },
-            width: 120,
+            width: 180,
         },
         {
-            title: '是否有分组表',
-            // dataIndex: "productline_name",
-            // props: {
-            //   tableName: "m_productline",
-            //   showTime: true,
-            // },
-            width: 170,
-        },
-        {
-            title: '分组表审核状态',
-            // dataIndex: "outsource_unit",
-            // props: {
-            //   tableName: "m_outsource",
-            //   showTime: true,
-            // },
-            width: 160,
-        },
-        {
-            title: '备注',
-            dataIndex: 'operate_remark',
-            props: {
-                tableName: 'pl_operaterecord',
-                singleSearch: true,
-            },
-            width: 120,
-        },
-    ];
-
-    const outSourceColumn = [
-        {
-            title: '开题单号',
-            dataIndex: 'task_code',
-            width: 120,
-            props: {
-                tableName: 'o_proposaltask',
-                batchSearch: true,
-            },
-        },
-        {
-            title: '外包单号',
-            dataIndex: 'outsource_code',
-            width: 120,
-            props: {
-                tableName: 'o_proposaltask',
-                singleSearch: true,
-            },
-        },
-        {
-            title: '待办类型',
-            dataIndex: 'pending_type',
-            props: {
-                tableName: 'o_proposaltask',
-                singleSearch: true,
-            },
-            width: 150,
-        },
-        {
-            title: '合同编号',
-            dataIndex: 'contract_num',
-            width: 150,
-            props: {
-                tableName: 'o_proposaltask',
-                singleSearch: true,
-            },
-        },
-        {
-            title: '产品类型',
+            title: '产品名称',
             dataIndex: 'name_cn',
             props: {
                 tableName: 'm_product',
                 singleSearch: true,
             },
-            width: 120,
-        },
-        {
-            title: '客户姓名',
-            dataIndex: 'customer_name',
-            width: 160,
-            props: {
-                tableName: 'o_proposaltask',
-                singleSearch: true,
-            },
-        },
-        {
-            title: '销售姓名',
-            dataIndex: 'sale_man',
-            props: {
-                tableName: 'o_proposaltask',
-                singleSearch: true,
-            },
-            width: 120,
-        },
-        {
-            title: '销售区域',
-            // dataIndex: "total_num",
-            // props: {
-            //   tableName: "l_sampleorder",
-            //   singleSearch: true,
-            // },
-            width: 120,
+            width: 260,
         },
         {
             title: '分析类型',
@@ -191,7 +108,7 @@ export const columns = (tab: '1' | '2') => {
                 tableName: 'o_proposalanalysis',
                 singleSearch: true,
             },
-            width: 120,
+            width: 180,
         },
         {
             title: '操作人员',
@@ -200,7 +117,7 @@ export const columns = (tab: '1' | '2') => {
                 tableName: 'pl_operaterecord',
                 singleSearch: true,
             },
-            width: 120,
+            width: 180,
         },
         {
             title: '备注',
@@ -209,7 +126,7 @@ export const columns = (tab: '1' | '2') => {
                 tableName: 'pl_operaterecord',
                 singleSearch: true,
             },
-            width: 120,
+            width: 180,
         },
         {
             title: '操作时间',
@@ -218,8 +135,23 @@ export const columns = (tab: '1' | '2') => {
                 tableName: 'pl_operaterecord',
                 showTime: true,
             },
-            width: 120,
+            width: 180,
         },
+    ];
+
+    const outSourceColumn = [
+        ...selfCreateColumn.slice(0,1),
+        {
+            title: '委外单号',
+            dataIndex: 'outsource_code',
+            width: 180,
+            props: {
+                tableName: 'o_proposaltask',
+                singleSearch: true,
+            },
+        },
+        ...selfCreateColumn.slice(1),
+
     ];
 
     const COLUMN_MAP: ObjType = {
