@@ -61,7 +61,7 @@ const Index = () => {
                         storage_codes: item.o_proposaltask.storage_codes,
                         pending_type: item.o_proposaltask.pending_type,
                         need_group: item.o_proposalanalysis.need_group,
-                        is_group_audit: item?.is_group_audit,
+                        is_group_audit: item.o_proposalanalysis.is_group_audit,
                         contract_num: item.o_proposaltask.contract_num,
                         name_cn: item.m_product.name_cn,
                         customer_name: item.o_proposaltask.customer_name,

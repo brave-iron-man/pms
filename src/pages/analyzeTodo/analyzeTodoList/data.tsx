@@ -47,6 +47,10 @@ export const columns = (tab: '1' | '2') => {
         {
             title: '分组信息是否审核',
             dataIndex: 'is_group_audit',
+            props: {
+                tableName: 'o_proposalanalysis',
+                singleSearch: true,
+            },
             width: 180,
             render: (num: number) => {
                 const NAME_MAP: ObjType = {
