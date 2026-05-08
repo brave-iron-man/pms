@@ -458,8 +458,6 @@ const Index: React.FC<IProps> = (props) => {
               <Table.Summary.Cell index={10} />
               <Table.Summary.Cell index={11} />
               <Table.Summary.Cell index={12} />
-
-              {/* 金额列全部用 div 包裹居中（TS 不报错） */}
               <Table.Summary.Cell index={13}>
                 <div
                   style={{
