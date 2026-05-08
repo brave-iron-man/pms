@@ -69,11 +69,11 @@ const Index: React.FC<IProps> = (props) => {
     // 执行删除逻辑
     const newData = detailData.proposalTaskInfo.filter(
       (item) =>
-        !selectedRowKeys.includes(item.id) && !deletedKeys.includes(item.id)
+        !selectedRowKeys.includes(item.id) && !deletedKeys.includes(item.id),
     );
     const poolData = detailData.proposalTaskInfo.filter(
       (item) =>
-        selectedRowKeys.includes(item.id) || deletedKeys.includes(item.id)
+        selectedRowKeys.includes(item.id) || deletedKeys.includes(item.id),
     );
     setDeletedKeys([...deletedKeys, ...poolData.map((item) => item.id)]);
     setDataSource(newData);
@@ -250,7 +250,7 @@ const Index: React.FC<IProps> = (props) => {
   }, [pagesObj, defaultColumns, dataSource]);
 
   const tableSelect: TableRowSelection<ObjType>["onChange"] = (
-    newSelectedRowKeys
+    newSelectedRowKeys,
   ) => {
     setSelectedRowKeys(newSelectedRowKeys);
   };
@@ -258,6 +258,24 @@ const Index: React.FC<IProps> = (props) => {
   const tableChange = (page: number, size: number) => {
     setPagesObj({ page, size });
   };
+
+  // 求和：数量 + 所有金额字段
+  const totals = useMemo(() => {
+    const calc = (field: string) =>
+      dataSource.reduce((sum, item) => sum + (Number(item[field]) || 0), 0);
+
+    return {
+      sample_num: calc("sample_num"), // 开题样本数量
+      proposal_amount: calc(
+        type === "create" ? "proposal_amount" : "opening_money",
+      ), // 开题金额
+      verify_amt: calc("verify_amt"), // 开题预核销金额
+      closed_money: calc("closed_money"), // 结题金额
+      written_closed_money: calc("written_closed_money"), // 结题核销金额
+      rec_amt: calc("rec_amt"), // 开题应收金额
+      rec_closing_money: calc("rec_closing_money"), // 结题应收金额
+    };
+  }, [dataSource, type]);
 
   useEffect(() => {
     setDataSource(detailData.proposalTaskInfo);
@@ -338,20 +356,14 @@ const Index: React.FC<IProps> = (props) => {
       </BaseModal>
       <Table<ObjType>
         components={{
-          body: {
-            row: EditableRow,
-            cell: EditableCell,
-          },
+          body: { row: EditableRow, cell: EditableCell },
         }}
         rowClassName={() => "editable-row"}
         bordered
         dataSource={dataSource}
         scroll={{ x: 2500 }}
         rowKey={"id"}
-        rowSelection={{
-          selectedRowKeys: selectedRowKeys,
-          onChange: tableSelect,
-        }}
+        rowSelection={{ selectedRowKeys, onChange: tableSelect }}
         pagination={{
           total: dataSource.length,
           showTotal: (total) => `共 ${total} 条`,
@@ -363,6 +375,127 @@ const Index: React.FC<IProps> = (props) => {
           onChange: tableChange,
         }}
         columns={columns}
+        summary={() => (
+          <Table.Summary fixed>
+            <Table.Summary.Row>
+              {/* 0 选择框 */}
+              <Table.Summary.Cell index={0}>
+                <div style={{ textAlign: "center", fontWeight: "bold" }}>
+                  总计
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 1 序号 */}
+              <Table.Summary.Cell index={1} />
+              {/* 2 开题单号 */}
+              <Table.Summary.Cell index={2} />
+              {/* 3 项目状态 */}
+              <Table.Summary.Cell index={3} />
+              {/* 4 子项目编号 */}
+              <Table.Summary.Cell index={4} />
+              {/* 5 开题单类型 */}
+              <Table.Summary.Cell index={5} />
+
+              {/* 6 开题样本数量 */}
+              <Table.Summary.Cell index={6}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.sample_num}
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 7 测序平台 */}
+              <Table.Summary.Cell index={7} />
+              {/* 8 入库单号 */}
+              <Table.Summary.Cell index={8} />
+              {/* 9 收样日期 */}
+              <Table.Summary.Cell index={9} />
+              {/* 10 开题日期 */}
+              <Table.Summary.Cell index={10} />
+              {/* 11 结题日期 */}
+              <Table.Summary.Cell index={11} />
+
+              {/* 12 开题金额 */}
+              <Table.Summary.Cell index={12}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.proposal_amount}
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 13 开题预核销金额 */}
+              <Table.Summary.Cell index={13}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.verify_amt}
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 14 结题金额 */}
+              <Table.Summary.Cell index={14}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.closed_money}
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 15 结题核销金额 */}
+              <Table.Summary.Cell index={15}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.written_closed_money}
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 16 开题应收金额 */}
+              <Table.Summary.Cell index={16}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.rec_amt}
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 17 结题应收金额 */}
+              <Table.Summary.Cell index={17}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.rec_closing_money}
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 18 应收账龄 */}
+              <Table.Summary.Cell index={18} />
+            </Table.Summary.Row>
+          </Table.Summary>
+        )}
       />
     </div>
   );

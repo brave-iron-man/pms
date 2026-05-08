@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Form, message, Table, TableProps } from "antd";
 import { BaseButton, BaseModal } from "@/uiComponents";
 import { EditableRow, EditableCell } from "../editableModule";
@@ -42,14 +42,14 @@ const Index: React.FC<IProps> = (props) => {
 
   const confirmDelete = () => {
     const newContractList = dataSource.filter(
-      (item) => !selectedRowKeys.includes(item.id)
+      (item) => !selectedRowKeys.includes(item.id),
     );
     const contractCodes = newContractList.map((item) => item.contractCode);
     const newInvoiceList = resultList.invoiceInfo.filter((item) =>
-      contractCodes.includes(item.contractCode)
+      contractCodes.includes(item.contractCode),
     );
     const newProposalList = resultList.proposalTaskInfo.filter((item) =>
-      contractCodes.includes(item.contractCode)
+      contractCodes.includes(item.contractCode),
     );
     setDataSource(newContractList);
     setResultList({
@@ -263,7 +263,7 @@ const Index: React.FC<IProps> = (props) => {
       const incrementedAmount = Number(mergedRow.incremented_amount) || 0;
       mergedRow.open_increment_amount = Math.max(
         0,
-        incrementAmount - incrementedAmount
+        incrementAmount - incrementedAmount,
       );
     }
 
@@ -276,7 +276,7 @@ const Index: React.FC<IProps> = (props) => {
       const collectedAmount = Number(mergedRow.collected_amount) || 0;
       mergedRow.invoice_rec_amount = Math.max(
         0,
-        invoicedAmount - collectedAmount
+        invoicedAmount - collectedAmount,
       );
     }
 
@@ -290,7 +290,7 @@ const Index: React.FC<IProps> = (props) => {
         Number(mergedRow.total_collected_amount) || 0;
       mergedRow.proposal_rec_amount = Math.max(
         0,
-        proposedAmount - totalCollectedAmount
+        proposedAmount - totalCollectedAmount,
       );
     }
 
@@ -304,7 +304,7 @@ const Index: React.FC<IProps> = (props) => {
         Number(mergedRow.total_collected_amount) || 0;
       mergedRow.completed_rec_amount = Math.max(
         0,
-        completedAmount - totalCollectedAmount
+        completedAmount - totalCollectedAmount,
       );
     }
 
@@ -318,7 +318,7 @@ const Index: React.FC<IProps> = (props) => {
       const proposedAmount = Number(mergedRow.proposed_amount) || 0;
       mergedRow.pre_rec_amount = Math.max(
         0,
-        totalCollectedAmount - proposedAmount
+        totalCollectedAmount - proposedAmount,
       );
     }
 
@@ -347,7 +347,7 @@ const Index: React.FC<IProps> = (props) => {
   });
 
   const tableSelect: TableRowSelection<ObjType>["onChange"] = (
-    newSelectedRowKeys
+    newSelectedRowKeys,
   ) => {
     setSelectedRowKeys(newSelectedRowKeys);
   };
@@ -374,6 +374,28 @@ const Index: React.FC<IProps> = (props) => {
       }
     }
   }, [dataSource, dimension, reconcile_start, reconcile_end]);
+
+  const totals = useMemo(() => {
+    const calc = (field: keyof ObjType) =>
+      dataSource.reduce((sum, item) => sum + (Number(item[field]) || 0), 0);
+    return {
+      total_amount: calc("total_amount"),
+      invoiced_amount: calc("invoiced_amount"),
+      collected_amount: calc("collected_amount"),
+      transfer_out_amount: calc("transfer_out_amount"),
+      transfer_in_amount: calc("transfer_in_amount"),
+      total_collected_amount: calc("total_collected_amount"),
+      increment_amount: calc("increment_amount"),
+      incremented_amount: calc("incremented_amount"),
+      open_increment_amount: calc("open_increment_amount"),
+      proposed_amount: calc("proposed_amount"),
+      completed_amount: calc("completed_amount"),
+      invoice_rec_amount: calc("invoice_rec_amount"),
+      proposal_rec_amount: calc("proposal_rec_amount"),
+      completed_rec_amount: calc("completed_rec_amount"),
+      pre_rec_amount: calc("pre_rec_amount"),
+    };
+  }, [dataSource]);
 
   return (
     <div style={{ padding: "16px" }}>
@@ -413,6 +435,184 @@ const Index: React.FC<IProps> = (props) => {
           onChange: tableSelect,
         }}
         columns={columns as ColumnTypes}
+        summary={() => (
+          <Table.Summary fixed>
+            <Table.Summary.Row>
+              {/* 总计 - 用 div 居中 */}
+              <Table.Summary.Cell index={0}>
+                <div style={{ textAlign: "center", fontWeight: "bold" }}>
+                  总计
+                </div>
+              </Table.Summary.Cell>
+
+              {/* 空占位单元格 */}
+              <Table.Summary.Cell index={1} />
+              <Table.Summary.Cell index={2} />
+              <Table.Summary.Cell index={3} />
+              <Table.Summary.Cell index={4} />
+              <Table.Summary.Cell index={5} />
+              <Table.Summary.Cell index={6} />
+              <Table.Summary.Cell index={7} />
+              <Table.Summary.Cell index={8} />
+              <Table.Summary.Cell index={9} />
+              <Table.Summary.Cell index={10} />
+              <Table.Summary.Cell index={11} />
+              <Table.Summary.Cell index={12} />
+
+              {/* 金额列全部用 div 包裹居中（TS 不报错） */}
+              <Table.Summary.Cell index={13}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.total_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={14}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.invoiced_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={15}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.collected_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={16}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.transfer_out_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={17}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.transfer_in_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={18}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.total_collected_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={19}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.increment_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={20}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.incremented_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={21}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.open_increment_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={22}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.proposed_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={23}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.completed_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={24}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.invoice_rec_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={25}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.proposal_rec_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={26}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.completed_rec_amount}
+                </div>
+              </Table.Summary.Cell>
+              <Table.Summary.Cell index={27}>
+                <div
+                  style={{
+                    textAlign: "center",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {totals.pre_rec_amount}
+                </div>
+              </Table.Summary.Cell>
+            </Table.Summary.Row>
+          </Table.Summary>
+        )}
         pagination={{
           total: dataSource.length,
           showTotal: (total) => `共 ${total} 条`,
